@@ -16,12 +16,17 @@ final class FetchingViewModel: ObservableObject {
     @Published private(set) var status: FetchingStatus = .loading
     
     let homeReceiver = HomeReceiver()
+    let catalogReceiver = CatalogReceiver()
     
     private var cancellable: Set<AnyCancellable> = []
     
     private var fetchingStatusPublisher: AnyPublisher<FetchingStatus, Never> {
         let list = [
             homeReceiver.$result
+                .map(\.status.ignoringUnsuccessful)
+                .eraseToAnyPublisher(),
+            
+            catalogReceiver.$result
                 .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher()
         ]
@@ -52,7 +57,13 @@ final class FetchingViewModel: ObservableObject {
         
     func fetch() async {
         await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.homeReceiver.fetch() }
+            group.addTask {
+                await self.homeReceiver.fetch()
+            }
+            
+            group.addTask {
+                await self.catalogReceiver.fetch()
+            }
         }
     }
 }

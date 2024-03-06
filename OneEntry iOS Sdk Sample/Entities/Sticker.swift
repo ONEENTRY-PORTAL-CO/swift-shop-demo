@@ -8,7 +8,7 @@
 import Foundation
 import OneEntry
 
-struct Sticker {
+struct Sticker: Equatable {
     var title: String
     var icon: URL?
 }

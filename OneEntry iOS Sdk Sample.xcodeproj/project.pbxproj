@@ -16,6 +16,13 @@
 		751E98AA2B9851550061A088 /* BadgeColorViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98A72B9851550061A088 /* BadgeColorViewModifier.swift */; };
 		751E98AB2B9851550061A088 /* TransitionScrolling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98A82B9851550061A088 /* TransitionScrolling.swift */; };
 		751E98B22B9855A80061A088 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98B12B9855A80061A088 /* HomeViewModel.swift */; };
+		751E98B52B985E7B0061A088 /* CatalogReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98B42B985E7B0061A088 /* CatalogReceiver.swift */; };
+		751E98B82B9862820061A088 /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98B72B9862820061A088 /* Product.swift */; };
+		751E98BA2B9864200061A088 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98B92B9864200061A088 /* Category.swift */; };
+		751E98BC2B9865360061A088 /* CatalogResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98BB2B9865360061A088 /* CatalogResult.swift */; };
+		751E98BE2B98A1340061A088 /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98BD2B98A1340061A088 /* CatalogView.swift */; };
+		751E98C02B98A1640061A088 /* CatalogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98BF2B98A1640061A088 /* CatalogViewModel.swift */; };
+		751E98C22B98A5C90061A088 /* ProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C12B98A5C90061A088 /* ProductView.swift */; };
 		7567A2DF2B9762E700D416A4 /* CategoriesBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */; };
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
 		758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DA2B91EE6700077C30 /* HomeReceiver.swift */; };
@@ -44,6 +51,13 @@
 		751E98A72B9851550061A088 /* BadgeColorViewModifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BadgeColorViewModifier.swift; sourceTree = "<group>"; };
 		751E98A82B9851550061A088 /* TransitionScrolling.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TransitionScrolling.swift; sourceTree = "<group>"; };
 		751E98B12B9855A80061A088 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		751E98B42B985E7B0061A088 /* CatalogReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogReceiver.swift; sourceTree = "<group>"; };
+		751E98B72B9862820061A088 /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
+		751E98B92B9864200061A088 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
+		751E98BB2B9865360061A088 /* CatalogResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogResult.swift; sourceTree = "<group>"; };
+		751E98BD2B98A1340061A088 /* CatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
+		751E98BF2B98A1640061A088 /* CatalogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewModel.swift; sourceTree = "<group>"; };
+		751E98C12B98A5C90061A088 /* ProductView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductView.swift; sourceTree = "<group>"; };
 		7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesBlock.swift; sourceTree = "<group>"; };
 		758425DA2B91EE6700077C30 /* HomeReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeReceiver.swift; sourceTree = "<group>"; };
 		758425DC2B91EEAF00077C30 /* RecentBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentBlock.swift; sourceTree = "<group>"; };
@@ -80,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				751E989C2B9847960061A088 /* HomeResult.swift */,
+				751E98BB2B9865360061A088 /* CatalogResult.swift */,
 			);
 			path = Results;
 			sourceTree = "<group>";
@@ -96,8 +111,17 @@
 		751E98AE2B9854590061A088 /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				751E98C12B98A5C90061A088 /* ProductView.swift */,
 			);
 			path = Common;
+			sourceTree = "<group>";
+		};
+		751E98B32B985D050061A088 /* Catalog */ = {
+			isa = PBXGroup;
+			children = (
+				751E98BD2B98A1340061A088 /* CatalogView.swift */,
+			);
+			path = Catalog;
 			sourceTree = "<group>";
 		};
 		7567A2E32B976B0500D416A4 /* Home */ = {
@@ -114,6 +138,7 @@
 			isa = PBXGroup;
 			children = (
 				758425DA2B91EE6700077C30 /* HomeReceiver.swift */,
+				751E98B42B985E7B0061A088 /* CatalogReceiver.swift */,
 			);
 			path = Receivers;
 			sourceTree = "<group>";
@@ -164,6 +189,7 @@
 			children = (
 				751E98AE2B9854590061A088 /* Common */,
 				7567A2E32B976B0500D416A4 /* Home */,
+				751E98B32B985D050061A088 /* Catalog */,
 				75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */,
 				751E98A52B984ED60061A088 /* AppNavigationView.swift */,
 			);
@@ -192,6 +218,7 @@
 			children = (
 				75CA03D82B9091E4005B1C0C /* FetchingViewModel.swift */,
 				751E98B12B9855A80061A088 /* HomeViewModel.swift */,
+				751E98BF2B98A1640061A088 /* CatalogViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -213,6 +240,8 @@
 				758425DC2B91EEAF00077C30 /* RecentBlock.swift */,
 				758425E02B91EF7900077C30 /* ContentBlock.swift */,
 				7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */,
+				751E98B72B9862820061A088 /* Product.swift */,
+				751E98B92B9864200061A088 /* Category.swift */,
 			);
 			path = Entities;
 			sourceTree = "<group>";
@@ -301,6 +330,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				751E98B22B9855A80061A088 /* HomeViewModel.swift in Sources */,
+				751E98BC2B9865360061A088 /* CatalogResult.swift in Sources */,
 				751E98A12B984A740061A088 /* RecentProductView.swift in Sources */,
 				751E98A02B984A740061A088 /* BannerView.swift in Sources */,
 				758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */,
@@ -308,6 +338,8 @@
 				75CA03BD2B906919005B1C0C /* AppDelegate.swift in Sources */,
 				751E989D2B9847960061A088 /* HomeResult.swift in Sources */,
 				751E98AB2B9851550061A088 /* TransitionScrolling.swift in Sources */,
+				751E98B52B985E7B0061A088 /* CatalogReceiver.swift in Sources */,
+				751E98BE2B98A1340061A088 /* CatalogView.swift in Sources */,
 				7567A2DF2B9762E700D416A4 /* CategoriesBlock.swift in Sources */,
 				75CA03D72B908EC0005B1C0C /* FetchingStatus.swift in Sources */,
 				758425DF2B91EEE800077C30 /* Sticker.swift in Sources */,
@@ -315,10 +347,14 @@
 				75CA03D92B9091E4005B1C0C /* FetchingViewModel.swift in Sources */,
 				751E98AA2B9851550061A088 /* BadgeColorViewModifier.swift in Sources */,
 				758425E12B91EF7900077C30 /* ContentBlock.swift in Sources */,
+				751E98C22B98A5C90061A088 /* ProductView.swift in Sources */,
 				751E98982B9846620061A088 /* HomeView.swift in Sources */,
 				758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */,
 				751E98A62B984ED60061A088 /* AppNavigationView.swift in Sources */,
 				75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */,
+				751E98B82B9862820061A088 /* Product.swift in Sources */,
+				751E98C02B98A1640061A088 /* CatalogViewModel.swift in Sources */,
+				751E98BA2B9864200061A088 /* Category.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

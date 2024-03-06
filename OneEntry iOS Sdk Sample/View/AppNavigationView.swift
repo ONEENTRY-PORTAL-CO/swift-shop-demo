@@ -13,7 +13,14 @@ struct AppNavigationView: View {
     var body: some View {
         TabView {
             Home()
-                .tabItem { Label("Home", systemImage: "house") }
+                .tabItem {
+                    Label("Home", systemImage: "house")
+                }
+            
+            Catalog()
+                .tabItem {
+                    Label("Catalog", systemImage: "square.grid.2x2.fill")
+                }
         }
     }
     
@@ -29,6 +36,18 @@ struct AppNavigationView: View {
                 
             case .failure(let error):
                 Text(error.localizedDescription)
+        }
+    }
+    
+    @ViewBuilder
+    private func Catalog() -> some View {
+        switch fetchingModel.catalogReceiver.result {
+            case .success(let result):
+                Text("Success")
+            case .failure(let error):
+                Text(error.localizedDescription)
+            case .loading:
+                ProgressView()
         }
     }
 }
