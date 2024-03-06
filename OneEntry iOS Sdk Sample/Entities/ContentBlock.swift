@@ -20,3 +20,7 @@ extension ContentBlock {
         self.image = .init(string: image)        
     }
 }
+
+extension ContentBlock {
+    static let bestSeller = ContentBlock(image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/4/image/Banner.png"))
+}

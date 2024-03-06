@@ -7,7 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		751E98982B9846620061A088 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98972B9846620061A088 /* HomeView.swift */; };
+		751E989D2B9847960061A088 /* HomeResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E989C2B9847960061A088 /* HomeResult.swift */; };
+		751E98A02B984A740061A088 /* BannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E989E2B984A740061A088 /* BannerView.swift */; };
+		751E98A12B984A740061A088 /* RecentProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E989F2B984A740061A088 /* RecentProductView.swift */; };
+		751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 751E98A32B984D230061A088 /* SDWebImageSVGCoder */; };
+		751E98A62B984ED60061A088 /* AppNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98A52B984ED60061A088 /* AppNavigationView.swift */; };
+		751E98AA2B9851550061A088 /* BadgeColorViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98A72B9851550061A088 /* BadgeColorViewModifier.swift */; };
+		751E98AB2B9851550061A088 /* TransitionScrolling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98A82B9851550061A088 /* TransitionScrolling.swift */; };
+		751E98B22B9855A80061A088 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98B12B9855A80061A088 /* HomeViewModel.swift */; };
 		7567A2DF2B9762E700D416A4 /* CategoriesBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */; };
+		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
 		758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DA2B91EE6700077C30 /* HomeReceiver.swift */; };
 		758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DC2B91EEAF00077C30 /* RecentBlock.swift */; };
 		758425DF2B91EEE800077C30 /* Sticker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DE2B91EEE800077C30 /* Sticker.swift */; };
@@ -26,6 +36,14 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		751E98972B9846620061A088 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		751E989C2B9847960061A088 /* HomeResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeResult.swift; sourceTree = "<group>"; };
+		751E989E2B984A740061A088 /* BannerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BannerView.swift; sourceTree = "<group>"; };
+		751E989F2B984A740061A088 /* RecentProductView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecentProductView.swift; sourceTree = "<group>"; };
+		751E98A52B984ED60061A088 /* AppNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationView.swift; sourceTree = "<group>"; };
+		751E98A72B9851550061A088 /* BadgeColorViewModifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BadgeColorViewModifier.swift; sourceTree = "<group>"; };
+		751E98A82B9851550061A088 /* TransitionScrolling.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TransitionScrolling.swift; sourceTree = "<group>"; };
+		751E98B12B9855A80061A088 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesBlock.swift; sourceTree = "<group>"; };
 		758425DA2B91EE6700077C30 /* HomeReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeReceiver.swift; sourceTree = "<group>"; };
 		758425DC2B91EEAF00077C30 /* RecentBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentBlock.swift; sourceTree = "<group>"; };
@@ -48,14 +66,50 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */,
 				75CA03C42B9069B6005B1C0C /* OneEntry in Frameworks */,
 				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
+				751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		751E989B2B98478C0061A088 /* Results */ = {
+			isa = PBXGroup;
+			children = (
+				751E989C2B9847960061A088 /* HomeResult.swift */,
+			);
+			path = Results;
+			sourceTree = "<group>";
+		};
+		751E98A92B9851550061A088 /* ViewModifiers */ = {
+			isa = PBXGroup;
+			children = (
+				751E98A72B9851550061A088 /* BadgeColorViewModifier.swift */,
+				751E98A82B9851550061A088 /* TransitionScrolling.swift */,
+			);
+			path = ViewModifiers;
+			sourceTree = "<group>";
+		};
+		751E98AE2B9854590061A088 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		7567A2E32B976B0500D416A4 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				751E98972B9846620061A088 /* HomeView.swift */,
+				751E989F2B984A740061A088 /* RecentProductView.swift */,
+				751E989E2B984A740061A088 /* BannerView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
 		758425D92B91EE2300077C30 /* Receivers */ = {
 			isa = PBXGroup;
 			children = (
@@ -88,6 +142,7 @@
 				758425D92B91EE2300077C30 /* Receivers */,
 				75CA03D32B908D0F005B1C0C /* Entities */,
 				75CA03CB2B9089E6005B1C0C /* ViewModel */,
+				751E98A92B9851550061A088 /* ViewModifiers */,
 				75CA03BB2B8F8F5B005B1C0C /* View */,
 				75CA03AD2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift */,
 				75CA03BC2B906919005B1C0C /* AppDelegate.swift */,
@@ -107,7 +162,10 @@
 		75CA03BB2B8F8F5B005B1C0C /* View */ = {
 			isa = PBXGroup;
 			children = (
+				751E98AE2B9854590061A088 /* Common */,
+				7567A2E32B976B0500D416A4 /* Home */,
 				75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */,
+				751E98A52B984ED60061A088 /* AppNavigationView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -133,6 +191,7 @@
 			isa = PBXGroup;
 			children = (
 				75CA03D82B9091E4005B1C0C /* FetchingViewModel.swift */,
+				751E98B12B9855A80061A088 /* HomeViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -149,6 +208,7 @@
 		75CA03D32B908D0F005B1C0C /* Entities */ = {
 			isa = PBXGroup;
 			children = (
+				751E989B2B98478C0061A088 /* Results */,
 				758425DE2B91EEE800077C30 /* Sticker.swift */,
 				758425DC2B91EEAF00077C30 /* RecentBlock.swift */,
 				758425E02B91EF7900077C30 /* ContentBlock.swift */,
@@ -176,6 +236,8 @@
 			packageProductDependencies = (
 				75CA03C32B9069B6005B1C0C /* OneEntry */,
 				75CA03C62B9069C8005B1C0C /* SwiftyBeaver */,
+				7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */,
+				751E98A32B984D230061A088 /* SDWebImageSVGCoder */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
@@ -208,6 +270,8 @@
 			packageReferences = (
 				75CA03C22B9069B5005B1C0C /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */,
 				75CA03C52B9069C8005B1C0C /* XCRemoteSwiftPackageReference "SwiftyBeaver" */,
+				7567A2E72B976B3E00D416A4 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */,
+				751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -236,16 +300,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				751E98B22B9855A80061A088 /* HomeViewModel.swift in Sources */,
+				751E98A12B984A740061A088 /* RecentProductView.swift in Sources */,
+				751E98A02B984A740061A088 /* BannerView.swift in Sources */,
 				758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */,
 				75CA03D22B908CCA005B1C0C /* StringError.swift in Sources */,
 				75CA03BD2B906919005B1C0C /* AppDelegate.swift in Sources */,
+				751E989D2B9847960061A088 /* HomeResult.swift in Sources */,
+				751E98AB2B9851550061A088 /* TransitionScrolling.swift in Sources */,
 				7567A2DF2B9762E700D416A4 /* CategoriesBlock.swift in Sources */,
 				75CA03D72B908EC0005B1C0C /* FetchingStatus.swift in Sources */,
 				758425DF2B91EEE800077C30 /* Sticker.swift in Sources */,
 				75CA03B02B8F8F3E005B1C0C /* ContentView.swift in Sources */,
 				75CA03D92B9091E4005B1C0C /* FetchingViewModel.swift in Sources */,
+				751E98AA2B9851550061A088 /* BadgeColorViewModifier.swift in Sources */,
 				758425E12B91EF7900077C30 /* ContentBlock.swift in Sources */,
+				751E98982B9846620061A088 /* HomeView.swift in Sources */,
 				758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */,
+				751E98A62B984ED60061A088 /* AppNavigationView.swift in Sources */,
 				75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -454,6 +526,22 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SDWebImage/SDWebImageSVGCoder.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.7.0;
+			};
+		};
+		7567A2E72B976B3E00D416A4 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SDWebImage/SDWebImageSwiftUI.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.2.6;
+			};
+		};
 		75CA03C22B9069B5005B1C0C /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/OneEntry/oneentry-ios-sdk.git";
@@ -473,6 +561,16 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		751E98A32B984D230061A088 /* SDWebImageSVGCoder */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */;
+			productName = SDWebImageSVGCoder;
+		};
+		7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7567A2E72B976B3E00D416A4 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */;
+			productName = SDWebImageSwiftUI;
+		};
 		75CA03C32B9069B6005B1C0C /* OneEntry */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 75CA03C22B9069B5005B1C0C /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;

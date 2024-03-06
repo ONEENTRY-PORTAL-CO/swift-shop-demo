@@ -13,9 +13,12 @@ struct ContentView: View {
     var body: some View {
         switch fetchingModel.status {
             case .success:
-                Text("Success")
+                AppNavigationView()
+                    .environmentObject(fetchingModel)
+                
             case .failure(let error):
                 Text(error.localizedDescription)
+                
             case .loading:
                 ProgressView()
                     .task { await fetchingModel.fetch() }

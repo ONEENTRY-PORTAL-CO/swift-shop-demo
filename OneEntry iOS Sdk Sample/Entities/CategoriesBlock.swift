@@ -8,7 +8,8 @@
 import Foundation
 import OneEntry
 
-struct CategoriesBlock {
+struct CategoriesBlock: Identifiable, Equatable {
+    var id: Int
     var title: String
     var pageURL: String
 }
@@ -19,7 +20,15 @@ extension CategoriesBlock {
               let page = block.localizeAttribute("page", languageCode: "en_US")?.stringValue
         else { return nil }
         
+        self.id = block.id
         self.title = title
         self.pageURL = page
     }
+}
+
+extension CategoriesBlock {
+    static let shipDesigner = CategoriesBlock(id: 0, title: "Ship designer", pageURL: "catalog_ship_designer")
+    static let softToy = CategoriesBlock(id: 1, title: "Soft Toy", pageURL: "catalog_soft_toy")
+    static let set = CategoriesBlock(id: 2, title: "Set", pageURL: "catalog_set")
+    static let planets = CategoriesBlock(id: 3, title: "Ship designer", pageURL: "catalog_planets")
 }

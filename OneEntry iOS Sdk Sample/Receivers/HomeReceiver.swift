@@ -9,12 +9,6 @@ import Foundation
 import SwiftyBeaver
 import OneEntry
 
-struct HomeResult {
-    var recent: [RecentBlock]
-    var categories: [CategoriesBlock]
-    var content: [ContentBlock]
-}
-
 final class HomeReceiver {
     @Published private(set) var result: FetchingResult<HomeResult> = .loading
     

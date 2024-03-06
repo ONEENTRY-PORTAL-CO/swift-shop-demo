@@ -1,5 +1,5 @@
 {
-  "originHash" : "d5ac4a681d750270d8c272c66f26a7f5fc64073b1064667f67f9ff4d955afc2b",
+  "originHash" : "56a8603c6480867a91705ba658e1ee457b02b10e3fe92219245e87f2b523579d",
   "pins" : [
     {
       "identity" : "oneentry-ios-sdk",
@@ -8,6 +8,33 @@
       "state" : {
         "revision" : "e293775e22dc68373f83f60382c88c7cb30ba355",
         "version" : "1.1.3"
+      }
+    },
+    {
+      "identity" : "sdwebimage",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SDWebImage/SDWebImage.git",
+      "state" : {
+        "revision" : "73b9397cfbd902f606572964055464903b1d84c6",
+        "version" : "5.19.0"
+      }
+    },
+    {
+      "identity" : "sdwebimagesvgcoder",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SDWebImage/SDWebImageSVGCoder.git",
+      "state" : {
+        "revision" : "950167445ab703740569869c8b7510efc9d09a26",
+        "version" : "1.7.0"
+      }
+    },
+    {
+      "identity" : "sdwebimageswiftui",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SDWebImage/SDWebImageSwiftUI.git",
+      "state" : {
+        "revision" : "261b6cec35686d2dc192b809ab50742b4502a73b",
+        "version" : "2.2.6"
       }
     },
     {

@@ -8,6 +8,8 @@
 import UIKit
 import OneEntry
 import SwiftyBeaver
+import SDWebImage
+import SDWebImageSVGCoder
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
@@ -25,6 +27,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         
         log.addDestination(console)
         log.addDestination(file)
+        
+        // MARK: - Downloading vector images from the network
+        SDImageCodersManager.shared.addCoder(SDImageSVGCoder.shared)
         
         return true
     }
