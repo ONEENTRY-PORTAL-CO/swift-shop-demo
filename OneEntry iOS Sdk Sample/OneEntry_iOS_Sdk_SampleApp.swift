@@ -7,6 +7,18 @@
 
 import SwiftUI
 
+extension View {
+    @ViewBuilder
+    func adjustModelContainer() -> some View {
+        self
+            .modelContainer(
+                for: [
+                    Favorite.self
+                ]
+            )
+    }
+}
+
 @main
 struct OneEntry_iOS_Sdk_SampleApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
@@ -14,6 +26,7 @@ struct OneEntry_iOS_Sdk_SampleApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .adjustModelContainer()
         }
     }
 }

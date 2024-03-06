@@ -43,7 +43,8 @@ struct AppNavigationView: View {
     private func Catalog() -> some View {
         switch fetchingModel.catalogReceiver.result {
             case .success(let result):
-                Text("Success")
+                CatalogView()
+                    .environmentObject(CatalogViewModel(from: result))
             case .failure(let error):
                 Text(error.localizedDescription)
             case .loading:

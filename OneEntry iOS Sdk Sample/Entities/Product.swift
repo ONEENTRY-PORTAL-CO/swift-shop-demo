@@ -8,7 +8,7 @@
 import Foundation
 import OneEntry
 
-struct Product: Identifiable, Equatable {
+struct Product: ProductType {
     var id: Int
     var title: String
     var price: Double

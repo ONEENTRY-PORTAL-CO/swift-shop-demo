@@ -10,18 +10,30 @@ import SwiftUI
 struct CatalogView: View {
     @EnvironmentObject var catalogModel: CatalogViewModel
     
+    private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
+    
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack {
+                    CategoriesView()
                     
+                    Catalog()
                 }
-            }
-            .safeAreaInset(edge: .top) {
-                CategoriesView()
+                .padding(.vertical)
             }
             .navigationTitle("Catalog")
         }
+    }
+    
+    @ViewBuilder
+    private func Catalog() -> some View {
+        LazyVGrid(columns: columns) {
+            ForEach(catalogModel.products) { product in
+                ProductView(product: product)
+            }
+        }
+        .padding(.horizontal)
     }
     
     @ViewBuilder
@@ -41,6 +53,11 @@ struct CatalogView: View {
                                 .stroke(.gray.opacity(isActive ? 0 : 0.4), style: .init(lineWidth: 2))
                         }
                         .clipShape(Capsule())
+                        .onTapGesture {
+                            withAnimation {
+                                catalogModel.category = category
+                            }
+                        }
                 }
             }
             .padding(.horizontal)
@@ -51,5 +68,6 @@ struct CatalogView: View {
 
 #Preview {
     CatalogView()
+        .adjustModelContainer()
         .environmentObject(CatalogViewModel(from: .preview))
 }

@@ -23,6 +23,8 @@
 		751E98BE2B98A1340061A088 /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98BD2B98A1340061A088 /* CatalogView.swift */; };
 		751E98C02B98A1640061A088 /* CatalogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98BF2B98A1640061A088 /* CatalogViewModel.swift */; };
 		751E98C22B98A5C90061A088 /* ProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C12B98A5C90061A088 /* ProductView.swift */; };
+		751E98C62B98A74B0061A088 /* ProductType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C52B98A74B0061A088 /* ProductType.swift */; };
+		751E98C82B98A78E0061A088 /* Favorite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C72B98A78E0061A088 /* Favorite.swift */; };
 		7567A2DF2B9762E700D416A4 /* CategoriesBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */; };
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
 		758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DA2B91EE6700077C30 /* HomeReceiver.swift */; };
@@ -58,6 +60,8 @@
 		751E98BD2B98A1340061A088 /* CatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
 		751E98BF2B98A1640061A088 /* CatalogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewModel.swift; sourceTree = "<group>"; };
 		751E98C12B98A5C90061A088 /* ProductView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductView.swift; sourceTree = "<group>"; };
+		751E98C52B98A74B0061A088 /* ProductType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductType.swift; sourceTree = "<group>"; };
+		751E98C72B98A78E0061A088 /* Favorite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorite.swift; sourceTree = "<group>"; };
 		7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesBlock.swift; sourceTree = "<group>"; };
 		758425DA2B91EE6700077C30 /* HomeReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeReceiver.swift; sourceTree = "<group>"; };
 		758425DC2B91EEAF00077C30 /* RecentBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentBlock.swift; sourceTree = "<group>"; };
@@ -124,6 +128,22 @@
 			path = Catalog;
 			sourceTree = "<group>";
 		};
+		751E98C32B98A7340061A088 /* SwiftData */ = {
+			isa = PBXGroup;
+			children = (
+				751E98C72B98A78E0061A088 /* Favorite.swift */,
+			);
+			path = SwiftData;
+			sourceTree = "<group>";
+		};
+		751E98C42B98A73B0061A088 /* Types */ = {
+			isa = PBXGroup;
+			children = (
+				751E98C52B98A74B0061A088 /* ProductType.swift */,
+			);
+			path = Types;
+			sourceTree = "<group>";
+		};
 		7567A2E32B976B0500D416A4 /* Home */ = {
 			isa = PBXGroup;
 			children = (
@@ -165,6 +185,7 @@
 				75CA03CC2B908AF6005B1C0C /* Common */,
 				75CA03C02B906984005B1C0C /* Resources */,
 				758425D92B91EE2300077C30 /* Receivers */,
+				751E98C42B98A73B0061A088 /* Types */,
 				75CA03D32B908D0F005B1C0C /* Entities */,
 				75CA03CB2B9089E6005B1C0C /* ViewModel */,
 				751E98A92B9851550061A088 /* ViewModifiers */,
@@ -235,6 +256,7 @@
 		75CA03D32B908D0F005B1C0C /* Entities */ = {
 			isa = PBXGroup;
 			children = (
+				751E98C32B98A7340061A088 /* SwiftData */,
 				751E989B2B98478C0061A088 /* Results */,
 				758425DE2B91EEE800077C30 /* Sticker.swift */,
 				758425DC2B91EEAF00077C30 /* RecentBlock.swift */,
@@ -330,7 +352,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				751E98B22B9855A80061A088 /* HomeViewModel.swift in Sources */,
+				751E98C82B98A78E0061A088 /* Favorite.swift in Sources */,
 				751E98BC2B9865360061A088 /* CatalogResult.swift in Sources */,
+				751E98C62B98A74B0061A088 /* ProductType.swift in Sources */,
 				751E98A12B984A740061A088 /* RecentProductView.swift in Sources */,
 				751E98A02B984A740061A088 /* BannerView.swift in Sources */,
 				758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */,
