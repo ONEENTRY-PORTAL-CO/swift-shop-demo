@@ -8,7 +8,8 @@
 import Foundation
 import OneEntry
 
-struct ContentBlock {
+struct ContentBlock: Identifiable {
+    var id: Int
     var image: URL?
 }
 
@@ -17,10 +18,11 @@ extension ContentBlock {
         guard let image = block.localizeAttribute("image", languageCode: "en_US")?.imageValues?.first?.downloadLink
         else { return nil }
         
-        self.image = .init(string: image)        
+        self.id = block.id
+        self.image = .init(string: image)
     }
 }
 
 extension ContentBlock {
-    static let bestSeller = ContentBlock(image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/4/image/Banner.png"))
+    static let bestSeller = ContentBlock(id: 0, image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/4/image/Banner.png"))
 }

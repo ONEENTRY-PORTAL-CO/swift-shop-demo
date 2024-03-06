@@ -13,11 +13,14 @@ struct HomeView: View {
     var body: some View {
         NavigationView {
             ScrollView {
-                VStack {
+                VStack(spacing: 15) {
                     RecentView()
                     
                     CategoriesView()
+                    
+                    ContentBlocks()
                 }
+                .padding(.vertical)
             }
             .navigationTitle("Catalog")
         }
@@ -32,7 +35,7 @@ struct HomeView: View {
                         .transitionScrolling()
                 }
             }
-            .padding()
+            .padding(.horizontal)
         }
         .scrollIndicators(.never)
     }
@@ -56,9 +59,17 @@ struct HomeView: View {
                         }
                 }
             }
-            .padding()
+            .padding(.horizontal)
         }
         .scrollIndicators(.never)
+    }
+    
+    @ViewBuilder
+    private func ContentBlocks() -> some View {
+        ForEach(homeModel.content) { block in
+            BannerView(block: block)
+        }
+        .padding(.horizontal)
     }
 }
 
