@@ -21,6 +21,11 @@ struct AppNavigationView: View {
                 .tabItem {
                     Label("Catalog", systemImage: "square.grid.2x2.fill")
                 }
+            
+            Favorites()
+                .tabItem {
+                    Label("Favorites", systemImage: "heart")
+                }
         }
     }
     

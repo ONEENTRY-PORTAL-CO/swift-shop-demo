@@ -31,6 +31,7 @@
 		758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DC2B91EEAF00077C30 /* RecentBlock.swift */; };
 		758425DF2B91EEE800077C30 /* Sticker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DE2B91EEE800077C30 /* Sticker.swift */; };
 		758425E12B91EF7900077C30 /* ContentBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425E02B91EF7900077C30 /* ContentBlock.swift */; };
+		758871612B9B051F0012DE5C /* Favorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758871602B9B051F0012DE5C /* Favorites.swift */; };
 		75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03AD2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift */; };
 		75CA03B02B8F8F3E005B1C0C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */; };
 		75CA03B22B8F8F3F005B1C0C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 75CA03B12B8F8F3F005B1C0C /* Assets.xcassets */; };
@@ -67,6 +68,7 @@
 		758425DC2B91EEAF00077C30 /* RecentBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentBlock.swift; sourceTree = "<group>"; };
 		758425DE2B91EEE800077C30 /* Sticker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sticker.swift; sourceTree = "<group>"; };
 		758425E02B91EF7900077C30 /* ContentBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentBlock.swift; sourceTree = "<group>"; };
+		758871602B9B051F0012DE5C /* Favorites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorites.swift; sourceTree = "<group>"; };
 		75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneEntry iOS Sdk Sample.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		75CA03AD2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneEntry_iOS_Sdk_SampleApp.swift; sourceTree = "<group>"; };
 		75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -163,6 +165,14 @@
 			path = Receivers;
 			sourceTree = "<group>";
 		};
+		7588715F2B9B050D0012DE5C /* Favorites */ = {
+			isa = PBXGroup;
+			children = (
+				758871602B9B051F0012DE5C /* Favorites.swift */,
+			);
+			path = Favorites;
+			sourceTree = "<group>";
+		};
 		75CA03A12B8F8F3E005B1C0C = {
 			isa = PBXGroup;
 			children = (
@@ -211,6 +221,7 @@
 				751E98AE2B9854590061A088 /* Common */,
 				7567A2E32B976B0500D416A4 /* Home */,
 				751E98B32B985D050061A088 /* Catalog */,
+				7588715F2B9B050D0012DE5C /* Favorites */,
 				75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */,
 				751E98A52B984ED60061A088 /* AppNavigationView.swift */,
 			);
@@ -366,6 +377,7 @@
 				751E98BE2B98A1340061A088 /* CatalogView.swift in Sources */,
 				7567A2DF2B9762E700D416A4 /* CategoriesBlock.swift in Sources */,
 				75CA03D72B908EC0005B1C0C /* FetchingStatus.swift in Sources */,
+				758871612B9B051F0012DE5C /* Favorites.swift in Sources */,
 				758425DF2B91EEE800077C30 /* Sticker.swift in Sources */,
 				75CA03B02B8F8F3E005B1C0C /* ContentView.swift in Sources */,
 				75CA03D92B9091E4005B1C0C /* FetchingViewModel.swift in Sources */,
