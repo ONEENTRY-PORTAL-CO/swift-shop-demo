@@ -8,25 +8,37 @@
 import SwiftUI
 
 struct AppNavigationView: View {
+    @ObservedObject var appModel = AppViewModel()
+    
     @EnvironmentObject var fetchingModel: FetchingViewModel
     
     var body: some View {
-        TabView {
+        TabView(selection: $appModel.screen) {
             Home()
+                .tag(AppViewModel.AppScreen.home)
                 .tabItem {
                     Label("Home", systemImage: "house")
                 }
             
             Catalog()
+                .tag(AppViewModel.AppScreen.catalog)
                 .tabItem {
                     Label("Catalog", systemImage: "square.grid.2x2.fill")
                 }
             
             Favorites()
+                .tag(AppViewModel.AppScreen.favorites)
                 .tabItem {
                     Label("Favorites", systemImage: "heart")
                 }
+            
+            SettingsView()
+                .tag(AppViewModel.AppScreen.settings)
+                .tabItem {
+                    Label("Profile", systemImage: "person")
+                }
         }
+        .environmentObject(appModel)
     }
     
     @ViewBuilder
