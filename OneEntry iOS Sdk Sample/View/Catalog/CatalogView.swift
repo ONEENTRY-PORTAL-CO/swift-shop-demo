@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct CatalogView: View {
+    @EnvironmentObject var productsModel: ProductsProcessViewModel
     @EnvironmentObject var catalogModel: CatalogViewModel
     
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
@@ -23,6 +24,26 @@ struct CatalogView: View {
                 .padding(.vertical)
             }
             .navigationTitle("Catalog")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        ForEach(ProductsProcessViewModel.SortDirection.allCases, id: \.self) { sort in
+                            Button {
+                                let condition = productsModel.sort == sort
+                                productsModel.sort = condition ? nil : sort
+                            } label: {
+                                sort.label
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "slider.horizontal.3")
+                    }
+                }
+                
+                ToolbarItem(placement: .topBarTrailing) {
+                    Image(systemName: "slider.horizontal.below.square.filled.and.square")
+                }
+            }
         }
     }
     
@@ -41,7 +62,7 @@ struct CatalogView: View {
         ScrollView(.horizontal) {
             HStack {
                 ForEach(catalogModel.categories) { category in
-                    let isActive = catalogModel.category == category
+                    let isActive = productsModel.category == category
                     
                     Text(category.title)
                         .font(.subheadline)
@@ -55,7 +76,9 @@ struct CatalogView: View {
                         .clipShape(Capsule())
                         .onTapGesture {
                             withAnimation {
-                                catalogModel.category = category
+                                let condition = productsModel.category == category
+                                
+                                productsModel.category = condition ? nil : category
                             }
                         }
                 }

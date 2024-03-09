@@ -11,11 +11,35 @@ import OneEntry
 struct Sticker: Equatable, Codable, Hashable {
     var title: String
     var icon: URL?
+    var value: StickerValue?
+}
+
+extension Sticker {
+    enum StickerValue: String, Codable {
+        case newArrivals
+        case bestSeller
+        case promotion
+        case dayOffer
+        
+        var direction: ProductsProcessViewModel.SortDirection {
+            switch self {
+                case .newArrivals:
+                        .newArrivals
+                case .bestSeller:
+                        .bestSeller
+                case .promotion:
+                        .promotions
+                case .dayOffer:
+                        .dayOffer
+            }
+        }
+    }
 }
 
 extension Sticker {
     init?(from list: OneEntryList) {
         self.title = list.title
+        self.value = .init(rawValue: list.value)
     }
 }
 

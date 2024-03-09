@@ -9,6 +9,7 @@ import SwiftUI
 
 struct AppNavigationView: View {
     @ObservedObject var appModel = AppViewModel()
+    @ObservedObject var sortModel = ProductsProcessViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
     
@@ -38,7 +39,9 @@ struct AppNavigationView: View {
                     Label("Profile", systemImage: "person")
                 }
         }
+        .animation(.default, value: appModel.screen)
         .environmentObject(appModel)
+        .environmentObject(sortModel)
     }
     
     @ViewBuilder
@@ -61,9 +64,11 @@ struct AppNavigationView: View {
         switch fetchingModel.catalogReceiver.result {
             case .success(let result):
                 CatalogView()
-                    .environmentObject(CatalogViewModel(from: result))
+                    .environmentObject(CatalogViewModel(from: result, sortModel: sortModel))
+                
             case .failure(let error):
                 Text(error.localizedDescription)
+                
             case .loading:
                 ProgressView()
         }

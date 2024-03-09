@@ -8,7 +8,9 @@
 import SwiftUI
 
 struct HomeView: View {
+    @EnvironmentObject var appModel: AppViewModel
     @EnvironmentObject var homeModel: HomeViewModel
+    @EnvironmentObject var sortModel: ProductsProcessViewModel
     
     var body: some View {
         NavigationView {
@@ -33,6 +35,10 @@ struct HomeView: View {
                 ForEach(homeModel.recent) { block in
                     RecentProductView(block: block)
                         .transitionScrolling()
+                        .onTapGesture {
+                            appModel.screen = .catalog
+                            sortModel.sort = block.sticker?.value?.direction
+                        }
                 }
             }
             .padding(.horizontal)
