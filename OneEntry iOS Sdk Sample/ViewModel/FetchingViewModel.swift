@@ -9,6 +9,7 @@ import Foundation
 import OneEntry
 import Combine
 import SwiftUI
+import FetchingResult
 
 @MainActor
 final class FetchingViewModel: ObservableObject {

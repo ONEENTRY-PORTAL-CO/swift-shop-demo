@@ -53,6 +53,7 @@ struct CatalogView: View {
             ForEach(catalogModel.products) { product in
                 ProductView(product: product)
             }
+            .transition(.scale)
         }
         .padding(.horizontal)
     }

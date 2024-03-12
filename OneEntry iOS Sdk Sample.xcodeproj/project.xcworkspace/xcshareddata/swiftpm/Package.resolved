@@ -1,6 +1,15 @@
 {
-  "originHash" : "56a8603c6480867a91705ba658e1ee457b02b10e3fe92219245e87f2b523579d",
+  "originHash" : "b3836253a0454ee28c32f93d779a1f0cc4ee176f1bc3ce10ba3982678a3ea0bf",
   "pins" : [
+    {
+      "identity" : "hm_fetching_result",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ArchiProger/hm_fetching_result",
+      "state" : {
+        "revision" : "bf4da9801ad21d3eec650e8f9b7348e39e0a3907",
+        "version" : "1.0.0"
+      }
+    },
     {
       "identity" : "oneentry-ios-sdk",
       "kind" : "remoteSourceControl",

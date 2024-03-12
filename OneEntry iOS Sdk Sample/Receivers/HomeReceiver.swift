@@ -8,6 +8,7 @@
 import Foundation
 import SwiftyBeaver
 import OneEntry
+import FetchingResult
 
 final class HomeReceiver {
     @Published private(set) var result: FetchingResult<HomeResult> = .loading

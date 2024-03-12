@@ -25,40 +25,20 @@ final class CatalogViewModel: ObservableObject {
         self.products = result.products
         self.categories = result.categories
         
-        sortModel.$sort
+        Publishers.CombineLatest(sortModel.$sort, sortModel.$category)
             .receive(on: RunLoop.main)
-            .removeDuplicates()
-            .map(\.?.direction)
-            .sink { direction in
-                withAnimation {
-                    if let direction {
-                        self.products.sort(by: direction)
-                    } else {
-                        self.products = result.products
-                    }
-                }
-            }
-            .store(in: &cancellable)      
-        
-        sortModel.$category
-            .receive(on: RunLoop.main)
-            .removeDuplicates()
-            .sink { category in
+            .sink { sort, category in
                 withAnimation {
                     self.products = if let category {
                         category.products
                     } else {
                         result.products
                     }
+                    
+                    if let direction = sort?.direction {
+                        self.products.sort(by: direction)
+                    }
                 }
-            }
-            .store(in: &cancellable)
-        
-        $products
-            .receive(on: RunLoop.main)
-            .removeDuplicates()
-            .sink { _ in
-                sortModel.sort = nil
             }
             .store(in: &cancellable)
     }

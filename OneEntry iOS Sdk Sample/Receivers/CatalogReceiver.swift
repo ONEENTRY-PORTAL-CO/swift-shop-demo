@@ -8,6 +8,7 @@
 import Foundation
 import SwiftyBeaver
 import OneEntry
+import FetchingResult
 
 final class CatalogReceiver {
     @Published private(set) var result: FetchingResult<CatalogResult> = .loading
