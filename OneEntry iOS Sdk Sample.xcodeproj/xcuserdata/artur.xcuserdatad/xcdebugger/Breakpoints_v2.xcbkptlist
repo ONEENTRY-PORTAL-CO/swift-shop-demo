@@ -14,8 +14,8 @@
             filePath = "OneEntry iOS Sdk Sample/Receivers/HomeReceiver.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "32"
-            endingLineNumber = "32"
+            startingLineNumber = "31"
+            endingLineNumber = "31"
             landmarkName = "fetch()"
             landmarkType = "7">
          </BreakpointContent>
@@ -34,6 +34,80 @@
             endingLineNumber = "27"
             landmarkName = "fetch()"
             landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "2DF109FF-ED6C-4195-899D-7A7D2181177E"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "OneEntry iOS Sdk Sample/Receivers/HomeReceiver.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "48"
+            endingLineNumber = "48"
+            landmarkName = "processCategories()"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "2DF109FF-ED6C-4195-899D-7A7D2181177E - bffe98085640d0a1"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(1) suspend resume partial function for closure #1 @Sendable () async -&gt; Swift.Optional&lt;OneEntry.OneEntryBlock&gt; in closure #1 (inout Swift.TaskGroup&lt;Swift.Optional&lt;OneEntry.OneEntryBlock&gt;&gt;) async -&gt; Swift.Array&lt;OneEntry.OneEntryBlock&gt; in OneEntry_iOS_Sdk_Sample.HomeReceiver.processCategories() async throws -&gt; Swift.Array&lt;OneEntry.OneEntryBlock&gt;"
+                  moduleName = "OneEntry iOS Sdk Sample"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/Receivers/HomeReceiver.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "49"
+                  endingLineNumber = "49">
+               </Location>
+               <Location
+                  uuid = "2DF109FF-ED6C-4195-899D-7A7D2181177E - 44e81f2e12904f38"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(2) await resume partial function for closure #1 @Sendable () async -&gt; Swift.Optional&lt;OneEntry.OneEntryBlock&gt; in closure #1 (inout Swift.TaskGroup&lt;Swift.Optional&lt;OneEntry.OneEntryBlock&gt;&gt;) async -&gt; Swift.Array&lt;OneEntry.OneEntryBlock&gt; in OneEntry_iOS_Sdk_Sample.HomeReceiver.processCategories() async throws -&gt; Swift.Array&lt;OneEntry.OneEntryBlock&gt;"
+                  moduleName = "OneEntry iOS Sdk Sample"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/Receivers/HomeReceiver.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "49"
+                  endingLineNumber = "49">
+               </Location>
+               <Location
+                  uuid = "2DF109FF-ED6C-4195-899D-7A7D2181177E - 828f33de8a914af"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(3) suspend resume partial function for closure #1 @Sendable () async -&gt; Swift.Optional&lt;OneEntry.OneEntryBlock&gt; in closure #1 (inout Swift.TaskGroup&lt;Swift.Optional&lt;OneEntry.OneEntryBlock&gt;&gt;) async -&gt; Swift.Array&lt;OneEntry.OneEntryBlock&gt; in OneEntry_iOS_Sdk_Sample.HomeReceiver.processCategories() async throws -&gt; Swift.Array&lt;OneEntry.OneEntryBlock&gt;"
+                  moduleName = "OneEntry iOS Sdk Sample"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/Receivers/HomeReceiver.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "49"
+                  endingLineNumber = "49">
+               </Location>
+               <Location
+                  uuid = "2DF109FF-ED6C-4195-899D-7A7D2181177E - af713fa73b9ef6ac"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(4) suspend resume partial function for closure #1 @Sendable () async -&gt; Swift.Optional&lt;OneEntry.OneEntryBlock&gt; in closure #1 (inout Swift.TaskGroup&lt;Swift.Optional&lt;OneEntry.OneEntryBlock&gt;&gt;) async -&gt; Swift.Array&lt;OneEntry.OneEntryBlock&gt; in OneEntry_iOS_Sdk_Sample.HomeReceiver.processCategories() async throws -&gt; Swift.Array&lt;OneEntry.OneEntryBlock&gt;"
+                  moduleName = "OneEntry iOS Sdk Sample"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/Receivers/HomeReceiver.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "49"
+                  endingLineNumber = "49">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

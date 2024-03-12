@@ -8,10 +8,10 @@
 import Foundation
 
 final class HomeViewModel: ObservableObject {
-    @Published var category: CategoriesBlock?
+    @Published var category: Category?
     
     @Published private(set) var recent: [RecentBlock]
-    @Published private(set) var categories: [CategoriesBlock]
+    @Published private(set) var categories: [Category]
     @Published private(set) var content: [ContentBlock]
     
     init(from result: HomeResult) {

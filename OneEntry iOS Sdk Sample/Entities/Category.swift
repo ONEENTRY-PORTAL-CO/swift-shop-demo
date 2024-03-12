@@ -22,6 +22,14 @@ extension Category {
         self.title = title
         self.products = products
     }
+    
+    init?(from block: OneEntryBlock) {
+        guard let title = block.localizeInfo(languageCode: "en_US")?.title else { return nil }
+        
+        self.id = block.id
+        self.title = title
+        self.products = block.products?.compactMap { Product(from: $0) } ?? []
+    }
 }
 
 extension Category {

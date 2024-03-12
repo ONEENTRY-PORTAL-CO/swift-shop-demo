@@ -19,9 +19,8 @@ final class HomeReceiver {
                 .blocks(page: "recent", langCode: "en_US")
                 .compactMap { RecentBlock(from: $0) }
             
-            async let categories = OneEntryPages.shared
-                .blocks(page: "categories", langCode: "en_US")
-                .compactMap { CategoriesBlock(from: $0) }
+            async let categories = processCategories()
+                .compactMap { Category(from: $0) }
             
             async let content = OneEntryPages.shared
                 .blocks(page: "content", langCode: "en_US")
@@ -35,6 +34,33 @@ final class HomeReceiver {
             SwiftyBeaver.error(error)
             
             self.result = .failure(error)
+        }
+    }
+    
+    private func processCategories() async throws -> [OneEntryBlock] {
+        let blocks = try await OneEntryPages.shared.blocks(page: "categories", langCode: "en_US")
+        
+        return await withTaskGroup(of: OneEntryBlock.self) { group in
+            for block in blocks {
+                group.addTask {
+                    let products = try? await OneEntryBlocks.shared
+                        .products(block.identifier, langCode: "en_US")
+                    
+                    var block = block
+                    block.products = products?.items
+                    
+                    return block
+                }
+            }
+            
+            var result: [OneEntryBlock] = []
+            for await block in group {
+                if block.products != nil {
+                    result.append(block)
+                }
+            }
+            
+            return result
         }
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 struct HomeResult {
     var recent: [RecentBlock]
-    var categories: [CategoriesBlock]
+    var categories: [Category]
     var content: [ContentBlock]
 }
 
@@ -20,9 +20,7 @@ extension HomeResult {
         ],
         categories: [
             .planets,
-            .set,
-            .shipDesigner,
-            .softToy
+            .set            
         ],
         content: [
             .bestSeller

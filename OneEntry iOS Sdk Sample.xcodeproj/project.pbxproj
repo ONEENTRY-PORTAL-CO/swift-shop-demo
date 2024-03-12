@@ -25,7 +25,6 @@
 		751E98C22B98A5C90061A088 /* ProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C12B98A5C90061A088 /* ProductView.swift */; };
 		751E98C62B98A74B0061A088 /* ProductType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C52B98A74B0061A088 /* ProductType.swift */; };
 		751E98C82B98A78E0061A088 /* Favorite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C72B98A78E0061A088 /* Favorite.swift */; };
-		7567A2DF2B9762E700D416A4 /* CategoriesBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */; };
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
 		758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DA2B91EE6700077C30 /* HomeReceiver.swift */; };
 		758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DC2B91EEAF00077C30 /* RecentBlock.swift */; };
@@ -66,7 +65,6 @@
 		751E98C12B98A5C90061A088 /* ProductView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductView.swift; sourceTree = "<group>"; };
 		751E98C52B98A74B0061A088 /* ProductType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductType.swift; sourceTree = "<group>"; };
 		751E98C72B98A78E0061A088 /* Favorite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorite.swift; sourceTree = "<group>"; };
-		7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesBlock.swift; sourceTree = "<group>"; };
 		758425DA2B91EE6700077C30 /* HomeReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeReceiver.swift; sourceTree = "<group>"; };
 		758425DC2B91EEAF00077C30 /* RecentBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentBlock.swift; sourceTree = "<group>"; };
 		758425DE2B91EEE800077C30 /* Sticker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sticker.swift; sourceTree = "<group>"; };
@@ -288,7 +286,6 @@
 				758425DE2B91EEE800077C30 /* Sticker.swift */,
 				758425DC2B91EEAF00077C30 /* RecentBlock.swift */,
 				758425E02B91EF7900077C30 /* ContentBlock.swift */,
-				7567A2DE2B9762E700D416A4 /* CategoriesBlock.swift */,
 				751E98B72B9862820061A088 /* Product.swift */,
 				751E98B92B9864200061A088 /* Category.swift */,
 			);
@@ -395,7 +392,6 @@
 				758871662B9B0B810012DE5C /* AppViewModel.swift in Sources */,
 				751E98B52B985E7B0061A088 /* CatalogReceiver.swift in Sources */,
 				751E98BE2B98A1340061A088 /* CatalogView.swift in Sources */,
-				7567A2DF2B9762E700D416A4 /* CategoriesBlock.swift in Sources */,
 				758871642B9B08060012DE5C /* SettingsView.swift in Sources */,
 				758871612B9B051F0012DE5C /* Favorites.swift in Sources */,
 				758425DF2B91EEE800077C30 /* Sticker.swift in Sources */,
