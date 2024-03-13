@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import FetchingResult
 
 struct AppNavigationView: View {
     @ObservedObject var appModel = AppViewModel()
@@ -46,31 +47,21 @@ struct AppNavigationView: View {
     
     @ViewBuilder
     private func Home() -> some View {
-        switch fetchingModel.homeReceiver.result {
-            case .success(let result):
-                HomeView()
-                    .environmentObject(HomeViewModel(from: result))
-                
-            case .loading:
-                ProgressView()
-                
-            case .failure(let error):
-                Text(error.localizedDescription)
+        FetchingResultView(fetchingModel.homeReceiver.result) { result in
+            HomeView()
+                .environmentObject(HomeViewModel(from: result))
+        } failure: { error in
+            Text(error.localizedDescription)
         }
     }
     
     @ViewBuilder
     private func Catalog() -> some View {
-        switch fetchingModel.catalogReceiver.result {
-            case .success(let result):
-                CatalogView()
-                    .environmentObject(CatalogViewModel(from: result, sortModel: sortModel))
-                
-            case .failure(let error):
-                Text(error.localizedDescription)
-                
-            case .loading:
-                ProgressView()
+        FetchingResultView(fetchingModel.catalogReceiver.result) { result in
+            CatalogView()
+                .environmentObject(CatalogViewModel(from: result, sortModel: sortModel))
+        } failure: { error in
+            Text(error.localizedDescription)
         }
     }
 }

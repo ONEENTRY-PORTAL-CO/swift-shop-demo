@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct CatalogView: View {
+    @State var sheetActive = false
+    
     @EnvironmentObject var productsModel: ProductsProcessViewModel
     @EnvironmentObject var catalogModel: CatalogViewModel
     
@@ -41,9 +43,19 @@ struct CatalogView: View {
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
-                    Image(systemName: "slider.horizontal.below.square.filled.and.square")
+                    Button {
+                        sheetActive.toggle()
+                    } label: {
+                        Image(systemName: "slider.horizontal.below.square.filled.and.square")
+                    }
                 }
             }
+        }
+        .sheet(isPresented: $sheetActive) {
+            FilterView()
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)                
+                .environmentObject(catalogModel.filterModel)
         }
     }
     

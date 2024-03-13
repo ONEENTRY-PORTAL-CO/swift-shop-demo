@@ -1,5 +1,5 @@
 {
-  "originHash" : "b3836253a0454ee28c32f93d779a1f0cc4ee176f1bc3ce10ba3982678a3ea0bf",
+  "originHash" : "de6d81f6b9c836301c6d2ea7dc19a199b0819a4b786888744956f773f7e323ae",
   "pins" : [
     {
       "identity" : "hm_fetching_result",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/OneEntry/oneentry-ios-sdk.git",
       "state" : {
-        "revision" : "e293775e22dc68373f83f60382c88c7cb30ba355",
-        "version" : "1.1.3"
+        "revision" : "84f9395118c68e09f8fd505662a75076966f13c3",
+        "version" : "1.1.5"
       }
     },
     {
