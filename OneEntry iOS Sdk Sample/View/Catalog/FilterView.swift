@@ -14,7 +14,7 @@ struct FilterView: View {
     @Environment(\.dismiss) var dismiss
     
     var status: FetchingStatus {
-        filterModel.products.status
+        filterModel.result.status
     }
     
     var body: some View {

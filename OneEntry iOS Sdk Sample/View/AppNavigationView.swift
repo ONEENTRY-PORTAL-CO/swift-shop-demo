@@ -65,8 +65,11 @@ struct AppNavigationView: View {
     @ViewBuilder
     private func Catalog() -> some View {
         FetchingResultView(fetchingModel.catalogReceiver.result) { result in
-            CatalogView()
-                .environmentObject(CatalogViewModel(from: result, sortModel: sortModel))
+            let model = CatalogViewModel(from: result, sortModel: sortModel)
+            
+            return CatalogView()
+                .environmentObject(model)
+                .environmentObject(model.searchModel)
         } failure: { error in
             Text(error.localizedDescription)
         }

@@ -13,6 +13,7 @@ struct CatalogView: View {
     
     @EnvironmentObject var productsModel: ProductsProcessViewModel
     @EnvironmentObject var catalogModel: CatalogViewModel
+    @EnvironmentObject var searchModel: SearchViewModel
     
     @Environment(\.sideMenuStatus) var status
     
@@ -20,13 +21,19 @@ struct CatalogView: View {
     
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack {
-                    CategoriesView()
-                    
-                    Catalog()
+            Group {
+                if searchModel.result.status != .loading {
+                    ScrollView {
+                        VStack {
+                            CategoriesView()
+                            
+                            Catalog()
+                        }
+                        .padding(.vertical)
+                    }
+                } else {
+                    ProgressView()
                 }
-                .padding(.vertical)
             }
             .navigationTitle("Catalog")
             .toolbar {
@@ -60,6 +67,7 @@ struct CatalogView: View {
                 }
             }
         }
+        .searchable(text: $searchModel.text)
         .sheet(isPresented: $sheetActive) {
             FilterView()
                 .presentationDetents([.medium, .large])

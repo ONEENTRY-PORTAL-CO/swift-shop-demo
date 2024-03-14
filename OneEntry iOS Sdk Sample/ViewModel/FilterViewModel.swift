@@ -20,7 +20,7 @@ final class FilterViewModel: ObservableObject {
     
     @Published var selectedColor: ProductColor? = nil
     
-    @Published private(set) var products: FetchingResult<[Product]> = .success([])
+    @Published private(set) var result: FetchingResult<[Product]> = .success([])
     
     let formatter: NumberFormatter = {
         let formatter = NumberFormatter()
@@ -50,9 +50,9 @@ final class FilterViewModel: ObservableObject {
     @MainActor
     func apply(callback:(() -> Void)? = nil) async {
         do {
-            products = .loading
+            result = .loading
                                     
-            async let result = OneEntryProducts
+            async let products = OneEntryProducts
                 .shared
                 .filterProducts(langCode: "en_US") {
                     OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from, pageId: 0)
@@ -65,18 +65,18 @@ final class FilterViewModel: ObservableObject {
                 .items
                 .compactMap { Product(from: $0) }
             
-            products = try await .success(result)
+            result = try await .success(products)
             
             callback?()
         } catch {
             SwiftyBeaver.error(error)
             
-            products = .failure(error)
+            result = .failure(error)
         }
     }
     
     func reset() {
-        products = .success([])
+        result = .success([])
         selectedColor = nil
         from = minPrice
         to = maxPrice

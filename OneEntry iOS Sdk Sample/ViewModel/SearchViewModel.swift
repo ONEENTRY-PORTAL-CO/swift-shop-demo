@@ -1,0 +1,78 @@
+//
+//  SearchViewModel.swift
+//  OneEntry iOS Sdk Sample
+//
+//  Created by Archibbald on 14.03.2024.
+//
+
+import Foundation
+import FetchingResult
+import SwiftyBeaver
+import OneEntry
+import Combine
+
+@MainActor
+final class SearchViewModel: ObservableObject {
+    @Published var text = ""
+    
+    @Published private(set) var result: FetchingResult<[Product]> = .success([])
+    
+    private var cancellable: Set<AnyCancellable> = []
+    
+    init() {
+        $text
+            .dropFirst()
+            .debounce(for: 0.4, scheduler: RunLoop.main)
+            .removeDuplicates()
+            .sink { text in
+                if text.isEmpty {
+                    self.result = .success([])
+                } else {
+                    Task {
+                        await self.search(text)
+                    }
+                }
+            }
+            .store(in: &cancellable)
+    }
+    
+    private func search(_ text: String) async {
+        do {
+            result = .loading
+            
+            let searchResult = try await OneEntryProducts
+                .shared
+                .quickSearch(text, langCode: "en_US")
+            
+            let products: [Product] = await withTaskGroup(of: Product?.self) { group in
+                for result in searchResult {
+                    group.addTask {
+                        let product = try? await OneEntryProducts
+                            .shared
+                            .product(with: result.id, langCode: "en_US")
+                        
+                        guard let product else { return nil }
+                        
+                        return .init(from: product)
+                    }
+                }
+                
+                var products: [Product] = []
+                for await product in group {
+                    if let product {
+                        products.append(product)
+                    }
+                }
+                
+                return products
+            }
+            
+            result = .success(products)
+                        
+        } catch {
+            SwiftyBeaver.error(error)
+            
+            result = .failure(error)
+        }
+    }
+}

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		750D870A2BA3301700D2E057 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 750D87092BA3301700D2E057 /* SearchViewModel.swift */; };
 		751E98982B9846620061A088 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98972B9846620061A088 /* HomeView.swift */; };
 		751E989D2B9847960061A088 /* HomeResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E989C2B9847960061A088 /* HomeResult.swift */; };
 		751E98A02B984A740061A088 /* BannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E989E2B984A740061A088 /* BannerView.swift */; };
@@ -53,6 +54,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		750D87092BA3301700D2E057 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
 		751E98972B9846620061A088 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		751E989C2B9847960061A088 /* HomeResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeResult.swift; sourceTree = "<group>"; };
 		751E989E2B984A740061A088 /* BannerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BannerView.swift; sourceTree = "<group>"; };
@@ -279,6 +281,7 @@
 				758871652B9B0B810012DE5C /* AppViewModel.swift */,
 				758871672B9B1E580012DE5C /* ProductsProcessViewModel.swift */,
 				7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */,
+				750D87092BA3301700D2E057 /* SearchViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -394,6 +397,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				751E98B22B9855A80061A088 /* HomeViewModel.swift in Sources */,
+				750D870A2BA3301700D2E057 /* SearchViewModel.swift in Sources */,
 				751E98C82B98A78E0061A088 /* Favorite.swift in Sources */,
 				7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */,
 				758871682B9B1E580012DE5C /* ProductsProcessViewModel.swift in Sources */,
