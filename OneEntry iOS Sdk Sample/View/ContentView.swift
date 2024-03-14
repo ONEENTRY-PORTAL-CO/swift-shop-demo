@@ -17,10 +17,10 @@ struct ContentView: View {
                     .environmentObject(fetchingModel)
                 
             case .failure(let error):
-                Text(error.localizedDescription)
+                FailureView(message: error.localizedDescription)
                 
             case .loading:
-                ProgressView()
+                LoadingView()
                     .task { await fetchingModel.fetch() }
         }
     }
