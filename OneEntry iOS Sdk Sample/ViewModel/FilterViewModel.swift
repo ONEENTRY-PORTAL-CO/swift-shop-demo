@@ -57,6 +57,10 @@ final class FilterViewModel: ObservableObject {
                 .filterProducts(langCode: "en_US") {
                     OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from, pageId: 0)
                     OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: to, pageId: 0)
+                    
+                    if let selectedColor {
+                        OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: selectedColor, pageId: 0)
+                    }
                 }
                 .items
                 .compactMap { Product(from: $0) }

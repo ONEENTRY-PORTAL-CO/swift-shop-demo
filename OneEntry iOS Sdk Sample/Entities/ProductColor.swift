@@ -9,7 +9,7 @@
 import Foundation
 import SwiftUI
 
-enum ProductColor: String, CaseIterable, Identifiable {
+enum ProductColor: String, CaseIterable, Identifiable, Encodable {
     case black
     case red
     case gray

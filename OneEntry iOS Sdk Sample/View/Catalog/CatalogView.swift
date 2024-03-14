@@ -106,4 +106,5 @@ struct CatalogView: View {
     CatalogView()
         .adjustModelContainer()
         .environmentObject(CatalogViewModel(from: .preview))
+        .environmentObject(ProductsProcessViewModel())
 }
