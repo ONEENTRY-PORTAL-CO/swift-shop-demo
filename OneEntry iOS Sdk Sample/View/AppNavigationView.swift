@@ -7,6 +7,7 @@
 
 import SwiftUI
 import FetchingResult
+import Navigation
 
 struct AppNavigationView: View {
     @ObservedObject var appModel = AppViewModel()
@@ -43,6 +44,12 @@ struct AppNavigationView: View {
         .animation(.default, value: appModel.screen)
         .environmentObject(appModel)
         .environmentObject(sortModel)
+        .navigationInsert(defaultTabBarDisabled: false) {
+            SideBarItem {
+                SideBar()
+                    .environmentObject(appModel)
+            }
+        }
     }
     
     @ViewBuilder

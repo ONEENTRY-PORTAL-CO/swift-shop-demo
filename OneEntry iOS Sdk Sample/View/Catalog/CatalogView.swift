@@ -6,12 +6,15 @@
 //
 
 import SwiftUI
+import Navigation
 
 struct CatalogView: View {
     @State var sheetActive = false
     
     @EnvironmentObject var productsModel: ProductsProcessViewModel
     @EnvironmentObject var catalogModel: CatalogViewModel
+    
+    @Environment(\.sideMenuStatus) var status
     
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
@@ -28,6 +31,20 @@ struct CatalogView: View {
             .navigationTitle("Catalog")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        status.toggle()
+                    } label: {
+                        Image(systemName: "sidebar.left")
+                    }
+                }
+                
+                ToolbarItemGroup(placement: .topBarTrailing) {                    
+                    Button {
+                        sheetActive.toggle()
+                    } label: {
+                        Image(systemName: "slider.horizontal.below.square.filled.and.square")
+                    }
+                    
                     Menu {
                         ForEach(ProductsProcessViewModel.SortDirection.allCases, id: \.self) { sort in
                             Button {
@@ -39,14 +56,6 @@ struct CatalogView: View {
                         }
                     } label: {
                         Image(systemName: "slider.horizontal.3")
-                    }
-                }
-                
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        sheetActive.toggle()
-                    } label: {
-                        Image(systemName: "slider.horizontal.below.square.filled.and.square")
                     }
                 }
             }
