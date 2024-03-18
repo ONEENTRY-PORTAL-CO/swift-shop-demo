@@ -6,12 +6,9 @@
 //
 
 import SwiftUI
-import Navigation
 
 struct SideBar: View {
     @EnvironmentObject var appModel: AppViewModel
-    
-    @Environment(\.sideMenuStatus) var status
     
     var body: some View {
         VStack(alignment: .leading, spacing: 25) {
@@ -22,28 +19,22 @@ struct SideBar: View {
             
             SideBarItem("My Profile", image: Image(systemName: "person.circle")) {
                 appModel.screen = .settings
-                
-                status.toggle()
             }
             
             SideBarItem("My Orders", image: Image(systemName: "list.bullet.rectangle")) {
                 appModel.screen = .orders
-                
-                status.toggle()
             }
             
             SideBarItem("Favorites", image: Image(systemName: "heart")) {
                 appModel.screen = .favorites
-                
-                status.toggle()
             }
             
             SideBarItem("Payments", image: Image(systemName: "creditcard")) {
-                status.toggle()
+
             }
             
             SideBarItem("Contacts", image: Image(systemName: "phone.bubble.left")) {
-                status.toggle()
+                
             }
             
             Spacer()

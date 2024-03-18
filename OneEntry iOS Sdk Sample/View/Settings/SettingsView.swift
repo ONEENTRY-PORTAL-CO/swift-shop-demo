@@ -7,12 +7,9 @@
 //
 
 import SwiftUI
-import Navigation
 
 struct SettingsView: View {
     @EnvironmentObject var appModel: AppViewModel
-    
-    @Environment(\.sideMenuStatus) var status
     
     var body: some View {
         NavigationStack {
@@ -43,7 +40,7 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        status.toggle()
+                        
                     } label: {
                         Image(systemName: "sidebar.left")
                     }

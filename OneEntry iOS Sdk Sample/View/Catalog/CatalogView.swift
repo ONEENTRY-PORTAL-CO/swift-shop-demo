@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Navigation
 
 struct CatalogView: View {
     @State var sheetActive = false
@@ -14,8 +13,6 @@ struct CatalogView: View {
     @EnvironmentObject var productsModel: ProductsProcessViewModel
     @EnvironmentObject var catalogModel: CatalogViewModel
     @EnvironmentObject var searchModel: SearchViewModel
-    
-    @Environment(\.sideMenuStatus) var status
     
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
@@ -39,7 +36,7 @@ struct CatalogView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        status.toggle()
+                        
                     } label: {
                         Image(systemName: "sidebar.left")
                     }

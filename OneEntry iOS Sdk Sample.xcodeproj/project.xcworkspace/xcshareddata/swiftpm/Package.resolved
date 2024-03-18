@@ -1,5 +1,5 @@
 {
-  "originHash" : "aeadade993352b021658d495e35a5457884891a2cef4310dd3565f50c54378d5",
+  "originHash" : "de6d81f6b9c836301c6d2ea7dc19a199b0819a4b786888744956f773f7e323ae",
   "pins" : [
     {
       "identity" : "hm_fetching_result",
@@ -8,15 +8,6 @@
       "state" : {
         "revision" : "bf4da9801ad21d3eec650e8f9b7348e39e0a3907",
         "version" : "1.0.0"
-      }
-    },
-    {
-      "identity" : "hm_navigation",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ArchiProger/HM_navigation",
-      "state" : {
-        "revision" : "e46f2fe9b023fd2bb87158bd854b928c0ffac705",
-        "version" : "1.0.13"
       }
     },
     {

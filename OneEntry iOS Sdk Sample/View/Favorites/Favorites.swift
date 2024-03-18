@@ -7,12 +7,9 @@
 
 import SwiftUI
 import SwiftData
-import Navigation
 
 struct Favorites: View {
     @Query var favorites: [Favorite]
-    
-    @Environment(\.sideMenuStatus) var status
     
     var body: some View {
         NavigationStack {
@@ -22,7 +19,7 @@ struct Favorites: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
-                            status.toggle()
+                            
                         } label: {
                             Image(systemName: "sidebar.left")
                         }

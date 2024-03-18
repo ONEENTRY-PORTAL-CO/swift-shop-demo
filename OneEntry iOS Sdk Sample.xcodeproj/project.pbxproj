@@ -31,7 +31,6 @@
 		751E98C62B98A74B0061A088 /* ProductType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C52B98A74B0061A088 /* ProductType.swift */; };
 		751E98C82B98A78E0061A088 /* Favorite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C72B98A78E0061A088 /* Favorite.swift */; };
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
-		7583E5792BA3238E009C6927 /* Navigation in Frameworks */ = {isa = PBXBuildFile; productRef = 7583E5782BA3238E009C6927 /* Navigation */; };
 		7583E57B2BA32865009C6927 /* SideBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7583E57A2BA32865009C6927 /* SideBar.swift */; };
 		758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DA2B91EE6700077C30 /* HomeReceiver.swift */; };
 		758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DC2B91EEAF00077C30 /* RecentBlock.swift */; };
@@ -108,7 +107,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7583E5792BA3238E009C6927 /* Navigation in Frameworks */,
 				7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */,
 				7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */,
 				75CA03C42B9069B6005B1C0C /* OneEntry in Frameworks */,
@@ -343,7 +341,6 @@
 				7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */,
 				751E98A32B984D230061A088 /* SDWebImageSVGCoder */,
 				7588CE172BA0740400DC7CAC /* FetchingResult */,
-				7583E5782BA3238E009C6927 /* Navigation */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
@@ -379,7 +376,6 @@
 				7567A2E72B976B3E00D416A4 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */,
 				751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */,
 				7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */,
-				7583E5772BA3238E009C6927 /* XCRemoteSwiftPackageReference "HM_navigation" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -674,14 +670,6 @@
 				minimumVersion = 2.2.6;
 			};
 		};
-		7583E5772BA3238E009C6927 /* XCRemoteSwiftPackageReference "HM_navigation" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/ArchiProger/HM_navigation";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.10;
-			};
-		};
 		7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ArchiProger/hm_fetching_result";
@@ -718,11 +706,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7567A2E72B976B3E00D416A4 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */;
 			productName = SDWebImageSwiftUI;
-		};
-		7583E5782BA3238E009C6927 /* Navigation */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7583E5772BA3238E009C6927 /* XCRemoteSwiftPackageReference "HM_navigation" */;
-			productName = Navigation;
 		};
 		7588CE172BA0740400DC7CAC /* FetchingResult */ = {
 			isa = XCSwiftPackageProductDependency;

@@ -6,14 +6,11 @@
 //
 
 import SwiftUI
-import Navigation
 
 struct HomeView: View {
     @EnvironmentObject var appModel: AppViewModel
     @EnvironmentObject var homeModel: HomeViewModel
-    @EnvironmentObject var sortModel: ProductsProcessViewModel
-    
-    @Environment(\.sideMenuStatus) var status
+    @EnvironmentObject var sortModel: ProductsProcessViewModel        
     
     var body: some View {
         NavigationView {
@@ -31,7 +28,7 @@ struct HomeView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        status.toggle()
+                        
                     } label: {
                         Image(systemName: "sidebar.left")
                     }

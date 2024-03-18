@@ -51,12 +51,17 @@ final class FilterViewModel: ObservableObject {
     func apply(callback:(() -> Void)? = nil) async {
         do {
             result = .loading
-                                    
+                                                            
             async let products = OneEntryProducts
                 .shared
                 .filterProducts(langCode: "en_US") {
-                    OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from, pageId: 0)
-                    OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: to, pageId: 0)
+                    if from == minPrice {
+                        OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from, pageId: 0)
+                    }
+                    
+                    if to == maxPrice {
+                        OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: to, pageId: 0)
+                    }
                     
                     if let selectedColor {
                         OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: selectedColor, pageId: 0)
