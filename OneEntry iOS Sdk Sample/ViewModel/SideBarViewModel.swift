@@ -1,0 +1,77 @@
+//
+//  SideBarViewModel.swift
+//  OneEntry iOS Sdk Sample
+//
+//  Created by Archibbald on 18.03.2024.
+//
+
+import Foundation
+import Combine
+import SwiftUI
+
+enum GestureDirection {
+    case left, right
+}
+
+final class SideBarViewModel: ObservableObject {
+    @Published var isActive = false
+    
+    @Published var width: CGFloat = .zero
+    @Published var x: CGFloat = .zero
+    
+    @Published private(set) var direction: GestureDirection? = nil
+    @Published private var position: CGFloat = .zero
+    
+    private var cancellable: Set<AnyCancellable> = []
+    
+    static let shared = SideBarViewModel()
+    
+    init() {
+        $position
+            .receive(on: RunLoop.main)
+            .filter { (0...self.width).contains($0) }
+            .removeDuplicates()
+            .sink { value in
+                withAnimation {
+                    self.x = value
+                }
+            }
+            .store(in: &cancellable)
+        
+        $isActive
+            .receive(on: RunLoop.main)
+            .map { $0 ? self.width : 0 }
+            .assign(to: \.position, on: self)
+            .store(in: &cancellable)
+    }
+    
+    var gesture: some Gesture {
+        let distanceRestriction: CGFloat = 50
+        
+        return DragGesture(minimumDistance: distanceRestriction)
+            .onChanged { value in
+                let width = value.translation.width
+                
+                guard abs(width) >= distanceRestriction else { return }
+                
+                if self.direction == nil {
+                    self.direction = width > 0 ? .right : .left
+                }
+                
+                self.position = switch self.direction {
+                    case .left where self.isActive:
+                        self.width + width
+                    case .right where !self.isActive:
+                        width
+                    default:
+                        self.position
+                }
+            }
+            .onEnded { value in
+                let condition = self.position > self.width / 2
+                
+                self.isActive = condition
+                self.direction = nil
+            }
+    }
+}
