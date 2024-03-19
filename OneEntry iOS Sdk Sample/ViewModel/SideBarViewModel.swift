@@ -22,11 +22,11 @@ final class SideBarViewModel: ObservableObject {
     @Published private(set) var direction: GestureDirection? = nil
     @Published private var position: CGFloat = .zero
     
-    private var cancellable: Set<AnyCancellable> = []
-    
-    static let shared = SideBarViewModel()
+    private var cancellable: Set<AnyCancellable> = []        
     
     init() {
+        self.isActive = isActive
+        
         $position
             .receive(on: RunLoop.main)
             .filter { (0...self.width).contains($0) }

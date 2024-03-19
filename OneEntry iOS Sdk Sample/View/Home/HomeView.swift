@@ -28,7 +28,7 @@ struct HomeView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        
+                        appModel.sideBarActive.toggle()
                     } label: {
                         Image(systemName: "sidebar.left")
                     }

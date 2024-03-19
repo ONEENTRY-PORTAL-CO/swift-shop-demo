@@ -40,9 +40,12 @@ struct AppNavigationView: View {
                     Label("Profile", systemImage: "person")
                 }
         }
+        .navigationInsert(isActive: $appModel.sideBarActive) {
+            SideBar()
+        }
         .animation(.default, value: appModel.screen)
         .environmentObject(appModel)
-        .environmentObject(sortModel)        
+        .environmentObject(sortModel)
     }
     
     @ViewBuilder

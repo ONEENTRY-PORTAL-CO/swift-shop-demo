@@ -19,15 +19,12 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
     @Binding var isActive: Bool
     @ViewBuilder var side: () -> Side
     
-    @ObservedObject var sideModel = SideBarViewModel()
+    @StateObject var sideModel = SideBarViewModel()
     
     func body(content: Content) -> some View {
-        content
+        content            
             .gesture(sideModel.gesture)
             .offset(x: sideModel.x)
-            .onTapGesture {
-                sideModel.isActive = false
-            }
             .background(alignment: .leading) {
                 side()
                     .size { size in
@@ -37,7 +34,12 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
                     .disabled(sideModel.direction != nil)                    
             }
             .onReceive(sideModel.$isActive) { status in
-                isActive = status
+                if status != isActive {
+                    isActive = status
+                }
+            }
+            .onChange(of: isActive) {
+                sideModel.isActive = isActive
             }
             .onAppear {
                 sideModel.isActive = isActive
@@ -46,13 +48,21 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
 }
 
 #Preview {
-    Text("Content")
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.white)
-        .navigationInsert(isActive: .constant(false)) {
-            Text("Side menu")
-                .frame(maxWidth: 300, maxHeight: .infinity)
-                .background(Color.blue)
-                .background(ignoresSafeAreaEdges: .all)
-        }
+    TabView {
+        Text("Home")
+            .tabItem {
+                Label("Home", systemImage: "house")
+            }
+        
+        Text("Settings")
+            .tabItem {
+                Label("Person", systemImage: "person")
+            }
+    }
+    .navigationInsert(isActive: .constant(false)) {
+        Text("Side menu")
+            .frame(maxWidth: 300, maxHeight: .infinity)
+            .background(Color.blue)
+            .background(ignoresSafeAreaEdges: .all)
+    }
 }

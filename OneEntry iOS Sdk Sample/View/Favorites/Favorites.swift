@@ -10,6 +10,7 @@ import SwiftData
 
 struct Favorites: View {
     @Query var favorites: [Favorite]
+    @EnvironmentObject var appModel: AppViewModel
     
     var body: some View {
         NavigationStack {
@@ -19,7 +20,7 @@ struct Favorites: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
-                            
+                            appModel.sideBarActive.toggle()
                         } label: {
                             Image(systemName: "sidebar.left")
                         }

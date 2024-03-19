@@ -8,6 +8,7 @@
 import Foundation
 
 final class AppViewModel: ObservableObject {
+    @Published var sideBarActive = false
     @Published var screen: AppScreen = .home
     
     // MARK: - Screen that can be accessed using the TabView
