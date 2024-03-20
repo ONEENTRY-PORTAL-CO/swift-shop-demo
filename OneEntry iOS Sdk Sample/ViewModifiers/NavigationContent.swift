@@ -21,9 +21,13 @@ fileprivate struct NavigationContent: ViewModifier {
     @EnvironmentObject var appModel: AppViewModel
     
     func body(content: Content) -> some View {
-        content
+        content            
             .disabled(appModel.sideBarActive)
-            .blur(radius: appModel.sideBarActive ? 20 : 0)
+            .overlay {
+                if appModel.sideBarActive {
+                    Color.primary.colorInvert()
+                }
+            }
             .animation(.default, value: appModel.sideBarActive)
             .navigationTitle(title)
             .toolbar {

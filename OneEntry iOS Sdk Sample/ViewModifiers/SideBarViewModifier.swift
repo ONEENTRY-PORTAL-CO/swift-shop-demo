@@ -22,10 +22,13 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
     @StateObject var sideModel = SideBarViewModel()
     
     func body(content: Content) -> some View {
+        let rect = RoundedRectangle(cornerRadius: sideModel.isActive ?  25 : 0)
+        
         content
             .disabled(sideModel.direction != nil)
-            .clipShape(RoundedRectangle(cornerRadius: sideModel.isActive ?  25 : 0))
+            .clipShape(rect)
             .ignoresSafeArea(sideModel.isActive ? .keyboard : .all)
+            .shadow(color: .primary.opacity(0.2), radius: 10)
             .animation(.default, value: sideModel.isActive)
             .gesture(sideModel.gesture)
             .offset(x: sideModel.x)
@@ -34,8 +37,8 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
                     .size { size in
                         sideModel.width = size.width
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .disabled(sideModel.direction != nil)                    
+                    .frame(maxWidth: .infinity, alignment: .leading)                    
+                    .disabled(sideModel.direction != nil)
             }
             .onReceive(sideModel.$isActive) { status in
                 if status != isActive {

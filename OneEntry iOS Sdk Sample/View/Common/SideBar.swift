@@ -40,7 +40,7 @@ struct SideBar: View {
             Spacer()
         }
         .padding()
-        .frame(maxWidth: 250, maxHeight: .infinity)                
+        .frame(maxWidth: 250, maxHeight: .infinity)        
     }
     
     @ViewBuilder

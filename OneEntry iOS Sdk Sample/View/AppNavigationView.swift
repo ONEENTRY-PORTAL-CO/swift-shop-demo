@@ -39,7 +39,7 @@ struct AppNavigationView: View {
                 .tabItem {
                     Label("Profile", systemImage: "person")
                 }
-        }
+        }        
         .navigationInsert(isActive: $appModel.sideBarActive) {
             SideBar()
         }        
