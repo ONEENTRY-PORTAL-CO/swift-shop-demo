@@ -22,7 +22,11 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
     @StateObject var sideModel = SideBarViewModel()
     
     func body(content: Content) -> some View {
-        content            
+        content
+            .disabled(sideModel.direction != nil)
+            .clipShape(RoundedRectangle(cornerRadius: sideModel.isActive ?  25 : 0))
+            .ignoresSafeArea(sideModel.isActive ? .keyboard : .all)
+            .animation(.default, value: sideModel.isActive)
             .gesture(sideModel.gesture)
             .offset(x: sideModel.x)
             .background(alignment: .leading) {
@@ -61,8 +65,8 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
     }
     .navigationInsert(isActive: .constant(false)) {
         Text("Side menu")
-            .frame(maxWidth: 300, maxHeight: .infinity)
-            .background(Color.blue)
+            .padding()
+            .frame(maxWidth: 300, maxHeight: .infinity, alignment: .leading)
             .background(ignoresSafeAreaEdges: .all)
     }
 }

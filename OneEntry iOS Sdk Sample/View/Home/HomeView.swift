@@ -13,28 +13,16 @@ struct HomeView: View {
     @EnvironmentObject var sortModel: ProductsProcessViewModel        
     
     var body: some View {
-        NavigationView {
-            ScrollView {
-                VStack(spacing: 15) {
-                    RecentView()
-                    
-                    CategoriesView()
-                    
-                    ContentBlocks()
-                }
-                .padding(.vertical)
+        ScrollView {
+            VStack(spacing: 15) {
+                RecentView()
+                
+                CategoriesView()
+                
+                ContentBlocks()
             }
-            .navigationTitle("Catalog")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        appModel.sideBarActive.toggle()
-                    } label: {
-                        Image(systemName: "sidebar.left")
-                    }
-                }
-            }
-        }
+            .padding(.vertical)
+        }        
     }
     
     @ViewBuilder

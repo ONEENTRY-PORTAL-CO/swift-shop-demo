@@ -1,0 +1,20 @@
+//
+//  ViewConditionModifier.swift
+//  La-Kendo
+//
+//  Created by Артур Данилов on 15.09.2023.
+//
+
+import Foundation
+import SwiftUI
+
+extension View {    
+    @ViewBuilder
+    func modify<Content: View>(@ViewBuilder _ transform: (Self) -> Content?) -> some View {        
+        if let view = transform(self), !(view is EmptyView) {
+            view
+        } else {
+            self
+        }
+    }
+}

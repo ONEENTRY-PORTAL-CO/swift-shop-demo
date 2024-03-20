@@ -40,9 +40,7 @@ final class FetchingViewModel: ObservableObject {
             }
             .eraseToAnyPublisher()
         }       
-        .map { statuses in
-            statuses.finalStatus
-        }
+        .map(\.finalStatus)
         .eraseToAnyPublisher()
     }
     

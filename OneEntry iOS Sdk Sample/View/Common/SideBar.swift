@@ -40,9 +40,7 @@ struct SideBar: View {
             Spacer()
         }
         .padding()
-        .frame(maxWidth: 250, maxHeight: .infinity)
-        .background(Material.regular)
-        .clipShape(.rect(bottomTrailingRadius: 20, topTrailingRadius: 20))
+        .frame(maxWidth: 250, maxHeight: .infinity)                
     }
     
     @ViewBuilder

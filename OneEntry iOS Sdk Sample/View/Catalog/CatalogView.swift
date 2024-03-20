@@ -17,50 +17,39 @@ struct CatalogView: View {
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
     var body: some View {
-        NavigationStack {
-            Group {
-                if searchModel.result.status != .loading {
-                    ScrollView {
-                        VStack {
-                            CategoriesView()
-                            
-                            Catalog()
-                        }
-                        .padding(.vertical)
-                    }
-                } else {
-                    ProgressView()
-                }
-            }
-            .navigationTitle("Catalog")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
+        Group {
+            if searchModel.result.status != .loading {
+                ScrollView {
+                    VStack {
+                        CategoriesView()
                         
-                    } label: {
-                        Image(systemName: "sidebar.left")
+                        Catalog()
                     }
+                    .padding(.vertical)
+                }
+            } else {
+                ProgressView()
+            }
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button {
+                    sheetActive.toggle()
+                } label: {
+                    Image(systemName: "slider.horizontal.below.square.filled.and.square")
                 }
                 
-                ToolbarItemGroup(placement: .topBarTrailing) {                    
-                    Button {
-                        sheetActive.toggle()
-                    } label: {
-                        Image(systemName: "slider.horizontal.below.square.filled.and.square")
-                    }
-                    
-                    Menu {
-                        ForEach(ProductsProcessViewModel.SortDirection.allCases, id: \.self) { sort in
-                            Button {
-                                let condition = productsModel.sort == sort
-                                productsModel.sort = condition ? nil : sort
-                            } label: {
-                                sort.label
-                            }
+                Menu {
+                    ForEach(ProductsProcessViewModel.SortDirection.allCases, id: \.self) { sort in
+                        Button {
+                            let condition = productsModel.sort == sort
+                            productsModel.sort = condition ? nil : sort
+                        } label: {
+                            sort.label
                         }
-                    } label: {
-                        Image(systemName: "slider.horizontal.3")
                     }
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
                 }
             }
         }

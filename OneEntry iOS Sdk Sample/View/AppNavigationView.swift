@@ -42,32 +42,37 @@ struct AppNavigationView: View {
         }
         .navigationInsert(isActive: $appModel.sideBarActive) {
             SideBar()
-        }
-        .animation(.default, value: appModel.screen)
+        }        
         .environmentObject(appModel)
         .environmentObject(sortModel)
     }
     
     @ViewBuilder
     private func Home() -> some View {
-        FetchingResultView(fetchingModel.homeReceiver.result) { result in
-            HomeView()
-                .environmentObject(HomeViewModel(from: result))
-        } failure: { error in
-            Text(error.localizedDescription)
+        NavigationStack {
+            FetchingResultView(fetchingModel.homeReceiver.result) { result in
+                HomeView()
+                    .environmentObject(HomeViewModel(from: result))
+            } failure: { error in
+                Text(error.localizedDescription)
+            }
+            .navigationContent(title: "Catalog")
         }
     }
     
     @ViewBuilder
     private func Catalog() -> some View {
-        FetchingResultView(fetchingModel.catalogReceiver.result) { result in
-            let model = CatalogViewModel(from: result, sortModel: sortModel)
-            
-            return CatalogView()
-                .environmentObject(model)
-                .environmentObject(model.searchModel)
-        } failure: { error in
-            Text(error.localizedDescription)
+        NavigationStack {
+            FetchingResultView(fetchingModel.catalogReceiver.result) { result in
+                let model = CatalogViewModel(from: result, sortModel: sortModel)
+                
+                return CatalogView()
+                    .environmentObject(model)
+                    .environmentObject(model.searchModel)
+            } failure: { error in
+                Text(error.localizedDescription)
+            }
+            .navigationContent(title: "Catalog")
         }
     }
 }
