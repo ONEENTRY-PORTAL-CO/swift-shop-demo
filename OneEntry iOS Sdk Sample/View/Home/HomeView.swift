@@ -10,7 +10,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject var appModel: AppViewModel
     @EnvironmentObject var homeModel: HomeViewModel
-    @EnvironmentObject var sortModel: ProductsProcessViewModel        
+    @EnvironmentObject var productsModel: ProductsProcessViewModel
     
     var body: some View {
         ScrollView {
@@ -34,7 +34,7 @@ struct HomeView: View {
                         .transitionScrolling()
                         .onTapGesture {
                             appModel.screen = .catalog
-                            sortModel.sort = block.sticker?.value?.direction
+                            productsModel.sort = block.sticker?.value?.direction
                         }
                 }
             }
@@ -58,7 +58,8 @@ struct HomeView: View {
                         }
                         .clipShape(Capsule())
                         .onTapGesture {
-                            homeModel.category = category
+                            appModel.screen = .catalog
+                            productsModel.category = category
                         }
                 }
             }

@@ -7,9 +7,7 @@
 
 import Foundation
 
-final class HomeViewModel: ObservableObject {
-    @Published var category: Category?
-    
+final class HomeViewModel: ObservableObject {        
     @Published private(set) var recent: [RecentBlock]
     @Published private(set) var categories: [Category]
     @Published private(set) var content: [ContentBlock]
@@ -17,8 +15,6 @@ final class HomeViewModel: ObservableObject {
     init(from result: HomeResult) {
         self.recent = result.recent
         self.categories = result.categories
-        self.content = result.content
-        
-        self.category = result.categories.first
+        self.content = result.content                
     }
 }

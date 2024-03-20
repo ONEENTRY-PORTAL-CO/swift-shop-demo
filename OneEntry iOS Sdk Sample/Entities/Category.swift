@@ -8,10 +8,16 @@
 import Foundation
 import OneEntry
 
-struct Category: Identifiable, Equatable {
+struct Category: Identifiable {
     var id: Int
     var title: String
     var products: [Product]
+}
+
+extension Category: Equatable {
+    static func ==(lhs: Category, rhs: Category) -> Bool {
+        lhs.title == rhs.title        
+    }
 }
 
 extension Category {

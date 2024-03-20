@@ -10,7 +10,7 @@ import FetchingResult
 
 struct AppNavigationView: View {
     @ObservedObject var appModel = AppViewModel()
-    @ObservedObject var sortModel = ProductsProcessViewModel()
+    @ObservedObject var productsModel = ProductsProcessViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
     
@@ -44,7 +44,7 @@ struct AppNavigationView: View {
             SideBar()
         }        
         .environmentObject(appModel)
-        .environmentObject(sortModel)
+        .environmentObject(productsModel)
     }
     
     @ViewBuilder
@@ -64,7 +64,7 @@ struct AppNavigationView: View {
     private func Catalog() -> some View {
         NavigationStack {
             FetchingResultView(fetchingModel.catalogReceiver.result) { result in
-                let model = CatalogViewModel(from: result, sortModel: sortModel)
+                let model = CatalogViewModel(from: result, sortModel: productsModel)
                 
                 return CatalogView()
                     .environmentObject(model)
