@@ -6,30 +6,37 @@
 //
 
 import SwiftUI
+import FetchingResult
 
 struct CatalogView: View {
     @State var sheetActive = false
     
+    @ObservedObject var searchModel = SearchViewModel()
+    
     @EnvironmentObject var productsModel: ProductsProcessViewModel
     @EnvironmentObject var catalogModel: CatalogViewModel
-    @EnvironmentObject var searchModel: SearchViewModel
     
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
     var body: some View {
         Group {
-            if searchModel.result.status != .loading {
-                ScrollView {
-                    VStack {
+            ScrollView {
+                VStack {
+                    if searchModel.text.isEmpty {
                         CategoriesView()
-                        
-                        Catalog()
+                        Catalog(products: catalogModel.products)
+                    } else {
+                        FetchingResultView(searchModel.result) { products in
+                            Catalog(products: products)
+                        } loading: {
+                            ProgressView()
+                        } failure: { error in
+                            Text(error.localizedDescription)
+                        }
                     }
-                    .padding(.vertical)
                 }
-            } else {
-                ProgressView()
-            }
+                .padding()
+            }                       
         }
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
@@ -63,14 +70,13 @@ struct CatalogView: View {
     }
     
     @ViewBuilder
-    private func Catalog() -> some View {
+    private func Catalog(products: [Product]) -> some View {
         LazyVGrid(columns: columns) {
-            ForEach(catalogModel.products) { product in
+            ForEach(products) { product in
                 ProductView(product: product)
             }
             .transition(.scale)
         }
-        .padding(.horizontal)
     }
     
     @ViewBuilder
@@ -101,6 +107,7 @@ struct CatalogView: View {
             }
             .padding(.horizontal)
         }
+        .padding([.horizontal, .top], -16)
         .scrollIndicators(.never)
     }
 }

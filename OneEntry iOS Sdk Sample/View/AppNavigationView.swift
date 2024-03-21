@@ -67,8 +67,7 @@ struct AppNavigationView: View {
                 let model = CatalogViewModel(from: result, sortModel: productsModel)
                 
                 return CatalogView()
-                    .environmentObject(model)
-                    .environmentObject(model.searchModel)
+                    .environmentObject(model)                    
             } failure: { error in
                 Text(error.localizedDescription)
             }

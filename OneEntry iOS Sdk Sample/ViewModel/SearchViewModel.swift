@@ -28,6 +28,8 @@ final class SearchViewModel: ObservableObject {
                 if text.isEmpty {
                     self.result = .success([])
                 } else {
+                    print("search")
+                    
                     Task {
                         await self.search(text)
                     }
@@ -35,7 +37,7 @@ final class SearchViewModel: ObservableObject {
             }
             .store(in: &cancellable)
     }
-    
+            
     private func search(_ text: String) async {
         do {
             result = .loading
@@ -56,16 +58,15 @@ final class SearchViewModel: ObservableObject {
                         return .init(from: product)
                     }
                 }
-                
-                var products: [Product] = []
-                for await product in group {
+                                                                                
+                return await group.reduce(into: [Product]()) { partialResult, product in
                     if let product {
-                        products.append(product)
+                        partialResult.append(product)
                     }
                 }
-                
-                return products
             }
+            
+            guard !products.isEmpty else { throw Error.nothingWasFound }
             
             result = .success(products)
                         
@@ -73,6 +74,16 @@ final class SearchViewModel: ObservableObject {
             SwiftyBeaver.error(error)
             
             result = .failure(error)
+        }
+    }
+}
+
+extension SearchViewModel {
+    enum Error: LocalizedError {
+        case nothingWasFound
+        
+        var errorDescription: String? {
+            "Sorry, we couldn't find anything for your request 😥"
         }
     }
 }

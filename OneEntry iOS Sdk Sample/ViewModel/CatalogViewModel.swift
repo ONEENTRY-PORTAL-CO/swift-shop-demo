@@ -14,7 +14,6 @@ final class CatalogViewModel: ObservableObject {
     let result: CatalogResult
     let sortModel: ProductsProcessViewModel
     let filterModel: FilterViewModel
-    let searchModel: SearchViewModel
     
     @Published private(set) var products: [Product]
     @Published private(set) var categories: [Category]
@@ -31,9 +30,8 @@ final class CatalogViewModel: ObservableObject {
         self.result = result
         self.products = products
         self.categories = result.categories
-        self.searchModel = .init()
         
-        Publishers.Merge(filterModel.$result, searchModel.$result)
+        filterModel.$result
             .dropFirst()
             .receive(on: RunLoop.main)
             .sink { result in
@@ -43,7 +41,7 @@ final class CatalogViewModel: ObservableObject {
                             self.products = self.result.products
                             
                         case .success(let products) where !products.isEmpty:
-                            self.products = products
+                            self.products = products                                                    
                             
                         default:
                             break
