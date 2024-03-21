@@ -23,11 +23,7 @@ fileprivate struct NavigationContent: ViewModifier {
     func body(content: Content) -> some View {
         content            
             .disabled(appModel.sideBarActive)
-            .overlay {
-                if appModel.sideBarActive {
-                    Color.primary.colorInvert()
-                }
-            }
+            .opacity(appModel.sideBarActive ? 0 : 1)
             .animation(.default, value: appModel.sideBarActive)
             .navigationTitle(title)
             .toolbar {
