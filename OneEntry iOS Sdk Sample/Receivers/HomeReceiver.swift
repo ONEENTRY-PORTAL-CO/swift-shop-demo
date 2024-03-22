@@ -14,7 +14,7 @@ final class HomeReceiver {
     @Published private(set) var result: FetchingResult<HomeResult> = .loading
     
     func fetch() async {
-        do {
+        do {                        
             async let recent = OneEntryPages.shared
                 .blocks(page: "recent", langCode: "en_US")
                 .compactMap { RecentBlock(from: $0) }

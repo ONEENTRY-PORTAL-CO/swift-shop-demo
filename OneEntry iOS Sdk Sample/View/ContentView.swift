@@ -17,7 +17,7 @@ struct ContentView: View {
                     .environmentObject(fetchingModel)
                 
             case .failure(let error):
-                FailureView(message: error.localizedDescription)
+                FailureView(error: error)
                 
             case .loading:
                 LoadingView()

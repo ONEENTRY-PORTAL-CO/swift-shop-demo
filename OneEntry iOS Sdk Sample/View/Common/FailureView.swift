@@ -7,27 +7,35 @@
 //
 
 import SwiftUI
+import SDWebImageSwiftUI
+import OneEntry
 
 struct FailureView: View {
-    let message: String
+    let error: any Error
     
     var body: some View {
         ZStack {
             PlanetsBackgroundView()
             
             VStack {
-                Text(message)
+                Text(error.localizedDescription)
                     .font(.title)
                     .fontWeight(.semibold)
                     .multilineTextAlignment(.center)
                 
-                Image("dall.pink")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxWidth: 200)
+                if let error = error as? OneEntryError,
+                   let page = error.pageData,
+                   let attribute = page.localizeAttribute("image", languageCode: "en_US"),
+                   let url = attribute.imageValues?.first?.downloadLink {
+
+                    WebImage(url: URL(string: url))
+                        .resizable()
+                        .renderingMode(.template)
+                        .scaledToFit()
+                        .frame(maxWidth: 200)
+                }
             }
             .padding()
-            .background(.thinMaterial)
             .clipShape(RoundedRectangle(cornerRadius: 25.0))
             .padding()
         }
@@ -35,5 +43,5 @@ struct FailureView: View {
 }
 
 #Preview {
-    FailureView(message: "Something went wrong! 😢")
+    FailureView(error: "Something went wrong! 😢")
 }

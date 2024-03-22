@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/OneEntry/oneentry-ios-sdk.git",
       "state" : {
-        "revision" : "84f9395118c68e09f8fd505662a75076966f13c3",
-        "version" : "1.1.5"
+        "revision" : "f9c489779fdb1a9319d7aeb0bdf9df946c5480e5",
+        "version" : "1.1.6"
       }
     },
     {
