@@ -63,8 +63,8 @@ struct CatalogView: View {
         .searchable(text: $searchModel.text)
         .sheet(isPresented: $sheetActive) {
             FilterView()
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)                
+                .presentationDetents([.height(500), .large])
+                .presentationDragIndicator(.visible)
                 .environmentObject(catalogModel.filterModel)
         }
     }

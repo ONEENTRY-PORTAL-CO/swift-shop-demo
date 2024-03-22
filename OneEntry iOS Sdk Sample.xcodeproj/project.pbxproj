@@ -48,6 +48,7 @@
 		7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */ = {isa = PBXBuildFile; productRef = 7588CE172BA0740400DC7CAC /* FetchingResult */; };
 		7588CE1A2BA0A0E600DC7CAC /* FilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7588CE192BA0A0E600DC7CAC /* FilterView.swift */; };
 		7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */; };
+		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03AD2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift */; };
 		75CA03B02B8F8F3E005B1C0C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */; };
 		75CA03B22B8F8F3F005B1C0C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 75CA03B12B8F8F3F005B1C0C /* Assets.xcassets */; };
@@ -120,6 +121,7 @@
 				7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */,
 				7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */,
 				75CA03C42B9069B6005B1C0C /* OneEntry in Frameworks */,
+				75BC38972BADD672006440B8 /* Sliders in Frameworks */,
 				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
 				751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */,
 			);
@@ -356,6 +358,7 @@
 				7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */,
 				751E98A32B984D230061A088 /* SDWebImageSVGCoder */,
 				7588CE172BA0740400DC7CAC /* FetchingResult */,
+				75BC38962BADD672006440B8 /* Sliders */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
@@ -391,6 +394,7 @@
 				7567A2E72B976B3E00D416A4 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */,
 				751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */,
 				7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */,
+				75BC38952BADD672006440B8 /* XCRemoteSwiftPackageReference "sliders" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -698,6 +702,14 @@
 				minimumVersion = 1.0.0;
 			};
 		};
+		75BC38952BADD672006440B8 /* XCRemoteSwiftPackageReference "sliders" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/timdubbins/sliders";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.2;
+			};
+		};
 		75CA03C22B9069B5005B1C0C /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/OneEntry/oneentry-ios-sdk.git";
@@ -731,6 +743,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */;
 			productName = FetchingResult;
+		};
+		75BC38962BADD672006440B8 /* Sliders */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75BC38952BADD672006440B8 /* XCRemoteSwiftPackageReference "sliders" */;
+			productName = Sliders;
 		};
 		75CA03C32B9069B6005B1C0C /* OneEntry */ = {
 			isa = XCSwiftPackageProductDependency;

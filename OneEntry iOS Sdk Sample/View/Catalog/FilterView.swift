@@ -7,6 +7,7 @@
 
 import SwiftUI
 import FetchingResult
+import Sliders
 
 struct FilterView: View {
     @EnvironmentObject var filterModel: FilterViewModel
@@ -81,17 +82,16 @@ struct FilterView: View {
             CapsuledTextField(placeholder: "To", value: $filterModel.to, formatter: filterModel.formatter)
         }
         
-        Slider(
-            value: $filterModel.to,
-            in: filterModel.minPrice...filterModel.maxPrice,
-            step: 1
-        ) {
-            Text("")
-        } minimumValueLabel: {
-            Text("\(filterModel.minPrice, specifier: "%.0f")")
-        } maximumValueLabel: {
-            Text("\(filterModel.maxPrice, specifier: "%.0f")")
-        }
+        RangeSlider(
+            lowValue: $filterModel.from,
+            highValue: $filterModel.to,
+            in: 0...filterModel.maxPrice,
+            step: 1,
+            showValues: false,
+            color: .accent
+        ) { _ in
+            
+        }        
     }
     
     @ViewBuilder

@@ -1,5 +1,5 @@
 {
-  "originHash" : "de6d81f6b9c836301c6d2ea7dc19a199b0819a4b786888744956f773f7e323ae",
+  "originHash" : "47598c185770ebd6c12c26a517c858d17eb180c1a63ecded7c888c211f6870ba",
   "pins" : [
     {
       "identity" : "hm_fetching_result",
@@ -44,6 +44,15 @@
       "state" : {
         "revision" : "261b6cec35686d2dc192b809ab50742b4502a73b",
         "version" : "2.2.6"
+      }
+    },
+    {
+      "identity" : "sliders",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/timdubbins/sliders",
+      "state" : {
+        "revision" : "8013da119a4bb350c91550631e0f8bdc0d8c951c",
+        "version" : "1.0.2"
       }
     },
     {
