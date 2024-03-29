@@ -42,14 +42,14 @@ final class SearchViewModel: ObservableObject {
         do {
             result = .loading
             
-            let searchResult = try await OneEntryProducts
+            let searchResult = try await CatalogService
                 .shared
                 .quickSearch(text, langCode: "en_US")
             
             let products: [Product] = await withTaskGroup(of: Product?.self) { group in
                 for result in searchResult {
                     group.addTask {
-                        let product = try? await OneEntryProducts
+                        let product = try? await CatalogService
                             .shared
                             .product(with: result.id, langCode: "en_US")
                         

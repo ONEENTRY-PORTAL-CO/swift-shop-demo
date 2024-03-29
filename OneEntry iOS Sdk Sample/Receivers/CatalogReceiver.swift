@@ -15,7 +15,7 @@ final class CatalogReceiver {
     
     func fetch() async {
         do {
-            async let products = OneEntryProducts.shared
+            async let products = CatalogService.shared
                 .products(langCode: "en_US")
                 .items
                 .compactMap { Product(from: $0) }
@@ -34,13 +34,13 @@ final class CatalogReceiver {
     }
     
     private func fetchCategories() async throws -> [Category] {
-        let categories = try await OneEntryPages.shared
+        let categories = try await PagesService.shared
             .children(for: "catalog", langCode: "en_US")
                         
         return await withTaskGroup(of: Category?.self) { group in
             for category in categories {
                 group.addTask {
-                    let products = try? await OneEntryProducts.shared
+                    let products = try? await CatalogService.shared
                         .products(page: category.id, langCode: "en_US")
                         .items
                         .compactMap { Product(from: $0) }

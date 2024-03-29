@@ -8,8 +8,9 @@
 import SwiftUI
 
 struct HomeView: View {
+    @StateObject var homeModel: HomeViewModel
+    
     @EnvironmentObject var appModel: AppViewModel
-    @EnvironmentObject var homeModel: HomeViewModel
     @EnvironmentObject var productsModel: ProductsProcessViewModel
     
     var body: some View {
@@ -78,6 +79,5 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView()
-        .environmentObject(HomeViewModel(from: .preview))
+    HomeView(homeModel: HomeViewModel(from: .preview))        
 }

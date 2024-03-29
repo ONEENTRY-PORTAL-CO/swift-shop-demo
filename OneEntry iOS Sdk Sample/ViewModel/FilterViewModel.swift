@@ -52,19 +52,19 @@ final class FilterViewModel: ObservableObject {
         do {
             result = .loading
                                                             
-            async let products = OneEntryProducts
+            async let products = CatalogService
                 .shared
                 .filterProducts(langCode: "en_US") {
                     if from == minPrice {
-                        OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from, pageId: 0)
+                        OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from)
                     }
                     
                     if to == maxPrice {
-                        OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: to, pageId: 0)
+                        OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: to)
                     }
                     
                     if let selectedColor {
-                        OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: selectedColor, pageId: 0)
+                        OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: selectedColor)
                     }
                 }
                 .items

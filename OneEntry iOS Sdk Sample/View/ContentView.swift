@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @ObservedObject var fetchingModel = FetchingViewModel()
+    @StateObject var fetchingModel = FetchingViewModel()
     
     var body: some View {
         switch fetchingModel.status {

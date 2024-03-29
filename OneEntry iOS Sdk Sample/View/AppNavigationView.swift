@@ -9,8 +9,8 @@ import SwiftUI
 import FetchingResult
 
 struct AppNavigationView: View {
-    @ObservedObject var appModel = AppViewModel()
-    @ObservedObject var productsModel = ProductsProcessViewModel()
+    @StateObject var appModel = AppViewModel()
+    @StateObject var productsModel = ProductsProcessViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
     
@@ -51,8 +51,7 @@ struct AppNavigationView: View {
     private func Home() -> some View {
         NavigationStack {
             FetchingResultView(fetchingModel.homeReceiver.result) { result in
-                HomeView()
-                    .environmentObject(HomeViewModel(from: result))
+                HomeView(homeModel: HomeViewModel(from: result))
             } failure: { error in
                 Text(error.localizedDescription)
             }
@@ -64,10 +63,7 @@ struct AppNavigationView: View {
     private func Catalog() -> some View {
         NavigationStack {
             FetchingResultView(fetchingModel.catalogReceiver.result) { result in
-                let model = CatalogViewModel(from: result, sortModel: productsModel)
-                
-                return CatalogView()
-                    .environmentObject(model)                    
+                CatalogView(catalogModel: .init(from: result, sortModel: productsModel))                                        
             } failure: { error in
                 Text(error.localizedDescription)
             }

@@ -15,14 +15,14 @@ final class HomeReceiver {
     
     func fetch() async {
         do {                        
-            async let recent = OneEntryPages.shared
+            async let recent = PagesService.shared
                 .blocks(page: "recent", langCode: "en_US")
                 .compactMap { RecentBlock(from: $0) }
             
             async let categories = processCategories()
                 .compactMap { Category(from: $0) }
             
-            async let content = OneEntryPages.shared
+            async let content = PagesService.shared
                 .blocks(page: "content", langCode: "en_US")
                 .compactMap { ContentBlock(from: $0) }
             
@@ -38,12 +38,12 @@ final class HomeReceiver {
     }
     
     private func processCategories() async throws -> [OneEntryBlock] {
-        let blocks = try await OneEntryPages.shared.blocks(page: "categories", langCode: "en_US")
+        let blocks = try await PagesService.shared.blocks(page: "categories", langCode: "en_US")
         
         return await withTaskGroup(of: OneEntryBlock.self) { group in
             for block in blocks {
                 group.addTask {
-                    let products = try? await OneEntryBlocks.shared
+                    let products = try? await BlocksService.shared
                         .products(block.identifier, langCode: "en_US")
                     
                     var block = block

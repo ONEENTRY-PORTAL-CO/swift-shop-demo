@@ -9,12 +9,13 @@ import SwiftUI
 import FetchingResult
 
 struct CatalogView: View {
+    @StateObject var catalogModel: CatalogViewModel
+    
     @State var sheetActive = false
     
-    @ObservedObject var searchModel = SearchViewModel()
+    @StateObject var searchModel = SearchViewModel()
     
     @EnvironmentObject var productsModel: ProductsProcessViewModel
-    @EnvironmentObject var catalogModel: CatalogViewModel
     
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
@@ -113,8 +114,7 @@ struct CatalogView: View {
 }
 
 #Preview {
-    CatalogView()
+    CatalogView(catalogModel: CatalogViewModel(from: .preview))
         .adjustModelContainer()
-        .environmentObject(CatalogViewModel(from: .preview))
         .environmentObject(ProductsProcessViewModel())
 }
