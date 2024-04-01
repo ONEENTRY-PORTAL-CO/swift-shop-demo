@@ -18,7 +18,7 @@ final class FilterViewModel: ObservableObject {
     @Published var from: Double = .zero
     @Published var to: Double = .zero
     
-    @Published var selectedColor: ProductColor? = nil
+    @Published var selectedColor: ProductsColor? = nil
     
     @Published private(set) var result: FetchingResult<[Product]> = .success([])
     

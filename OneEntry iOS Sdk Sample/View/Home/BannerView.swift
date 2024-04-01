@@ -15,7 +15,7 @@ struct BannerView: View {
     
     var body: some View {
         WebImage(url: block.image)
-            .resizable()
+            .resizable()            
             .placeholder {
                 GeometryReader { geometry in
                     let size = geometry.size

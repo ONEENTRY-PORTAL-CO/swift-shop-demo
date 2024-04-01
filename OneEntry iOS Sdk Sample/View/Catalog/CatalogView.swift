@@ -12,6 +12,8 @@ struct CatalogView: View {
     @StateObject var catalogModel: CatalogViewModel
     
     @State var sheetActive = false
+    @State var product: Product? = nil
+    @State var detent: PresentationDetent = .medium
     
     @StateObject var searchModel = SearchViewModel()
     
@@ -68,6 +70,17 @@ struct CatalogView: View {
                 .presentationDragIndicator(.visible)
                 .environmentObject(catalogModel.filterModel)
         }
+        .sheet(item: $product) { product in
+            DetailProduct(product: product)
+                .presentationBackground {
+                    RoundedRectangle(cornerRadius: 25.0)
+                        .fill(.background)
+                        .padding(.top, detent == .large ? 0 : 100)
+                        .animation(.default.speed(2), value: detent)
+                }
+                .presentationDetents([.medium, .large], selection: $detent)
+                .presentationDragIndicator(.hidden)
+        }
     }
     
     @ViewBuilder
@@ -75,6 +88,9 @@ struct CatalogView: View {
         LazyVGrid(columns: columns) {
             ForEach(products) { product in
                 ProductView(product: product)
+                    .onTapGesture {
+                        self.product = product
+                    }
             }
             .transition(.scale)
         }

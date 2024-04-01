@@ -69,6 +69,7 @@ struct ProductView: View {
                     .padding()
             }
             .contentTransition(.symbolEffect(.replace))
+            .foregroundStyle(.accent)
         }
     }
     

@@ -11,9 +11,12 @@ import OneEntry
 struct Product: ProductType {
     var id: Int
     var title: String
+    var description: String
     var price: Double
+    var rate: Double
     var image: URL?
-    var sticker: Sticker?
+    var sticker: Sticker?    
+    var color: ProductColor?
 }
 
 extension Product {
@@ -31,14 +34,28 @@ extension Product {
             .localizeAttribute("price", languageCode: "en_US")?
             .doubleValue
         
+        let description = product
+            .localizeAttribute("description", languageCode: "en_US")?
+            .stringValue
+        
+        let color = product
+            .localizeAttribute("color", languageCode: "en_US")?
+            .listValues
+        
         guard let title, let price, let image else { return nil }
         
         let sticker = product.localizeAttribute("sticker", languageCode: "en_US")?.listValues
         
         self.id = product.id
         self.title = title
+        self.description = description ?? ""
         self.price = price
+        self.rate = .random(in: 2...5)
         self.image = .init(string: image)
+        
+        if let color {
+            self.color = .init(title: color.title, hex: "#EC722B")
+        }
         
         if let sticker {
             self.sticker = .init(from: sticker)
@@ -48,10 +65,13 @@ extension Product {
 
 extension Product {
     static let cat = Product(
-        id: 0,
-        title: "All Ships",
+        id: 17,
+        title: "Green Cat",
+        description: "The developers' and CMS users' vast, unique experience became the basis of HeadlessCMS OneEntry. We know what the users want, so we took into account the needs of business owners, users and developers to create our product. All the tools we've developed are aimed to improve the processes of project management.",
         price: 10.0,
-        image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/30/image/товар-19.png"),
-        sticker: .bestSeller
+        rate: .random(in: 2...5),
+        image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/17/image/cat.green.png"),
+        sticker: .bestSeller,
+        color: .init(title: "green", hex: "#EC722B")
     )
 }

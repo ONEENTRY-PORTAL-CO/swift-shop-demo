@@ -36,7 +36,7 @@ struct FilterView: View {
                     .font(.headline)
                 }
                 Section {
-                    ColorView()
+                    ColorsGrid()
                 } header: {
                     Text("Color")
                         .font(.headline)
@@ -95,14 +95,14 @@ struct FilterView: View {
     }
     
     @ViewBuilder
-    func ColorView() -> some View {
+    func ColorsGrid() -> some View {
         let columns: [GridItem] = .init(
             repeating: .init(.flexible()),
             count: 4
         )
         
         LazyVGrid(columns: columns, alignment: .leading) {
-            ForEach(ProductColor.allCases) { color in
+            ForEach(ProductsColor.allCases) { color in
                 let condition = filterModel.selectedColor == color
                 
                 HStack {

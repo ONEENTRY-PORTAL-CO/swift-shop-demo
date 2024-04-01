@@ -58,12 +58,15 @@ final class SearchViewModel: ObservableObject {
                         return .init(from: product)
                     }
                 }
-                                                                                
-                return await group.reduce(into: [Product]()) { partialResult, product in
+                
+                var result: [Product] = []
+                for await product in group {
                     if let product {
-                        partialResult.append(product)
+                        result.append(product)
                     }
                 }
+                                                                                
+                return result
             }
             
             guard !products.isEmpty else { throw Error.nothingWasFound }
