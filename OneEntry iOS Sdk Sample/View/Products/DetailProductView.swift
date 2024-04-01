@@ -8,15 +8,17 @@
 import SwiftUI
 import SDWebImageSwiftUI
 import FetchingResult
+import Shimmer
 
 struct DetailProduct: View {
-    let product: any ProductType
-    
     @StateObject var productModel: ProductViewModel
     
     init(product: any ProductType) {
-        self.product = product
         self._productModel = .init(wrappedValue: .init(product: product))
+    }
+    
+    var product: any ProductType {
+        productModel.product
     }
     
     var body: some View {
@@ -25,6 +27,11 @@ struct DetailProduct: View {
                 Section {
                     WebImage(url: product.image)
                         .resizable()
+                        .placeholder {
+                            Circle()
+                                .fill(Color(uiColor: .systemGray5))
+                                .shimmering()
+                        }
                         .scaledToFit()
                         .frame(maxHeight: 200)
                     
@@ -89,7 +96,14 @@ struct DetailProduct: View {
             HStack {
                 ForEach(products) { product in
                     if let color = product.color {
-                        ProductColorView(color: color)
+                        let condition = product.id == self.product.id
+                        
+                        ProductColorView(color: color, selection: condition ? .accent : nil)
+                            .onTapGesture {
+                                withAnimation {
+                                    productModel.product = product
+                                }
+                            }
                     }
                 }
             }

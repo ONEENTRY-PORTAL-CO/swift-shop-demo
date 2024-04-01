@@ -13,7 +13,7 @@ import SwiftUI
 
 @MainActor
 final class ProductViewModel: ObservableObject {
-    let product: any ProductType
+    @Published var product: any ProductType
     
     @Published private(set) var similar: FetchingResult<[Product]> = .loading
 //    @Published private(set) var set: FetchingResult<One> = .loading

@@ -9,10 +9,13 @@
 import SwiftUI
 import SDWebImageSwiftUI
 import SwiftData
+import Shimmer
 
 struct ProductView: View {
     var product: any ProductType
     var style: Style = .catalog
+    
+    @State private var showPlaceholder = true
     
     @Query var favorites: [Favorite]
     @Environment(\.modelContext) private var context
@@ -35,6 +38,18 @@ struct ProductView: View {
         VStack {
             WebImage(url: product.image)
                 .resizable()
+                .onSuccess {_,_,_ in
+                    withAnimation {
+                        showPlaceholder = false
+                    }
+                }
+                .overlay {
+                    if showPlaceholder {
+                        Circle()
+                            .fill(Color(uiColor: .systemGray5))
+                            .shimmering()
+                    }
+                }
                 .scaledToFit()
             
             Spacer()
@@ -78,6 +93,18 @@ struct ProductView: View {
         HStack {
             WebImage(url: product.image)
                 .resizable()
+                .onSuccess {_,_,_ in 
+                    withAnimation {
+                        showPlaceholder = false
+                    }
+                }
+                .overlay {
+                    if showPlaceholder {
+                        Circle()
+                            .fill(Color(uiColor: .systemGray5))
+                            .shimmering()
+                    }
+                }
                 .scaledToFit()
                 .padding()
                 .background(.regularMaterial)

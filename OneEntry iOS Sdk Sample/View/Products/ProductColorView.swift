@@ -10,6 +10,7 @@ import Shimmer
 
 struct ProductColorView: View {
     var color: ProductColor? = nil
+    var selection: Color? = nil
     
     var body: some View {
         if let color {
@@ -22,11 +23,15 @@ struct ProductColorView: View {
                 Circle()
                     .fill(Color(uiColor: .systemGray5))
                     .frame(width: 30, height: 30)
+                    .overlay {
+                        Circle()
+                            .strokeBorder(selection ?? .clear)
+                    }
                     .shimmering()
                 
                 Text(color.title)
                     .font(.caption)
-                    .foregroundStyle(.gray)
+                    .foregroundStyle(selection ?? .gray)
             }
         } else {
             HStack {
