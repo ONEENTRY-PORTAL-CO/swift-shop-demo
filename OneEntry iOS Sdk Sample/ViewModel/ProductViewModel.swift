@@ -16,7 +16,7 @@ final class ProductViewModel: ObservableObject {
     @Published var product: any ProductType
     
     @Published private(set) var similar: FetchingResult<[Product]> = .loading
-//    @Published private(set) var set: FetchingResult<One> = .loading
+    @Published private(set) var set: FetchingResult<ProductSet> = .loading
     @Published private(set) var featured: FetchingResult<[Product]> = .loading
     
     init(product: any ProductType) {
@@ -30,7 +30,7 @@ final class ProductViewModel: ObservableObject {
             
             let colored = blocks.first(where: { $0.identifier.contains("colored_block") })
             
-            guard let colored else { throw FetchingError.blockNotFound }
+            guard let colored else { throw FetchingError.coloredBlockNotFound }
             
             let similar = try await BlocksService.shared
                 .similarProducts(colored.identifier, langCode: "en_US")
@@ -49,6 +49,65 @@ final class ProductViewModel: ObservableObject {
         }
     }
     
+    func fetchSimilarSet() async {
+        do {
+            let blocks = try await CatalogService.shared
+                .blocks(for: product.id)
+            
+            let sets = blocks.first(where: { $0.identifier.contains("similar_sets") })
+            
+            guard let sets else { throw FetchingError.setBlockNotFound }
+            
+            let similar = try await BlocksService.shared
+                .similarProducts(sets.identifier, langCode: "en_US")
+                .items
+                .randomElement()
+            
+            guard let similar, let sku = similar.sku else { throw FetchingError.similarSetNotFound }
+            
+            let skus = sku.components(separatedBy: ".")
+            
+            let products: [Product] = await withTaskGroup(of: Product?.self) { group in
+                for sku in skus {
+                    group.addTask {
+                        let product = try? await CatalogService.shared
+                            .filterProducts(langCode: "en_US") {
+                                OneEntryFilter(attributeMarker: "sku", conditionMarker: .eq, conditionValue: sku)
+                            }
+                            .items
+                            .compactMap { Product(from: $0) }
+                            .first
+                        
+                        return product
+                    }
+                }
+                
+                var result: [Product] = []
+                for await product in group {
+                    if let product {
+                        result.append(product)
+                    }
+                }
+                
+                return result
+            }
+            
+            guard products.count >= 2 else { throw FetchingError.similarSetProductsNotFound }
+            guard let set = ProductSet(from: similar, products: products) else { throw FetchingError.rawSimilarSet }
+            
+            withAnimation {
+                self.set = .success(set)
+            }
+            
+        } catch {
+            SwiftyBeaver.error(error)
+            
+            withAnimation {
+                set = .failure(error)
+            }
+        }
+    }
+    
     func fetchFeatured() async {
         do {
             
@@ -60,7 +119,11 @@ final class ProductViewModel: ObservableObject {
 
 extension ProductViewModel {
     enum FetchingError: String, LocalizedError {
-        case blockNotFound = "The requested block could not be found"
+        case coloredBlockNotFound = "Block, not found for grouping products by color"
+        case setBlockNotFound = "The block designed to search for profitable sets was not found"
+        case similarSetNotFound = "No set found that could be used as a recommendation"
+        case similarSetProductsNotFound = "It was possible to get the recommended set, but its products were not found or do not exist"
+        case rawSimilarSet = "Failed to process the recommended set"
         
         var errorDescription: String? { rawValue }
     }

@@ -36,7 +36,9 @@ extension Product {
         
         let description = product
             .localizeAttribute("description", languageCode: "en_US")?
-            .stringValue
+            .textValues?
+            .first?
+            .plainValue
         
         let color = product
             .localizeAttribute("color", languageCode: "en_US")?
@@ -73,5 +75,16 @@ extension Product {
         image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/17/image/cat.green.png"),
         sticker: .bestSeller,
         color: .init(title: "green", hex: "#EC722B")
+    )
+    
+    static let ninja = Product(
+        id: 20,
+        title: "Black Ninja",
+        description: "The developers' and CMS users' vast, unique experience became the basis of HeadlessCMS OneEntry. We know what the users want, so we took into account the needs of business owners, users and developers to create our product. All the tools we've developed are aimed to improve the processes of project management.",
+        price: 20.0,
+        rate: .random(in: 2...5),
+        image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/13/image/ninja.black.png"),
+        sticker: .bestSeller,
+        color: .init(title: "black", hex: "#000000")
     )
 }

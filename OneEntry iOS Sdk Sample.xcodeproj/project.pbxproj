@@ -39,6 +39,7 @@
 		756455E02BBAD77E00A960BA /* ProductViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756455DF2BBAD77E00A960BA /* ProductViewModel.swift */; };
 		756455E42BBAF2E500A960BA /* ProductColorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756455E32BBAF2E500A960BA /* ProductColorView.swift */; };
 		756455E72BBAF54400A960BA /* Shimmer in Frameworks */ = {isa = PBXBuildFile; productRef = 756455E62BBAF54400A960BA /* Shimmer */; };
+		756455E92BBB0AF300A960BA /* Localized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756455E82BBB0AF300A960BA /* Localized.swift */; };
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
 		7583E57B2BA32865009C6927 /* SideBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7583E57A2BA32865009C6927 /* SideBar.swift */; };
 		758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DA2B91EE6700077C30 /* HomeReceiver.swift */; };
@@ -52,6 +53,8 @@
 		7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */ = {isa = PBXBuildFile; productRef = 7588CE172BA0740400DC7CAC /* FetchingResult */; };
 		7588CE1A2BA0A0E600DC7CAC /* FilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7588CE192BA0A0E600DC7CAC /* FilterView.swift */; };
 		7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */; };
+		75A23B192BBD7EE200AAF2F6 /* ProductSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */; };
+		75A23B2F2BBDB3AD00AAF2F6 /* SetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03AD2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift */; };
 		75CA03B02B8F8F3E005B1C0C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */; };
@@ -99,6 +102,7 @@
 		756455DD2BBA8D5C00A960BA /* HEXColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HEXColor.swift; sourceTree = "<group>"; };
 		756455DF2BBAD77E00A960BA /* ProductViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductViewModel.swift; sourceTree = "<group>"; };
 		756455E32BBAF2E500A960BA /* ProductColorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductColorView.swift; sourceTree = "<group>"; };
+		756455E82BBB0AF300A960BA /* Localized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localized.swift; sourceTree = "<group>"; };
 		7583E57A2BA32865009C6927 /* SideBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBar.swift; sourceTree = "<group>"; };
 		758425DA2B91EE6700077C30 /* HomeReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeReceiver.swift; sourceTree = "<group>"; };
 		758425DC2B91EEAF00077C30 /* RecentBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentBlock.swift; sourceTree = "<group>"; };
@@ -110,6 +114,8 @@
 		758871672B9B1E580012DE5C /* ProductsProcessViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsProcessViewModel.swift; sourceTree = "<group>"; };
 		7588CE192BA0A0E600DC7CAC /* FilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterView.swift; sourceTree = "<group>"; };
 		7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterViewModel.swift; sourceTree = "<group>"; };
+		75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductSet.swift; sourceTree = "<group>"; };
+		75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetView.swift; sourceTree = "<group>"; };
 		75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneEntry iOS Sdk Sample.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		75CA03AD2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneEntry_iOS_Sdk_SampleApp.swift; sourceTree = "<group>"; };
 		75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -331,6 +337,7 @@
 			isa = PBXGroup;
 			children = (
 				75CA03D12B908CCA005B1C0C /* StringError.swift */,
+				756455E82BBB0AF300A960BA /* Localized.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -346,6 +353,7 @@
 				751E98B72B9862820061A088 /* Product.swift */,
 				751E98B92B9864200061A088 /* Category.swift */,
 				75D2399C2BA1CD4B00027BF9 /* ProductsColor.swift */,
+				75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */,
 			);
 			path = Entities;
 			sourceTree = "<group>";
@@ -357,6 +365,7 @@
 				75DEA3792BB6B0290082AB8F /* DetailProductView.swift */,
 				75DEA37B2BB729470082AB8F /* RatingView.swift */,
 				756455E32BBAF2E500A960BA /* ProductColorView.swift */,
+				75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */,
 			);
 			path = Products;
 			sourceTree = "<group>";
@@ -452,6 +461,7 @@
 			files = (
 				751E98B22B9855A80061A088 /* HomeViewModel.swift in Sources */,
 				750D870A2BA3301700D2E057 /* SearchViewModel.swift in Sources */,
+				75A23B192BBD7EE200AAF2F6 /* ProductSet.swift in Sources */,
 				751E98C82B98A78E0061A088 /* Favorite.swift in Sources */,
 				7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */,
 				753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */,
@@ -488,6 +498,7 @@
 				751E98AA2B9851550061A088 /* BadgeColorViewModifier.swift in Sources */,
 				758425E12B91EF7900077C30 /* ContentBlock.swift in Sources */,
 				751E98C22B98A5C90061A088 /* ProductView.swift in Sources */,
+				75A23B2F2BBDB3AD00AAF2F6 /* SetView.swift in Sources */,
 				751E98982B9846620061A088 /* HomeView.swift in Sources */,
 				758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */,
 				751E98A62B984ED60061A088 /* AppNavigationView.swift in Sources */,
@@ -495,6 +506,7 @@
 				750D87122BA3372D00D2E057 /* Colors.swift in Sources */,
 				75DEA37C2BB729470082AB8F /* RatingView.swift in Sources */,
 				752BD2E92BAB0FA500ED5C5A /* ViewConditionModifier.swift in Sources */,
+				756455E92BBB0AF300A960BA /* Localized.swift in Sources */,
 				75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */,
 				751E98B82B9862820061A088 /* Product.swift in Sources */,
 				751E98C02B98A1640061A088 /* CatalogViewModel.swift in Sources */,

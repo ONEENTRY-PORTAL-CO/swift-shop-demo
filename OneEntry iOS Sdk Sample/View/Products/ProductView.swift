@@ -73,7 +73,7 @@ struct ProductView: View {
         .padding()
         .aspectRatio(1/1.5, contentMode: .fit)
         .frame(maxHeight: 270)
-        .background(.ultraThickMaterial)
+        .background(Color(uiColor: .systemGray6))
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .overlay(alignment: .topTrailing) {
             Button(action: toggleFavorites) {
@@ -107,7 +107,7 @@ struct ProductView: View {
                 }
                 .scaledToFit()
                 .padding()
-                .background(.regularMaterial)
+                .background(Color(uiColor: .systemGray6))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
             
             Group {
@@ -155,10 +155,14 @@ struct ProductView: View {
     private func toggleFavorites() {
         withAnimation {
             if isFavorite {
-                context.delete(model!)
+                if let model {
+                    context.delete(model)
+                    try? context.save()
+                }
             } else {
                 let entity = Favorite(from: product)
                 context.insert(entity)
+                try? context.save()
             }
         }
     }

@@ -13,6 +13,8 @@ import Shimmer
 struct DetailProduct: View {
     @StateObject var productModel: ProductViewModel
     
+    @State private var showPlaceholder = true
+    
     init(product: any ProductType) {
         self._productModel = .init(wrappedValue: .init(product: product))
     }
@@ -27,17 +29,25 @@ struct DetailProduct: View {
                 Section {
                     WebImage(url: product.image)
                         .resizable()
-                        .placeholder {
-                            Circle()
-                                .fill(Color(uiColor: .systemGray5))
-                                .shimmering()
+                        .onSuccess {_, _, _ in
+                            withAnimation {
+                                showPlaceholder = false
+                            }
+                        }
+                        .overlay {
+                            if showPlaceholder {
+                                Circle()
+                                    .fill(Color(uiColor: .systemGray5))
+                                    .shimmering()
+                            }
                         }
                         .scaledToFit()
                         .frame(maxHeight: 200)
                     
                     ProductContent()
                     
-                    Text(product.description)
+                    Text(product.description.localized)
+                        .font(.subheadline)
                         .foregroundStyle(.gray)
                 } footer: {
                     Button("ADD TO CART") {
@@ -50,14 +60,17 @@ struct DetailProduct: View {
                     .background(.accent)
                     .clipShape(Capsule())
                 }
+                
+                ProductSetView()
             }
             .padding()
         }
         .task {
             async let similar: () = productModel.fetchSimilar()
+            async let set: () = productModel.fetchSimilarSet()
             async let featured: () = productModel.fetchFeatured()
             
-            _ = await (similar, featured)
+            _ = await (similar, featured, set)
         }
     }
     
@@ -111,6 +124,26 @@ struct DetailProduct: View {
             HStack {
                 ProductColorView()
                 ProductColorView()
+            }
+        }
+    }
+    
+    @ViewBuilder
+    private func ProductSetView() -> some View {
+        FetchingResultView(productModel.set) { set in
+            Section {
+                SetView(set: set)
+            } header: {
+                Text("This items are cheaper together")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        } loading: {
+            Section {
+                SetView()
+            } header: {
+                Text("This items are cheaper together")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .redacted(reason: .placeholder)
             }
         }
     }
