@@ -18,7 +18,8 @@ struct ProductView: View {
     @State private var showPlaceholder = true
     
     @Query var favorites: [Favorite]
-    @Environment(\.modelContext) private var context
+    @Environment(\.modelContext) var context
+    @Environment(\.colorScheme) var scheme
             
     enum Style {
         case catalog, favorites, cart, order
@@ -73,7 +74,7 @@ struct ProductView: View {
         .padding()
         .aspectRatio(1/1.5, contentMode: .fit)
         .frame(maxHeight: 270)
-        .background(Color(uiColor: .systemGray6))
+        .background(Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6))
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .overlay(alignment: .topTrailing) {
             Button(action: toggleFavorites) {

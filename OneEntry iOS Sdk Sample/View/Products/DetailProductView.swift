@@ -62,6 +62,8 @@ struct DetailProduct: View {
                 }
                 
                 ProductSetView()
+                
+                FeaturedProducts(for: product)
             }
             .padding()
         }

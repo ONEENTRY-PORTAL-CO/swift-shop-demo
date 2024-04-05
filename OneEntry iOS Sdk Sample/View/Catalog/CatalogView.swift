@@ -24,7 +24,7 @@ struct CatalogView: View {
     var body: some View {
         Group {
             ScrollView {
-                VStack {
+                LazyVStack {
                     if searchModel.text.isEmpty {
                         CategoriesView()
                         Catalog(products: catalogModel.products)
