@@ -12,6 +12,8 @@ import Shimmer
 struct SetView: View {
     var set: ProductSet? = nil
     
+    @Environment(\.colorScheme) var scheme
+    
     var body: some View {
         HStack(spacing: 15) {
             if let set {
@@ -25,7 +27,7 @@ struct SetView: View {
             }
         }
         .padding()
-        .background(Color(uiColor: set == nil ? .systemGray5 : .systemGray6))
+        .background(Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6))
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .frame(height: 170)
         .shimmering(active: set == nil)
@@ -87,7 +89,7 @@ struct SetView: View {
             .resizable()
             .scaledToFit()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.primary.colorInvert())
+            .background(scheme == .dark ? AnyShapeStyle(.background) : AnyShapeStyle(.white))
             .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }

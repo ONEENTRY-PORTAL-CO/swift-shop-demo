@@ -65,12 +65,9 @@ struct DetailProduct: View {
             }
             .padding()
         }
+        .scrollIndicators(.hidden)
         .task {
-            async let similar: () = productModel.fetchSimilar()
-            async let set: () = productModel.fetchSimilarSet()
-            async let featured: () = productModel.fetchFeatured()
-            
-            _ = await (similar, featured, set)
+            await productModel.fetch()
         }
     }
     

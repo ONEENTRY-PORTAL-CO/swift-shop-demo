@@ -17,17 +17,32 @@ final class ProductViewModel: ObservableObject {
     
     @Published private(set) var similar: FetchingResult<[Product]> = .loading
     @Published private(set) var set: FetchingResult<ProductSet> = .loading
-    @Published private(set) var featured: FetchingResult<[Product]> = .loading
     
     init(product: any ProductType) {
         self.product = product
     }
     
-    func fetchSimilar() async {
+    func fetch() async {
         do {
             let blocks = try await CatalogService.shared
                 .blocks(for: product.id)
             
+            async let similar: () = fetchSimilar(blocks: blocks)
+            async let set: () = fetchSimilarSet(blocks: blocks)
+            
+            _ = await (similar, set)
+        } catch {
+            SwiftyBeaver.error(error)
+            
+            withAnimation {
+                self.similar = .failure(error)
+                self.set = .failure(error)
+            }
+        }
+    }
+    
+    private func fetchSimilar(blocks: [OneEntryBlock]) async {
+        do {
             let colored = blocks.first(where: { $0.identifier.contains("colored_block") })
             
             guard let colored else { throw FetchingError.coloredBlockNotFound }
@@ -49,11 +64,8 @@ final class ProductViewModel: ObservableObject {
         }
     }
     
-    func fetchSimilarSet() async {
+    private func fetchSimilarSet(blocks: [OneEntryBlock]) async {
         do {
-            let blocks = try await CatalogService.shared
-                .blocks(for: product.id)
-            
             let sets = blocks.first(where: { $0.identifier.contains("similar_sets") })
             
             guard let sets else { throw FetchingError.setBlockNotFound }
@@ -61,6 +73,11 @@ final class ProductViewModel: ObservableObject {
             let similar = try await BlocksService.shared
                 .similarProducts(sets.identifier, langCode: "en_US")
                 .items
+                .filter { product in
+                    let skus = product.sku?.components(separatedBy: ".")
+                    
+                    return skus?.count == 2
+                }
                 .randomElement()
             
             guard let similar, let sku = similar.sku else { throw FetchingError.similarSetNotFound }
@@ -105,14 +122,6 @@ final class ProductViewModel: ObservableObject {
             withAnimation {
                 set = .failure(error)
             }
-        }
-    }
-    
-    func fetchFeatured() async {
-        do {
-            
-        } catch {
-            SwiftyBeaver.error(error)
         }
     }
 }
