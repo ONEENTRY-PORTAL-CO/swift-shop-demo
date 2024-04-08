@@ -14,7 +14,7 @@ struct FeaturedProducts: View {
     let columns: [GridItem] = [.init(.adaptive(minimum: 150))]        
     
     init(for product: any ProductType) {
-        self._featuredModel = .init(wrappedValue: .init(product: product))
+        self._featuredModel = .init(wrappedValue: .init(product: product, limit: 10))
     }
     
     var body: some View {
@@ -32,22 +32,24 @@ struct FeaturedProducts: View {
     private func ProductsPreview(_ products: [Product]) -> some View {
         if !products.isEmpty {
             Section {
-                LazyVGrid(columns: columns) {
-                    ForEach(products.prefix(4)) { product in
-                        ProductView(product: product)
+                LazyVStack {
+                    LazyVGrid(columns: columns) {
+                        ForEach(products) { product in
+                            ProductView(product: product)
+                        }
                     }
+                    
+                    ProgressView()
+                        .opacity(featuredModel.hasMore ? 1 : 0)
+                        .task {
+                            await featuredModel.fetch()
+                        }
                 }
             } header: {
-                HStack {
-                    Text("Featured objects")
-                    
-                    Spacer()
-                    
-                    Button("More") {
-                        
-                    }
-                }
+                Text("Featured objects")
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .animation(.default, value: featuredModel.hasMore)
         }
     }
     

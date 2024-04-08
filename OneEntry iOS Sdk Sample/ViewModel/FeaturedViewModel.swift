@@ -26,6 +26,12 @@ final class FeaturedViewModel: ObservableObject {
         self.total = total
     }
     
+    var hasMore: Bool {
+        guard let total else { return true }
+        
+        return offset < total
+    }
+    
     func fetch() async {
         do {
             let result = try await CatalogService
@@ -45,7 +51,7 @@ final class FeaturedViewModel: ObservableObject {
                 }
             }
             
-            if let total, offset > total {
+            if !hasMore {
                 throw PaginationError.paginationEnd
             }
         } catch {
