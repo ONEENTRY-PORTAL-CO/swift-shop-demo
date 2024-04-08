@@ -12,8 +12,7 @@ struct CatalogView: View {
     @StateObject var catalogModel: CatalogViewModel
     
     @State var sheetActive = false
-    @State var product: Product? = nil
-    @State var detent: PresentationDetent = .medium
+    @State var product: Product? = nil    
     
     @StateObject var searchModel = SearchViewModel()
     
@@ -71,15 +70,7 @@ struct CatalogView: View {
                 .environmentObject(catalogModel.filterModel)
         }
         .sheet(item: $product) { product in
-            DetailProduct(product: product)
-                .presentationBackground {
-                    RoundedRectangle(cornerRadius: 25.0)
-                        .fill(.background)
-                        .padding(.top, detent == .large ? 0 : 100)
-                        .animation(.default.speed(2), value: detent)
-                }
-                .presentationDetents([.medium, .large], selection: $detent)
-                .presentationDragIndicator(.hidden)
+            DetailProduct(product: product)                
         }
     }
     

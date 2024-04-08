@@ -35,6 +35,7 @@
 		7532391E2BC06BD700D830ED /* FeaturedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7532391D2BC06BD700D830ED /* FeaturedViewModel.swift */; };
 		753239202BC06E9800D830ED /* PaginationError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7532391F2BC06E9800D830ED /* PaginationError.swift */; };
 		753239222BC06FB000D830ED /* FeaturedProducts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753239212BC06FB000D830ED /* FeaturedProducts.swift */; };
+		753239262BC3DC8D00D830ED /* XMarkButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753239252BC3DC8D00D830ED /* XMarkButton.swift */; };
 		753535E92BA82E6300F10698 /* SideBarViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535E82BA82E6300F10698 /* SideBarViewModel.swift */; };
 		753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */; };
 		753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EC2BA8300000F10698 /* SizeViewModifier.swift */; };
@@ -102,6 +103,7 @@
 		7532391D2BC06BD700D830ED /* FeaturedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturedViewModel.swift; sourceTree = "<group>"; };
 		7532391F2BC06E9800D830ED /* PaginationError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaginationError.swift; sourceTree = "<group>"; };
 		753239212BC06FB000D830ED /* FeaturedProducts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturedProducts.swift; sourceTree = "<group>"; };
+		753239252BC3DC8D00D830ED /* XMarkButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XMarkButton.swift; sourceTree = "<group>"; };
 		753535E82BA82E6300F10698 /* SideBarViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModel.swift; sourceTree = "<group>"; };
 		753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModifier.swift; sourceTree = "<group>"; };
 		753535EC2BA8300000F10698 /* SizeViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SizeViewModifier.swift; sourceTree = "<group>"; };
@@ -184,6 +186,7 @@
 				750D870C2BA336DD00D2E057 /* LoadingView.swift */,
 				7583E57A2BA32865009C6927 /* SideBar.swift */,
 				756455DD2BBA8D5C00A960BA /* HEXColor.swift */,
+				753239252BC3DC8D00D830ED /* XMarkButton.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -471,6 +474,7 @@
 				753239202BC06E9800D830ED /* PaginationError.swift in Sources */,
 				751E98B22B9855A80061A088 /* HomeViewModel.swift in Sources */,
 				750D870A2BA3301700D2E057 /* SearchViewModel.swift in Sources */,
+				753239262BC3DC8D00D830ED /* XMarkButton.swift in Sources */,
 				75A23B192BBD7EE200AAF2F6 /* ProductSet.swift in Sources */,
 				751E98C82B98A78E0061A088 /* Favorite.swift in Sources */,
 				7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */,

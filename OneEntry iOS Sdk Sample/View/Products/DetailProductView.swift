@@ -14,6 +14,9 @@ struct DetailProduct: View {
     @StateObject var productModel: ProductViewModel
     
     @State private var showPlaceholder = true
+    @State private var detent: PresentationDetent = .medium
+    
+    @Environment(\.dismiss) var dismiss
     
     init(product: any ProductType) {
         self._productModel = .init(wrappedValue: .init(product: product))
@@ -65,8 +68,20 @@ struct DetailProduct: View {
                 
                 FeaturedProducts(for: product)
             }
+            .overlay(alignment: .topTrailing) {
+                XMarkButton(action: dismiss.callAsFunction)
+                    .padding(.top, detent == .large ? 0 : 100)                    
+            }
             .padding()
         }
+        .presentationBackground {
+            RoundedRectangle(cornerRadius: 25.0)
+                .fill(.background)
+                .padding(.top, detent == .large ? 0 : 100)
+                .animation(.default.speed(2), value: detent)
+        }
+        .presentationDetents([.medium, .large], selection: $detent)
+        .presentationDragIndicator(.hidden)
         .scrollIndicators(.hidden)
         .task {
             await productModel.fetch()
@@ -103,7 +118,7 @@ struct DetailProduct: View {
     }
     
     @ViewBuilder
-    private func Variants() -> some View {        
+    private func Variants() -> some View {
         FetchingResultView(productModel.similar) { products in
             HStack {
                 ForEach(products) { product in
@@ -148,25 +163,9 @@ struct DetailProduct: View {
     }
 }
 
-struct DetailPreview: View {
-    @State var detent: PresentationDetent = .medium
-    
-    var body: some View {
-        Text("Hello, World")
-            .sheet(isPresented: .constant(true)) {
-                DetailProduct(product: Product.cat)
-                    .presentationBackground {
-                        RoundedRectangle(cornerRadius: 25.0)
-                            .fill(.background)
-                            .padding(.top, detent == .large ? 0 : 100)
-                            .animation(.default.speed(2), value: detent)
-                    }
-                    .presentationDetents([.medium, .large], selection: $detent)
-                    .presentationDragIndicator(.hidden)
-            }
-    }
-}
-
 #Preview {
-    DetailPreview()
+    Text("Hello, World")
+        .sheet(isPresented: .constant(true)) {
+            DetailProduct(product: Product.cat)
+        }
 }
