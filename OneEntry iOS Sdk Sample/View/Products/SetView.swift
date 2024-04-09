@@ -11,8 +11,14 @@ import Shimmer
 
 struct SetView: View {
     var set: ProductSet? = nil
+    @Binding var selection: Product?
     
     @Environment(\.colorScheme) var scheme
+    
+    init(set: ProductSet? = nil, selection: Binding<Product?> = .constant(nil)) {
+        self.set = set
+        self._selection = selection
+    }
     
     var body: some View {
         HStack(spacing: 15) {
@@ -30,7 +36,10 @@ struct SetView: View {
         .background(Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6))
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .frame(height: 170)
-        .shimmering(active: set == nil)
+        .shimmering(active: set == nil)        
+        .onTapGesture {
+            self.selection = set?.parent
+        }
     }
     
     @ViewBuilder
@@ -91,6 +100,9 @@ struct SetView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(scheme == .dark ? AnyShapeStyle(.background) : AnyShapeStyle(.white))
             .clipShape(RoundedRectangle(cornerRadius: 10))
+            .onTapGesture {
+                self.selection = product
+            }
     }
 }
 

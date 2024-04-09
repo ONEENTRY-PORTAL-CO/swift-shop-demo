@@ -13,6 +13,7 @@ import Shimmer
 struct DetailProduct: View {
     @StateObject var productModel: ProductViewModel
     
+    @State private var selection: Product? = nil
     @State private var showPlaceholder = true
     @State private var detent: PresentationDetent = .medium
     
@@ -28,51 +29,21 @@ struct DetailProduct: View {
     
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 25, pinnedViews: .sectionFooters) {
-                Section {
-                    WebImage(url: product.image)
-                        .resizable()
-                        .onSuccess {_, _, _ in
-                            withAnimation {
-                                showPlaceholder = false
-                            }
-                        }
-                        .overlay {
-                            if showPlaceholder {
-                                Circle()
-                                    .fill(Color(uiColor: .systemGray5))
-                                    .shimmering()
-                            }
-                        }
-                        .scaledToFit()
-                        .frame(maxHeight: 200)
-                    
-                    ProductContent()
-                    
-                    Text(product.description.localized)
-                        .font(.subheadline)
-                        .foregroundStyle(.gray)
-                } footer: {
-                    Button("ADD TO CART") {
-                        
-                    }
-                    .fontWeight(.bold)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(.accent)
-                    .clipShape(Capsule())
-                }
-                
+            VStack(spacing: 25) {
+                ProductHeader()
+                                
                 ProductSetView()
                 
-                FeaturedProducts(for: product)
+                FeaturedProducts(for: product, selection: $selection)
             }
             .overlay(alignment: .topTrailing) {
                 XMarkButton(action: dismiss.callAsFunction)
                     .padding(.top, detent == .large ? 0 : 100)                    
             }
             .padding()
+        }
+        .sheet(item: $selection) { product in
+            DetailProduct(product: product)
         }
         .presentationBackground {
             RoundedRectangle(cornerRadius: 25.0)
@@ -85,6 +56,46 @@ struct DetailProduct: View {
         .scrollIndicators(.hidden)
         .task {
             await productModel.fetch()
+        }
+    }
+    
+    @ViewBuilder
+    private func ProductHeader() -> some View {
+        LazyVStack(spacing: 25, pinnedViews: .sectionFooters) {
+            Section {
+                WebImage(url: product.image)
+                    .resizable()
+                    .onSuccess {_, _, _ in
+                        withAnimation {
+                            showPlaceholder = false
+                        }
+                    }
+                    .overlay {
+                        if showPlaceholder {
+                            Circle()
+                                .fill(Color(uiColor: .systemGray5))
+                                .shimmering()
+                        }
+                    }
+                    .scaledToFit()
+                    .frame(maxHeight: 200)
+                
+                ProductContent()
+                
+                Text(product.description.localized)
+                    .font(.subheadline)
+                    .foregroundStyle(.gray)
+            } footer: {
+                Button("ADD TO CART") {
+                    
+                }
+                .fontWeight(.bold)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(.accent)
+                .clipShape(Capsule())
+            }
         }
     }
     
@@ -146,7 +157,7 @@ struct DetailProduct: View {
     private func ProductSetView() -> some View {
         FetchingResultView(productModel.set) { set in
             Section {
-                SetView(set: set)
+                SetView(set: set, selection: $selection)
             } header: {
                 Text("This items are cheaper together")
                     .frame(maxWidth: .infinity, alignment: .leading)

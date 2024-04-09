@@ -10,11 +10,13 @@ import Shimmer
 
 struct FeaturedProducts: View {
     @StateObject var featuredModel: FeaturedViewModel
+    @Binding var selection: Product?
     
     let columns: [GridItem] = [.init(.adaptive(minimum: 150))]        
     
-    init(for product: any ProductType) {
+    init(for product: any ProductType, selection: Binding<Product?> = .constant(nil)) {
         self._featuredModel = .init(wrappedValue: .init(product: product, limit: 10))
+        self._selection = selection
     }
     
     var body: some View {
@@ -36,6 +38,9 @@ struct FeaturedProducts: View {
                     LazyVGrid(columns: columns) {
                         ForEach(products) { product in
                             ProductView(product: product)
+                                .onTapGesture {
+                                    self.selection = product
+                                }
                         }
                     }
                     

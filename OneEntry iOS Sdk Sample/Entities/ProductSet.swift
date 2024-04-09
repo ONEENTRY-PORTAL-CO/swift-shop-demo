@@ -12,10 +12,31 @@ struct ProductSet: Identifiable {
     var id: Int
     var title: String
     var price: Double
+    var parent: Product
     var products: [Product]
 }
 
-extension ProductSet {
+extension ProductSet: ProductType {
+    var description: String {
+        parent.description
+    }
+    
+    var rate: Double {
+        parent.rate
+    }
+    
+    var image: URL? {
+        parent.image
+    }
+    
+    var sticker: Sticker? {
+        parent.sticker
+    }
+    
+    var color: ProductColor? {
+        parent.color
+    }
+    
     var oldPrice: Double {
         products
             .map(\.price)
@@ -25,17 +46,25 @@ extension ProductSet {
     init?(from product: OneEntryProduct, products: [Product]) {
         let title = product.localizeInfo(languageCode: "en_US")?.title
         let price = product.localizeAttribute("price", languageCode: "en_US")?.doubleValue
+        let parent = Product(from: product)
         
-        guard let title, let price else { return nil }
-        
+        guard let title, let price, let parent else { return nil }
+                        
         self.id = product.id
         self.title = title
         self.price = price
         self.products = products
+        self.parent = parent
     }
     
-    static let preview = ProductSet(id: 15, title: "Black Cat / Black Cat", price: 10, products: [
-        .cat,
-        .ninja
-    ])
+    static let preview = ProductSet(
+        id: 15,
+        title: "Black Cat / Black Cat",
+        price: 10,
+        parent: .cat,
+        products: [
+            .cat,
+            .ninja
+        ]
+    )
 }
