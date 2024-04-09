@@ -39,11 +39,12 @@ struct FeaturedProducts: View {
                         }
                     }
                     
-                    ProgressView()
-                        .opacity(featuredModel.hasMore ? 1 : 0)
-                        .task {
-                            await featuredModel.fetch()
-                        }
+                    if featuredModel.hasMore {
+                        LoadingPreview()
+                            .task {
+                                await featuredModel.fetch()
+                            }
+                    }
                 }
             } header: {
                 Text("Featured objects")
@@ -57,7 +58,7 @@ struct FeaturedProducts: View {
     private func LoadingPreview() -> some View {
         Section {
             LazyVGrid(columns: columns) {
-                ForEach(0...3, id: \.self) { _ in
+                ForEach(0...10, id: \.self) { _ in
                     Rectangle()
                         .fill(Color(uiColor: .systemGray5))
                         .clipShape(RoundedRectangle(cornerRadius: 20))
