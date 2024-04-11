@@ -1,5 +1,5 @@
 {
-  "originHash" : "ac996acde9b50f9ff2695ae298a170059d76ecb1d3b7ded45f59293cd6caf2b6",
+  "originHash" : "a2533173cd87aaf183baf3a19e46b6a7182f7ece74ba6a44d7c777d0c9857541",
   "pins" : [
     {
       "identity" : "hm_fetching_result",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "bf4da9801ad21d3eec650e8f9b7348e39e0a3907",
         "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "hummeltoasts",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ArchiProger/HummelToasts.git",
+      "state" : {
+        "revision" : "1a629122dcbdc64f3f1fa0a07dd1a60fa6f49554",
+        "version" : "1.1.4"
       }
     },
     {

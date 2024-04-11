@@ -45,6 +45,9 @@
 		756455E72BBAF54400A960BA /* Shimmer in Frameworks */ = {isa = PBXBuildFile; productRef = 756455E62BBAF54400A960BA /* Shimmer */; };
 		756455E92BBB0AF300A960BA /* Localized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756455E82BBB0AF300A960BA /* Localized.swift */; };
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
+		756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */ = {isa = PBXBuildFile; productRef = 756E7C562BC5B56500E11C4D /* HMToasts */; };
+		756E7C592BC5B5C700E11C4D /* ToastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756E7C582BC5B5C700E11C4D /* ToastView.swift */; };
+		756E7C5B2BC5BA5100E11C4D /* FilterError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756E7C5A2BC5BA5100E11C4D /* FilterError.swift */; };
 		7583E57B2BA32865009C6927 /* SideBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7583E57A2BA32865009C6927 /* SideBar.swift */; };
 		758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DA2B91EE6700077C30 /* HomeReceiver.swift */; };
 		758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758425DC2B91EEAF00077C30 /* RecentBlock.swift */; };
@@ -111,6 +114,8 @@
 		756455DF2BBAD77E00A960BA /* ProductViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductViewModel.swift; sourceTree = "<group>"; };
 		756455E32BBAF2E500A960BA /* ProductColorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductColorView.swift; sourceTree = "<group>"; };
 		756455E82BBB0AF300A960BA /* Localized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localized.swift; sourceTree = "<group>"; };
+		756E7C582BC5B5C700E11C4D /* ToastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastView.swift; sourceTree = "<group>"; };
+		756E7C5A2BC5BA5100E11C4D /* FilterError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterError.swift; sourceTree = "<group>"; };
 		7583E57A2BA32865009C6927 /* SideBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBar.swift; sourceTree = "<group>"; };
 		758425DA2B91EE6700077C30 /* HomeReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeReceiver.swift; sourceTree = "<group>"; };
 		758425DC2B91EEAF00077C30 /* RecentBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentBlock.swift; sourceTree = "<group>"; };
@@ -146,6 +151,7 @@
 				7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */,
 				7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */,
 				75CA03C42B9069B6005B1C0C /* OneEntry in Frameworks */,
+				756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */,
 				75BC38972BADD672006440B8 /* Sliders in Frameworks */,
 				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
 				756455E72BBAF54400A960BA /* Shimmer in Frameworks */,
@@ -187,6 +193,7 @@
 				7583E57A2BA32865009C6927 /* SideBar.swift */,
 				756455DD2BBA8D5C00A960BA /* HEXColor.swift */,
 				753239252BC3DC8D00D830ED /* XMarkButton.swift */,
+				756E7C582BC5B5C700E11C4D /* ToastView.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -349,6 +356,7 @@
 				75CA03D12B908CCA005B1C0C /* StringError.swift */,
 				756455E82BBB0AF300A960BA /* Localized.swift */,
 				7532391F2BC06E9800D830ED /* PaginationError.swift */,
+				756E7C5A2BC5BA5100E11C4D /* FilterError.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -406,6 +414,7 @@
 				7588CE172BA0740400DC7CAC /* FetchingResult */,
 				75BC38962BADD672006440B8 /* Sliders */,
 				756455E62BBAF54400A960BA /* Shimmer */,
+				756E7C562BC5B56500E11C4D /* HMToasts */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
@@ -443,6 +452,7 @@
 				7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */,
 				75BC38952BADD672006440B8 /* XCRemoteSwiftPackageReference "sliders" */,
 				756455E52BBAF54400A960BA /* XCRemoteSwiftPackageReference "SwiftUI-Shimmer" */,
+				756E7C552BC5B56500E11C4D /* XCRemoteSwiftPackageReference "HummelToasts" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -490,6 +500,7 @@
 				751E98A12B984A740061A088 /* RecentProductView.swift in Sources */,
 				756455E02BBAD77E00A960BA /* ProductViewModel.swift in Sources */,
 				751E98A02B984A740061A088 /* BannerView.swift in Sources */,
+				756E7C5B2BC5BA5100E11C4D /* FilterError.swift in Sources */,
 				758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */,
 				75CA03D22B908CCA005B1C0C /* StringError.swift in Sources */,
 				75CA03BD2B906919005B1C0C /* AppDelegate.swift in Sources */,
@@ -499,6 +510,7 @@
 				751E98AB2B9851550061A088 /* TransitionScrolling.swift in Sources */,
 				758871662B9B0B810012DE5C /* AppViewModel.swift in Sources */,
 				751E98B52B985E7B0061A088 /* CatalogReceiver.swift in Sources */,
+				756E7C592BC5B5C700E11C4D /* ToastView.swift in Sources */,
 				756455E42BBAF2E500A960BA /* ProductColorView.swift in Sources */,
 				751E98BE2B98A1340061A088 /* CatalogView.swift in Sources */,
 				750D87102BA336FA00D2E057 /* PlanetsBackgroundView.swift in Sources */,
@@ -766,6 +778,14 @@
 				minimumVersion = 2.2.6;
 			};
 		};
+		756E7C552BC5B56500E11C4D /* XCRemoteSwiftPackageReference "HummelToasts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ArchiProger/HummelToasts.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.1.3;
+			};
+		};
 		7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ArchiProger/hm_fetching_result";
@@ -815,6 +835,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7567A2E72B976B3E00D416A4 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */;
 			productName = SDWebImageSwiftUI;
+		};
+		756E7C562BC5B56500E11C4D /* HMToasts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 756E7C552BC5B56500E11C4D /* XCRemoteSwiftPackageReference "HummelToasts" */;
+			productName = HMToasts;
 		};
 		7588CE172BA0740400DC7CAC /* FetchingResult */ = {
 			isa = XCSwiftPackageProductDependency;

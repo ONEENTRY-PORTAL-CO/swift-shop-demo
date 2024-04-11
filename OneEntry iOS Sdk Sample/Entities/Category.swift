@@ -11,6 +11,7 @@ import OneEntry
 struct Category: Identifiable {
     var id: Int
     var title: String
+    var url: String?
     var products: [Product]
 }
 
@@ -25,22 +26,59 @@ extension Category {
         guard let title = page.localizeInfo(languageCode: "en_US")?.title else { return nil }
         
         self.id = page.id
+        self.url = page.pageUrl
         self.title = title
         self.products = products
     }
     
     init?(from block: OneEntryBlock) {
-        guard let title = block.localizeInfo(languageCode: "en_US")?.title else { return nil }
+        let title = block.localizeInfo(languageCode: "en_US")?.title
+        let url = block.localizeAttribute("page", languageCode: "en_US")?.stringValue
+        
+        guard let title else { return nil }
         
         self.id = block.id
+        self.url = url
         self.title = title
         self.products = block.products?.compactMap { Product(from: $0) } ?? []
     }
 }
 
 extension Category {
-    static let set = Category(id: 0, title: "Set", products: .init(repeating: .cat, count: 5))
-    static let ships = Category(id: 1, title: "Ship designer", products: .init(repeating: .cat, count: 5))
-    static let toys = Category(id: 2, title: "Soft Toy", products: .init(repeating: .cat, count: 5))
-    static let planets = Category(id: 3, title: "Planets", products: .init(repeating: .cat, count: 5))
+    static let set = Category(
+        id: 0,
+        title: "Set",
+        url: "set",
+        products: .init(
+            repeating: .cat,
+            count: 5
+        )
+    )
+    static let ships = Category(
+        id: 1,
+        title: "Ship designer", 
+        url: "ship_designer",
+        products: .init(
+            repeating: .cat,
+            count: 5
+        )
+    )
+    static let toys = Category(
+        id: 2,
+        title: "Soft Toy",
+        url: "soft_toy",
+        products: .init(
+            repeating: .cat,
+            count: 5
+        )
+    )
+    static let planets = Category(
+        id: 3,
+        title: "Planets",
+        url: "planets",
+        products: .init(
+            repeating: .cat,
+            count: 5
+        )
+    )
 }

@@ -9,7 +9,9 @@ import Foundation
 import SwiftyBeaver
 import Combine
 import OneEntry
+import HMToasts
 import FetchingResult
+import SwiftUI
 
 final class FilterViewModel: ObservableObject {
     @Published var minPrice: Double
@@ -20,8 +22,10 @@ final class FilterViewModel: ObservableObject {
     
     @Published var selectedColor: ProductsColor? = nil
     
+    @Published private(set) var active = false
     @Published private(set) var result: FetchingResult<[Product]> = .success([])
     
+    let sortModel: ProductsProcessViewModel
     let formatter: NumberFormatter = {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
@@ -30,9 +34,10 @@ final class FilterViewModel: ObservableObject {
     
     private var cancellable: Set<AnyCancellable> = []
     
-    init(min: Double, max: Double) {
+    init(min: Double, max: Double, sortModel: ProductsProcessViewModel) {
         self.minPrice = min
         self.maxPrice = max
+        self.sortModel = sortModel
         
         $minPrice
             .receive(on: RunLoop.main)
@@ -51,32 +56,59 @@ final class FilterViewModel: ObservableObject {
     func apply(callback:(() -> Void)? = nil) async {
         do {
             result = .loading
+            
+            let urls: [String] = if let url = sortModel.category?.url {
+                [ url ]
+            } else {
+                []
+            }
                                                             
             async let products = CatalogService
                 .shared
                 .filterProducts(langCode: "en_US") {
-                    OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from)
-                    OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: to)
+                    OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from, pageUrl: urls)
+                    OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: to, pageUrl: urls)
                     
                     if let selectedColor {
-                        OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: selectedColor)
+                        OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: selectedColor, pageUrl: urls)
                     }
                 }
                 .items
                 .compactMap { Product(from: $0) }
             
+            guard try await !products.isEmpty else { throw FilterError.nothingWasFound }
+            
             result = try await .success(products)
+            active = true
             
             callback?()
+        } catch let error as FilterError where error == .nothingWasFound {
+            result = .failure(error)
+            
+            Toast.shared.present(timing: .long) {
+                ToastView.warning(error.localizedDescription)
+                    .padding()
+            }
+            
+            let feedback = UINotificationFeedbackGenerator()
+            feedback.notificationOccurred(.warning)
         } catch {
             SwiftyBeaver.error(error)
-            
             result = .failure(error)
+            
+            Toast.shared.present(timing: .long) {
+                ToastView.failure(error.localizedDescription)
+                    .padding()
+            }
+            
+            let feedback = UINotificationFeedbackGenerator()
+            feedback.notificationOccurred(.error)
         }
     }
-    
+         
     func reset() {
         result = .success([])
+        active = false
         selectedColor = nil
         from = minPrice
         to = maxPrice

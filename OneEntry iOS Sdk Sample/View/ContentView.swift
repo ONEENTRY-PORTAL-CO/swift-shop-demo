@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import HMToasts
 
 struct ContentView: View {
     @StateObject var fetchingModel = FetchingViewModel()
@@ -15,6 +16,7 @@ struct ContentView: View {
             case .success:
                 AppNavigationView()
                     .environmentObject(fetchingModel)
+                    .initializeToasts()
                 
             case .failure(let error):
                 FailureView(error: error)

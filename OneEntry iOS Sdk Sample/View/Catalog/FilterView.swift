@@ -120,7 +120,7 @@ struct FilterView: View {
                 }
                 .onTapGesture {
                     withAnimation {
-                        filterModel.selectedColor = color
+                        filterModel.selectedColor = condition ? nil : color
                     }
                 }
             }
@@ -144,5 +144,5 @@ struct FilterView: View {
 
 #Preview {
     FilterView()
-        .environmentObject(FilterViewModel(min: 0, max: 50))
+        .environmentObject(FilterViewModel(min: 0, max: 50, sortModel: .init()))
 }

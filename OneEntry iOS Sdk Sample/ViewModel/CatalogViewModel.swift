@@ -26,7 +26,7 @@ final class CatalogViewModel: ObservableObject {
         let max = products.max(by: { $0.price < $1.price })?.price
         
         self.sortModel = sortModel
-        self.filterModel = .init(min: min ?? 0, max: max ?? 1000)
+        self.filterModel = .init(min: min ?? 0, max: max ?? 1000, sortModel: sortModel)
         self.result = result
         self.products = products
         self.categories = result.categories
@@ -38,7 +38,7 @@ final class CatalogViewModel: ObservableObject {
                 withAnimation {
                     switch result {
                         case .success(let products) where products.isEmpty:
-                            self.products = self.result.products
+                            self.products = self.cached
                             
                         case .success(let products) where !products.isEmpty:
                             self.products = products                                                    
@@ -54,18 +54,21 @@ final class CatalogViewModel: ObservableObject {
         
         Publishers.CombineLatest(sortModel.$sort, sortModel.$category)
             .receive(on: RunLoop.main)
-            .sink { sort, category in
+            .sink { sort, _ in
                 withAnimation {
-                    self.products = if let category {
-                        category.products
-                    } else {
-                        result.products
-                    }
-                    
+                    self.products = self.cached
                     self.sort()
                 }
             }
             .store(in: &cancellable)
+    }
+    
+    private var cached: [Product] {
+        if let category = sortModel.category {
+            category.products
+        } else {
+            result.products
+        }
     }
     
     private func sort() {
