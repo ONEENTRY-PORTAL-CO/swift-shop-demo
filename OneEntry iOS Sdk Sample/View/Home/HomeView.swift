@@ -6,15 +6,20 @@
 //
 
 import SwiftUI
+import SDWebImageSwiftUI
 
 struct HomeView: View {
     @StateObject var homeModel: HomeViewModel
+    
+    @State private var opacity: Double = 0
     
     @EnvironmentObject var appModel: AppViewModel
     @EnvironmentObject var productsModel: ProductsProcessViewModel
     
     var body: some View {
         ScrollView {
+            HeaderView(opacity: $opacity)
+            
             VStack(spacing: 15) {
                 RecentView()
                 
@@ -23,7 +28,38 @@ struct HomeView: View {
                 ContentBlocks()
             }
             .padding(.vertical)
-        }        
+            .background(.background)
+        }
+        .scrollIndicators(.hidden)
+        .coordinateSpace(name: "scroll.main")
+        .ignoresSafeArea(.all, edges: .top)
+        .safeAreaInset(edge: .top) {
+            HStack {
+                WebImage(url: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/50/image/logo.large.svg"))
+                    .resizable()                    
+                    .scaledToFit()
+                    .frame(maxHeight: 40)
+                
+                Spacer()
+                
+                Button {
+                    appModel.sideBarActive.toggle()
+                } label: {
+                    Image(systemName: "sidebar.left")
+                        .resizable()
+                        .scaledToFit()
+                }
+                .frame(width: 25, height: 25)
+            }
+            .padding(.horizontal)
+            .padding(.bottom, 8)
+            .background {
+                Rectangle()
+                    .fill(.bar)
+                    .ignoresSafeArea()
+                    .opacity(opacity)
+            }
+        }
     }
     
     @ViewBuilder

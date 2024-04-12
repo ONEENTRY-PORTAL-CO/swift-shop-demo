@@ -39,6 +39,8 @@
 		753535E92BA82E6300F10698 /* SideBarViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535E82BA82E6300F10698 /* SideBarViewModel.swift */; };
 		753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */; };
 		753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EC2BA8300000F10698 /* SizeViewModifier.swift */; };
+		754C835D2BC81D1000864800 /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835C2BC81D1000864800 /* HeaderView.swift */; };
+		754C835F2BC8239700864800 /* Offet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835E2BC8239700864800 /* Offet.swift */; };
 		756455DE2BBA8D5C00A960BA /* HEXColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756455DD2BBA8D5C00A960BA /* HEXColor.swift */; };
 		756455E02BBAD77E00A960BA /* ProductViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756455DF2BBAD77E00A960BA /* ProductViewModel.swift */; };
 		756455E42BBAF2E500A960BA /* ProductColorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756455E32BBAF2E500A960BA /* ProductColorView.swift */; };
@@ -110,6 +112,8 @@
 		753535E82BA82E6300F10698 /* SideBarViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModel.swift; sourceTree = "<group>"; };
 		753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModifier.swift; sourceTree = "<group>"; };
 		753535EC2BA8300000F10698 /* SizeViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SizeViewModifier.swift; sourceTree = "<group>"; };
+		754C835C2BC81D1000864800 /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
+		754C835E2BC8239700864800 /* Offet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Offet.swift; sourceTree = "<group>"; };
 		756455DD2BBA8D5C00A960BA /* HEXColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HEXColor.swift; sourceTree = "<group>"; };
 		756455DF2BBAD77E00A960BA /* ProductViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductViewModel.swift; sourceTree = "<group>"; };
 		756455E32BBAF2E500A960BA /* ProductColorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductColorView.swift; sourceTree = "<group>"; };
@@ -180,6 +184,7 @@
 				753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */,
 				753535EC2BA8300000F10698 /* SizeViewModifier.swift */,
 				752BD2EA2BAB1BED00ED5C5A /* NavigationContent.swift */,
+				754C835E2BC8239700864800 /* Offet.swift */,
 			);
 			path = ViewModifiers;
 			sourceTree = "<group>";
@@ -229,6 +234,7 @@
 				751E98972B9846620061A088 /* HomeView.swift */,
 				751E989F2B984A740061A088 /* RecentProductView.swift */,
 				751E989E2B984A740061A088 /* BannerView.swift */,
+				754C835C2BC81D1000864800 /* HeaderView.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -487,6 +493,7 @@
 				753239262BC3DC8D00D830ED /* XMarkButton.swift in Sources */,
 				75A23B192BBD7EE200AAF2F6 /* ProductSet.swift in Sources */,
 				751E98C82B98A78E0061A088 /* Favorite.swift in Sources */,
+				754C835F2BC8239700864800 /* Offet.swift in Sources */,
 				7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */,
 				753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */,
 				758871682B9B1E580012DE5C /* ProductsProcessViewModel.swift in Sources */,
@@ -530,6 +537,7 @@
 				758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */,
 				751E98A62B984ED60061A088 /* AppNavigationView.swift in Sources */,
 				752BD2EB2BAB1BED00ED5C5A /* NavigationContent.swift in Sources */,
+				754C835D2BC81D1000864800 /* HeaderView.swift in Sources */,
 				753239222BC06FB000D830ED /* FeaturedProducts.swift in Sources */,
 				750D87122BA3372D00D2E057 /* Colors.swift in Sources */,
 				75DEA37C2BB729470082AB8F /* RatingView.swift in Sources */,

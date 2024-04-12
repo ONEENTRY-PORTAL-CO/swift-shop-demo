@@ -18,23 +18,32 @@ struct PlanetsBackgroundView: View {
                 LinearGradient.background.ignoresSafeArea()
                 
                 Image("planet.orange")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxHeight: size.height * 0.12)
                     .offset(x: size.width / 3, y: -size.height / 3)
                 
                 Image("stars")
+                    .resizable()
+                    .scaledToFit()
                     .foregroundStyle(.white)
                     .offset(y: -170)
                     .rotationEffect(.degrees(-15))
                 
                 Image("planet.pink")
                     .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(maxWidth: size.width / 2)
+                    .scaledToFit()
+                    .frame(maxHeight: size.height / 4)
                     .offset(x: -size.width / 2.5, y: -size.height / 8)
                 
                 Image("stars")
+                    .resizable()
+                    .scaledToFit()
                     .foregroundStyle(.white)
                 
                 Image("stars")
+                    .resizable()
+                    .scaledToFit()
                     .foregroundStyle(.white)
                     .offset(y: 150)
                     .rotationEffect(.degrees(15))
@@ -42,7 +51,7 @@ struct PlanetsBackgroundView: View {
                 
                 Image("planet.orange")
                     .resizable()
-                    .aspectRatio(contentMode: .fit)
+                    .scaledToFit()
                     .offset(x: size.width / 3, y: size.height / 3)
             }
         }
@@ -50,5 +59,5 @@ struct PlanetsBackgroundView: View {
 }
 
 #Preview {
-    PlanetsBackgroundView()
+    PlanetsBackgroundView()        
 }

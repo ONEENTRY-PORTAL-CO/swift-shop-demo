@@ -55,7 +55,6 @@ struct AppNavigationView: View {
             } failure: { error in
                 Text(error.localizedDescription)
             }
-            .navigationContent(title: "Catalog")
         }
     }
     
