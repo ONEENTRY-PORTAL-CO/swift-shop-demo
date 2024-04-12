@@ -39,8 +39,9 @@ struct HomeView: View {
         .safeAreaInset(edge: .top) {
             HStack {
                 let logo = images.logo
+                let condition = opacity > 0.2 && scheme == .dark
                 
-                WebImage(url: scheme == .dark ? logo.dark : logo.light)
+                WebImage(url: condition ? logo.dark : logo.light)
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 40)
