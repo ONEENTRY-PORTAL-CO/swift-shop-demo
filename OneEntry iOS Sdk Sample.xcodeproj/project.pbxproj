@@ -13,7 +13,7 @@
 		750D87102BA336FA00D2E057 /* PlanetsBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 750D870F2BA336FA00D2E057 /* PlanetsBackgroundView.swift */; };
 		750D87122BA3372D00D2E057 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 750D87112BA3372D00D2E057 /* Colors.swift */; };
 		751E98982B9846620061A088 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98972B9846620061A088 /* HomeView.swift */; };
-		751E989D2B9847960061A088 /* HomeResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E989C2B9847960061A088 /* HomeResult.swift */; };
+		751E989D2B9847960061A088 /* ContentResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E989C2B9847960061A088 /* ContentResult.swift */; };
 		751E98A02B984A740061A088 /* BannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E989E2B984A740061A088 /* BannerView.swift */; };
 		751E98A12B984A740061A088 /* RecentProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E989F2B984A740061A088 /* RecentProductView.swift */; };
 		751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 751E98A32B984D230061A088 /* SDWebImageSVGCoder */; };
@@ -62,6 +62,7 @@
 		7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */ = {isa = PBXBuildFile; productRef = 7588CE172BA0740400DC7CAC /* FetchingResult */; };
 		7588CE1A2BA0A0E600DC7CAC /* FilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7588CE192BA0A0E600DC7CAC /* FilterView.swift */; };
 		7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */; };
+		7599D3EC2BC958DB00466356 /* LogoResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7599D3EB2BC958DB00466356 /* LogoResult.swift */; };
 		75A23B192BBD7EE200AAF2F6 /* ProductSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */; };
 		75A23B2F2BBDB3AD00AAF2F6 /* SetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
@@ -87,7 +88,7 @@
 		750D870F2BA336FA00D2E057 /* PlanetsBackgroundView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlanetsBackgroundView.swift; sourceTree = "<group>"; };
 		750D87112BA3372D00D2E057 /* Colors.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		751E98972B9846620061A088 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		751E989C2B9847960061A088 /* HomeResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeResult.swift; sourceTree = "<group>"; };
+		751E989C2B9847960061A088 /* ContentResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentResult.swift; sourceTree = "<group>"; };
 		751E989E2B984A740061A088 /* BannerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BannerView.swift; sourceTree = "<group>"; };
 		751E989F2B984A740061A088 /* RecentProductView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecentProductView.swift; sourceTree = "<group>"; };
 		751E98A52B984ED60061A088 /* AppNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationView.swift; sourceTree = "<group>"; };
@@ -131,6 +132,7 @@
 		758871672B9B1E580012DE5C /* ProductsProcessViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsProcessViewModel.swift; sourceTree = "<group>"; };
 		7588CE192BA0A0E600DC7CAC /* FilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterView.swift; sourceTree = "<group>"; };
 		7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterViewModel.swift; sourceTree = "<group>"; };
+		7599D3EB2BC958DB00466356 /* LogoResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoResult.swift; sourceTree = "<group>"; };
 		75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductSet.swift; sourceTree = "<group>"; };
 		75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetView.swift; sourceTree = "<group>"; };
 		75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneEntry iOS Sdk Sample.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -169,8 +171,9 @@
 		751E989B2B98478C0061A088 /* Results */ = {
 			isa = PBXGroup;
 			children = (
-				751E989C2B9847960061A088 /* HomeResult.swift */,
+				751E989C2B9847960061A088 /* ContentResult.swift */,
 				751E98BB2B9865360061A088 /* CatalogResult.swift */,
+				7599D3EB2BC958DB00466356 /* LogoResult.swift */,
 			);
 			path = Results;
 			sourceTree = "<group>";
@@ -488,6 +491,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				753239202BC06E9800D830ED /* PaginationError.swift in Sources */,
+				7599D3EC2BC958DB00466356 /* LogoResult.swift in Sources */,
 				751E98B22B9855A80061A088 /* HomeViewModel.swift in Sources */,
 				750D870A2BA3301700D2E057 /* SearchViewModel.swift in Sources */,
 				753239262BC3DC8D00D830ED /* XMarkButton.swift in Sources */,
@@ -511,7 +515,7 @@
 				758425DD2B91EEAF00077C30 /* RecentBlock.swift in Sources */,
 				75CA03D22B908CCA005B1C0C /* StringError.swift in Sources */,
 				75CA03BD2B906919005B1C0C /* AppDelegate.swift in Sources */,
-				751E989D2B9847960061A088 /* HomeResult.swift in Sources */,
+				751E989D2B9847960061A088 /* ContentResult.swift in Sources */,
 				7588CE1A2BA0A0E600DC7CAC /* FilterView.swift in Sources */,
 				75D2399D2BA1CD4B00027BF9 /* ProductsColor.swift in Sources */,
 				751E98AB2B9851550061A088 /* TransitionScrolling.swift in Sources */,

@@ -7,14 +7,14 @@
 
 import Foundation
 
-struct HomeResult {
+struct ContentResult {
     var recent: [RecentBlock]
     var categories: [Category]
     var content: [ContentBlock]
 }
 
-extension HomeResult {
-    static let preview = HomeResult(
+extension ContentResult {
+    static let preview = ContentResult(
         recent: [
             .bestSeller
         ],

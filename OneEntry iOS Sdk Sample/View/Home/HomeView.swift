@@ -9,12 +9,15 @@ import SwiftUI
 import SDWebImageSwiftUI
 
 struct HomeView: View {
+    var logo: LogoResult
     @StateObject var homeModel: HomeViewModel
     
     @State private var opacity: Double = 0
     
     @EnvironmentObject var appModel: AppViewModel
     @EnvironmentObject var productsModel: ProductsProcessViewModel
+    
+    @Environment(\.colorScheme) var scheme
     
     var body: some View {
         ScrollView {
@@ -35,8 +38,8 @@ struct HomeView: View {
         .ignoresSafeArea(.all, edges: .top)
         .safeAreaInset(edge: .top) {
             HStack {
-                WebImage(url: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/50/image/logo.large.svg"))
-                    .resizable()                    
+                WebImage(url: scheme == .dark ? logo.dark : logo.light)
+                    .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 40)
                 
@@ -50,6 +53,7 @@ struct HomeView: View {
                         .scaledToFit()
                 }
                 .frame(width: 25, height: 25)
+                .tint(.primary)
             }
             .padding(.horizontal)
             .padding(.bottom, 8)
@@ -115,5 +119,5 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView(homeModel: HomeViewModel(from: .preview))        
+    HomeView(logo: .init(), homeModel: HomeViewModel(from: .preview))        
 }

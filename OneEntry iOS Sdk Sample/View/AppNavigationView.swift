@@ -50,8 +50,12 @@ struct AppNavigationView: View {
     @ViewBuilder
     private func Home() -> some View {
         NavigationStack {
-            FetchingResultView(fetchingModel.homeReceiver.result) { result in
-                HomeView(homeModel: HomeViewModel(from: result))
+            let content = fetchingModel.homeReceiver.content
+            let logo = fetchingModel.homeReceiver.logo
+            let result = unite(content, logo)
+            
+            FetchingResultView(result) { content, logo in
+                HomeView(logo: logo, homeModel: HomeViewModel(from: content))
             } failure: { error in
                 Text(error.localizedDescription)
             }

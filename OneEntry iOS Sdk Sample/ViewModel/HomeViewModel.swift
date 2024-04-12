@@ -12,7 +12,7 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var categories: [Category]
     @Published private(set) var content: [ContentBlock]
     
-    init(from result: HomeResult) {
+    init(from result: ContentResult) {
         self.recent = result.recent
         self.categories = result.categories
         self.content = result.content                

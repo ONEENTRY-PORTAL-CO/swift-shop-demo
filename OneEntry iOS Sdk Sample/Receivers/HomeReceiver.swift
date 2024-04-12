@@ -11,10 +11,47 @@ import OneEntry
 import FetchingResult
 
 final class HomeReceiver {
-    @Published private(set) var result: FetchingResult<HomeResult> = .loading
+    @Published private(set) var content: FetchingResult<ContentResult> = .loading
+    @Published private(set) var logo: FetchingResult<LogoResult> = .loading
     
     func fetch() async {
-        do {                        
+        async let logo: () = fetchLogo()
+        async let content: () = fetchContent()
+        
+        _ = await (logo, content)
+    }
+        
+    private func fetchLogo() async {
+        do {
+            let page = try await PagesService
+                .shared
+                .page(with: "home", langCode: "en_US")
+                        
+            let group = page.localizeAttribute("logo", languageCode: "en_US")?.imageValues
+            let dark = group?.first { $0.filename.contains("dark") }
+            let light = group?.first { $0.filename.contains("light") }
+            
+            var result = LogoResult()
+            
+            if let dark {
+                result.dark = .init(string: dark.downloadLink)
+            }
+            
+            if let light {
+                result.light = .init(string: light.downloadLink)
+            }
+            
+            logo = .success(result)
+            
+        } catch {
+            SwiftyBeaver.error(error)
+            
+            logo = .failure(error)
+        }
+    }
+    
+    private func fetchContent() async {
+        do {
             async let recent = PagesService.shared
                 .blocks(page: "recent", langCode: "en_US")
                 .compactMap { RecentBlock(from: $0) }
@@ -26,14 +63,14 @@ final class HomeReceiver {
                 .blocks(page: "content", langCode: "en_US")
                 .compactMap { ContentBlock(from: $0) }
             
-            let result = try await HomeResult(recent: recent, categories: categories, content: content)
+            let result = try await ContentResult(recent: recent, categories: categories, content: content)
             
-            self.result = .success(result)
+            self.content = .success(result)
                                     
         } catch {
             SwiftyBeaver.error(error)
             
-            self.result = .failure(error)
+            self.content = .failure(error)
         }
     }
     
