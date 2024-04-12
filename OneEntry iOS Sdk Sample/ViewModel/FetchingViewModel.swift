@@ -27,7 +27,7 @@ final class FetchingViewModel: ObservableObject {
                 .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher(),
             
-            homeReceiver.$logo
+            homeReceiver.$images
                 .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher(),
             

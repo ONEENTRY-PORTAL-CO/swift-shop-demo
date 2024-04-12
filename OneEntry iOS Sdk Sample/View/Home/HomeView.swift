@@ -9,7 +9,7 @@ import SwiftUI
 import SDWebImageSwiftUI
 
 struct HomeView: View {
-    var logo: LogoResult
+    var images: ImagesResult
     @StateObject var homeModel: HomeViewModel
     
     @State private var opacity: Double = 0
@@ -21,7 +21,7 @@ struct HomeView: View {
     
     var body: some View {
         ScrollView {
-            HeaderView(opacity: $opacity)
+            HeaderView(image: images.header, opacity: $opacity)
             
             VStack(spacing: 15) {
                 RecentView()
@@ -38,6 +38,8 @@ struct HomeView: View {
         .ignoresSafeArea(.all, edges: .top)
         .safeAreaInset(edge: .top) {
             HStack {
+                let logo = images.logo
+                
                 WebImage(url: scheme == .dark ? logo.dark : logo.light)
                     .resizable()
                     .scaledToFit()
@@ -53,7 +55,7 @@ struct HomeView: View {
                         .scaledToFit()
                 }
                 .frame(width: 25, height: 25)
-                .tint(.primary)
+                .tint(.gray)
             }
             .padding(.horizontal)
             .padding(.bottom, 8)
@@ -119,5 +121,5 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView(logo: .init(), homeModel: HomeViewModel(from: .preview))        
+    HomeView(images: .init(), homeModel: HomeViewModel(from: .preview))        
 }

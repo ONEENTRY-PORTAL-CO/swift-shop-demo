@@ -9,13 +9,14 @@ import SwiftUI
 import SDWebImageSwiftUI
 
 struct HeaderView: View {
+    var image: URL?
     var areas: EdgeInsets = .init()
     @Binding var opacity: Double
     
     @State private var offset: CGFloat = 0
     
     var body: some View {
-        WebImage(url: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/50/image/home.header.png"))
+        WebImage(url: image)
             .resizable()
             .scaledToFill()
             .clipShape(Rectangle())

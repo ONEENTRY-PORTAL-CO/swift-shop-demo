@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct LogoResult {
-    var dark: URL?
-    var light: URL?
+struct ImagesResult {
+    var logo: (dark: URL?, light: URL?) = (nil, nil)
+    var header: URL? = nil
 }

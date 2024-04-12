@@ -51,11 +51,11 @@ struct AppNavigationView: View {
     private func Home() -> some View {
         NavigationStack {
             let content = fetchingModel.homeReceiver.content
-            let logo = fetchingModel.homeReceiver.logo
-            let result = unite(content, logo)
+            let images = fetchingModel.homeReceiver.images
+            let result = unite(content, images)
             
-            FetchingResultView(result) { content, logo in
-                HomeView(logo: logo, homeModel: HomeViewModel(from: content))
+            FetchingResultView(result) { content, images in
+                HomeView(images: images, homeModel: HomeViewModel(from: content))
             } failure: { error in
                 Text(error.localizedDescription)
             }

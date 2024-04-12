@@ -12,41 +12,46 @@ import FetchingResult
 
 final class HomeReceiver {
     @Published private(set) var content: FetchingResult<ContentResult> = .loading
-    @Published private(set) var logo: FetchingResult<LogoResult> = .loading
+    @Published private(set) var images: FetchingResult<ImagesResult> = .loading
     
     func fetch() async {
-        async let logo: () = fetchLogo()
+        async let logo: () = fetchImages()
         async let content: () = fetchContent()
         
         _ = await (logo, content)
     }
         
-    private func fetchLogo() async {
+    private func fetchImages() async {
         do {
             let page = try await PagesService
                 .shared
                 .page(with: "home", langCode: "en_US")
                         
+            let header = page.localizeAttribute("header", languageCode: "en_US")?.imageValues?.first
             let group = page.localizeAttribute("logo", languageCode: "en_US")?.imageValues
             let dark = group?.first { $0.filename.contains("dark") }
             let light = group?.first { $0.filename.contains("light") }
             
-            var result = LogoResult()
+            var result = ImagesResult()
+            
+            if let header {
+                result.header = .init(string: header.downloadLink)
+            }
             
             if let dark {
-                result.dark = .init(string: dark.downloadLink)
+                result.logo.dark = .init(string: dark.downloadLink)
             }
             
             if let light {
-                result.light = .init(string: light.downloadLink)
+                result.logo.light = .init(string: light.downloadLink)
             }
             
-            logo = .success(result)
+            images = .success(result)
             
         } catch {
             SwiftyBeaver.error(error)
             
-            logo = .failure(error)
+            images = .failure(error)
         }
     }
     
