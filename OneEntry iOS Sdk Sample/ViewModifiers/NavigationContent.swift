@@ -27,7 +27,7 @@ fileprivate struct NavigationContent: ViewModifier {
             .animation(.default, value: appModel.sideBarActive)
             .navigationTitle(title)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         appModel.sideBarActive.toggle()
                     } label: {

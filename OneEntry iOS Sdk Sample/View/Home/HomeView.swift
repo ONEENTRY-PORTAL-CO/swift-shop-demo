@@ -56,7 +56,7 @@ struct HomeView: View {
                         .scaledToFit()
                 }
                 .frame(width: 25, height: 25)
-                .tint(.gray)
+                .tint(condition ? .accent : Color(.darkGray))
             }
             .padding(.horizontal)
             .padding(.bottom, 8)

@@ -18,7 +18,7 @@ struct Favorites: View {
                 .navigationTitle("Favorites")
                 .animation(.default, value: favorites)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
+                    ToolbarItem(placement: .topBarTrailing) {
                         Button {
                             appModel.sideBarActive.toggle()
                         } label: {

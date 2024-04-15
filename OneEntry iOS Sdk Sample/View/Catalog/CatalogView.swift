@@ -41,7 +41,7 @@ struct CatalogView: View {
             }                       
         }
         .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarLeading) {
                 Button {
                     sheetActive.toggle()
                 } label: {

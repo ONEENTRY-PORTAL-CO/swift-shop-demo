@@ -38,7 +38,7 @@ struct SettingsView: View {
             }
             .padding()
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         
                     } label: {
