@@ -12,8 +12,7 @@ import SwiftUI
 import FetchingResult
 
 @MainActor
-final class FetchingViewModel: ObservableObject {
-    
+final class FetchingViewModel: ObservableObject {    
     @Published private(set) var status: FetchingStatus = .loading
         
     let homeReceiver = HomeReceiver()
@@ -24,34 +23,35 @@ final class FetchingViewModel: ObservableObject {
     private var fetchingStatusPublisher: AnyPublisher<FetchingStatus, Never> {
         let list = [
             homeReceiver.$content
-                .map(\.status.ignoringUnsuccessful)
+                .map(\.status)
                 .eraseToAnyPublisher(),
             
             homeReceiver.$images
-                .map(\.status.ignoringUnsuccessful)
+                .map(\.status)
                 .eraseToAnyPublisher(),
             
             catalogReceiver.$result
-                .map(\.status.ignoringUnsuccessful)
+                .map(\.status)
                 .eraseToAnyPublisher()
         ]
         
-        let initial = AnyPublisher(list[0].map{ [$0] })
+        let initial = AnyPublisher(list[0].map { [$0] })
         
-        return list.dropFirst().reduce(into: initial) { res, b in
-            res = res.combineLatest(b) { i1, i2 in
-                return i1 + [i2]
-            }
+        return list
+            .dropFirst()
+            .reduce(into: initial) { res, b in
+                res = res.combineLatest(b) { i1, i2 in
+                    return i1 + [i2]
+                }
+                .eraseToAnyPublisher()
+            }            
+            .map(\.finalStatus)
             .eraseToAnyPublisher()
-        }       
-        .map(\.finalStatus)
-        .eraseToAnyPublisher()
     }
     
     init() {
         fetchingStatusPublisher
             .receive(on: RunLoop.main)
-            .removeDuplicates()
             .sink { status in
                 withAnimation {
                     self.status = status

@@ -10,6 +10,7 @@ import SwiftyBeaver
 import OneEntry
 import FetchingResult
 
+@MainActor
 final class HomeReceiver {
     @Published private(set) var content: FetchingResult<ContentResult> = .loading
     @Published private(set) var images: FetchingResult<ImagesResult> = .loading
@@ -51,7 +52,7 @@ final class HomeReceiver {
         } catch {
             SwiftyBeaver.error(error)
             
-            images = .failure(error)
+            self.images = .failure(error)
         }
     }
     

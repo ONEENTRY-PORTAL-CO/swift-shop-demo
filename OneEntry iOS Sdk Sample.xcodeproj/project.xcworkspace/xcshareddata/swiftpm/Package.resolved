@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ArchiProger/hm_fetching_result",
       "state" : {
-        "revision" : "bf4da9801ad21d3eec650e8f9b7348e39e0a3907",
-        "version" : "1.0.0"
+        "revision" : "db290437fa7ec007954d2903ec47197f3073fe51",
+        "version" : "1.0.1"
       }
     },
     {
