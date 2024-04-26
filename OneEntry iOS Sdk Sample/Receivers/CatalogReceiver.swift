@@ -15,7 +15,7 @@ final class CatalogReceiver {
     @Published private(set) var result: FetchingResult<CatalogResult> = .loading
     
     func fetch() async {
-        do {
+        do {        
             async let products = CatalogService.shared
                 .products(langCode: "en_US")
                 .items

@@ -23,15 +23,15 @@ final class FetchingViewModel: ObservableObject {
     private var fetchingStatusPublisher: AnyPublisher<FetchingStatus, Never> {
         let list = [
             homeReceiver.$content
-                .map(\.status)
+                .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher(),
             
             homeReceiver.$images
-                .map(\.status)
+                .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher(),
             
             catalogReceiver.$result
-                .map(\.status)
+                .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher()
         ]
         
