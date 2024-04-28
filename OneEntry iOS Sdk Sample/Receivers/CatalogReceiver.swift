@@ -39,18 +39,18 @@ final class CatalogReceiver {
             .children(for: "catalog", langCode: "en_US")
                         
         return await withTaskGroup(of: Category?.self) { group in
-            for category in categories {
-                group.addTask {
-                    let products = try? await CatalogService.shared
-                        .products(page: category.id, langCode: "en_US")
-                        .items
-                        .compactMap { Product(from: $0) }
-                    
-                    guard let products else { return nil }
-                            
-                    return .init(from: category, products: products)
-                }
-            }
+//            for category in categories {
+//                group.addTask {
+//                    let products = try? await CatalogService.shared
+//                        .products(page: category.id, langCode: "en_US")
+//                        .items
+//                        .compactMap { Product(from: $0) }
+//                    
+//                    guard let products else { return nil }
+//                            
+//                    return .init(from: category, products: products)
+//                }
+//            }
             
             var result: [Category] = []
             for await category in group {

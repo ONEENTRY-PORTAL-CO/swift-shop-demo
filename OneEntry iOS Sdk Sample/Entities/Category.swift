@@ -11,36 +11,33 @@ import OneEntry
 struct Category: Identifiable {
     var id: Int
     var title: String
-    var url: String?
-    var products: [Product]
+    var url: String
 }
 
 extension Category: Equatable {
     static func ==(lhs: Category, rhs: Category) -> Bool {
-        lhs.title == rhs.title        
+        lhs.url == rhs.url
     }
 }
 
 extension Category {
-    init?(from page: OneEntryPage, products: [Product]) {
+    init?(from page: OneEntryPage) {
         guard let title = page.localizeInfo(languageCode: "en_US")?.title else { return nil }
         
         self.id = page.id
         self.url = page.pageUrl
         self.title = title
-        self.products = products
     }
     
     init?(from block: OneEntryBlock) {
         let title = block.localizeInfo(languageCode: "en_US")?.title
         let url = block.localizeAttribute("page", languageCode: "en_US")?.stringValue
         
-        guard let title else { return nil }
+        guard let title, let url else { return nil }
         
         self.id = block.id
         self.url = url
         self.title = title
-        self.products = block.products?.compactMap { Product(from: $0) } ?? []
     }
 }
 
@@ -48,37 +45,21 @@ extension Category {
     static let set = Category(
         id: 0,
         title: "Set",
-        url: "set",
-        products: .init(
-            repeating: .cat,
-            count: 5
-        )
+        url: "set"
     )
     static let ships = Category(
         id: 1,
         title: "Ship designer", 
-        url: "ship_designer",
-        products: .init(
-            repeating: .cat,
-            count: 5
-        )
+        url: "ship_designer"
     )
     static let toys = Category(
         id: 2,
         title: "Soft Toy",
-        url: "soft_toy",
-        products: .init(
-            repeating: .cat,
-            count: 5
-        )
+        url: "soft_toy"
     )
     static let planets = Category(
         id: 3,
         title: "Planets",
-        url: "planets",
-        products: .init(
-            repeating: .cat,
-            count: 5
-        )
+        url: "planets"
     )
 }

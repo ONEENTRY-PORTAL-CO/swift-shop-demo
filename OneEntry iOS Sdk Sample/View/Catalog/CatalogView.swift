@@ -18,18 +18,17 @@ struct CatalogView: View {
     
     @EnvironmentObject var productsModel: ProductsProcessViewModel
     
-    private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
-    
     var body: some View {
         Group {
             ScrollView {
                 LazyVStack {
                     if searchModel.text.isEmpty {
                         CategoriesView()
-                        Catalog(products: catalogModel.products)
+//                        Catalog(products: catalogModel.products)
                     } else {
                         FetchingResultView(searchModel.result) { products in
-                            Catalog(products: products)
+//                            Catalog(products: products)
+                            EmptyView()
                         } loading: {
                             ProgressView()
                         } failure: { error in
@@ -71,19 +70,6 @@ struct CatalogView: View {
         }
         .sheet(item: $product) { product in
             DetailProduct(product: product)                
-        }
-    }
-    
-    @ViewBuilder
-    private func Catalog(products: [Product]) -> some View {
-        LazyVGrid(columns: columns) {
-            ForEach(products) { product in
-                ProductView(product: product)
-                    .onTapGesture {
-                        self.product = product
-                    }
-            }
-            .transition(.scale)
         }
     }
     

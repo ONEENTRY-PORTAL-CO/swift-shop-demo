@@ -64,11 +64,7 @@ final class CatalogViewModel: ObservableObject {
     }
     
     private var cached: [Product] {
-        if let category = sortModel.category {
-            category.products
-        } else {
-            result.products
-        }
+        result.products
     }
     
     private func sort() {

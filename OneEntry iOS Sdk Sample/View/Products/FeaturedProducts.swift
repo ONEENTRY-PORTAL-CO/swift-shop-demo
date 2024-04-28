@@ -64,11 +64,7 @@ struct FeaturedProducts: View {
         Section {
             LazyVGrid(columns: columns) {
                 ForEach(0...10, id: \.self) { _ in
-                    Rectangle()
-                        .fill(Color(uiColor: .systemGray5))
-                        .clipShape(RoundedRectangle(cornerRadius: 20))
-                        .aspectRatio(1/1.5, contentMode: .fit)
-                        .frame(maxHeight: 270)
+                    ProductPlaceholder()
                 }
             }
         } header: {
