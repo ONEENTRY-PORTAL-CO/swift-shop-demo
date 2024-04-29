@@ -16,7 +16,10 @@ final class CatalogViewModel: ObservableObject {
     let filterModel: FilterViewModel
     
     @Published private(set) var products: [Product]
-    @Published private(set) var categories: [Category]
+    
+    @Published var category: Category = .all
+    
+    @Published private(set) var categories: [Category] = [.all]
         
     private var cancellable: Set<AnyCancellable> = []
     
@@ -29,7 +32,7 @@ final class CatalogViewModel: ObservableObject {
         self.filterModel = .init(min: min ?? 0, max: max ?? 1000, sortModel: sortModel)
         self.result = result
         self.products = products
-        self.categories = result.categories
+        self.categories += result.categories
         
         filterModel.$result
             .dropFirst()

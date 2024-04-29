@@ -12,33 +12,22 @@ struct CatalogView: View {
     @StateObject var catalogModel: CatalogViewModel
     
     @State var sheetActive = false
-    @State var product: Product? = nil    
+    @State var product: Product? = nil
     
     @StateObject var searchModel = SearchViewModel()
     
     @EnvironmentObject var productsModel: ProductsProcessViewModel
     
     var body: some View {
-        Group {
-            ScrollView {
-                LazyVStack {
-                    if searchModel.text.isEmpty {
-                        CategoriesView()
-//                        Catalog(products: catalogModel.products)
-                    } else {
-                        FetchingResultView(searchModel.result) { products in
-//                            Catalog(products: products)
-                            EmptyView()
-                        } loading: {
-                            ProgressView()
-                        } failure: { error in
-                            Text(error.localizedDescription)
-                        }
-                    }
-                }
-                .padding()
-            }                       
+        ScrollView {
+            CategoriesView()
+            
+            ForEach(catalogModel.categories) { category in
+                CategoryView(category)
+                    .hidden(catalogModel.category == category)
+            }
         }
+        .searchable(text: $searchModel.text)
         .toolbar {
             ToolbarItemGroup(placement: .topBarLeading) {
                 Button {
@@ -61,7 +50,6 @@ struct CatalogView: View {
                 }
             }
         }
-        .searchable(text: $searchModel.text)
         .sheet(isPresented: $sheetActive) {
             FilterView()
                 .presentationDetents([.height(500), .large])
@@ -69,7 +57,7 @@ struct CatalogView: View {
                 .environmentObject(catalogModel.filterModel)
         }
         .sheet(item: $product) { product in
-            DetailProduct(product: product)                
+            DetailProduct(product: product)
         }
     }
     
@@ -78,7 +66,7 @@ struct CatalogView: View {
         ScrollView(.horizontal) {
             HStack {
                 ForEach(catalogModel.categories) { category in
-                    let isActive = productsModel.category == category
+                    let isActive = catalogModel.category == category
                     
                     Text(category.title)
                         .font(.subheadline)
@@ -92,22 +80,21 @@ struct CatalogView: View {
                         .clipShape(Capsule())
                         .onTapGesture {
                             withAnimation {
-                                let condition = productsModel.category == category
-                                
-                                productsModel.category = condition ? nil : category
+                                catalogModel.category = category
                             }
                         }
                 }
             }
             .padding(.horizontal)
         }
-        .padding([.horizontal, .top], -16)
         .scrollIndicators(.never)
     }
 }
 
 #Preview {
-    CatalogView(catalogModel: CatalogViewModel(from: .preview))
-        .adjustModelContainer()
-        .environmentObject(ProductsProcessViewModel())
+    NavigationStack {
+        CatalogView(catalogModel: CatalogViewModel(from: .preview))
+            .adjustModelContainer()
+            .environmentObject(ProductsProcessViewModel())
+    }
 }

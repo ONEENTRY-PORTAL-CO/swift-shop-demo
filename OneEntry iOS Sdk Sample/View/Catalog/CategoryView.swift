@@ -12,46 +12,51 @@ import Shimmer
 struct CategoryView: View {
     @StateObject var categoryModel: CategoryViewModel
     
+    private var display = true
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
+    init(_ category: Category) {
+        let categoryModel = CategoryViewModel(category)
+        
+        self._categoryModel = .init(wrappedValue: categoryModel)
+    }
+    
     var body: some View {
-        ScrollView {
-            ProductsView(categoryModel.products ?? [])
-            
-            PreviewProducts()
-        }
-    }
-    
-    @ViewBuilder
-    private func ProductsView(_ products: [Product]) -> some View {
-        LazyVGrid(columns: columns) {
-            ForEach(products) { product in
-                ProductView(product: product)
-            }
-        }
-        .padding()
-    }
-    
-    @ViewBuilder
-    private func PreviewProducts() -> some View {
-        if categoryModel.hasMore {
+        if display {
             LazyVGrid(columns: columns) {
-                let quantity = categoryModel.quantity
+                ForEach(categoryModel.products ?? []) { product in
+                    ProductView(product: product)
+                }
                 
-                ForEach(0..<quantity, id: \.self) { i in
-                    ProductPlaceholder()
-                        .paginate {
-                            guard i == 0 else { return }
-                            
-                            await categoryModel.fetch()
-                        }
+                if categoryModel.hasMore {
+                    let quantity = categoryModel.quantity
+                    
+                    ForEach(0..<quantity, id: \.self) { i in
+                        ProductPlaceholder()
+                            .paginate {
+                                guard i == 0 else { return }
+                                
+                                await categoryModel.fetch()
+                            }
+                    }
+                    .shimmering()
                 }
             }
-            .padding(.horizontal)
+            .padding()
         }
+    }
+    
+    func hidden(_ display: Bool) -> Self {
+        var view = self
+        view.display = display
+        
+        return view
     }
 }
 
 #Preview {
-    CategoryView(categoryModel: .init(.set))
+    ScrollView {
+        CategoryView(.all)
+            .hidden(true)
+    }
 }

@@ -9,12 +9,12 @@ import Foundation
 import OneEntry
 
 struct Category: Identifiable {
-    var id: Int
+    var id: String = UUID().uuidString
     var title: String
     var url: String
 }
 
-extension Category: Equatable {
+extension Category: Equatable, Hashable {
     static func ==(lhs: Category, rhs: Category) -> Bool {
         lhs.url == rhs.url
     }
@@ -24,7 +24,7 @@ extension Category {
     init?(from page: OneEntryPage) {
         guard let title = page.localizeInfo(languageCode: "en_US")?.title else { return nil }
         
-        self.id = page.id
+        self.id = page.pageUrl
         self.url = page.pageUrl
         self.title = title
     }
@@ -35,30 +35,34 @@ extension Category {
         
         guard let title, let url else { return nil }
         
-        self.id = block.id
+        self.id = url
         self.url = url
         self.title = title
     }
 }
 
 extension Category {
+    static let all = Category(
+        title: "All",
+        url: "all"
+    )
+    
     static let set = Category(
-        id: 0,
         title: "Set",
         url: "set"
     )
+    
     static let ships = Category(
-        id: 1,
-        title: "Ship designer", 
+        title: "Ship designer",
         url: "ship_designer"
     )
+    
     static let toys = Category(
-        id: 2,
         title: "Soft Toy",
         url: "soft_toy"
     )
+    
     static let planets = Category(
-        id: 3,
         title: "Planets",
         url: "planets"
     )
