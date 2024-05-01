@@ -27,6 +27,7 @@ struct CatalogView: View {
                     .hidden(catalogModel.category == category)
             }
         }
+        .scrollIndicators(.hidden)
         .searchable(text: $searchModel.text)
         .toolbar {
             ToolbarItemGroup(placement: .topBarLeading) {

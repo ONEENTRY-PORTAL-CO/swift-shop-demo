@@ -26,10 +26,14 @@ final class CategoryViewModel: ObservableObject {
         self.category = category
     }
             
+    
+    /// Calculates how many elements will be loaded at the next constipation
+    ///
+    /// Used to get the quantity of ProductsPlaceholder
     var quantity: Int {
         guard let total, let count = products?.count else { return limit }
         
-        let remainder = total - count
+        let remainder = max(0, total - count)
         
         return remainder <= limit ? remainder : limit
     }
