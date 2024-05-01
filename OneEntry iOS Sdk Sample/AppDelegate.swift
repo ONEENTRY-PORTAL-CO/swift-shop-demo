@@ -14,7 +14,7 @@ import SDWebImageSVGCoder
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
         let domain = "https://sdk-sample.oneentry.cloud"
-        let credential = OneEntryCertificateCredential(name: "OneEntry")
+        let credential = OneEntryTokenCredential(token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaU9TIiwic2VyaWFsTnVtYmVyIjoyLCJpYXQiOjE3MTQ1ODY4NTcsImV4cCI6MTc0NjEyMjg1MH0.-ZyBkGNyWtMrGHlUQ_vbdU5AccO9bLISc7o42BrcPQw")
         
         OneEntryCore.initializeApp(domain, credentials: credential)
         
