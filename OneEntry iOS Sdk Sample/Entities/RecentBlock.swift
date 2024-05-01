@@ -18,27 +18,49 @@ struct RecentBlock: Identifiable {
 
 extension RecentBlock {
     init?(from block: OneEntryBlock) {
-        guard let background = block.localizeAttribute("background", languageCode: "en_US")?.imageValues?.first?.downloadLink,
-              let title = block.localizeInfo(languageCode: "en_US")?.title,
-              let content = block.localizeAttribute("image", languageCode: "en_US")?.imageValues?.first?.downloadLink
-        else { return nil }
+        let background = block
+            .localizeAttribute("background", languageCode: "en_US")?
+            .imageValues?
+            .first?
+            .downloadLink
+        
+        let title = block
+            .localizeInfo(languageCode: "en_US")?
+            .title
+        
+        let content = block
+            .localizeAttribute("image", languageCode: "en_US")?
+            .imageValues?
+            .first?
+            .downloadLink
+        
+        let sticker = block
+            .localizeAttribute("sticker", languageCode: "en_US")?
+            .listValues
+        
+        guard let background, let title, let content else { return nil }
                 
         self.id = block.id
         self.title = title
         self.background = .init(string: background)
         self.content = .init(string: content)
         
-        if let sticker = block.localizeAttribute("sticker", languageCode: "en_US")?.listValues {
+        if let sticker {
             self.sticker = .init(from: sticker)
         }
     }
 }
 
 extension RecentBlock {
-    static let bestSeller = RecentBlock(id: 1,
-                                        title: "BEST SELLER",
-                                        background: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/1/image/Background.png"),
-                                        content: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/1/image/Content.png"),
-                                        sticker: .bestSeller
+    static let bestSeller = RecentBlock(
+        id: 1,
+        title: "BEST SELLER",
+        background: URL(
+            string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/1/image/Background.png"
+        ),
+        content: URL(
+            string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/1/image/Content.png"
+        ),
+        sticker: .bestSeller
     )
 }
