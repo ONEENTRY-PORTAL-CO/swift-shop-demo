@@ -40,8 +40,6 @@ final class CategoryViewModel: ObservableObject {
     
     func fetch() async {
         do {
-            print(category.url, "paginate")
-            
             let result = if category == .all {
                 try await CatalogService.shared
                     .products(offset: offset, limit: limit, langCode: "en_US")

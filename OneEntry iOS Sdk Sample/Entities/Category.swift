@@ -67,3 +67,13 @@ extension Category {
         url: "planets"
     )
 }
+
+extension [Category] {
+    static let preview: [Category] = [
+        .all,
+        .set,
+        .planets,
+        .ships,
+        .toys
+    ]
+}

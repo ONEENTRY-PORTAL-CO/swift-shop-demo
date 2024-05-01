@@ -30,7 +30,7 @@ final class FetchingViewModel: ObservableObject {
                 .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher(),
             
-            catalogReceiver.$result
+            catalogReceiver.$categories
                 .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher()
         ]

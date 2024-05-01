@@ -94,7 +94,7 @@ struct CatalogView: View {
 
 #Preview {
     NavigationStack {
-        CatalogView(catalogModel: CatalogViewModel(from: .preview))
+        CatalogView(catalogModel: CatalogViewModel(categories: .preview))
             .adjustModelContainer()
             .environmentObject(ProductsProcessViewModel())
     }
