@@ -59,51 +59,25 @@ final class HomeReceiver {
     private func fetchContent() async {
         do {
             async let recent = PagesService.shared
-                .blocks(page: "recent", langCode: "en_US")
+                .blocks(page: "home_recent", langCode: "en_US")
                 .compactMap { RecentBlock(from: $0) }
             
-            async let categories = processCategories()
+            async let categories = PagesService.shared
+                .blocks(page: "home_categories", langCode: "en_US")
                 .compactMap { Category(from: $0) }
             
             async let content = PagesService.shared
-                .blocks(page: "content", langCode: "en_US")
+                .blocks(page: "home_content", langCode: "en_US")
                 .compactMap { ContentBlock(from: $0) }
             
             let result = try await ContentResult(recent: recent, categories: categories, content: content)
             
             self.content = .success(result)
-                                    
+            
         } catch {
             SwiftyBeaver.error(error)
             
             self.content = .failure(error)
-        }
-    }
-    
-    private func processCategories() async throws -> [OneEntryBlock] {
-        let blocks = try await PagesService.shared.blocks(page: "categories", langCode: "en_US")
-        
-        return await withTaskGroup(of: OneEntryBlock.self) { group in
-            for block in blocks {
-                group.addTask {
-                    let products = try? await BlocksService.shared
-                        .products(block.identifier, langCode: "en_US")
-                    
-                    var block = block
-                    block.products = products?.items
-                    
-                    return block
-                }
-            }
-            
-            var result: [OneEntryBlock] = []
-            for await block in group {
-                if block.products != nil {
-                    result.append(block)
-                }
-            }
-            
-            return result
         }
     }
 }

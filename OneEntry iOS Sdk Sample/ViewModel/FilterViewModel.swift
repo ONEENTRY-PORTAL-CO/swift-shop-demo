@@ -21,7 +21,7 @@ final class FilterViewModel: ObservableObject {
     @Published var to: Double = .zero
     
     @Published var selectedColor: ProductsColor? = nil
-    
+        
     @Published private(set) var active = false
     @Published private(set) var result: FetchingResult<[Product]> = .success([])
     
@@ -63,7 +63,7 @@ final class FilterViewModel: ObservableObject {
                 []
             }
                                                             
-            async let products = CatalogService
+            let products = try await CatalogService
                 .shared
                 .filterProducts(langCode: "en_US") {
                     OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from, pageUrl: urls)
@@ -76,12 +76,14 @@ final class FilterViewModel: ObservableObject {
                 .items
                 .compactMap { Product(from: $0) }
             
-            guard try await !products.isEmpty else { throw FilterError.nothingWasFound }
+            guard !products.isEmpty else { throw FilterError.nothingWasFound }
             
-            result = try await .success(products)
-            active = true
-            
-            callback?()
+            DispatchQueue.main.async {
+                self.result = .success(products)
+                self.active = true
+                
+                callback?()
+            }
         } catch let error as FilterError where error == .nothingWasFound {
             result = .failure(error)
             
@@ -105,7 +107,7 @@ final class FilterViewModel: ObservableObject {
             feedback.notificationOccurred(.error)
         }
     }
-         
+    
     func reset() {
         result = .success([])
         active = false
