@@ -9,19 +9,25 @@ import SwiftUI
 import FetchingResult
 
 struct CatalogView: View {
-    @StateObject var catalogModel: CatalogViewModel
-    
     @State var sheetActive = false
     @State var product: Product? = nil
     
-    @StateObject var searchModel = SearchViewModel()
+    @StateObject var catalogModel: CatalogViewModel
+    @StateObject var searchModel: SearchViewModel
+    
+    init(_ categories: [Category]) {
+        let catalogModel = CatalogViewModel(categories: categories)
+        
+        self._catalogModel = .init(wrappedValue: catalogModel)
+        self._searchModel = .init(wrappedValue: .init())
+    }
     
     var body: some View {
         ScrollView {
             CategoriesView()
             
             ForEach(catalogModel.categories) { category in
-                CategoryView(category)
+                CategoryView(category, sort: $catalogModel.sort)
                     .hidden(catalogModel.category == category)
             }
         }
@@ -36,7 +42,15 @@ struct CatalogView: View {
                 }
                 
                 Menu {
+                    let sort = catalogModel.sort
                     
+                    Button("Price: Low to High") {
+                        catalogModel.sort = sort == .priceASC ? nil : .priceASC
+                    }
+                    
+                    Button("Price: High to Low") {
+                        catalogModel.sort = sort == .priceDESC ? nil : .priceDESC
+                    }
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                 }
@@ -85,7 +99,7 @@ struct CatalogView: View {
 
 #Preview {
     NavigationStack {
-        CatalogView(catalogModel: CatalogViewModel(categories: .preview))
+        CatalogView(.preview)
             .adjustModelContainer()
     }
 }

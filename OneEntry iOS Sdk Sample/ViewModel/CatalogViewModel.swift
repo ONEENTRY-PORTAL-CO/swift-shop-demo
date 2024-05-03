@@ -14,6 +14,7 @@ final class CatalogViewModel: ObservableObject {
     let filterModel: FilterViewModel
     
     @Published var category: Category = .all
+    @Published var sort: Sort? = nil
     
     @Published private(set) var categories: [Category] = [.all]
         

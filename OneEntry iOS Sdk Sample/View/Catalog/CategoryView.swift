@@ -11,38 +11,53 @@ import Shimmer
 
 struct CategoryView: View {
     @StateObject var categoryModel: CategoryViewModel
+    @Binding var sort: Sort?
     
     private var display = true
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
-    init(_ category: Category) {
-        let categoryModel = CategoryViewModel(category)
+    init(_ category: Category, sort: Binding<Sort?> = .constant(nil)) {
+        let categoryModel = CategoryViewModel(category, sort: sort.wrappedValue)
         
         self._categoryModel = .init(wrappedValue: categoryModel)
+        self._sort = sort
     }
     
     var body: some View {
-        if display {
-            LazyVGrid(columns: columns) {
-                ForEach(categoryModel.products ?? []) { product in
-                    ProductView(product: product)
-                }
-                
-                if categoryModel.hasMore {
-                    let quantity = categoryModel.quantity
-                    
-                    ForEach(0..<quantity, id: \.self) { i in
-                        ProductPlaceholder()
-                            .paginate {
-                                guard i == 0 else { return }
-                                
-                                await categoryModel.fetch()
-                            }
+        ZStack {
+            if display {
+                LazyVGrid(columns: columns) {
+                    ForEach(categoryModel.products ?? []) { product in
+                        ProductView(product: product)
                     }
-                    .shimmering()
+                    
+                    if categoryModel.hasMore {
+                        let quantity = categoryModel.quantity
+                        
+                        ForEach(0..<quantity, id: \.self) { i in
+                            ProductPlaceholder()
+                                .paginate {
+                                    guard i == 0 else { return }
+                                    
+                                    await categoryModel.fetch()
+                                }
+                        }
+                        .shimmering()
+                    }
                 }
+                .padding()
             }
-            .padding()
+        }
+        .onChange(of: sort) { _, _ in
+            categoryModel.sort = sort
+            
+            if display {
+                Task {
+                    await categoryModel.fetch(replace: true)
+                }
+            } else {
+                categoryModel.reset()
+            }
         }
     }
     

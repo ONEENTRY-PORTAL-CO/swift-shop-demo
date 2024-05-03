@@ -64,7 +64,7 @@ struct AppNavigationView: View {
     private func Catalog() -> some View {
         NavigationStack {
             FetchingResultView(fetchingModel.catalogReceiver.categories) { categories in
-                CatalogView(catalogModel: .init(categories: categories))
+                CatalogView(categories)
             } failure: { error in
                 Text(error.localizedDescription)
             }

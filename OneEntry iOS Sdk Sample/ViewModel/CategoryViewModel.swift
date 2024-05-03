@@ -8,12 +8,15 @@
 import Foundation
 import FetchingResult
 import OneEntry
+import Combine
 import SwiftUI
 import SwiftyBeaver
 
 @MainActor
 final class CategoryViewModel: ObservableObject {
     let category: Category
+    
+    @Published var sort: Sort?
     
     @Published private(set) var total: Int?
     
@@ -22,8 +25,21 @@ final class CategoryViewModel: ObservableObject {
     @Published private(set) var offset = 0
     @Published private(set) var hasMore = true
     
-    init(_ category: Category) {
+    private var cancellable: Set<AnyCancellable> = []
+    
+    init(_ category: Category, sort: Sort? = nil) {
         self.category = category
+        self.sort = sort
+        
+        $sort
+            .dropFirst()
+            .receive(on: RunLoop.main)
+            .sink { _ in
+                self.hasMore = true
+                self.offset = 0
+                self.total = nil
+            }
+            .store(in: &cancellable)
     }
     
     /// Calculates how many elements will be loaded at the next constipation
@@ -37,14 +53,27 @@ final class CategoryViewModel: ObservableObject {
         return remainder <= limit ? remainder : limit
     }
     
-    func fetch() async {
+    func fetch(replace: Bool = false) async {
         do {
             let result = if category == .all {
                 try await CatalogService.shared
-                    .products(offset: offset, limit: limit, langCode: "en_US")
+                    .products(
+                        offset: offset,
+                        limit: limit,
+                        langCode: "en_US",
+                        sortKey: sort?.key,
+                        sortOrder: sort?.direction
+                    )
             } else {
                 try await CatalogService.shared
-                    .products(page: category.url, offset: offset, limit: limit, langCode: "en_US")
+                    .products(
+                        page: category.url,
+                        offset: offset,
+                        limit: limit,
+                        langCode: "en_US",
+                        sortKey: sort?.key,
+                        sortOrder: sort?.direction
+                    )
             }
             
             let products = result.items.compactMap { Product(from: $0) }
@@ -54,7 +83,7 @@ final class CategoryViewModel: ObservableObject {
             self.hasMore = products.count > 0
             
             withAnimation {
-                if self.products == nil {
+                if self.products == nil || replace {
                     self.products = products
                 } else {
                     self.products! += products
@@ -72,5 +101,12 @@ final class CategoryViewModel: ObservableObject {
                 products = products ?? []
             }
         }
+    }
+    
+    func reset() {
+        self.hasMore = true
+        self.offset = 0
+        self.total = nil
+        self.products = nil
     }
 }

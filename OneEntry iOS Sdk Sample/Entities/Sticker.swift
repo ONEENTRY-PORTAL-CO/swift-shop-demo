@@ -31,7 +31,8 @@ extension Sticker {
 }
 
 extension Sticker {
-    static let bestSeller = Sticker(title: "Best Seller",
-                                    icon: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/attribute-settings/image/Best-Seller.svg")
+    static let bestSeller = Sticker(
+        title: "Best Seller",
+        icon: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/attribute-settings/image/Best-Seller.svg")
     )
 }
