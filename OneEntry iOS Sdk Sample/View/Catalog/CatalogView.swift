@@ -15,18 +15,26 @@ struct CatalogView: View {
     @State private var sort: Sort? = nil
     @State private var sheetActive = false
     @State private var product: Product? = nil
+    
+    @StateObject private var searchModel = SearchViewModel()
                         
     var body: some View {
-        ScrollView {
-            CategoriesView()
-            
-            ForEach(categories) { category in
-                CategoryView(category, sort: $sort)
-                    .hidden(self.category == category)
+        Group {
+            if searchModel.text.isEmpty {
+                ScrollView {
+                    CategoriesView()
+                    
+                    ForEach(categories) { category in
+                        CategoryView(category, sort: $sort)
+                            .hidden(self.category == category)
+                    }
+                }
+            } else {
+                SearchView(result: searchModel.result)
             }
         }
         .scrollIndicators(.hidden)
-        .searchable(text: .constant(""))
+        .searchable(text: $searchModel.text)
         .toolbar {
             ToolbarItemGroup(placement: .topBarLeading) {
                 Button {

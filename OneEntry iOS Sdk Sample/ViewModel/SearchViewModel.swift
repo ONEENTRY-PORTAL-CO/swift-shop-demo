@@ -15,7 +15,7 @@ import Combine
 final class SearchViewModel: ObservableObject {
     @Published var text = ""
     
-    @Published private(set) var result: FetchingResult<[Product]> = .success([])
+    @Published private(set) var result: FetchingResult<[Product]> = .loading
     
     private var cancellable: Set<AnyCancellable> = []
     
@@ -25,14 +25,8 @@ final class SearchViewModel: ObservableObject {
             .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
             .sink { text in
-                if text.isEmpty {
-                    self.result = .success([])
-                } else {
-                    print("search")
-                    
-                    Task {
-                        await self.search(text)
-                    }
+                Task {
+                    await self.search(text)
                 }
             }
             .store(in: &cancellable)
