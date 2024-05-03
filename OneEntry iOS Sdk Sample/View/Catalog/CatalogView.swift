@@ -16,8 +16,6 @@ struct CatalogView: View {
     
     @StateObject var searchModel = SearchViewModel()
     
-    @EnvironmentObject var productsModel: ProductsProcessViewModel
-    
     var body: some View {
         ScrollView {
             CategoriesView()
@@ -38,14 +36,7 @@ struct CatalogView: View {
                 }
                 
                 Menu {
-                    ForEach(ProductsProcessViewModel.SortDirection.allCases, id: \.self) { sort in
-                        Button {
-                            let condition = productsModel.sort == sort
-                            productsModel.sort = condition ? nil : sort
-                        } label: {
-                            sort.label
-                        }
-                    }
+                    
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                 }
@@ -96,6 +87,5 @@ struct CatalogView: View {
     NavigationStack {
         CatalogView(catalogModel: CatalogViewModel(categories: .preview))
             .adjustModelContainer()
-            .environmentObject(ProductsProcessViewModel())
     }
 }

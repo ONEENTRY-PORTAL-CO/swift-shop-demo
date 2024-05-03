@@ -25,7 +25,6 @@ final class FilterViewModel: ObservableObject {
     @Published private(set) var active = false
     @Published private(set) var result: FetchingResult<[Product]> = .success([])
     
-    let sortModel: ProductsProcessViewModel
     let formatter: NumberFormatter = {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
@@ -34,10 +33,9 @@ final class FilterViewModel: ObservableObject {
     
     private var cancellable: Set<AnyCancellable> = []
     
-    init(min: Double, max: Double, sortModel: ProductsProcessViewModel) {
+    init(min: Double, max: Double) {
         self.minPrice = min
         self.maxPrice = max
-        self.sortModel = sortModel
         
         $minPrice
             .receive(on: RunLoop.main)
@@ -57,11 +55,7 @@ final class FilterViewModel: ObservableObject {
         do {
             result = .loading
             
-            let urls: [String] = if let url = sortModel.category?.url {
-                [ url ]
-            } else {
-                []
-            }
+            let urls: [String] = []
                                                             
             let products = try await CatalogService
                 .shared

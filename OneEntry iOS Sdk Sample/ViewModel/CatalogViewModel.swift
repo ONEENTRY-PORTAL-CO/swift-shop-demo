@@ -11,7 +11,6 @@ import Combine
 
 @MainActor
 final class CatalogViewModel: ObservableObject {
-    let sortModel: ProductsProcessViewModel
     let filterModel: FilterViewModel
     
     @Published var category: Category = .all
@@ -20,9 +19,8 @@ final class CatalogViewModel: ObservableObject {
         
     private var cancellable: Set<AnyCancellable> = []
     
-    init(categories: [Category], sortModel: ProductsProcessViewModel = .init()) {
-        self.sortModel = sortModel
-        self.filterModel = .init(min: 0, max: 1000, sortModel: sortModel)
+    init(categories: [Category]) {
+        self.filterModel = .init(min: 0, max: 1000)
         self.categories += categories
     }
 }

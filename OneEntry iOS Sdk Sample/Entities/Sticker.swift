@@ -20,19 +20,6 @@ extension Sticker {
         case bestSeller
         case promotion
         case dayOffer
-        
-        var direction: ProductsProcessViewModel.SortDirection {
-            switch self {
-                case .newArrivals:
-                        .newArrivals
-                case .bestSeller:
-                        .bestSeller
-                case .promotion:
-                        .promotions
-                case .dayOffer:
-                        .dayOffer
-            }
-        }
     }
 }
 

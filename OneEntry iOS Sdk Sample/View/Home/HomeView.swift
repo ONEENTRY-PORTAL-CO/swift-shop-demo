@@ -15,7 +15,6 @@ struct HomeView: View {
     @State private var opacity: Double = 0
     
     @EnvironmentObject var appModel: AppViewModel
-    @EnvironmentObject var productsModel: ProductsProcessViewModel
     
     @Environment(\.colorScheme) var scheme
     
@@ -78,7 +77,6 @@ struct HomeView: View {
                         .transitionScrolling()
                         .onTapGesture {
                             appModel.screen = .catalog
-                            productsModel.sort = block.sticker?.value?.direction
                         }
                 }
             }
@@ -103,7 +101,6 @@ struct HomeView: View {
                         .clipShape(Capsule())
                         .onTapGesture {
                             appModel.screen = .catalog
-                            productsModel.category = category
                         }
                 }
             }

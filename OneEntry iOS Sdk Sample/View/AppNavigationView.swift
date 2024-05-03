@@ -10,7 +10,6 @@ import FetchingResult
 
 struct AppNavigationView: View {
     @StateObject var appModel = AppViewModel()
-    @StateObject var productsModel = ProductsProcessViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
     
@@ -44,7 +43,6 @@ struct AppNavigationView: View {
             SideBar()
         }        
         .environmentObject(appModel)
-        .environmentObject(productsModel)
     }
     
     @ViewBuilder
@@ -66,7 +64,7 @@ struct AppNavigationView: View {
     private func Catalog() -> some View {
         NavigationStack {
             FetchingResultView(fetchingModel.catalogReceiver.categories) { categories in
-                CatalogView(catalogModel: .init(categories: categories, sortModel: productsModel))
+                CatalogView(catalogModel: .init(categories: categories))
             } failure: { error in
                 Text(error.localizedDescription)
             }

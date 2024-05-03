@@ -57,7 +57,6 @@
 		758871612B9B051F0012DE5C /* Favorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758871602B9B051F0012DE5C /* Favorites.swift */; };
 		758871642B9B08060012DE5C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758871632B9B08060012DE5C /* SettingsView.swift */; };
 		758871662B9B0B810012DE5C /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758871652B9B0B810012DE5C /* AppViewModel.swift */; };
-		758871682B9B1E580012DE5C /* ProductsProcessViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758871672B9B1E580012DE5C /* ProductsProcessViewModel.swift */; };
 		7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */ = {isa = PBXBuildFile; productRef = 7588CE172BA0740400DC7CAC /* FetchingResult */; };
 		7588CE1A2BA0A0E600DC7CAC /* FilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7588CE192BA0A0E600DC7CAC /* FilterView.swift */; };
 		7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */; };
@@ -130,7 +129,6 @@
 		758871602B9B051F0012DE5C /* Favorites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorites.swift; sourceTree = "<group>"; };
 		758871632B9B08060012DE5C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		758871652B9B0B810012DE5C /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
-		758871672B9B1E580012DE5C /* ProductsProcessViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsProcessViewModel.swift; sourceTree = "<group>"; };
 		7588CE192BA0A0E600DC7CAC /* FilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterView.swift; sourceTree = "<group>"; };
 		7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterViewModel.swift; sourceTree = "<group>"; };
 		7599D3EB2BC958DB00466356 /* ImagesResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagesResult.swift; sourceTree = "<group>"; };
@@ -345,7 +343,6 @@
 				751E98B12B9855A80061A088 /* HomeViewModel.swift */,
 				751E98BF2B98A1640061A088 /* CatalogViewModel.swift */,
 				758871652B9B0B810012DE5C /* AppViewModel.swift */,
-				758871672B9B1E580012DE5C /* ProductsProcessViewModel.swift */,
 				7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */,
 				750D87092BA3301700D2E057 /* SearchViewModel.swift */,
 				753535E82BA82E6300F10698 /* SideBarViewModel.swift */,
@@ -499,7 +496,6 @@
 				75C736822BDBB1FE0075F2DB /* CategoryView.swift in Sources */,
 				7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */,
 				753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */,
-				758871682B9B1E580012DE5C /* ProductsProcessViewModel.swift in Sources */,
 				75DEA37A2BB6B0290082AB8F /* DetailProductView.swift in Sources */,
 				750D870E2BA336DD00D2E057 /* LoadingView.swift in Sources */,
 				756455DE2BBA8D5C00A960BA /* HEXColor.swift in Sources */,

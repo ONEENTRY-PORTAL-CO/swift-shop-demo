@@ -144,5 +144,5 @@ struct FilterView: View {
 
 #Preview {
     FilterView()
-        .environmentObject(FilterViewModel(min: 0, max: 50, sortModel: .init()))
+        .environmentObject(FilterViewModel(min: 0, max: 50))
 }
