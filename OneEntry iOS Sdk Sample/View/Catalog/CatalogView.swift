@@ -9,30 +9,24 @@ import SwiftUI
 import FetchingResult
 
 struct CatalogView: View {
-    @State var sheetActive = false
-    @State var product: Product? = nil
+    @State var categories: [Category]
+    @Binding var category: Category
     
-    @StateObject var catalogModel: CatalogViewModel
-    @StateObject var searchModel: SearchViewModel
-    
-    init(_ categories: [Category]) {
-        let catalogModel = CatalogViewModel(categories: categories)
-        
-        self._catalogModel = .init(wrappedValue: catalogModel)
-        self._searchModel = .init(wrappedValue: .init())
-    }
-    
+    @State private var sort: Sort? = nil
+    @State private var sheetActive = false
+    @State private var product: Product? = nil
+                        
     var body: some View {
         ScrollView {
             CategoriesView()
             
-            ForEach(catalogModel.categories) { category in
-                CategoryView(category, sort: $catalogModel.sort)
-                    .hidden(catalogModel.category == category)
+            ForEach(categories) { category in
+                CategoryView(category, sort: $sort)
+                    .hidden(self.category == category)
             }
         }
         .scrollIndicators(.hidden)
-        .searchable(text: $searchModel.text)
+        .searchable(text: .constant(""))
         .toolbar {
             ToolbarItemGroup(placement: .topBarLeading) {
                 Button {
@@ -42,14 +36,12 @@ struct CatalogView: View {
                 }
                 
                 Menu {
-                    let sort = catalogModel.sort
-                    
                     Button("Price: Low to High") {
-                        catalogModel.sort = sort == .priceASC ? nil : .priceASC
+                        sort = sort == .priceASC ? nil : .priceASC
                     }
                     
                     Button("Price: High to Low") {
-                        catalogModel.sort = sort == .priceDESC ? nil : .priceDESC
+                        sort = sort == .priceDESC ? nil : .priceDESC
                     }
                 } label: {
                     Image(systemName: "slider.horizontal.3")
@@ -60,7 +52,7 @@ struct CatalogView: View {
             FilterView()
                 .presentationDetents([.height(500), .large])
                 .presentationDragIndicator(.visible)
-                .environmentObject(catalogModel.filterModel)
+                .environmentObject(FilterViewModel(min: 0, max: 100))
         }
         .sheet(item: $product) { product in
             DetailProduct(product: product)
@@ -71,8 +63,8 @@ struct CatalogView: View {
     private func CategoriesView() -> some View {
         ScrollView(.horizontal) {
             HStack {
-                ForEach(catalogModel.categories) { category in
-                    let isActive = catalogModel.category == category
+                ForEach(categories) { category in
+                    let isActive = self.category == category
                     
                     Text(category.title)
                         .font(.subheadline)
@@ -86,7 +78,7 @@ struct CatalogView: View {
                         .clipShape(Capsule())
                         .onTapGesture {
                             withAnimation {
-                                catalogModel.category = category
+                                self.category = category
                             }
                         }
                 }
@@ -99,7 +91,7 @@ struct CatalogView: View {
 
 #Preview {
     NavigationStack {
-        CatalogView(.preview)
+        CatalogView(categories: .preview, category: .constant(.all))
             .adjustModelContainer()
     }
 }

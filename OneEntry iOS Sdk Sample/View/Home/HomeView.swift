@@ -9,18 +9,19 @@ import SwiftUI
 import SDWebImageSwiftUI
 
 struct HomeView: View {
-    var images: ImagesResult
-    @StateObject var homeModel: HomeViewModel
+    var header: ImagesResult
+    var content: ContentResult
+    @Binding var category: Category
     
     @State private var opacity: Double = 0
     
     @EnvironmentObject var appModel: AppViewModel
     
     @Environment(\.colorScheme) var scheme
-    
+            
     var body: some View {
         ScrollView {
-            HeaderView(image: images.header, opacity: $opacity)
+            HeaderView(image: header.header, opacity: $opacity)
             
             VStack(spacing: 15) {
                 RecentView()
@@ -37,7 +38,7 @@ struct HomeView: View {
         .ignoresSafeArea(.all, edges: .top)
         .safeAreaInset(edge: .top) {
             HStack {
-                let logo = images.logo
+                let logo = header.logo
                 let condition = opacity > 0.2 && scheme == .dark
                 
                 WebImage(url: condition ? logo.dark : logo.light)
@@ -72,7 +73,7 @@ struct HomeView: View {
     private func RecentView() -> some View {
         ScrollView(.horizontal) {
             HStack {
-                ForEach(homeModel.recent) { block in
+                ForEach(content.recent) { block in
                     RecentProductView(block: block)
                         .transitionScrolling()
                         .onTapGesture {
@@ -89,7 +90,7 @@ struct HomeView: View {
     private func CategoriesView() -> some View {
         ScrollView(.horizontal) {
             HStack {
-                ForEach(homeModel.categories) { category in
+                ForEach(content.categories) { category in
                     Text(category.title)
                         .font(.subheadline)
                         .foregroundStyle(Color.gray)
@@ -100,7 +101,8 @@ struct HomeView: View {
                         }
                         .clipShape(Capsule())
                         .onTapGesture {
-                            appModel.screen = .catalog
+                            self.category = category
+                            self.appModel.screen = .catalog
                         }
                 }
             }
@@ -111,7 +113,7 @@ struct HomeView: View {
     
     @ViewBuilder
     private func ContentBlocks() -> some View {
-        ForEach(homeModel.content) { block in
+        ForEach(content.content) { block in
             BannerView(block: block)
         }
         .padding(.horizontal)
@@ -119,5 +121,6 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView(images: .init(), homeModel: HomeViewModel(from: .preview))        
+    HomeView(header: .init(), content: .preview, category: .constant(.all))
+        .environmentObject(AppViewModel())
 }

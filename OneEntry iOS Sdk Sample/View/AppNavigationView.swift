@@ -9,7 +9,9 @@ import SwiftUI
 import FetchingResult
 
 struct AppNavigationView: View {
-    @StateObject var appModel = AppViewModel()
+    @State private var category: Category = .all
+    
+    @StateObject private var appModel = AppViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
     
@@ -53,7 +55,7 @@ struct AppNavigationView: View {
             let result = unite(content, images)
             
             FetchingResultView(result) { content, images in
-                HomeView(images: images, homeModel: HomeViewModel(from: content))
+                HomeView(header: images, content: content, category: $category)
             } failure: { error in
                 Text(error.localizedDescription)
             }
@@ -64,7 +66,7 @@ struct AppNavigationView: View {
     private func Catalog() -> some View {
         NavigationStack {
             FetchingResultView(fetchingModel.homeReceiver.content) { content in
-                CatalogView(content.categories)
+                CatalogView(categories: content.categories, category: $category)
             } failure: { error in
                 Text(error.localizedDescription)
             }

@@ -70,7 +70,11 @@ final class HomeReceiver {
                 .blocks(page: "home_content", langCode: "en_US")
                 .compactMap { ContentBlock(from: $0) }
             
-            let result = try await ContentResult(recent: recent, categories: categories, content: content)
+            let result = try await ContentResult(
+                recent: recent,
+                categories: [.all] + categories,
+                content: content
+            )
             
             self.content = .success(result)
             
