@@ -63,8 +63,8 @@ struct AppNavigationView: View {
     @ViewBuilder
     private func Catalog() -> some View {
         NavigationStack {
-            FetchingResultView(fetchingModel.catalogReceiver.categories) { categories in
-                CatalogView(categories)
+            FetchingResultView(fetchingModel.homeReceiver.content) { content in
+                CatalogView(content.categories)
             } failure: { error in
                 Text(error.localizedDescription)
             }

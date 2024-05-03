@@ -16,7 +16,6 @@ final class FetchingViewModel: ObservableObject {
     @Published private(set) var status: FetchingStatus = .loading
         
     let homeReceiver = HomeReceiver()
-    let catalogReceiver = CatalogReceiver()
     
     private var cancellable: Set<AnyCancellable> = []
     
@@ -29,10 +28,6 @@ final class FetchingViewModel: ObservableObject {
             homeReceiver.$images
                 .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher(),
-            
-            catalogReceiver.$categories
-                .map(\.status.ignoringUnsuccessful)
-                .eraseToAnyPublisher()
         ]
         
         let initial = AnyPublisher(list[0].map { [$0] })
@@ -62,8 +57,7 @@ final class FetchingViewModel: ObservableObject {
         
     func fetch() async {
         async let home: () = homeReceiver.fetch()
-        async let catalog: () = catalogReceiver.fetch()
         
-        _ = await (home, catalog)
+        _ = await (home)
     }
 }
