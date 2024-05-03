@@ -27,10 +27,10 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
         content
             .disabled(sideModel.direction != nil)
             .clipShape(rect)
+            .gesture(sideModel.gesture)
             .ignoresSafeArea(sideModel.isActive ? .keyboard : .all)
             .shadow(color: .primary.opacity(0.2), radius: 10)
             .animation(.default, value: sideModel.isActive)
-            .gesture(sideModel.gesture)
             .offset(x: sideModel.x)
             .background(alignment: .leading) {
                 side()
