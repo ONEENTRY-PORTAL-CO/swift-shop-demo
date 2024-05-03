@@ -26,7 +26,7 @@ final class HomeReceiver {
         do {
             let page = try await PagesService
                 .shared
-                .page(with: "home", langCode: "en_US")
+                .page(with: "home_header", langCode: "en_US")
                         
             let header = page.localizeAttribute("header", languageCode: "en_US")?.imageValues?.first
             let group = page.localizeAttribute("logo", languageCode: "en_US")?.imageValues
@@ -63,7 +63,7 @@ final class HomeReceiver {
                 .compactMap { RecentBlock(from: $0) }
             
             async let categories = PagesService.shared
-                .blocks(page: "home_categories", langCode: "en_US")
+                .children(for: "catalog", langCode: "en_US")
                 .compactMap { Category(from: $0) }
             
             async let content = PagesService.shared

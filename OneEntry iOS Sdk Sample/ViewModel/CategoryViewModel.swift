@@ -25,7 +25,6 @@ final class CategoryViewModel: ObservableObject {
     init(_ category: Category) {
         self.category = category
     }
-            
     
     /// Calculates how many elements will be loaded at the next constipation
     ///

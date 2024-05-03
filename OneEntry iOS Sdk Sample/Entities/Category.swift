@@ -8,16 +8,10 @@
 import Foundation
 import OneEntry
 
-struct Category: Identifiable {
+struct Category: Identifiable, Equatable, Hashable {
     var id: String = UUID().uuidString
     var title: String
     var url: String
-}
-
-extension Category: Equatable, Hashable {
-    static func ==(lhs: Category, rhs: Category) -> Bool {
-        lhs.url == rhs.url
-    }
 }
 
 extension Category {
@@ -26,17 +20,6 @@ extension Category {
         
         self.id = page.pageUrl
         self.url = page.pageUrl
-        self.title = title
-    }
-    
-    init?(from block: OneEntryBlock) {
-        let title = block.localizeInfo(languageCode: "en_US")?.title
-        let url = block.localizeAttribute("page", languageCode: "en_US")?.stringValue
-        
-        guard let title, let url else { return nil }
-        
-        self.id = url
-        self.url = url
         self.title = title
     }
 }
