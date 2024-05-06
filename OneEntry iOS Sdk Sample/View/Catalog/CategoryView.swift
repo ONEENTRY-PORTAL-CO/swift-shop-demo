@@ -24,14 +24,16 @@ struct CategoryView: View {
     }
     
     var body: some View {
-        ZStack {
+        VStack {
             if display {
                 LazyVGrid(columns: columns) {
                     ForEach(categoryModel.products ?? []) { product in
                         ProductView(product: product)
                     }
-                    
-                    if categoryModel.hasMore {
+                }
+                
+                if categoryModel.hasMore {
+                    LazyVGrid(columns: columns) {
                         let quantity = categoryModel.quantity
                         
                         ForEach(0..<quantity, id: \.self) { i in
@@ -42,12 +44,12 @@ struct CategoryView: View {
                                     await categoryModel.fetch()
                                 }
                         }
-                        .shimmering()
                     }
+                    .shimmering()
                 }
-                .padding()
             }
         }
+        .padding(display ? 16 : 0)
         .onChange(of: sort) { _, _ in
             categoryModel.sort = sort
             
