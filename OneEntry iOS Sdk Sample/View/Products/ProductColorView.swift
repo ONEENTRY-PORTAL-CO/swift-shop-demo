@@ -51,7 +51,7 @@ struct ProductColorView: View {
 }
 
 #Preview("Success", traits: .sizeThatFitsLayout) {
-    ProductColorView(color: .init(title: "orange", hex: "#EC722B"))
+    ProductColorView(color: .blue)
 }
 
 #Preview("Loading", traits: .sizeThatFitsLayout) {

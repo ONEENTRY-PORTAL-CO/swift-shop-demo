@@ -102,7 +102,7 @@ struct FilterView: View {
         )
         
         LazyVGrid(columns: columns, alignment: .leading) {
-            ForEach(ProductsColor.allCases) { color in
+            ForEach(ProductColor.allCases) { color in
                 let condition = filterModel.selectedColor == color
                 
                 HStack {
@@ -114,7 +114,7 @@ struct FilterView: View {
                                 .stroke(condition ? .accent : .clear, lineWidth: 3)
                         }
                     
-                    Text(color.description)
+                    Text(color.value)
                         .font(.caption)
                         .foregroundStyle(condition ? .accent : .gray)
                 }

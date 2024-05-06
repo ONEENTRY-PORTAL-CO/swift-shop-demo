@@ -56,7 +56,7 @@ extension Product {
         self.image = .init(string: image)
         
         if let color {
-            self.color = .init(title: color.title, hex: "#EC722B")
+            self.color = .init(from: color)
         }
         
         if let sticker {
@@ -74,7 +74,7 @@ extension Product {
         rate: .random(in: 2...5),
         image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/17/image/cat.green.png"),
         sticker: .bestSeller,
-        color: .init(title: "green", hex: "#EC722B")
+        color: .blue
     )
     
     static let ninja = Product(
@@ -85,6 +85,6 @@ extension Product {
         rate: .random(in: 2...5),
         image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/13/image/ninja.black.png"),
         sticker: .bestSeller,
-        color: .init(title: "black", hex: "#000000")
+        color: .purple
     )
 }

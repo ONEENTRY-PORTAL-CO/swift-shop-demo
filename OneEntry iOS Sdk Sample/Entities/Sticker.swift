@@ -11,22 +11,11 @@ import OneEntry
 struct Sticker: Equatable, Codable, Hashable {
     var title: String
     var icon: URL?
-    var value: StickerValue?
-}
-
-extension Sticker {
-    enum StickerValue: String, Codable {
-        case newArrivals
-        case bestSeller
-        case promotion
-        case dayOffer
-    }
 }
 
 extension Sticker {
     init?(from list: OneEntryList) {
-        self.title = list.title
-        self.value = .init(rawValue: list.value)
+        self.title = list.title        
         
         if let link = list.extended?.imageValue?.downloadLink {
             self.icon = .init(string: link)

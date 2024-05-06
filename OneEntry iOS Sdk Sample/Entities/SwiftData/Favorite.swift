@@ -18,7 +18,6 @@ final class Favorite {
     var rate: Double
     var image: URL?
     var sticker: Sticker?
-    var color: ProductColor?
     
     init(from product: any ProductType) {
         self.id = product.id
@@ -28,10 +27,10 @@ final class Favorite {
         self.rate = product.rate
         self.image = product.image
         self.sticker = product.sticker
-        self.color = product.color
     }
 }
 
 extension Favorite: ProductType {
     var description: String { body }
+    var color: ProductColor? { nil }
 }

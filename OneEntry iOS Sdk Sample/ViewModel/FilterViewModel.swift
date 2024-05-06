@@ -21,7 +21,7 @@ final class FilterViewModel: ObservableObject {
     @Published var from: Double = .zero
     @Published var to: Double = .zero
     
-    @Published var selectedColor: ProductsColor? = nil
+    @Published var selectedColor: ProductColor? = nil
         
     @Published private(set) var active = false
     @Published private(set) var result: FetchingResult<[Product]> = .success([])
@@ -64,7 +64,12 @@ final class FilterViewModel: ObservableObject {
                     OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: to, pageUrl: urls)
                     
                     if let selectedColor {
-                        OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: selectedColor, pageUrl: urls)
+                        OneEntryFilter(
+                            attributeMarker: "color",
+                            conditionMarker: .in,
+                            conditionValue: selectedColor.value,
+                            pageUrl: urls
+                        )
                     }
                 }
                 .items

@@ -18,12 +18,3 @@ protocol ProductType: Identifiable, Equatable {
     var sticker: Sticker? { get }
     var color: ProductColor? { get }
 }
-
-struct ProductColor: Equatable, Codable, Hashable {
-    var title: String
-    var hex: String
-        
-    var color: Color {
-        .init(hex: hex)
-    }
-}
