@@ -15,7 +15,8 @@ struct ProductView: View {
     var product: any ProductType
     var style: Style = .catalog
     
-    @State private var showPlaceholder = true
+    @State private var imagePlaceholder = true
+    @State private var stickerPlaceholder = true
     
     @Query var favorites: [Favorite]
     @Environment(\.modelContext) var context
@@ -41,11 +42,11 @@ struct ProductView: View {
                 .resizable()
                 .onSuccess {_,_,_ in
                     withAnimation {
-                        showPlaceholder = false
+                        imagePlaceholder = false
                     }
                 }
                 .overlay {
-                    if showPlaceholder {
+                    if imagePlaceholder {
                         Circle()
                             .fill(Color(uiColor: .systemGray5))
                             .shimmering()
@@ -87,6 +88,25 @@ struct ProductView: View {
             .contentTransition(.symbolEffect(.replace))
             .foregroundStyle(.accent)
         }
+        .overlay(alignment: .topLeading) {
+            WebImage(url: product.sticker?.icon)
+                .resizable()
+                .onSuccess { _, _, _ in
+                    withAnimation {
+                        stickerPlaceholder = false
+                    }
+                }
+                .overlay {
+                    if stickerPlaceholder {
+                        Circle()
+                            .fill(Color(.systemGray5))
+                            .shimmering()
+                    }
+                }
+                .scaledToFit()
+                .frame(maxWidth: 30, maxHeight: 30)
+                .padding()
+        }
     }
     
     @ViewBuilder
@@ -96,11 +116,11 @@ struct ProductView: View {
                 .resizable()
                 .onSuccess {_,_,_ in 
                     withAnimation {
-                        showPlaceholder = false
+                        imagePlaceholder = false
                     }
                 }
                 .overlay {
-                    if showPlaceholder {
+                    if imagePlaceholder {
                         Circle()
                             .fill(Color(uiColor: .systemGray5))
                             .shimmering()

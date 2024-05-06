@@ -13,6 +13,7 @@ import HMToasts
 import FetchingResult
 import SwiftUI
 
+@MainActor
 final class FilterViewModel: ObservableObject {
     @Published var minPrice: Double
     @Published var maxPrice: Double
@@ -50,7 +51,6 @@ final class FilterViewModel: ObservableObject {
             .store(in: &cancellable)
     }
         
-    @MainActor
     func apply(callback:(() -> Void)? = nil) async {
         do {
             result = .loading

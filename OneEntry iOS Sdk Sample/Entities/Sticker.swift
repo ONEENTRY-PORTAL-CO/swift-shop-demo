@@ -27,6 +27,10 @@ extension Sticker {
     init?(from list: OneEntryList) {
         self.title = list.title
         self.value = .init(rawValue: list.value)
+        
+        if let link = list.extended?.imageValue?.downloadLink {
+            self.icon = .init(string: link)
+        }
     }
 }
 
