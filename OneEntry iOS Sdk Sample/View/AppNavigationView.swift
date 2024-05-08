@@ -80,8 +80,7 @@ struct AppNavigationView: View {
             FetchingResultView(result) { content, colors, stickers, config in
                 CatalogView(
                     categories: content.categories,
-                    from: config.minPrice,
-                    to: config.maxPrice,
+                    config: config,
                     colors: colors,
                     stickers: stickers,
                     category: $category,

@@ -30,16 +30,6 @@ final class CategoryViewModel: ObservableObject {
     
     init(_ category: Category) {
         self.category = category
-        
-        $sort
-            .dropFirst()
-            .receive(on: RunLoop.main)
-            .sink { _ in
-                self.hasMore = true
-                self.offset = 0
-                self.total = nil
-            }
-            .store(in: &cancellable)
     }
     
     /// Calculates how many elements will be loaded at the next constipation
@@ -55,6 +45,12 @@ final class CategoryViewModel: ObservableObject {
     
     func fetch(replace: Bool = false) async {
         do {                        
+            if replace {
+                self.hasMore = true
+                self.offset = 0
+                self.total = nil
+            }
+            
             let result = try await fetchedResult
             let products = result.items.compactMap { Product(from: $0) }
             

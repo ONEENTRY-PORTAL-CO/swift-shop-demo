@@ -10,8 +10,6 @@ import FetchingResult
 
 struct CatalogView: View {
     var categories: [Category]
-    var from: Double
-    var to: Double
     var colors: [ProductColor]
     var stickers: [Sticker]
     @Binding var category: Category
@@ -22,6 +20,24 @@ struct CatalogView: View {
     @State private var product: Product? = nil
     
     @StateObject private var searchModel = SearchViewModel()
+    
+    private let filterModel: FilterViewModel
+    
+    init(
+        categories: [Category],
+        config: CatalogConfig,
+        colors: [ProductColor],
+        stickers: [Sticker],
+        category: Binding<Category> = .constant(.all),
+        filter: Binding<Filter?> = .constant(nil)
+    ) {
+        self.categories = categories
+        self.colors = colors
+        self.stickers = stickers
+        self._category = category
+        self._filter = filter
+        self.filterModel = FilterViewModel(from: config.minPrice, to: config.maxPrice)
+    }
                         
     var body: some View {
         Group {
@@ -63,14 +79,13 @@ struct CatalogView: View {
         }
         .sheet(isPresented: $sheetActive) {
             FilterView(
-                from: from,
-                to: to,
                 colors: colors,
                 stickers: stickers,
                 filter: $filter
             )
             .presentationDetents([.height(500), .large])
             .presentationDragIndicator(.visible)
+            .environmentObject(filterModel)
         }
         .sheet(item: $product) { product in
             DetailProduct(product: product)
@@ -111,8 +126,7 @@ struct CatalogView: View {
     NavigationStack {
         CatalogView(
             categories: .preview,
-            from: 0,
-            to: 100,
+            config: .init(minPrice: 0, maxPrice: 100),
             colors: [],
             stickers: [],
             category: .constant(.all),

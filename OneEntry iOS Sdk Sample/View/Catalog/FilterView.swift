@@ -10,13 +10,11 @@ import FetchingResult
 import Sliders
 
 struct FilterView: View {
-    var from: Double
-    var to: Double
     var colors: [ProductColor]
     var stickers: [Sticker]
     @Binding var filter: Filter?
     
-    @StateObject var filterModel: FilterViewModel
+    @EnvironmentObject var filterModel: FilterViewModel
     
     @Environment(\.dismiss) var dismiss
         
@@ -25,23 +23,6 @@ struct FilterView: View {
         formatter.numberStyle = .decimal
         return formatter
     }()
-    
-    init(
-        from: Double,
-        to: Double,
-        colors: [ProductColor],
-        stickers: [Sticker],
-        filter: Binding<Filter?> = .constant(nil)
-    ) {
-        let filterModel = FilterViewModel(from: from, to: to)
-        
-        self.from = from
-        self.to = to
-        self.colors = colors
-        self.stickers = stickers
-        self._filter = filter
-        self._filterModel = .init(wrappedValue: filterModel)
-    }
     
     var body: some View {
         ScrollView {
@@ -103,7 +84,7 @@ struct FilterView: View {
         RangeSlider(
             lowValue: $filterModel.from,
             highValue: $filterModel.to,
-            in: 0...to,
+            in: 0...filterModel.max,
             step: 1,
             showValues: false,
             color: .accent
@@ -161,5 +142,6 @@ struct FilterView: View {
 }
 
 #Preview {
-    FilterView(from: 0, to: 1000, colors: ProductColor.allCases, stickers: [.bestSeller])
+    FilterView(colors: ProductColor.allCases, stickers: [.bestSeller], filter: .constant(nil))
+        .environmentObject(FilterViewModel(from: 0, to: 1000))
 }
