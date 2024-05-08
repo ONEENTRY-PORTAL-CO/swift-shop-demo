@@ -82,6 +82,7 @@
 		75DEA37C2BB729470082AB8F /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DEA37B2BB729470082AB8F /* RatingView.swift */; };
 		75E2CCAA2BEB529D002709CE /* CatalogConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E2CCA92BEB529D002709CE /* CatalogConfig.swift */; };
 		75E2CCAF2BEB6B70002709CE /* Filter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E2CCAE2BEB6B70002709CE /* Filter.swift */; };
+		75E2CCB32BEBD525002709CE /* StickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E2CCB22BEBD525002709CE /* StickerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -153,6 +154,7 @@
 		75DEA37B2BB729470082AB8F /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		75E2CCA92BEB529D002709CE /* CatalogConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogConfig.swift; sourceTree = "<group>"; };
 		75E2CCAE2BEB6B70002709CE /* Filter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Filter.swift; sourceTree = "<group>"; };
+		75E2CCB22BEBD525002709CE /* StickerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StickerView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -201,6 +203,7 @@
 		751E98AE2B9854590061A088 /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				75E2CCB22BEBD525002709CE /* StickerView.swift */,
 				750D870F2BA336FA00D2E057 /* PlanetsBackgroundView.swift */,
 				750D870B2BA336DD00D2E057 /* FailureView.swift */,
 				750D870C2BA336DD00D2E057 /* LoadingView.swift */,
@@ -528,6 +531,7 @@
 				750D87102BA336FA00D2E057 /* PlanetsBackgroundView.swift in Sources */,
 				753535E92BA82E6300F10698 /* SideBarViewModel.swift in Sources */,
 				75C736802BDBB1200075F2DB /* CategoryViewModel.swift in Sources */,
+				75E2CCB32BEBD525002709CE /* StickerView.swift in Sources */,
 				753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */,
 				758871642B9B08060012DE5C /* SettingsView.swift in Sources */,
 				758871612B9B051F0012DE5C /* Favorites.swift in Sources */,

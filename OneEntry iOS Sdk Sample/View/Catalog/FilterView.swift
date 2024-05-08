@@ -41,10 +41,19 @@ struct FilterView: View {
                     }
                     .font(.headline)
                 }
+                
                 Section {
                     ColorsGrid()
                 } header: {
                     Text("Color")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                
+                Section {
+                    StickersGrid()
+                } header: {
+                    Text("Stickers")
                         .font(.headline)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -95,10 +104,7 @@ struct FilterView: View {
     
     @ViewBuilder
     func ColorsGrid() -> some View {
-        let columns: [GridItem] = .init(
-            repeating: .init(.flexible()),
-            count: 4
-        )
+        let columns: [GridItem] = [ .init(.adaptive(minimum: 70)) ]
         
         LazyVGrid(columns: columns, alignment: .leading) {
             ForEach(colors) { color in
@@ -127,6 +133,17 @@ struct FilterView: View {
     }
     
     @ViewBuilder
+    func StickersGrid() -> some View {
+        let columns: [GridItem] = [ .init(.adaptive(minimum: 100)) ]
+        
+        LazyVGrid(columns: columns, alignment: .leading) {
+            ForEach(stickers) { sticker in
+                StickerView(sticker: sticker)
+            }
+        }
+    }
+    
+    @ViewBuilder
     func CapsuledTextField<V>(placeholder: String, value: Binding<V>, formatter: Formatter) -> some View {
         HStack {
             Text(placeholder)
@@ -142,6 +159,6 @@ struct FilterView: View {
 }
 
 #Preview {
-    FilterView(colors: ProductColor.allCases, stickers: [.bestSeller], filter: .constant(nil))
+    FilterView(colors: ProductColor.allCases, stickers: .init(repeating: .bestSeller, count: 4), filter: .constant(nil))
         .environmentObject(FilterViewModel(from: 0, to: 1000))
 }
