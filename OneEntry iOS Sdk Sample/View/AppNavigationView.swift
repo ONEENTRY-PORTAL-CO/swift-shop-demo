@@ -10,6 +10,7 @@ import FetchingResult
 
 struct AppNavigationView: View {
     @State private var category: Category = .all
+    @State private var filter: Filter? = nil
     
     @StateObject private var appModel = AppViewModel()
     
@@ -55,7 +56,11 @@ struct AppNavigationView: View {
             let result = unite(content, images)
             
             FetchingResultView(result) { content, images in
-                HomeView(header: images, content: content, category: $category)
+                HomeView(
+                    header: images,
+                    content: content,
+                    category: $category
+                )
             } failure: { error in
                 Text(error.localizedDescription)
             }
@@ -65,8 +70,23 @@ struct AppNavigationView: View {
     @ViewBuilder
     private func Catalog() -> some View {
         NavigationStack {
-            FetchingResultView(fetchingModel.homeReceiver.content) { content in
-                CatalogView(categories: content.categories, category: $category)
+            let result = unite(
+                fetchingModel.homeReceiver.content,
+                fetchingModel.filterReceiver.colors,
+                fetchingModel.filterReceiver.stickers,
+                fetchingModel.filterReceiver.config
+            )
+            
+            FetchingResultView(result) { content, colors, stickers, config in
+                CatalogView(
+                    categories: content.categories,
+                    from: config.minPrice,
+                    to: config.maxPrice,
+                    colors: colors,
+                    stickers: stickers,
+                    category: $category,
+                    filter: $filter
+                )
             } failure: { error in
                 Text(error.localizedDescription)
             }

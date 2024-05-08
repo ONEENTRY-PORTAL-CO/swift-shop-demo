@@ -39,62 +39,49 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "A54A4414-779D-48C3-826D-F33BCE4454D3"
-            shouldBeEnabled = "Yes"
-            nameForDebugger = "CategoryPagination"
+            uuid = "6DA9724C-DD34-4D6D-AE3B-8D5072A28119"
+            shouldBeEnabled = "No"
             ignoreCount = "0"
-            continueAfterRunningActions = "Yes"
+            continueAfterRunningActions = "No"
+            filePath = "OneEntry iOS Sdk Sample/View/Catalog/CategoryView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "72"
+            endingLineNumber = "72"
+            landmarkName = "body"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "99F26DCB-6964-41E9-8DBB-8246CE08F729"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
             filePath = "OneEntry iOS Sdk Sample/ViewModel/CategoryViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "57"
-            endingLineNumber = "57"
-            landmarkName = "fetch(replace:)"
-            landmarkType = "7">
-            <Actions>
-               <BreakpointActionProxy
-                  ActionExtensionID = "Xcode.BreakpointAction.DebuggerCommand">
-                  <ActionContent
-                     consoleCommand = "po &quot;Paginate: \(category.url)&quot;">
-                  </ActionContent>
-               </BreakpointActionProxy>
-               <BreakpointActionProxy
-                  ActionExtensionID = "Xcode.BreakpointAction.DebuggerCommand">
-                  <ActionContent
-                     consoleCommand = "po &quot;Sorting: \(sort)&quot;">
-                  </ActionContent>
-               </BreakpointActionProxy>
-            </Actions>
-            <Locations>
-               <Location
-                  uuid = "A54A4414-779D-48C3-826D-F33BCE4454D3 - 492609380b6b282a"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for OneEntry_iOS_Sdk_Sample.CategoryViewModel.fetch(replace: Swift.Bool) async -&gt; ()"
-                  moduleName = "OneEntry iOS Sdk Sample"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/ViewModel/CategoryViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "58"
-                  endingLineNumber = "58">
-               </Location>
-               <Location
-                  uuid = "A54A4414-779D-48C3-826D-F33BCE4454D3 - 492609380b6b2809"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for OneEntry_iOS_Sdk_Sample.CategoryViewModel.fetch(replace: Swift.Bool) async -&gt; ()"
-                  moduleName = "OneEntry iOS Sdk Sample"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/ViewModel/CategoryViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "57"
-                  endingLineNumber = "57">
-               </Location>
-            </Locations>
+            startingLineNumber = "97"
+            endingLineNumber = "97"
+            landmarkName = "fetchedResult"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "D343F1E0-841D-4346-9828-22C3F2726F5E"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "OneEntry iOS Sdk Sample/View/Catalog/FilterView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "91"
+            endingLineNumber = "91"
+            landmarkName = "body"
+            landmarkType = "24">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

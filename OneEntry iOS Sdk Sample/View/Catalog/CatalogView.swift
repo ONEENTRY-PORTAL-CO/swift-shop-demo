@@ -9,8 +9,13 @@ import SwiftUI
 import FetchingResult
 
 struct CatalogView: View {
-    @State var categories: [Category]
+    var categories: [Category]
+    var from: Double
+    var to: Double
+    var colors: [ProductColor]
+    var stickers: [Sticker]
     @Binding var category: Category
+    @Binding var filter: Filter?
     
     @State private var sort: Sort? = nil
     @State private var sheetActive = false
@@ -25,7 +30,7 @@ struct CatalogView: View {
                     CategoriesView()
                     
                     ForEach(categories) { category in
-                        CategoryView(category, sort: $sort)
+                        CategoryView(category, sort: $sort, filter: $filter)
                             .hidden(self.category == category)
                     }
                 }
@@ -57,9 +62,15 @@ struct CatalogView: View {
             }
         }
         .sheet(isPresented: $sheetActive) {
-            FilterLoadingView()
-                .presentationDetents([.height(500), .large])
-                .presentationDragIndicator(.visible)
+            FilterView(
+                from: from,
+                to: to,
+                colors: colors,
+                stickers: stickers,
+                filter: $filter
+            )
+            .presentationDetents([.height(500), .large])
+            .presentationDragIndicator(.visible)
         }
         .sheet(item: $product) { product in
             DetailProduct(product: product)
@@ -98,7 +109,15 @@ struct CatalogView: View {
 
 #Preview {
     NavigationStack {
-        CatalogView(categories: .preview, category: .constant(.all))
-            .adjustModelContainer()
+        CatalogView(
+            categories: .preview,
+            from: 0,
+            to: 100,
+            colors: [],
+            stickers: [],
+            category: .constant(.all),
+            filter: .constant(nil)
+        )
+        .adjustModelContainer()
     }
 }

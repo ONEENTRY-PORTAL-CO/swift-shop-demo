@@ -81,7 +81,7 @@
 		75DEA37A2BB6B0290082AB8F /* DetailProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DEA3792BB6B0290082AB8F /* DetailProductView.swift */; };
 		75DEA37C2BB729470082AB8F /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DEA37B2BB729470082AB8F /* RatingView.swift */; };
 		75E2CCAA2BEB529D002709CE /* CatalogConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E2CCA92BEB529D002709CE /* CatalogConfig.swift */; };
-		75E2CCAC2BEB5610002709CE /* FilterLoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E2CCAB2BEB5610002709CE /* FilterLoadingView.swift */; };
+		75E2CCAF2BEB6B70002709CE /* Filter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E2CCAE2BEB6B70002709CE /* Filter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -152,7 +152,7 @@
 		75DEA3792BB6B0290082AB8F /* DetailProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailProductView.swift; sourceTree = "<group>"; };
 		75DEA37B2BB729470082AB8F /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		75E2CCA92BEB529D002709CE /* CatalogConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogConfig.swift; sourceTree = "<group>"; };
-		75E2CCAB2BEB5610002709CE /* FilterLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterLoadingView.swift; sourceTree = "<group>"; };
+		75E2CCAE2BEB6B70002709CE /* Filter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Filter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -219,7 +219,6 @@
 				7588CE192BA0A0E600DC7CAC /* FilterView.swift */,
 				75C736812BDBB1FE0075F2DB /* CategoryView.swift */,
 				759D75512BE52A210096C6C1 /* SearchView.swift */,
-				75E2CCAB2BEB5610002709CE /* FilterLoadingView.swift */,
 			);
 			path = Catalog;
 			sourceTree = "<group>";
@@ -382,6 +381,7 @@
 				75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */,
 				759D754F2BE4DB320096C6C1 /* Sort.swift */,
 				75E2CCA92BEB529D002709CE /* CatalogConfig.swift */,
+				75E2CCAE2BEB6B70002709CE /* Filter.swift */,
 			);
 			path = Entities;
 			sourceTree = "<group>";
@@ -503,7 +503,7 @@
 				753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */,
 				75DEA37A2BB6B0290082AB8F /* DetailProductView.swift in Sources */,
 				759D75502BE4DB320096C6C1 /* Sort.swift in Sources */,
-				75E2CCAC2BEB5610002709CE /* FilterLoadingView.swift in Sources */,
+				75E2CCAF2BEB6B70002709CE /* Filter.swift in Sources */,
 				750D870E2BA336DD00D2E057 /* LoadingView.swift in Sources */,
 				756455DE2BBA8D5C00A960BA /* HEXColor.swift in Sources */,
 				751E98C62B98A74B0061A088 /* ProductType.swift in Sources */,

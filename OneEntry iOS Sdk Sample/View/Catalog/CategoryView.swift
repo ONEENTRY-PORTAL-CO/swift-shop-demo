@@ -11,16 +11,22 @@ import Shimmer
 
 struct CategoryView: View {
     @StateObject var categoryModel: CategoryViewModel
-    @Binding var sort: Sort?
+    @Binding var sort: Sort?    
+    @Binding var filter: Filter?
     
     private var display = true
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
-    init(_ category: Category, sort: Binding<Sort?> = .constant(nil)) {
+    init(
+        _ category: Category,
+        sort: Binding<Sort?> = .constant(nil),
+        filter: Binding<Filter?> = .constant(nil)
+    ) {
         let categoryModel = CategoryViewModel(category)
         
         self._categoryModel = .init(wrappedValue: categoryModel)
         self._sort = sort
+        self._filter = filter
     }
     
     var body: some View {
@@ -52,6 +58,7 @@ struct CategoryView: View {
         .padding(display ? 16 : 0)
         .onChange(of: sort) { _, _ in
             categoryModel.sort = sort
+            categoryModel.filter = filter
             
             if display {
                 Task {
@@ -60,6 +67,11 @@ struct CategoryView: View {
             } else {
                 categoryModel.reset()
             }
+        }
+        .onChange(of: filter) { _, _ in
+            categoryModel.sort = sort
+            categoryModel.filter = filter
+            categoryModel.reset()
         }
     }
     

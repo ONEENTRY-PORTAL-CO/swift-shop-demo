@@ -17,6 +17,7 @@ final class CategoryViewModel: ObservableObject {
     let category: Category
     
     @Published var sort: Sort? = nil
+    @Published var filter: Filter? = nil
     
     @Published private(set) var total: Int?
     
@@ -53,28 +54,8 @@ final class CategoryViewModel: ObservableObject {
     }
     
     func fetch(replace: Bool = false) async {
-        do {
-            let result = if category == .all {
-                try await CatalogService.shared
-                    .products(
-                        offset: offset,
-                        limit: limit,
-                        langCode: "en_US",
-                        sortKey: sort?.key,
-                        sortOrder: sort?.direction
-                    )
-            } else {
-                try await CatalogService.shared
-                    .products(
-                        page: category.url,
-                        offset: offset,
-                        limit: limit,
-                        langCode: "en_US",
-                        sortKey: sort?.key,
-                        sortOrder: sort?.direction
-                    )
-            }
-            
+        do {                        
+            let result = try await fetchedResult
             let products = result.items.compactMap { Product(from: $0) }
             
             self.total = result.total
@@ -107,5 +88,58 @@ final class CategoryViewModel: ObservableObject {
         self.offset = 0
         self.total = nil
         self.products = nil
+    }
+    
+    private var fetchedResult: OneEntryResult<OneEntryProduct> {
+        get async throws {
+            if let filter {
+                let urls: [String] = category == .all ? [] : [ category.url ]
+                
+                return try await CatalogService.shared
+                    .filterProducts(
+                        offset: offset,
+                        limit: limit,
+                        langCode: "en_US",
+                        sortOrder: sort?.direction,
+                        sortKey: sort?.key) {
+                            if let min = filter.price?.min {
+                                OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: min, pageUrl: urls)
+                            }
+                            
+                            if let max = filter.price?.max {
+                                OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: max, pageUrl: urls)
+                            }
+                            
+                            if let color = filter.color {
+                                OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: color.value, pageUrl: urls)
+                            }
+                            
+                            if let sticker = filter.sticker {
+                                OneEntryFilter(attributeMarker: "sticker", conditionMarker: .in, conditionValue: sticker.title, pageUrl: urls)
+                            }
+                        }
+            }
+            
+            if category != .all {
+                return try await CatalogService.shared
+                    .products(
+                        page: category.url,
+                        offset: offset,
+                        limit: limit,
+                        langCode: "en_US",
+                        sortKey: sort?.key,
+                        sortOrder: sort?.direction
+                    )
+            }
+            
+            return try await CatalogService.shared
+                .products(
+                    offset: offset,
+                    limit: limit,
+                    langCode: "en_US",
+                    sortKey: sort?.key,
+                    sortOrder: sort?.direction
+                )
+        }
     }
 }

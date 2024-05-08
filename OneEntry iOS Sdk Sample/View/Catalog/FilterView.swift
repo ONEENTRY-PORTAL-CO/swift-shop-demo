@@ -10,12 +10,37 @@ import FetchingResult
 import Sliders
 
 struct FilterView: View {
+    var from: Double
+    var to: Double
+    var colors: [ProductColor]
+    var stickers: [Sticker]
+    @Binding var filter: Filter?
+    
     @StateObject var filterModel: FilterViewModel
     
     @Environment(\.dismiss) var dismiss
+        
+    let formatter: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        return formatter
+    }()
     
-    var status: FetchingStatus {
-        filterModel.result.status
+    init(
+        from: Double,
+        to: Double,
+        colors: [ProductColor],
+        stickers: [Sticker],
+        filter: Binding<Filter?> = .constant(nil)
+    ) {
+        let filterModel = FilterViewModel(from: from, to: to)
+        
+        self.from = from
+        self.to = to
+        self.colors = colors
+        self.stickers = stickers
+        self._filter = filter
+        self._filterModel = .init(wrappedValue: filterModel)
     }
     
     var body: some View {
@@ -46,46 +71,39 @@ struct FilterView: View {
             .padding()
         }
         .safeAreaInset(edge: .bottom) {
-            let condition = status == .loading
-            
-            Group {
-                if condition {
-                    ProgressView()
-                } else {
-                    Button("APPLY") {
-                        Task {
-                            await filterModel.apply {
-                                dismiss()
-                            }
-                        }
-                    }
-                    .font(.title2)
-                    .fontWeight(.bold)
-                }
+            Button("APPLY") {
+                filterModel.apply()
+                dismiss()
             }
+            .font(.title2)
+            .fontWeight(.bold)
             .tint(.white)
-            .frame(maxWidth: condition ? nil : .infinity)
+            .frame(maxWidth: .infinity)
             .padding()
             .background(.accent)
             .clipShape(Capsule())
             .padding()
-            .animation(.default, value: status)
         }
-        .interactiveDismissDisabled(status == .loading)
+        .onReceive(
+            filterModel.$filter
+                .dropFirst()
+        ) { filter in
+            self.filter = filter
+        }
     }
     
     @ViewBuilder
     func PriceView() -> some View {
         HStack(spacing: 45) {
-            CapsuledTextField(placeholder: "From", value: $filterModel.from, formatter: filterModel.formatter)
+            CapsuledTextField(placeholder: "From", value: $filterModel.from, formatter: formatter)
             
-            CapsuledTextField(placeholder: "To", value: $filterModel.to, formatter: filterModel.formatter)
+            CapsuledTextField(placeholder: "To", value: $filterModel.to, formatter: formatter)
         }
         
         RangeSlider(
             lowValue: $filterModel.from,
             highValue: $filterModel.to,
-            in: 0...filterModel.maxPrice,
+            in: 0...to,
             step: 1,
             showValues: false,
             color: .accent
@@ -102,8 +120,8 @@ struct FilterView: View {
         )
         
         LazyVGrid(columns: columns, alignment: .leading) {
-            ForEach(ProductColor.allCases) { color in
-                let condition = filterModel.selectedColor == color
+            ForEach(colors) { color in
+                let condition = filterModel.color == color
                 
                 HStack {
                     color.color
@@ -120,7 +138,7 @@ struct FilterView: View {
                 }
                 .onTapGesture {
                     withAnimation {
-                        filterModel.selectedColor = condition ? nil : color
+                        filterModel.color = condition ? nil : color
                     }
                 }
             }
@@ -143,5 +161,5 @@ struct FilterView: View {
 }
 
 #Preview {
-    FilterView(filterModel: .init(min: 0, max: 100))
+    FilterView(from: 0, to: 1000, colors: ProductColor.allCases, stickers: [.bestSeller])
 }

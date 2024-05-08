@@ -15,103 +15,42 @@ import SwiftUI
 
 @MainActor
 final class FilterViewModel: ObservableObject {
-    @Published var minPrice: Double
-    @Published var maxPrice: Double
+    @Published var min: Double
+    @Published var max: Double
     
-    @Published var from: Double = .zero
-    @Published var to: Double = .zero
+    @Published var from: Double
+    @Published var to: Double
     
-    @Published var selectedColor: ProductColor? = nil
+    @Published var color: ProductColor?
+    @Published var sticker: Sticker?
         
-    @Published private(set) var active = false
-    @Published private(set) var result: FetchingResult<[Product]> = .success([])
-    
-    let formatter: NumberFormatter = {
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        return formatter
-    }()
+    @Published private(set) var filter: Filter? = nil
     
     private var cancellable: Set<AnyCancellable> = []
-    
-    init(min: Double, max: Double) {
-        self.minPrice = min
-        self.maxPrice = max
         
-        $minPrice
-            .receive(on: RunLoop.main)
-            .removeDuplicates()
-            .assign(to: \.from, on: self)
-            .store(in: &cancellable)
-        
-        $maxPrice
-            .receive(on: RunLoop.main)
-            .removeDuplicates()
-            .assign(to: \.to, on: self)
-            .store(in: &cancellable)
-    }
-        
-    func apply(callback:(() -> Void)? = nil) async {
-        do {
-            result = .loading
-            
-            let urls: [String] = []
-                                                            
-            let products = try await CatalogService
-                .shared
-                .filterProducts(langCode: "en_US") {
-                    OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: from, pageUrl: urls)
-                    OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: to, pageUrl: urls)
-                    
-                    if let selectedColor {
-                        OneEntryFilter(
-                            attributeMarker: "color",
-                            conditionMarker: .in,
-                            conditionValue: selectedColor.value,
-                            pageUrl: urls
-                        )
-                    }
-                }
-                .items
-                .compactMap { Product(from: $0) }
-            
-            guard !products.isEmpty else { throw FilterError.nothingWasFound }
-            
-            DispatchQueue.main.async {
-                self.result = .success(products)
-                self.active = true
-                
-                callback?()
-            }
-        } catch let error as FilterError where error == .nothingWasFound {
-            result = .failure(error)
-            
-            Toast.shared.present(timing: .long) {
-                ToastView.warning(error.localizedDescription)
-                    .padding()
-            }
-            
-            let feedback = UINotificationFeedbackGenerator()
-            feedback.notificationOccurred(.warning)
-        } catch {
-            SwiftyBeaver.error(error)
-            result = .failure(error)
-            
-            Toast.shared.present(timing: .long) {
-                ToastView.failure(error.localizedDescription)
-                    .padding()
-            }
-            
-            let feedback = UINotificationFeedbackGenerator()
-            feedback.notificationOccurred(.error)
-        }
+    init(from: Double, to: Double) {
+        self.from = from
+        self.to = to
+        self.min = from
+        self.max = to
     }
     
+    func apply() {
+        filter = .init(
+            price: .init(
+                min: from,
+                max: to
+            ),
+            sticker: sticker,
+            color: color
+        )
+    }
+        
     func reset() {
-        result = .success([])
-        active = false
-        selectedColor = nil
-        from = minPrice
-        to = maxPrice
+        filter = nil
+        color = nil
+        sticker = nil
+        from = min
+        to = max
     }
 }
