@@ -16,7 +16,7 @@ import SwiftyBeaver
 final class CategoryViewModel: ObservableObject {
     let category: Category
     
-    @Published var sort: Sort?
+    @Published var sort: Sort? = nil
     
     @Published private(set) var total: Int?
     
@@ -27,9 +27,8 @@ final class CategoryViewModel: ObservableObject {
     
     private var cancellable: Set<AnyCancellable> = []
     
-    init(_ category: Category, sort: Sort? = nil) {
+    init(_ category: Category) {
         self.category = category
-        self.sort = sort
         
         $sort
             .dropFirst()

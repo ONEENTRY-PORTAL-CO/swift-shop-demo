@@ -57,10 +57,9 @@ struct CatalogView: View {
             }
         }
         .sheet(isPresented: $sheetActive) {
-            FilterView()
+            FilterLoadingView()
                 .presentationDetents([.height(500), .large])
                 .presentationDragIndicator(.visible)
-                .environmentObject(FilterViewModel(min: 0, max: 100))
         }
         .sheet(item: $product) { product in
             DetailProduct(product: product)

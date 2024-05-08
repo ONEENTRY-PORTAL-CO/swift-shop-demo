@@ -17,7 +17,7 @@ struct CategoryView: View {
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
     init(_ category: Category, sort: Binding<Sort?> = .constant(nil)) {
-        let categoryModel = CategoryViewModel(category, sort: sort.wrappedValue)
+        let categoryModel = CategoryViewModel(category)
         
         self._categoryModel = .init(wrappedValue: categoryModel)
         self._sort = sort

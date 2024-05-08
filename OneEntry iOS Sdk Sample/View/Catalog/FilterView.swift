@@ -10,7 +10,7 @@ import FetchingResult
 import Sliders
 
 struct FilterView: View {
-    @EnvironmentObject var filterModel: FilterViewModel
+    @StateObject var filterModel: FilterViewModel
     
     @Environment(\.dismiss) var dismiss
     
@@ -143,6 +143,5 @@ struct FilterView: View {
 }
 
 #Preview {
-    FilterView()
-        .environmentObject(FilterViewModel(min: 0, max: 50))
+    FilterView(filterModel: .init(min: 0, max: 100))
 }

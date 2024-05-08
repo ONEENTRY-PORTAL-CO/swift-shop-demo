@@ -10,15 +10,18 @@ import FetchingResult
 import SwiftyBeaver
 import OneEntry
 
+@MainActor
 final class FilterReceiver {
     @Published private(set) var colors: FetchingResult<[ProductColor]> = .loading
     @Published private(set) var stickers: FetchingResult<[Sticker]> = .loading    
+    @Published private(set) var config: FetchingResult<CatalogConfig> = .loading
     
     func fetch() async {
         async let colors: () = fetchColors()
         async let stickers: () = fetchStickers()
+        async let config: () = fetchCatalogConfig()
         
-        _ = await (colors, stickers)
+        _ = await (colors, stickers, config)
     }
     
     func fetchColors() async {
@@ -49,5 +52,43 @@ final class FilterReceiver {
             
             stickers = .failure(error)
         }
+    }
+    
+    func fetchCatalogConfig() async {
+        do {
+            async let min = CatalogService.shared
+                .products(langCode: "en_US", sortKey: "price", sortOrder: .asc)
+                .items
+                .compactMap(\.price)
+                .first
+            
+            async let max = CatalogService.shared
+                .products(langCode: "en_US", sortKey: "price", sortOrder: .desk)
+                .items
+                .compactMap(\.price)
+                .first
+            
+            guard
+                let min = try await min,
+                let max = try await max
+            else {
+                throw FetchingError.minOrMaxPriceNotFound
+            }
+            
+            config = .success(.init(minPrice: min, maxPrice: max))
+            
+        } catch {
+            SwiftyBeaver.error(error)
+            
+            config = .failure(error)
+        }
+    }
+}
+
+extension FilterReceiver {
+    enum FetchingError: String, LocalizedError {
+        case minOrMaxPriceNotFound = "This error occurs if there is no minimum and maximum price in the catalog. This functionality is necessary for the filter to work"
+        
+        var errorDescription: String? { rawValue }
     }
 }
