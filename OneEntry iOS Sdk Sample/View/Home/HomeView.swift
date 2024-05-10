@@ -12,6 +12,7 @@ struct HomeView: View {
     var header: ImagesResult
     var content: ContentResult
     @Binding var category: Category
+    @Binding var filter: Filter?
     
     @State private var opacity: Double = 0
     
@@ -78,6 +79,12 @@ struct HomeView: View {
                         .transitionScrolling()
                         .onTapGesture {
                             appModel.screen = .catalog
+                            
+                            filter = .init(
+                                price: filter?.price,
+                                sticker: block.sticker,
+                                color: filter?.color
+                            )
                         }
                 }
             }
@@ -121,6 +128,11 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView(header: .init(), content: .preview, category: .constant(.all))
-        .environmentObject(AppViewModel())
+    HomeView(
+        header: .init(),
+        content: .preview,
+        category: .constant(.all),
+        filter: .constant(nil)
+    )
+    .environmentObject(AppViewModel())
 }

@@ -22,7 +22,11 @@ struct CategoryView: View {
         sort: Binding<Sort?> = .constant(nil),
         filter: Binding<Filter?> = .constant(nil)
     ) {
-        let categoryModel = CategoryViewModel(category)
+        let categoryModel = CategoryViewModel(
+            category,
+            sort: sort.wrappedValue,
+            filter: filter.wrappedValue
+        )
         
         self._categoryModel = .init(wrappedValue: categoryModel)
         self._sort = sort

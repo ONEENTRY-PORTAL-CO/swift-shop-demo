@@ -28,8 +28,10 @@ final class CategoryViewModel: ObservableObject {
     
     private var cancellable: Set<AnyCancellable> = []
     
-    init(_ category: Category) {
+    init(_ category: Category, sort: Sort? = nil, filter: Filter? = nil) {
         self.category = category
+        self.sort = sort
+        self.filter = filter
     }
     
     /// Calculates how many elements will be loaded at the next constipation
@@ -111,7 +113,7 @@ final class CategoryViewModel: ObservableObject {
                             }
                             
                             if let sticker = filter.sticker {
-                                OneEntryFilter(attributeMarker: "sticker", conditionMarker: .in, conditionValue: sticker.title, pageUrl: urls)
+                                OneEntryFilter(attributeMarker: "sticker", conditionMarker: .in, conditionValue: sticker.value, pageUrl: urls)
                             }
                         }
             }

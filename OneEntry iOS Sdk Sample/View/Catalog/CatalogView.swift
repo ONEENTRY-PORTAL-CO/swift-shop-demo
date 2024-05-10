@@ -76,7 +76,7 @@ struct CatalogView: View {
                     Image(systemName: "slider.horizontal.3")
                 }
             }
-        }
+        }        
         .sheet(isPresented: $sheetActive) {
             FilterView(
                 colors: colors,

@@ -59,7 +59,8 @@ struct AppNavigationView: View {
                 HomeView(
                     header: images,
                     content: content,
-                    category: $category
+                    category: $category,
+                    filter: $filter
                 )
             } failure: { error in
                 Text(error.localizedDescription)
