@@ -10,28 +10,23 @@ import Shimmer
 
 struct ProductColorView: View {
     var color: ProductColor? = nil
-    var selection: Color? = nil
+    var selected: Bool = false
     
     var body: some View {
         if let color {
             HStack {
-                
-//                color.color
-//                    .frame(width: 30, height: 30)
-//                    .clipShape(Circle())
-                
-                Circle()
-                    .fill(Color(uiColor: .systemGray5))
+                color.color
                     .frame(width: 30, height: 30)
+                    .clipShape(Circle())
+                    .padding(3)
                     .overlay {
                         Circle()
-                            .strokeBorder(selection ?? .clear)
+                            .strokeBorder(selected ? .accent : .clear)
                     }
-                    .shimmering()
                 
-                Text(color.title)
+                Text(color.value)
                     .font(.caption)
-                    .foregroundStyle(selection ?? .gray)
+                    .foregroundStyle(selected ? .accent : .gray)
             }
         } else {
             HStack {
@@ -51,9 +46,17 @@ struct ProductColorView: View {
 }
 
 #Preview("Success", traits: .sizeThatFitsLayout) {
-    ProductColorView(color: .blue)
+    Group {
+        ProductColorView(color: .blue)
+        ProductColorView(color: .blue, selected: true)
+    }
+    .padding()
 }
 
 #Preview("Loading", traits: .sizeThatFitsLayout) {
-    ProductColorView()
+    Group {
+        ProductColorView()
+        ProductColorView(selected: true)
+    }
+    .padding()
 }

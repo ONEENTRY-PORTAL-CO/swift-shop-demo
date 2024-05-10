@@ -11,6 +11,7 @@ import Shimmer
 
 struct StickerView: View {
     var sticker: Sticker
+    var selected: Bool = false
     
     @State private var placeholder = true
     
@@ -32,14 +33,26 @@ struct StickerView: View {
                             .shimmering()
                     }
                 }
+                .padding(3)
+                .overlay {
+                    Circle()
+                        .strokeBorder(selected ? .accent : .clear)
+                }
             
             Text(sticker.title)
                 .font(.caption)
-                .foregroundStyle(.gray)
+                .foregroundStyle(selected ? .accent : .gray)
         }
     }
 }
 
-#Preview {
+#Preview("Unselected", traits: .sizeThatFitsLayout) {
     StickerView(sticker: .bestSeller)
+        .padding()
 }
+
+#Preview("Selected", traits: .sizeThatFitsLayout) {
+    StickerView(sticker: .bestSeller, selected: true)
+        .padding()
+}
+

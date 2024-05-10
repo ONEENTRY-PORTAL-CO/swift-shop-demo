@@ -53,7 +53,7 @@ struct FilterView: View {
                 Section {
                     StickersGrid()
                 } header: {
-                    Text("Stickers")
+                    Text("Sticker")
                         .font(.headline)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -108,24 +108,12 @@ struct FilterView: View {
         
         LazyVGrid(columns: columns, alignment: .leading) {
             ForEach(colors) { color in
-                let condition = filterModel.color == color
+                let selected = filterModel.color == color
                 
-                HStack {
-                    color.color
-                        .frame(width: 30, height: 30)
-                        .clipShape(Circle())
-                        .overlay {
-                            Circle()
-                                .stroke(condition ? .accent : .clear, lineWidth: 3)
-                        }
-                    
-                    Text(color.value)
-                        .font(.caption)
-                        .foregroundStyle(condition ? .accent : .gray)
-                }
+                ProductColorView(color: color, selected: selected)
                 .onTapGesture {
                     withAnimation {
-                        filterModel.color = condition ? nil : color
+                        filterModel.color = selected ? nil : color
                     }
                 }
             }
@@ -138,7 +126,14 @@ struct FilterView: View {
         
         LazyVGrid(columns: columns, alignment: .leading) {
             ForEach(stickers) { sticker in
-                StickerView(sticker: sticker)
+                let selected = filterModel.sticker == sticker
+                
+                StickerView(sticker: sticker, selected: selected)
+                    .onTapGesture {
+                        withAnimation {
+                            filterModel.sticker = selected ? nil : sticker
+                        }
+                    }
             }
         }
     }

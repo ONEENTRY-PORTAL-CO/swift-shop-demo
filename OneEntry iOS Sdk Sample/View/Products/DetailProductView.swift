@@ -134,9 +134,9 @@ struct DetailProduct: View {
             HStack {
                 ForEach(products) { product in
                     if let color = product.color {
-                        let condition = product.id == self.product.id
+                        let selected = product.id == self.product.id
                         
-                        ProductColorView(color: color, selection: condition ? .accent : nil)
+                        ProductColorView(color: color, selected: selected)
                             .onTapGesture {
                                 withAnimation {
                                     productModel.product = product
