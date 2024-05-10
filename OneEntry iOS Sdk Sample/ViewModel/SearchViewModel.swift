@@ -17,25 +17,36 @@ final class SearchViewModel: ObservableObject {
     
     @Published private(set) var result: FetchingResult<[Product]> = .loading
     
+    private var task: Task<Void, Never>? = nil
     private var cancellable: Set<AnyCancellable> = []
     
     init() {
         $text
             .dropFirst()
-            .debounce(for: 0.4, scheduler: RunLoop.main)
+            .debounce(for: 0.8, scheduler: RunLoop.main)
             .removeDuplicates()
+            .receive(on: RunLoop.main)
             .sink { text in
-                Task {
-                    await self.search(text)
-                }
+                self.executeSearch(text)
             }
             .store(in: &cancellable)
+    }
+    
+    private func executeSearch(_ text: String) {
+        task?.cancel()
+        result = .loading
+        
+        task = Task {
+            await search(text)
+            
+            if Task.isCancelled {
+                result = .loading
+            }
+        }
     }
             
     private func search(_ text: String) async {
         do {
-            result = .loading
-            
             let searchResult = try await CatalogService
                 .shared
                 .quickSearch(text, langCode: "en_US")
