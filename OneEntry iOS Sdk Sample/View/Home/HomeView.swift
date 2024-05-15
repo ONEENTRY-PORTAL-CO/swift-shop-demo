@@ -22,7 +22,12 @@ struct HomeView: View {
             
     var body: some View {
         ScrollView {
-            HeaderView(image: header.header, opacity: $opacity)
+            HeaderView(
+                title: "Catalog",
+                description: "Endless posibilities in one system",
+                image: header.header,
+                opacity: $opacity
+            )
             
             VStack(spacing: 15) {
                 RecentView()

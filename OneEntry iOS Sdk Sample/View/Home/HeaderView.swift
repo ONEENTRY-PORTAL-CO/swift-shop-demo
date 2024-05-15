@@ -9,8 +9,9 @@ import SwiftUI
 import SDWebImageSwiftUI
 
 struct HeaderView: View {
+    var title: LocalizedStringKey
+    var description: LocalizedStringKey
     var image: URL?
-    var areas: EdgeInsets = .init()
     @Binding var opacity: Double
     
     @State private var offset: CGFloat = 0
@@ -19,6 +20,23 @@ struct HeaderView: View {
         WebImage(url: image)
             .resizable()
             .scaledToFill()
+            .overlay(alignment: .bottom) {
+                HStack {
+                    Text(title)
+                        .font(.largeTitle)
+                        .fontWeight(.medium)
+                        .foregroundStyle(.white)
+                    
+                    Spacer()
+                    
+                    Text(description)
+                        .font(.subheadline)
+                        .fontWeight(.light)
+                        .frame(maxWidth: 200, alignment: .trailing)
+                        .foregroundStyle(.black)
+                }
+                .padding()
+            }
             .clipShape(Rectangle())
             .frame(width: UIScreen.main.bounds.width, height: offset > 0 ? offset + (UIScreen.main.bounds.height / 4) : UIScreen.main.bounds.height / 4)
             .offset(y: -offset)
@@ -45,21 +63,22 @@ struct HeaderView: View {
 }
 
 #Preview {
-    GeometryReader { geometry in
-        let areas = geometry.safeAreaInsets
+    ScrollView {
+        HeaderView(
+            title: "Catalog",
+            description: "Endless posibilities in one system",
+            image: .init(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/11/images/header_light.png"),
+            opacity: .constant(0)
+        )
         
-        ScrollView {
-            HeaderView(areas: areas, opacity: .constant(0))
-            
-            VStack {
-                ForEach(0...100, id: \.self) { i in
-                    Text("Placeholder \(i)")
-                }
+        VStack {
+            ForEach(0...100, id: \.self) { i in
+                Text("Placeholder \(i)")
             }
-            .frame(maxWidth: .infinity)
-            .background(.background)
         }
-        .coordinateSpace(name: "scroll.main")
-        .ignoresSafeArea(.all, edges: .top)
+        .frame(maxWidth: .infinity)
+        .background(.background)
     }
+    .coordinateSpace(name: "scroll.main")
+    .ignoresSafeArea(.all, edges: .top)
 }
