@@ -36,26 +36,11 @@ struct CategoryView: View {
     var body: some View {
         VStack {
             if display {
-                LazyVGrid(columns: columns) {
-                    ForEach(categoryModel.products ?? []) { product in
-                        ProductView(product: product)
-                    }
-                }
-                
-                if categoryModel.hasMore {
-                    LazyVGrid(columns: columns) {
-                        let quantity = categoryModel.quantity
-                        
-                        ForEach(0..<quantity, id: \.self) { i in
-                            ProductPlaceholder()
-                                .paginate {
-                                    guard i == 0 else { return }
-                                    
-                                    await categoryModel.fetch()
-                                }
-                        }
-                    }
-                    .shimmering()
+                if categoryModel.products?.count != 0 {
+                    ProductsGrid()
+                    PaginationGrid()
+                } else {
+                    Text("No products were found 😢")
                 }
             }
         }
@@ -79,6 +64,35 @@ struct CategoryView: View {
         }
     }
     
+    @ViewBuilder
+    private func ProductsGrid() -> some View {
+        LazyVGrid(columns: columns) {
+            ForEach(categoryModel.products ?? []) { product in
+                ProductView(product: product)
+            }
+        }
+    }
+    
+    @ViewBuilder
+    private func PaginationGrid() -> some View {
+        if categoryModel.hasMore {
+            LazyVGrid(columns: columns) {
+                let quantity = categoryModel.quantity
+                
+                ForEach(0..<quantity, id: \.self) { i in
+                    ProductPlaceholder()
+                        .paginate {
+                            guard i == 0 else { return }
+                            
+                            await categoryModel.fetch()
+                        }
+                }
+            }
+            .shimmering()
+        }
+    }
+    
+    // MARK: - Modifiers
     func hidden(_ display: Bool) -> Self {
         var view = self
         view.display = display

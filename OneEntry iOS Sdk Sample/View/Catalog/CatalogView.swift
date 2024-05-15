@@ -48,6 +48,7 @@ struct CatalogView: View {
                     ForEach(categories) { category in
                         CategoryView(category, sort: $sort, filter: $filter)
                             .hidden(self.category == category)
+                            .animation(.default, value: self.category)
                     }
                 }
             } else {
@@ -110,10 +111,9 @@ struct CatalogView: View {
                         }
                         .clipShape(Capsule())
                         .onTapGesture {
-                            withAnimation {
-                                self.category = category
-                            }
+                            self.category = category
                         }
+                        .animation(.default, value: isActive)
                 }
             }
             .padding(.horizontal)
