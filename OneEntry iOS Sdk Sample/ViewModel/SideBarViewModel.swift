@@ -20,12 +20,19 @@ final class SideBarViewModel: ObservableObject {
     @Published var x: CGFloat = .zero
     
     @Published private(set) var direction: GestureDirection? = nil
+    @Published private(set) var transferOver = true
     @Published private var position: CGFloat = .zero
     
     private var cancellable: Set<AnyCancellable> = []        
     
     init() {
         self.isActive = isActive
+        
+        $x
+            .receive(on: RunLoop.main)
+            .map { $0 == self.width || $0 == 0 }
+            .assign(to: \.transferOver, on: self)
+            .store(in: &cancellable)
         
         $position
             .receive(on: RunLoop.main)
@@ -40,8 +47,10 @@ final class SideBarViewModel: ObservableObject {
         
         $isActive
             .receive(on: RunLoop.main)
-            .map { $0 ? self.width : 0 }
-            .assign(to: \.position, on: self)
+            .sink {
+                self.position = $0 ? self.width : 0
+                self.direction = nil
+            }
             .store(in: &cancellable)
     }
     

@@ -21,6 +21,8 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
     
     @StateObject var sideModel = SideBarViewModel()
     
+    @Environment(\.scenePhase) var phase
+    
     func body(content: Content) -> some View {
         let rect = RoundedRectangle(cornerRadius: sideModel.isActive ?  25 : 0)
         
@@ -50,6 +52,14 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
             }
             .onAppear {
                 sideModel.isActive = isActive
+            }
+            .onChange(of: phase) { _, _ in
+                let background = phase == .background || phase == .inactive
+                let transferOver = sideModel.transferOver
+                
+                guard background, !transferOver else { return }
+                
+                sideModel.isActive = false
             }
     }
 }

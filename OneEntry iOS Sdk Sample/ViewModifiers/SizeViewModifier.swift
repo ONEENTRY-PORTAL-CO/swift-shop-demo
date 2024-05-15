@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct Size: PreferenceKey {
+fileprivate struct Size: PreferenceKey {
     static var defaultValue: CGSize = .zero
     
     static func reduce(value: inout Value, nextValue: () -> Value) {
