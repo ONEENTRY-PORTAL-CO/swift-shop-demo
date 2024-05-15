@@ -16,6 +16,7 @@ final class Favorite {
     var body: String
     var price: Double
     var rate: Double
+    var status: ProductStatus
     var image: URL?
     var sticker: Sticker?
     
@@ -27,6 +28,7 @@ final class Favorite {
         self.rate = product.rate
         self.image = product.image
         self.sticker = product.sticker
+        self.status = product.status
     }
 }
 

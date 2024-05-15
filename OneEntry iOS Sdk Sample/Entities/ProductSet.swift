@@ -37,6 +37,10 @@ extension ProductSet: ProductType {
         parent.color
     }
     
+    var status: ProductStatus {
+        parent.status
+    }
+    
     var oldPrice: Double {
         products
             .map(\.price)

@@ -61,16 +61,19 @@ struct ProductView: View {
             Text("$ \(product.price, specifier: "%.0f")")
                 .fontWeight(.medium)
             
-            Text("ADD TO CART")
+            let status = product.status
+            let statusColor: Color = status == .unavailable ? .gray : .accent
+            
+            Text(status.title.localized)
                 .font(.footnote)
                 .frame(maxWidth: .infinity)
                 .padding(5)
                 .clipShape(Capsule())
                 .background(
                     Capsule()
-                        .stroke(.accent, style: .init(lineWidth: 1))
+                        .stroke(statusColor, style: .init(lineWidth: 1))
                 )
-                .foregroundStyle(.accent)
+                .foregroundStyle(statusColor)
         }
         .padding()
         .aspectRatio(1/1.5, contentMode: .fit)

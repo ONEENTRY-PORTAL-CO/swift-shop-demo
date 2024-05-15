@@ -46,7 +46,7 @@ final class CategoryViewModel: ObservableObject {
     }
     
     func fetch(replace: Bool = false) async {
-        do {                        
+        do {
             if replace {
                 self.hasMore = true
                 self.offset = 0
@@ -54,7 +54,7 @@ final class CategoryViewModel: ObservableObject {
             }
             
             let result = try await fetchedResult
-            let products = result.items.compactMap { Product(from: $0) }
+            let products = await result.items.asProducts
             
             self.total = result.total
             self.offset += limit

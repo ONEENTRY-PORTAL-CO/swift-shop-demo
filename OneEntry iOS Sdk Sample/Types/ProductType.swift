@@ -15,6 +15,7 @@ protocol ProductType: Identifiable, Equatable {
     var price: Double { get }
     var rate: Double { get }
     var image: URL? { get }
+    var status: ProductStatus { get }
     var sticker: Sticker? { get }
     var color: ProductColor? { get }
 }
