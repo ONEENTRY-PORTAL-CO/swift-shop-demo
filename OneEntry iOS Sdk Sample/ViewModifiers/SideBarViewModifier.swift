@@ -28,6 +28,26 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
         
         content
             .disabled(sideModel.direction != nil)
+            .overlay {
+                Color.primary.colorInvert()
+                    .ignoresSafeArea()
+                    .overlay(alignment: .topLeading) {
+                        Button {
+                            sideModel.isActive = false
+                            print("tap")
+                        } label: {
+                            Image(systemName: "xmark")
+                                .resizable()
+                                .scaledToFit()
+                        }
+                        .frame(width: 20, height: 20)
+                        .padding()
+                    }
+                    .animation(.default) { view in
+                        view
+                            .opacity(sideModel.progress)
+                    }
+            }
             .clipShape(rect)
             .gesture(sideModel.gesture)
             .ignoresSafeArea(sideModel.isActive ? .keyboard : .all)
@@ -66,12 +86,14 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
 
 #Preview {
     TabView {
-        Text("Home")
+        Color.blue
+            .ignoresSafeArea()
             .tabItem {
                 Label("Home", systemImage: "house")
             }
         
-        Text("Settings")
+        Color.pink
+            .ignoresSafeArea()
             .tabItem {
                 Label("Person", systemImage: "person")
             }

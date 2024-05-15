@@ -20,6 +20,7 @@ final class SideBarViewModel: ObservableObject {
     @Published var x: CGFloat = .zero
     
     @Published private(set) var direction: GestureDirection? = nil
+    @Published private(set) var progress: CGFloat = .zero
     @Published private(set) var transferOver = true
     @Published private var position: CGFloat = .zero
     
@@ -30,8 +31,12 @@ final class SideBarViewModel: ObservableObject {
         
         $x
             .receive(on: RunLoop.main)
-            .map { $0 == self.width || $0 == 0 }
-            .assign(to: \.transferOver, on: self)
+            .sink {
+                let progress = $0 / self.width
+                
+                self.progress = max(0, min(1, progress))                
+                self.transferOver = $0 == self.width || $0 == 0
+            }
             .store(in: &cancellable)
         
         $position
