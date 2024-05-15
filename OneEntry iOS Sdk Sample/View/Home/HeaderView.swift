@@ -19,7 +19,7 @@ struct HeaderView: View {
     var body: some View {
         WebImage(url: image)
             .resizable()
-            .scaledToFill()
+            .scaledToFill()            
             .overlay(alignment: .bottom) {
                 HStack {
                     Text(title)

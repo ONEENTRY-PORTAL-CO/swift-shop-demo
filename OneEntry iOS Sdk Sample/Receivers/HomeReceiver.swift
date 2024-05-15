@@ -28,23 +28,31 @@ final class HomeReceiver {
                 .shared
                 .page(with: "home_header", langCode: "en_US")
                         
-            let header = page.localizeAttribute("header", languageCode: "en_US")?.imageValues?.first
+            let header = page.localizeAttribute("header", languageCode: "en_US")?.imageValues
             let group = page.localizeAttribute("logo", languageCode: "en_US")?.imageValues
-            let dark = group?.first { $0.filename.contains("dark") }
-            let light = group?.first { $0.filename.contains("light") }
+            
+            let darkBackground = header?.first { $0.filename.contains("dark") }
+            let lightBackground = header?.first { $0.filename.contains("light") }
+            
+            let darkLogo = group?.first { $0.filename.contains("dark") }
+            let lightLogo = group?.first { $0.filename.contains("light") }
             
             var result = ImagesResult()
             
-            if let header {
-                result.header = .init(string: header.downloadLink)
+            if let lightBackground {
+                result.header.light = .init(string: lightBackground.downloadLink)
             }
             
-            if let dark {
-                result.logo.dark = .init(string: dark.downloadLink)
+            if let darkBackground {
+                result.header.dark = .init(string: darkBackground.downloadLink)
             }
             
-            if let light {
-                result.logo.light = .init(string: light.downloadLink)
+            if let darkLogo {
+                result.logo.dark = .init(string: darkLogo.downloadLink)
+            }
+            
+            if let lightLogo {
+                result.logo.light = .init(string: lightLogo.downloadLink)
             }
             
             images = .success(result)

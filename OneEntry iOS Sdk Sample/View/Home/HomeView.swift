@@ -25,7 +25,7 @@ struct HomeView: View {
             HeaderView(
                 title: "Catalog",
                 description: "Endless posibilities in one system",
-                image: header.header,
+                image: scheme == .dark ? header.header.dark : header.header.light,
                 opacity: $opacity
             )
             
@@ -54,6 +54,8 @@ struct HomeView: View {
                 
                 Spacer()
                 
+                let color: Color = scheme == .dark ? .accent : .black
+                
                 Button {
                     appModel.sideBarActive.toggle()
                 } label: {
@@ -62,7 +64,7 @@ struct HomeView: View {
                         .scaledToFit()
                 }
                 .frame(width: 25, height: 25)
-                .tint(condition ? .accent : Color(.darkGray))
+                .tint(condition ? .accent : color)
             }
             .padding(.horizontal)
             .padding(.bottom, 8)

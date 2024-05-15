@@ -9,5 +9,5 @@ import Foundation
 
 struct ImagesResult {
     var logo: (dark: URL?, light: URL?) = (nil, nil)
-    var header: URL? = nil
+    var header: (dark: URL?, light: URL?) = (nil, nil)
 }

@@ -33,8 +33,7 @@ struct SideBarViewModifier<Side: View>: ViewModifier {
                     .ignoresSafeArea()
                     .overlay(alignment: .topLeading) {
                         Button {
-                            sideModel.isActive = false
-                            print("tap")
+                            sideModel.isActive = false                            
                         } label: {
                             Image(systemName: "xmark")
                                 .resizable()
