@@ -40,20 +40,25 @@ struct CatalogView: View {
     }
                         
     var body: some View {
-        Group {
-            if searchModel.text.isEmpty {
-                ScrollView {
-                    CategoriesView()
-                    
-                    ForEach(categories) { category in
-                        CategoryView(category, sort: $sort, filter: $filter)
-                            .hidden(self.category == category)
-                            .animation(.default, value: self.category)
-                    }
+        ZStack {
+            let condition = searchModel.text.isEmpty
+            let progress: CGFloat = condition ? 1 : 0
+            
+            ScrollView {
+                CategoriesView()
+                
+                ForEach(categories) { category in
+                    CategoryView(category, sort: $sort, filter: $filter)
+                        .hidden(self.category == category)
+                        .animation(.default, value: self.category)
                 }
-            } else {
-                SearchView(result: searchModel.result)
             }
+            .opacity(progress)
+            .zIndex(progress)
+            
+            SearchView(result: searchModel.result)
+                .opacity(1 - progress)
+                .zIndex(1 - progress)
         }
         .scrollIndicators(.hidden)
         .searchable(text: $searchModel.text)

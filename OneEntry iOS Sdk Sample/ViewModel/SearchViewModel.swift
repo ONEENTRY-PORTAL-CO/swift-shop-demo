@@ -10,6 +10,7 @@ import FetchingResult
 import SwiftyBeaver
 import OneEntry
 import Combine
+import SwiftUI
 
 @MainActor
 final class SearchViewModel: ObservableObject {
@@ -76,12 +77,16 @@ final class SearchViewModel: ObservableObject {
             
             guard !products.isEmpty else { throw Error.nothingWasFound }
             
-            result = .success(products)
+            withAnimation {
+                result = .success(products)
+            }
                         
         } catch {
             SwiftyBeaver.error(error)
             
-            result = .failure(error)
+            withAnimation {
+                result = .failure(error)
+            }
         }
     }
 }

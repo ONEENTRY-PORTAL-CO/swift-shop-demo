@@ -37,7 +37,7 @@ struct SearchView: View {
         } failure: { error in
             Text(error.localizedDescription)
                 .padding()
-        }
+        }        
     }
 }
 
