@@ -78,8 +78,8 @@
             filePath = "OneEntry iOS Sdk Sample/ViewModel/CategoryViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "49"
-            endingLineNumber = "49"
+            startingLineNumber = "39"
+            endingLineNumber = "39"
             landmarkName = "fetch(replace:)"
             landmarkType = "7">
             <Actions>
@@ -105,6 +105,22 @@
             startingLineNumber = "78"
             endingLineNumber = "78"
             landmarkName = "body(content:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "23BCEF06-72BF-4737-A979-CD2622F81DFD"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "OneEntry iOS Sdk Sample/ViewModel/CategoryViewModel.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "61"
+            endingLineNumber = "61"
+            landmarkName = "fetch(replace:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

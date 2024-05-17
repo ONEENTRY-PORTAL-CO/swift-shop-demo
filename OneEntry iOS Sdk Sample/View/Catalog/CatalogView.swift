@@ -41,6 +41,8 @@ struct CatalogView: View {
                         
     var body: some View {
         ZStack {
+            // Here you can use if-else, but then all categories will be destroyed and the data will have to be downloaded again.
+            // In such a case, the view simply disappears from the screens, but retains its state
             let condition = searchModel.text.isEmpty
             let progress: CGFloat = condition ? 1 : 0
             

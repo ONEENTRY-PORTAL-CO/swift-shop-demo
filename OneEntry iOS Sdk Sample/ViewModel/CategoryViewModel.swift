@@ -22,6 +22,7 @@ final class CategoryViewModel: ObservableObject {
     @Published private(set) var total: Int?
     
     @Published private(set) var products: [Product]? = nil
+    @Published private(set) var quantity = 30
     @Published private(set) var limit = 30
     @Published private(set) var offset = 0
     @Published private(set) var hasMore = true
@@ -33,18 +34,7 @@ final class CategoryViewModel: ObservableObject {
         self.sort = sort
         self.filter = filter
     }
-    
-    /// Calculates how many elements will be loaded at the next constipation
-    ///
-    /// Used to get the quantity of ProductsPlaceholder
-    var quantity: Int {
-        guard let total, let count = products?.count else { return limit }
         
-        let remainder = max(0, total - count)
-        
-        return remainder <= limit ? remainder : limit
-    }
-    
     func fetch(replace: Bool = false) async {
         do {
             if replace {
@@ -52,21 +42,22 @@ final class CategoryViewModel: ObservableObject {
                 self.offset = 0
                 self.total = nil
             }
-            
+                                
             let result = try await fetchedResult
             let products = await result.items.asProducts
-            let hasMore = result.total - offset > 0
             
             withAnimation {
                 self.total = result.total
                 self.offset += limit
-                self.hasMore = hasMore
                 
                 if self.products == nil || replace {
                     self.products = products
                 } else {
                     self.products! += products
                 }
+                
+                self.quantity = max(0, result.total - offset)
+                self.hasMore = quantity > 0
             }
             
             if !hasMore {
