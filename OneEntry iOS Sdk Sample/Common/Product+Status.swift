@@ -11,12 +11,12 @@ import OneEntry
 extension [OneEntryProduct] {
     var asProducts: [Product] {
         get async {
-            let statuses = try? await CatalogService.shared.productStatuses
+            let statuses = try? await CatalogService.shared
+                .productStatuses
+                .compactMap { ProductStatus(from: $0) }
                         
             return self.compactMap { product in
-                let result = statuses?.first { $0.id == product.id }
-                
-                guard let result, let status = ProductStatus(from: result) else { return Product(from: product) }
+                guard let status = statuses?.first(where: { $0.id == product.statusId }) else { return Product(from: product) }
                 
                 return Product(from: product, status: status)
             }
