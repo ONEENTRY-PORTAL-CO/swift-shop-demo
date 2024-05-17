@@ -11,31 +11,14 @@ import OneEntry
 extension [OneEntryProduct] {
     var asProducts: [Product] {
         get async {
-            await withTaskGroup(of: Product?.self) { group in
-                for product in self {
-                    group.addTask {
-                        guard let statusID = product.statusId else { return nil }
+            let statuses = try? await CatalogService.shared.productStatuses
                         
-                        let result = try? await CatalogService.shared
-                            .productStatus(with: statusID)
-                        
-                        guard let result, let status = ProductStatus(from: result) else { return nil }
-                        
-                        return Product(from: product, status: status)
-                    }
-                }
-                  
-                let ids = self.map(\.id)
-                var result: [Product] = []
-                for await product in group {
-                    if let product {
-                        result.append(product)
-                    }
-                }
+            return self.compactMap { product in
+                let result = statuses?.first { $0.id == product.id }
                 
-                return result.sorted {
-                    ids.firstIndex(of: $0.id)! < ids.firstIndex(of: $1.id)!
-                }
+                guard let result, let status = ProductStatus(from: result) else { return Product(from: product) }
+                
+                return Product(from: product, status: status)
             }
         }
     }
