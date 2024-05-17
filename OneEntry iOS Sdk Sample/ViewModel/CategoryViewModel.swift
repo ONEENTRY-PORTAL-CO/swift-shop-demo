@@ -78,6 +78,7 @@ final class CategoryViewModel: ObservableObject {
         self.offset = 0
         self.total = nil
         self.products = nil
+        self.quantity = 30
     }
     
     private var fetchedResult: OneEntryResult<OneEntryProduct> {
