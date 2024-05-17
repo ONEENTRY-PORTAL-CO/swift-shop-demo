@@ -37,8 +37,7 @@ struct CategoryView: View {
         VStack {
             if display {
                 if categoryModel.products?.count != 0 {
-                    ProductsGrid()
-                    PaginationGrid()
+                    ProductsGrid()                    
                 } else {
                     Text("No products were found 😢")
                 }
@@ -70,25 +69,21 @@ struct CategoryView: View {
             ForEach(categoryModel.products ?? []) { product in
                 ProductView(product: product)
             }
-        }
-    }
-    
-    @ViewBuilder
-    private func PaginationGrid() -> some View {
-        if categoryModel.hasMore {
-            LazyVGrid(columns: columns) {
+            
+            if categoryModel.hasMore {
                 let quantity = categoryModel.quantity
                 
                 ForEach(0..<quantity, id: \.self) { i in
                     ProductPlaceholder()
+                        .id(UUID())
                         .paginate {
                             guard i == 0 else { return }
                             
                             await categoryModel.fetch()
                         }
                 }
+                .shimmering()
             }
-            .shimmering()
         }
     }
     

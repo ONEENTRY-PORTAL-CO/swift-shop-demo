@@ -55,12 +55,13 @@ final class CategoryViewModel: ObservableObject {
             
             let result = try await fetchedResult
             let products = await result.items.asProducts
-            
-            self.total = result.total
-            self.offset += limit
-            self.hasMore = products.count > 0
+            let hasMore = result.total - offset > 0
             
             withAnimation {
+                self.total = result.total
+                self.offset += limit
+                self.hasMore = hasMore
+                
                 if self.products == nil || replace {
                     self.products = products
                 } else {

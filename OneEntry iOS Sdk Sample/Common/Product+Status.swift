@@ -24,7 +24,8 @@ extension [OneEntryProduct] {
                         return Product(from: product, status: status)
                     }
                 }
-                
+                  
+                let ids = self.map(\.id)
                 var result: [Product] = []
                 for await product in group {
                     if let product {
@@ -32,7 +33,9 @@ extension [OneEntryProduct] {
                     }
                 }
                 
-                return result
+                return result.sorted {
+                    ids.firstIndex(of: $0.id)! < ids.firstIndex(of: $1.id)!
+                }
             }
         }
     }
