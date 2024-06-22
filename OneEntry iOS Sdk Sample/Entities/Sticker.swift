@@ -8,7 +8,7 @@
 import Foundation
 import OneEntry
 
-struct Sticker: Equatable, Codable, Hashable, Identifiable {
+struct Sticker: Codable, Hashable, Identifiable, Sendable {
     var id: UUID = .init()
     var title: String
     var value: String

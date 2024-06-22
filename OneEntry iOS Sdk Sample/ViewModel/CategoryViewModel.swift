@@ -81,46 +81,33 @@ final class CategoryViewModel: ObservableObject {
         self.quantity = 30
     }
     
-    private var fetchedResult: OneEntryResult<OneEntryProduct> {
-        get async throws {
-            if let filter {
-                let urls: [String] = category == .all ? [] : [ category.url ]
-                
-                return try await CatalogService.shared
-                    .filterProducts(
-                        offset: offset,
-                        limit: limit,
-                        langCode: "en_US",
-                        sortOrder: sort?.direction,
-                        sortKey: sort?.key) {
-                            if let min = filter.price?.min {
-                                OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: min, pageUrl: urls)
-                            }
-                            
-                            if let max = filter.price?.max {
-                                OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: max, pageUrl: urls)
-                            }
-                            
-                            if let color = filter.color {
-                                OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: color.value, pageUrl: urls)
-                            }
-                            
-                            if let sticker = filter.sticker {
-                                OneEntryFilter(attributeMarker: "sticker", conditionMarker: .in, conditionValue: sticker.value, pageUrl: urls)
-                            }
-                        }
+    @ResultBuilder<OneEntryFilter>
+    private func filters() -> [OneEntryFilter] {
+        let urls: [String] = category == .all ? [] : [ category.url ]
+        
+        if let filter {
+            if let min = filter.price?.min {
+                OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: min, pageUrl: urls)
             }
             
+            if let max = filter.price?.max {
+                OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: max, pageUrl: urls)
+            }
+            
+            if let color = filter.color {
+                OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: color.value, pageUrl: urls)
+            }
+            
+            if let sticker = filter.sticker {
+                OneEntryFilter(attributeMarker: "sticker", conditionMarker: .in, conditionValue: sticker.value, pageUrl: urls)
+            }
+        }
+    }
+    
+    private var fetchedResult: OneEntryResult<OneEntryProduct> {
+        get async throws {
             if category != .all {
-                return try await CatalogService.shared
-                    .products(
-                        page: category.url,
-                        offset: offset,
-                        limit: limit,
-                        langCode: "en_US",
-                        sortKey: sort?.key,
-                        sortOrder: sort?.direction
-                    )
+                
             }
             
             return try await CatalogService.shared
@@ -129,7 +116,8 @@ final class CategoryViewModel: ObservableObject {
                     limit: limit,
                     langCode: "en_US",
                     sortKey: sort?.key,
-                    sortOrder: sort?.direction
+                    sortOrder: sort?.direction,
+                    filters: filters
                 )
         }
     }

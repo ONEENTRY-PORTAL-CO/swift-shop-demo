@@ -8,7 +8,7 @@
 import Foundation
 import OneEntry
 
-struct Product: ProductType {
+struct Product: ProductType, Sendable {
     var id: Int
     var title: String
     var description: String

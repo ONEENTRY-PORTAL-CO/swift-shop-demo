@@ -48,37 +48,14 @@ final class SearchViewModel: ObservableObject {
             
     private func search(_ text: String) async {
         do {
-            let searchResult = try await CatalogService
+            let result = try await CatalogService
                 .shared
                 .quickSearch(text, langCode: "en_US")
             
-            let products: [Product] = await withTaskGroup(of: Product?.self) { group in
-                for result in searchResult {
-                    group.addTask {
-                        let product = try? await CatalogService
-                            .shared
-                            .product(with: result.id, langCode: "en_US")
-                        
-                        guard let product else { return nil }
-                        
-                        return .init(from: product)
-                    }
-                }
-                
-                var result: [Product] = []
-                for await product in group {
-                    if let product {
-                        result.append(product)
-                    }
-                }
-                                                                                
-                return result
-            }
-            
-            guard !products.isEmpty else { throw Error.nothingWasFound }
+            let products = try await processSearching(result)
             
             withAnimation {
-                result = .success(products)
+                self.result = .success(products)
             }
                         
         } catch {
@@ -88,6 +65,35 @@ final class SearchViewModel: ObservableObject {
                 result = .failure(error)
             }
         }
+    }
+    
+    nonisolated private func processSearching(_ results: [OneEntrySearchProduct]) async throws -> [Product] {
+        let products: [Product] = await withTaskGroup(of: Product?.self) { group in
+            for result in results {
+                group.addTask {
+                    let product = try? await CatalogService
+                        .shared
+                        .product(with: result.id, langCode: "en_US")
+                    
+                    guard let product else { return nil }
+                    
+                    return .init(from: product)
+                }
+            }
+            
+            var result: [Product] = []
+            for await product in group {
+                if let product {
+                    result.append(product)
+                }
+            }
+                                                                            
+            return result
+        }
+        
+        guard !products.isEmpty else { throw Error.nothingWasFound }
+        
+        return products
     }
 }
 

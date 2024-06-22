@@ -10,7 +10,7 @@ import Foundation
 import SwiftUI
 import OneEntry
 
-struct ProductColor: Identifiable, Equatable {
+struct ProductColor: Identifiable, Equatable, Sendable {
     var id: String { title }
     var title: String
     var value: String

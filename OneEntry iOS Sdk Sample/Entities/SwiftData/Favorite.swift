@@ -32,7 +32,7 @@ final class Favorite {
     }
 }
 
-extension Favorite: ProductType {
+extension Favorite: ProductType, @unchecked Sendable {
     var description: String { body }
     var color: ProductColor? { nil }
 }
