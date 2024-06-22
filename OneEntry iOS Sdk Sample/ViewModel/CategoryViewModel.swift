@@ -43,7 +43,7 @@ final class CategoryViewModel: ObservableObject {
                 self.total = nil
             }
                                 
-            let result = try await fetchedResult
+            let result = try await fetchResult()
             let products = result.items.compactMap { Product(from: $0) }
             
             withAnimation {
@@ -83,35 +83,40 @@ final class CategoryViewModel: ObservableObject {
     
     @ResultBuilder<OneEntryFilter>
     private func filters() -> [OneEntryFilter] {
-        let urls: [String] = category == .all ? [] : [ category.url ]
-        
         if let filter {
             if let min = filter.price?.min {
-                OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: min, pageUrl: urls)
+                OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: min)
             }
             
             if let max = filter.price?.max {
-                OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: max, pageUrl: urls)
+                OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: max)
             }
             
             if let color = filter.color {
-                OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: color.value, pageUrl: urls)
+                OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: color.value)
             }
             
             if let sticker = filter.sticker {
-                OneEntryFilter(attributeMarker: "sticker", conditionMarker: .in, conditionValue: sticker.value, pageUrl: urls)
+                OneEntryFilter(attributeMarker: "sticker", conditionMarker: .in, conditionValue: sticker.value)
             }
         }
     }
     
-    private var fetchedResult: OneEntryResult<OneEntryProduct> {
-        get async throws {
-            if category != .all {
-                
-            }
-            
-            return try await CatalogService.shared
+    private func fetchResult() async throws -> OneEntryResult<OneEntryProduct> {
+        return if category == .all {
+            try await CatalogService.shared
                 .products(
+                    offset: offset,
+                    limit: limit,
+                    langCode: "en_US",
+                    sortKey: sort?.key,
+                    sortOrder: sort?.direction,
+                    filters: filters
+                )
+        } else {
+            try await CatalogService.shared
+                .products(
+                    page: category.url,
                     offset: offset,
                     limit: limit,
                     langCode: "en_US",
