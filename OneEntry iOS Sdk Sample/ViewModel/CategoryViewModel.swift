@@ -44,7 +44,7 @@ final class CategoryViewModel: ObservableObject {
             }
                                 
             let result = try await fetchedResult
-            let products = await result.items.asProducts
+            let products = result.items.compactMap { Product(from: $0) }
             
             withAnimation {
                 self.total = result.total

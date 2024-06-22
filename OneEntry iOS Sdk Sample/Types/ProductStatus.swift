@@ -9,28 +9,24 @@ import Foundation
 import OneEntry
 
 struct ProductStatus: Identifiable, Codable, Hashable {
-    var id: Int
+    var id: String
     var title: String
-    var identifier: String
 }
 
-extension ProductStatus: Equatable {
-    static let available = ProductStatus(id: 0, title: "ADD TO CART", identifier: "available")
-    static let unavailable = ProductStatus(id: 0, title: "PRE-ORDER", identifier: "unavailable")
-    
-    static func == (lhs: ProductStatus, rhs: ProductStatus) -> Bool {
-        lhs.identifier == rhs.identifier
-    }
-    
-    init?(from status: OneEntryProductStatus) {
-        let title = status
-            .localizeInfo(languageCode: "en_US")?
-            .title
+// MARK: - Inits
+extension ProductStatus {
+    init(from product: OneEntryProduct) {
+        let identifier = product.statusIdentifier
+        let title = product.statusLocalizeInfos?["en_US"]?.title
         
-        guard let title else { return nil }
+        guard let identifier, let title else { self = .unavailable; return }
         
-        self.id = status.id
-        self.title = title
-        self.identifier = status.identifier
+        self.init(id: identifier, title: title)
     }
+}
+
+// MARK: Previews
+extension ProductStatus {
+    static let available = ProductStatus(id: "available", title: "ADD TO CART")
+    static let unavailable = ProductStatus(id: "unavailable", title: "PRE-ORDER")        
 }

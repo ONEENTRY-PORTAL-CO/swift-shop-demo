@@ -21,7 +21,7 @@ struct Product: ProductType {
 }
 
 extension Product {
-    init?(from product: OneEntryProduct, status: ProductStatus = .available) {
+    init?(from product: OneEntryProduct) {
         let image = product
             .localizeAttribute("image", languageCode: "en_US")?
             .imageValues?.first?
@@ -59,7 +59,7 @@ extension Product {
         self.price = price
         self.rate = rate ?? 0
         self.image = .init(string: image)
-        self.status = status
+        self.status = .init(from: product)
         
         if let color {
             self.color = .init(from: color)

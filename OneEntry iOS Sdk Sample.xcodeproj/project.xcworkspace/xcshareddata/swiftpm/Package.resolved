@@ -1,6 +1,15 @@
 {
-  "originHash" : "a2533173cd87aaf183baf3a19e46b6a7182f7ece74ba6a44d7c777d0c9857541",
+  "originHash" : "f1b50c0b52f66b15ac4bf17d34c37cf7b4a2e6a218a5ddf8b57b4e15ff003583",
   "pins" : [
+    {
+      "identity" : "alamofire",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Alamofire/Alamofire.git",
+      "state" : {
+        "revision" : "f455c2975872ccd2d9c81594c658af65716e9b9a",
+        "version" : "5.9.1"
+      }
+    },
     {
       "identity" : "hm_fetching_result",
       "kind" : "remoteSourceControl",
@@ -11,21 +20,21 @@
       }
     },
     {
+      "identity" : "hmnetworking",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ArchiProger/HMNetworking.git",
+      "state" : {
+        "revision" : "211f9c2fd453667671ec4f60c864a63debe73e2b",
+        "version" : "1.1.2"
+      }
+    },
+    {
       "identity" : "hummeltoasts",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ArchiProger/HummelToasts.git",
       "state" : {
         "revision" : "1a629122dcbdc64f3f1fa0a07dd1a60fa6f49554",
         "version" : "1.1.4"
-      }
-    },
-    {
-      "identity" : "oneentry-ios-sdk",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/OneEntry/oneentry-ios-sdk.git",
-      "state" : {
-        "revision" : "1a4eb5832163d7348e2bb05861c29e71ecd8edb7",
-        "version" : "1.2.0"
       }
     },
     {
