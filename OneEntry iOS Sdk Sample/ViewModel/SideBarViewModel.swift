@@ -16,7 +16,7 @@ enum GestureDirection {
 final class SideBarViewModel: ObservableObject {
     @Published var isActive = false
     
-    @Published var width: CGFloat = .zero
+    @Published var width: CGFloat = 250
     @Published var x: CGFloat = .zero
     
     @Published private(set) var direction: GestureDirection? = nil
@@ -28,7 +28,7 @@ final class SideBarViewModel: ObservableObject {
     
     init() {
         self.isActive = isActive
-        
+                        
         $x
             .receive(on: RunLoop.main)
             .sink {
