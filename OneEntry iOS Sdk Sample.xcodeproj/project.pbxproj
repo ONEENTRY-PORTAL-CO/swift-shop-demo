@@ -178,30 +178,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		751E989B2B98478C0061A088 /* Results */ = {
-			isa = PBXGroup;
-			children = (
-				751E989C2B9847960061A088 /* ContentResult.swift */,
-				7599D3EB2BC958DB00466356 /* ImagesResult.swift */,
-			);
-			path = Results;
-			sourceTree = "<group>";
-		};
-		751E98A92B9851550061A088 /* ViewModifiers */ = {
-			isa = PBXGroup;
-			children = (
-				752BD2E82BAB0FA500ED5C5A /* ViewConditionModifier.swift */,
-				751E98A72B9851550061A088 /* BadgeColorViewModifier.swift */,
-				751E98A82B9851550061A088 /* TransitionScrolling.swift */,
-				753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */,
-				753535EC2BA8300000F10698 /* SizeViewModifier.swift */,
-				752BD2EA2BAB1BED00ED5C5A /* NavigationContent.swift */,
-				754C835E2BC8239700864800 /* Offet.swift */,
-				75DC85B52BDE6E7D007D6DE0 /* Paginate.swift */,
-			);
-			path = ViewModifiers;
-			sourceTree = "<group>";
-		};
 		751E98AE2B9854590061A088 /* Common */ = {
 			isa = PBXGroup;
 			children = (
@@ -220,38 +196,20 @@
 		751E98B32B985D050061A088 /* Catalog */ = {
 			isa = PBXGroup;
 			children = (
-				751E98BD2B98A1340061A088 /* CatalogView.swift */,
-				7588CE192BA0A0E600DC7CAC /* FilterView.swift */,
-				75C736812BDBB1FE0075F2DB /* CategoryView.swift */,
-				759D75512BE52A210096C6C1 /* SearchView.swift */,
+				75F9D4932C3C6BC000D9CA6B /* Entities */,
+				758425D92B91EE2300077C30 /* Receivers */,
+				75F9D48F2C3C6A5B00D9CA6B /* ViewModel */,
+				75F9D48E2C3C6A3900D9CA6B /* View */,
 			);
 			path = Catalog;
-			sourceTree = "<group>";
-		};
-		751E98C32B98A7340061A088 /* SwiftData */ = {
-			isa = PBXGroup;
-			children = (
-				751E98C72B98A78E0061A088 /* Favorite.swift */,
-			);
-			path = SwiftData;
-			sourceTree = "<group>";
-		};
-		751E98C42B98A73B0061A088 /* Types */ = {
-			isa = PBXGroup;
-			children = (
-				751E98C52B98A74B0061A088 /* ProductType.swift */,
-				75ECD7512BF501CC00AF920B /* ProductStatus.swift */,
-			);
-			path = Types;
 			sourceTree = "<group>";
 		};
 		7567A2E32B976B0500D416A4 /* Home */ = {
 			isa = PBXGroup;
 			children = (
-				751E98972B9846620061A088 /* HomeView.swift */,
-				751E989F2B984A740061A088 /* RecentProductView.swift */,
-				751E989E2B984A740061A088 /* BannerView.swift */,
-				754C835C2BC81D1000864800 /* HeaderView.swift */,
+				75F9D48B2C3C67A800D9CA6B /* Entities */,
+				75F9D48A2C3C678300D9CA6B /* Receiver */,
+				75F9D4892C3C677400D9CA6B /* View */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -259,7 +217,6 @@
 		758425D92B91EE2300077C30 /* Receivers */ = {
 			isa = PBXGroup;
 			children = (
-				758425DA2B91EE6700077C30 /* HomeReceiver.swift */,
 				759D75632BE8FD5D0096C6C1 /* FilterReceiver.swift */,
 			);
 			path = Receivers;
@@ -268,7 +225,8 @@
 		7588715F2B9B050D0012DE5C /* Favorites */ = {
 			isa = PBXGroup;
 			children = (
-				758871602B9B051F0012DE5C /* Favorites.swift */,
+				75F9D4962C3C6BF400D9CA6B /* Entities */,
+				75F9D4952C3C6BEE00D9CA6B /* View */,
 			);
 			path = Favorites;
 			sourceTree = "<group>";
@@ -300,14 +258,10 @@
 		75CA03AC2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample */ = {
 			isa = PBXGroup;
 			children = (
-				75CA03CC2B908AF6005B1C0C /* Common */,
 				75CA03C02B906984005B1C0C /* Resources */,
-				758425D92B91EE2300077C30 /* Receivers */,
-				751E98C42B98A73B0061A088 /* Types */,
-				75CA03D32B908D0F005B1C0C /* Entities */,
-				75CA03CB2B9089E6005B1C0C /* ViewModel */,
-				751E98A92B9851550061A088 /* ViewModifiers */,
-				75CA03BB2B8F8F5B005B1C0C /* View */,
+				75CA03CC2B908AF6005B1C0C /* Common */,
+				75F9D4882C3C668400D9CA6B /* Features */,
+				75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */,
 				75CA03AD2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift */,
 				75CA03BC2B906919005B1C0C /* AppDelegate.swift */,
 				75CA03B32B8F8F3F005B1C0C /* Preview Content */,
@@ -323,21 +277,6 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
-		75CA03BB2B8F8F5B005B1C0C /* View */ = {
-			isa = PBXGroup;
-			children = (
-				751E98AE2B9854590061A088 /* Common */,
-				75DEA3782BB6B00F0082AB8F /* Products */,
-				7567A2E32B976B0500D416A4 /* Home */,
-				751E98B32B985D050061A088 /* Catalog */,
-				7588715F2B9B050D0012DE5C /* Favorites */,
-				758871622B9B07F60012DE5C /* Settings */,
-				75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */,
-				751E98A52B984ED60061A088 /* AppNavigationView.swift */,
-			);
-			path = View;
-			sourceTree = "<group>";
-		};
 		75CA03C02B906984005B1C0C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -345,21 +284,6 @@
 				75CA03B12B8F8F3F005B1C0C /* Assets.xcassets */,
 			);
 			path = Resources;
-			sourceTree = "<group>";
-		};
-		75CA03CB2B9089E6005B1C0C /* ViewModel */ = {
-			isa = PBXGroup;
-			children = (
-				758871652B9B0B810012DE5C /* AppViewModel.swift */,
-				7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */,
-				750D87092BA3301700D2E057 /* SearchViewModel.swift */,
-				753535E82BA82E6300F10698 /* SideBarViewModel.swift */,
-				756455DF2BBAD77E00A960BA /* ProductViewModel.swift */,
-				7532391D2BC06BD700D830ED /* FeaturedViewModel.swift */,
-				75C7367F2BDBB1200075F2DB /* CategoryViewModel.swift */,
-				75CA03D82B9091E4005B1C0C /* FetchingViewModel.swift */,
-			);
-			path = ViewModel;
 			sourceTree = "<group>";
 		};
 		75CA03CC2B908AF6005B1C0C /* Common */ = {
@@ -373,26 +297,93 @@
 			path = Common;
 			sourceTree = "<group>";
 		};
-		75CA03D32B908D0F005B1C0C /* Entities */ = {
+		75DEA3782BB6B00F0082AB8F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				751E98C32B98A7340061A088 /* SwiftData */,
-				751E989B2B98478C0061A088 /* Results */,
-				758425DE2B91EEE800077C30 /* Sticker.swift */,
+				75F9D4942C3C6BD300D9CA6B /* Entities */,
+				75F9D4922C3C6B8500D9CA6B /* Types */,
+				75F9D4912C3C6A9600D9CA6B /* ViewModels */,
+				75F9D4902C3C6A8700D9CA6B /* View */,
+			);
+			path = Products;
+			sourceTree = "<group>";
+		};
+		75F9D4882C3C668400D9CA6B /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				75F9D4972C3C6D8000D9CA6B /* Navigation */,
+				751E98AE2B9854590061A088 /* Common */,
+				7567A2E32B976B0500D416A4 /* Home */,
+				75DEA3782BB6B00F0082AB8F /* Products */,
+				751E98B32B985D050061A088 /* Catalog */,
+				7588715F2B9B050D0012DE5C /* Favorites */,
+				758871622B9B07F60012DE5C /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		75F9D4892C3C677400D9CA6B /* View */ = {
+			isa = PBXGroup;
+			children = (
+				75F9D48D2C3C69D900D9CA6B /* Modifiers */,
+				751E98972B9846620061A088 /* HomeView.swift */,
+				751E989F2B984A740061A088 /* RecentProductView.swift */,
+				751E989E2B984A740061A088 /* BannerView.swift */,
+				754C835C2BC81D1000864800 /* HeaderView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		75F9D48A2C3C678300D9CA6B /* Receiver */ = {
+			isa = PBXGroup;
+			children = (
+				758425DA2B91EE6700077C30 /* HomeReceiver.swift */,
+			);
+			path = Receiver;
+			sourceTree = "<group>";
+		};
+		75F9D48B2C3C67A800D9CA6B /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				751E989C2B9847960061A088 /* ContentResult.swift */,
+				7599D3EB2BC958DB00466356 /* ImagesResult.swift */,
 				758425DC2B91EEAF00077C30 /* RecentBlock.swift */,
 				758425E02B91EF7900077C30 /* ContentBlock.swift */,
-				751E98B72B9862820061A088 /* Product.swift */,
-				751E98B92B9864200061A088 /* Category.swift */,
-				75D2399C2BA1CD4B00027BF9 /* ProductColor.swift */,
-				75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */,
-				759D754F2BE4DB320096C6C1 /* Sort.swift */,
-				75E2CCA92BEB529D002709CE /* CatalogConfig.swift */,
-				75E2CCAE2BEB6B70002709CE /* Filter.swift */,
 			);
 			path = Entities;
 			sourceTree = "<group>";
 		};
-		75DEA3782BB6B00F0082AB8F /* Products */ = {
+		75F9D48D2C3C69D900D9CA6B /* Modifiers */ = {
+			isa = PBXGroup;
+			children = (
+				754C835E2BC8239700864800 /* Offet.swift */,
+			);
+			path = Modifiers;
+			sourceTree = "<group>";
+		};
+		75F9D48E2C3C6A3900D9CA6B /* View */ = {
+			isa = PBXGroup;
+			children = (
+				75F9D49A2C3C6E1100D9CA6B /* Modifiers */,
+				751E98BD2B98A1340061A088 /* CatalogView.swift */,
+				7588CE192BA0A0E600DC7CAC /* FilterView.swift */,
+				75C736812BDBB1FE0075F2DB /* CategoryView.swift */,
+				759D75512BE52A210096C6C1 /* SearchView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		75F9D48F2C3C6A5B00D9CA6B /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				7588CE1B2BA0B9A300DC7CAC /* FilterViewModel.swift */,
+				750D87092BA3301700D2E057 /* SearchViewModel.swift */,
+				75C7367F2BDBB1200075F2DB /* CategoryViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		75F9D4902C3C6A8700D9CA6B /* View */ = {
 			isa = PBXGroup;
 			children = (
 				751E98C12B98A5C90061A088 /* ProductView.swift */,
@@ -403,7 +394,112 @@
 				753239212BC06FB000D830ED /* FeaturedProducts.swift */,
 				75C736832BDBB2E40075F2DB /* ProductPlaceholder.swift */,
 			);
-			path = Products;
+			path = View;
+			sourceTree = "<group>";
+		};
+		75F9D4912C3C6A9600D9CA6B /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				756455DF2BBAD77E00A960BA /* ProductViewModel.swift */,
+				7532391D2BC06BD700D830ED /* FeaturedViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		75F9D4922C3C6B8500D9CA6B /* Types */ = {
+			isa = PBXGroup;
+			children = (
+				751E98C52B98A74B0061A088 /* ProductType.swift */,
+				75ECD7512BF501CC00AF920B /* ProductStatus.swift */,
+			);
+			path = Types;
+			sourceTree = "<group>";
+		};
+		75F9D4932C3C6BC000D9CA6B /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				751E98B92B9864200061A088 /* Category.swift */,
+				759D754F2BE4DB320096C6C1 /* Sort.swift */,
+				75E2CCA92BEB529D002709CE /* CatalogConfig.swift */,
+				75E2CCAE2BEB6B70002709CE /* Filter.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		75F9D4942C3C6BD300D9CA6B /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				758425DE2B91EEE800077C30 /* Sticker.swift */,
+				751E98B72B9862820061A088 /* Product.swift */,
+				75D2399C2BA1CD4B00027BF9 /* ProductColor.swift */,
+				75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		75F9D4952C3C6BEE00D9CA6B /* View */ = {
+			isa = PBXGroup;
+			children = (
+				758871602B9B051F0012DE5C /* Favorites.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		75F9D4962C3C6BF400D9CA6B /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				751E98C72B98A78E0061A088 /* Favorite.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		75F9D4972C3C6D8000D9CA6B /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				75F9D4992C3C6DA000D9CA6B /* ViewModel */,
+				75F9D4982C3C6D9B00D9CA6B /* View */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		75F9D4982C3C6D9B00D9CA6B /* View */ = {
+			isa = PBXGroup;
+			children = (
+				75F9D49B2C3C6E2F00D9CA6B /* Modifiers */,
+				751E98A52B984ED60061A088 /* AppNavigationView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		75F9D4992C3C6DA000D9CA6B /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				758871652B9B0B810012DE5C /* AppViewModel.swift */,
+				753535E82BA82E6300F10698 /* SideBarViewModel.swift */,
+				75CA03D82B9091E4005B1C0C /* FetchingViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		75F9D49A2C3C6E1100D9CA6B /* Modifiers */ = {
+			isa = PBXGroup;
+			children = (
+				75DC85B52BDE6E7D007D6DE0 /* Paginate.swift */,
+				751E98A82B9851550061A088 /* TransitionScrolling.swift */,
+				752BD2E82BAB0FA500ED5C5A /* ViewConditionModifier.swift */,
+			);
+			path = Modifiers;
+			sourceTree = "<group>";
+		};
+		75F9D49B2C3C6E2F00D9CA6B /* Modifiers */ = {
+			isa = PBXGroup;
+			children = (
+				752BD2EA2BAB1BED00ED5C5A /* NavigationContent.swift */,
+				753535EC2BA8300000F10698 /* SizeViewModifier.swift */,
+				753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */,
+				751E98A72B9851550061A088 /* BadgeColorViewModifier.swift */,
+			);
+			path = Modifiers;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
