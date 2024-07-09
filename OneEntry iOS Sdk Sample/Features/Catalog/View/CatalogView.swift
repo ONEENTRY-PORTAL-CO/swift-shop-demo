@@ -17,7 +17,6 @@ struct CatalogView: View {
     
     @State private var sort: Sort? = nil
     @State private var sheetActive = false
-    @State private var product: Product? = nil
     
     @StateObject private var searchModel = SearchViewModel()
     
@@ -94,10 +93,7 @@ struct CatalogView: View {
             .presentationDetents([.height(500), .large])
             .presentationDragIndicator(.visible)
             .environmentObject(filterModel)
-        }
-        .sheet(item: $product) { product in
-            DetailProduct(product: product)
-        }
+        }        
     }
     
     @ViewBuilder

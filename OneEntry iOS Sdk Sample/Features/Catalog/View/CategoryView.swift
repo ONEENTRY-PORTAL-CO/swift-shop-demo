@@ -14,6 +14,8 @@ struct CategoryView: View {
     @Binding var sort: Sort?    
     @Binding var filter: Filter?
     
+    @State private var selection: Product? = nil
+    
     private var display = true
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
@@ -61,6 +63,10 @@ struct CategoryView: View {
             categoryModel.filter = filter
             categoryModel.reset()
         }
+        .zIndex(display ? 2 : 1)
+        .sheet(item: $selection) { product in
+            DetailProduct(product: product)
+        }
     }
     
     @ViewBuilder
@@ -68,6 +74,10 @@ struct CategoryView: View {
         LazyVGrid(columns: columns) {
             ForEach(categoryModel.products ?? []) { product in
                 ProductView(product: product)
+                    .onTapGesture {
+                        selection = product
+                    }
+                    .disabled(!display)
             }
             
             if categoryModel.hasMore {
