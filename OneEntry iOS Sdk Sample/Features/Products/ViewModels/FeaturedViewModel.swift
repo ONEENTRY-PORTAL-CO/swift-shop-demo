@@ -34,9 +34,14 @@ final class FeaturedViewModel: ObservableObject {
     
     func fetch() async {
         do {
+            let id = product.id
+            var offset = offset
+            var limit = limit
+            // TODO: - Нужно убрать костыль в Xcode 16 beta 4
+            
             let result = try await CatalogService
                 .shared
-                .relatedProducts(product: product.id, offset: offset, limit: limit, langCode: "en_US")
+                .relatedProducts(product: id, offset: offset, limit: limit, langCode: "en_US")
             
             let products = result.items.compactMap { Product(from: $0) }
             

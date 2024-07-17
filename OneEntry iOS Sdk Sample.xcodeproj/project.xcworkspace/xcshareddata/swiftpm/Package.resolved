@@ -1,5 +1,5 @@
 {
-  "originHash" : "f1b50c0b52f66b15ac4bf17d34c37cf7b4a2e6a218a5ddf8b57b4e15ff003583",
+  "originHash" : "43988ba247f03d9eba3d183cb69555780914c19d969c64d6fb12a35a798412ed",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ArchiProger/HMNetworking.git",
       "state" : {
-        "revision" : "211f9c2fd453667671ec4f60c864a63debe73e2b",
-        "version" : "1.1.2"
+        "revision" : "bdbc732d1906a20b119ae8134d531c1b67968184",
+        "version" : "1.1.3"
       }
     },
     {

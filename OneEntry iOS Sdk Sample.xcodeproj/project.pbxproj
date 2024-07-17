@@ -64,6 +64,8 @@
 		759D75642BE8FD5D0096C6C1 /* FilterReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 759D75632BE8FD5D0096C6C1 /* FilterReceiver.swift */; };
 		75A23B192BBD7EE200AAF2F6 /* ProductSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */; };
 		75A23B2F2BBDB3AD00AAF2F6 /* SetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */; };
+		75A524302C48266800B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A5242F2C48266800B81EF3 /* OneEntry */; };
+		75A524332C48273300B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A524322C48273300B81EF3 /* OneEntry */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75C736802BDBB1200075F2DB /* CategoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C7367F2BDBB1200075F2DB /* CategoryViewModel.swift */; };
 		75C736822BDBB1FE0075F2DB /* CategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C736812BDBB1FE0075F2DB /* CategoryView.swift */; };
@@ -83,6 +85,8 @@
 		75E2CCAA2BEB529D002709CE /* CatalogConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E2CCA92BEB529D002709CE /* CatalogConfig.swift */; };
 		75E2CCAF2BEB6B70002709CE /* Filter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E2CCAE2BEB6B70002709CE /* Filter.swift */; };
 		75E2CCB32BEBD525002709CE /* StickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E2CCB22BEBD525002709CE /* StickerView.swift */; };
+		75E55B702C454E35007524FD /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75E55B6F2C454E35007524FD /* OneEntry */; };
+		75E55B732C454F01007524FD /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75E55B722C454F01007524FD /* OneEntry */; };
 		75ECD7522BF501CC00AF920B /* ProductStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75ECD7512BF501CC00AF920B /* ProductStatus.swift */; };
 /* End PBXBuildFile section */
 
@@ -164,11 +168,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				75E55B732C454F01007524FD /* OneEntry in Frameworks */,
 				7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */,
+				75E55B702C454E35007524FD /* OneEntry in Frameworks */,
 				7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */,
+				75A524332C48273300B81EF3 /* OneEntry in Frameworks */,
 				756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */,
 				75BC38972BADD672006440B8 /* Sliders in Frameworks */,
 				75088A092C270AEA003C6A17 /* OneEntry in Frameworks */,
+				75A524302C48266800B81EF3 /* OneEntry in Frameworks */,
 				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
 				756455E72BBAF54400A960BA /* Shimmer in Frameworks */,
 				751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */,
@@ -527,6 +535,10 @@
 				756455E62BBAF54400A960BA /* Shimmer */,
 				756E7C562BC5B56500E11C4D /* HMToasts */,
 				75088A082C270AEA003C6A17 /* OneEntry */,
+				75E55B6F2C454E35007524FD /* OneEntry */,
+				75E55B722C454F01007524FD /* OneEntry */,
+				75A5242F2C48266800B81EF3 /* OneEntry */,
+				75A524322C48273300B81EF3 /* OneEntry */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
@@ -564,7 +576,7 @@
 				75BC38952BADD672006440B8 /* XCRemoteSwiftPackageReference "sliders" */,
 				756455E52BBAF54400A960BA /* XCRemoteSwiftPackageReference "SwiftUI-Shimmer" */,
 				756E7C552BC5B56500E11C4D /* XCRemoteSwiftPackageReference "HummelToasts" */,
-				75088A072C270AEA003C6A17 /* XCLocalSwiftPackageReference "../../Swift/OneEntry/Source code/OneEntry" */,
+				75A524312C48273300B81EF3 /* XCLocalSwiftPackageReference "../../Swift/OneEntry/Source code/OneEntry" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -874,7 +886,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		75088A072C270AEA003C6A17 /* XCLocalSwiftPackageReference "../../Swift/OneEntry/Source code/OneEntry" */ = {
+		75A524312C48273300B81EF3 /* XCLocalSwiftPackageReference "../../Swift/OneEntry/Source code/OneEntry" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "../../Swift/OneEntry/Source code/OneEntry";
 		};
@@ -969,6 +981,14 @@
 			package = 7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */;
 			productName = FetchingResult;
 		};
+		75A5242F2C48266800B81EF3 /* OneEntry */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntry;
+		};
+		75A524322C48273300B81EF3 /* OneEntry */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntry;
+		};
 		75BC38962BADD672006440B8 /* Sliders */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 75BC38952BADD672006440B8 /* XCRemoteSwiftPackageReference "sliders" */;
@@ -978,6 +998,14 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 75CA03C52B9069C8005B1C0C /* XCRemoteSwiftPackageReference "SwiftyBeaver" */;
 			productName = SwiftyBeaver;
+		};
+		75E55B6F2C454E35007524FD /* OneEntry */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntry;
+		};
+		75E55B722C454F01007524FD /* OneEntry */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntry;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
