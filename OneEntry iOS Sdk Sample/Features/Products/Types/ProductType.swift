@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-protocol ProductType: Identifiable, Equatable {
+protocol ProductType: Identifiable, Hashable {
     var id: Int { get }
     var title: String { get }
     var description: String { get }

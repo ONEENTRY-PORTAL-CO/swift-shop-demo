@@ -132,11 +132,9 @@ struct DetailProduct: View {
     private func Variants() -> some View {
         FetchingResultView(productModel.similar) { products in
             HStack {
-                ForEach(products) { product in
+                ForEach(Array(products)) { product in
                     if let color = product.color {
-                        let selected = product.id == self.product.id
-                        
-                        ProductColorView(color: color, selected: selected)
+                        ProductColorView(color: color)
                             .onTapGesture {
                                 withAnimation {
                                     productModel.product = product

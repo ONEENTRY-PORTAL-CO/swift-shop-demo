@@ -10,16 +10,34 @@ import FetchingResult
 import SwiftyBeaver
 import OneEntry
 import SwiftUI
+import Combine
 
 @MainActor
 final class ProductViewModel: ObservableObject {
     @Published var product: any ProductType
     
-    @Published private(set) var similar: FetchingResult<[Product]> = .loading
+    @Published private(set) var similar: FetchingResult<Set<Product>> = .loading
     @Published private(set) var set: FetchingResult<ProductSet> = .loading
+    
+    private var cancellable: Set<AnyCancellable> = []
     
     init(product: any ProductType) {
         self.product = product
+        
+        $product
+            .sink { new in
+                let old = self.product as? Product
+                let new = new as? Product
+                let similar = self.similar.value
+                
+                if let old, let new, var similar, new != old {
+                    similar.remove(new)
+                    similar.insert(old)
+                    
+                    self.similar = .success(similar)
+                }
+            }
+            .store(in: &cancellable)
     }
     
     func fetch() async {
@@ -27,7 +45,7 @@ final class ProductViewModel: ObservableObject {
             let blocks = try await CatalogService.shared
                 .blocks(for: product.id)
             
-            async let similar: () = fetchSimilar(blocks: blocks)
+            async let similar: () = fetchSimilar()
             async let set: () = fetchSimilarSet(blocks: blocks)
             
             _ = await (similar, set)
@@ -41,19 +59,15 @@ final class ProductViewModel: ObservableObject {
         }
     }
     
-    private func fetchSimilar(blocks: [OneEntryBlock]) async {
+    private func fetchSimilar() async {
         do {
-            let colored = blocks.first(where: { $0.identifier.contains("colored_block") })
-            
-            guard let colored else { throw FetchingError.coloredBlockNotFound }
-            
-            let similar = try await BlocksService.shared
-                .similarProducts(colored.identifier, langCode: "en_US")
+            let similar = try await CatalogService.shared
+                .relatedProducts(product: product.id, langCode: "en_US")
                 .items
                 .compactMap { Product(from: $0) }
             
             withAnimation {
-                self.similar = .success(similar)
+                self.similar = .success(Set(similar))
             }
         } catch {
             SwiftyBeaver.error(error)
