@@ -37,13 +37,22 @@ final class FeaturedViewModel: ObservableObject {
             let id = product.id
             var offset = offset
             var limit = limit
-            // TODO: - Нужно убрать костыль в Xcode 16 beta 4
+            // TODO: Нужно убрать костыль в Xcode 16 beta 4
             
-            let result = try await CatalogService
+            let blocks = try await CatalogService.shared
+                .blocks(for: id)
+            
+            let similar = blocks.first { $0.identifier.contains("related-products") }
+            
+            guard let similar else { throw FetchingError.relatedBlockNotFound }
+            
+            let result = try await BlocksService
                 .shared
-                .relatedProducts(product: id, offset: offset, limit: limit, langCode: "en_US")
+                .products(similar.identifier, offset: offset, limit: limit, langCode: "en_US")
             
-            let products = result.items.compactMap { Product(from: $0) }
+            let products = result
+                .items
+                .compactMap { Product(from: $0) }
             
             self.total = result.total
             self.offset += limit
@@ -66,5 +75,13 @@ final class FeaturedViewModel: ObservableObject {
                 products = products ?? []
             }
         }
+    }
+}
+
+extension FeaturedViewModel {
+    enum FetchingError: String, LocalizedError, Sendable {
+        case relatedBlockNotFound = "Related block not found"
+        
+        var errorDescription: String? { rawValue }
     }
 }
