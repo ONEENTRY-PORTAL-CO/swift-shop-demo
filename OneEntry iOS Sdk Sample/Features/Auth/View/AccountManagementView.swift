@@ -1,5 +1,5 @@
 //
-//  WelcomeView.swift
+//  AccountManagementView.swift
 //  OneEntry iOS Sdk Sample
 //
 //  Created by Archibbald on 19.07.2024.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct AccountManagmentView: View {
+struct AccountManagementView: View {
     @State private var destination: AuthenticationDestination? = nil
     
     var body: some View {
@@ -63,7 +63,7 @@ struct AccountManagmentView: View {
     }
 }
 
-extension AccountManagmentView {
+extension AccountManagementView {
     enum AuthenticationDestination: Hashable {
         case email, phone, signUp
     }
@@ -71,6 +71,6 @@ extension AccountManagmentView {
 
 #Preview {
     NavigationStack {
-        AccountManagmentView()
+        AccountManagementView()
     }
 }

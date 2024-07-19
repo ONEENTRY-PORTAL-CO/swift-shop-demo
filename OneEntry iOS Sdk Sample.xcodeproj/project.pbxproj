@@ -87,7 +87,7 @@
 		75E55B702C454E35007524FD /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75E55B6F2C454E35007524FD /* OneEntry */; };
 		75E55B732C454F01007524FD /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75E55B722C454F01007524FD /* OneEntry */; };
 		75ECD7522BF501CC00AF920B /* ProductStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75ECD7512BF501CC00AF920B /* ProductStatus.swift */; };
-		75FAEC002C4ADC48000E5B5F /* AccountManagmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FAEBFF2C4ADC48000E5B5F /* AccountManagmentView.swift */; };
+		75FAEC002C4ADC48000E5B5F /* AccountManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FAEBFF2C4ADC48000E5B5F /* AccountManagementView.swift */; };
 		75FAEC022C4ADD64000E5B5F /* AuthButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FAEC012C4ADD64000E5B5F /* AuthButton.swift */; };
 		75FAEC042C4AE888000E5B5F /* CreatingAccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FAEC032C4AE888000E5B5F /* CreatingAccountView.swift */; };
 /* End PBXBuildFile section */
@@ -162,7 +162,7 @@
 		75E2CCAE2BEB6B70002709CE /* Filter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Filter.swift; sourceTree = "<group>"; };
 		75E2CCB22BEBD525002709CE /* StickerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StickerView.swift; sourceTree = "<group>"; };
 		75ECD7512BF501CC00AF920B /* ProductStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductStatus.swift; sourceTree = "<group>"; };
-		75FAEBFF2C4ADC48000E5B5F /* AccountManagmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountManagmentView.swift; sourceTree = "<group>"; };
+		75FAEBFF2C4ADC48000E5B5F /* AccountManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountManagementView.swift; sourceTree = "<group>"; };
 		75FAEC012C4ADD64000E5B5F /* AuthButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthButton.swift; sourceTree = "<group>"; };
 		75FAEC032C4AE888000E5B5F /* CreatingAccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatingAccountView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -526,7 +526,7 @@
 		75FAEBFD2C4ADC1A000E5B5F /* View */ = {
 			isa = PBXGroup;
 			children = (
-				75FAEBFF2C4ADC48000E5B5F /* AccountManagmentView.swift */,
+				75FAEBFF2C4ADC48000E5B5F /* AccountManagementView.swift */,
 				75FAEC012C4ADD64000E5B5F /* AuthButton.swift */,
 				75FAEC032C4AE888000E5B5F /* CreatingAccountView.swift */,
 			);
@@ -685,7 +685,7 @@
 				758425E12B91EF7900077C30 /* ContentBlock.swift in Sources */,
 				751E98C22B98A5C90061A088 /* ProductView.swift in Sources */,
 				759D75522BE52A210096C6C1 /* SearchView.swift in Sources */,
-				75FAEC002C4ADC48000E5B5F /* AccountManagmentView.swift in Sources */,
+				75FAEC002C4ADC48000E5B5F /* AccountManagementView.swift in Sources */,
 				75A23B2F2BBDB3AD00AAF2F6 /* SetView.swift in Sources */,
 				751E98982B9846620061A088 /* HomeView.swift in Sources */,
 				758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */,
