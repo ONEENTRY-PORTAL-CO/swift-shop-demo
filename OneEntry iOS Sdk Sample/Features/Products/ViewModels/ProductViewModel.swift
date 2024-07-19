@@ -18,6 +18,7 @@ final class ProductViewModel: ObservableObject {
     
     @Published private(set) var similar: FetchingResult<Set<Product>> = .loading
     @Published private(set) var set: FetchingResult<ProductSet> = .loading
+    @Published private(set) var related: FetchingResult<[Product]> = .loading
     
     private var cancellable: Set<AnyCancellable> = []
     
@@ -47,8 +48,9 @@ final class ProductViewModel: ObservableObject {
             
             async let similar: () = fetchSimilar()
             async let set: () = fetchSimilarSet(blocks: blocks)
+            async let related: () = fetchRelated(blocks: blocks)
             
-            _ = await (similar, set)
+            _ = await (similar, set, related)
         } catch {
             SwiftyBeaver.error(error)
             
@@ -74,6 +76,30 @@ final class ProductViewModel: ObservableObject {
             
             withAnimation {
                 self.similar = .failure(error)
+            }
+        }
+    }
+    
+    private func fetchRelated(blocks: [OneEntryBlock]) async {
+        do {
+            let similar = blocks.first { $0.identifier.contains("related-products") }
+            
+            guard let similar else { throw FetchingError.relatedBlockNotFound }
+            
+            let products = try await BlocksService
+                .shared
+                .products(similar.identifier, langCode: "en_US")
+                .items
+                .compactMap { Product(from: $0) }
+            
+            withAnimation {
+                self.related = .success(products)
+            }
+        } catch {
+            SwiftyBeaver.error(error)
+            
+            withAnimation {
+                self.related = .failure(error)
             }
         }
     }
@@ -150,6 +176,7 @@ extension ProductViewModel {
         case similarSetNotFound = "No set found that could be used as a recommendation"
         case similarSetProductsNotFound = "It was possible to get the recommended set, but its products were not found or do not exist"
         case rawSimilarSet = "Failed to process the recommended set"
+        case relatedBlockNotFound = "Related block not found"
         
         var errorDescription: String? { rawValue }
     }

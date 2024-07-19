@@ -34,7 +34,7 @@ struct DetailProduct: View {
                                 
                 ProductSetView()
                 
-                FeaturedProducts(for: product, selection: $selection)
+                FeaturedProducts(products: productModel.related.value, selection: $selection)
             }
             .overlay(alignment: .topTrailing) {
                 XMarkButton(action: dismiss.callAsFunction)

@@ -29,7 +29,6 @@
 		751E98C82B98A78E0061A088 /* Favorite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751E98C72B98A78E0061A088 /* Favorite.swift */; };
 		752BD2E92BAB0FA500ED5C5A /* ViewConditionModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 752BD2E82BAB0FA500ED5C5A /* ViewConditionModifier.swift */; };
 		752BD2EB2BAB1BED00ED5C5A /* NavigationContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 752BD2EA2BAB1BED00ED5C5A /* NavigationContent.swift */; };
-		7532391E2BC06BD700D830ED /* FeaturedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7532391D2BC06BD700D830ED /* FeaturedViewModel.swift */; };
 		753239202BC06E9800D830ED /* PaginationError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7532391F2BC06E9800D830ED /* PaginationError.swift */; };
 		753239222BC06FB000D830ED /* FeaturedProducts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753239212BC06FB000D830ED /* FeaturedProducts.swift */; };
 		753239262BC3DC8D00D830ED /* XMarkButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753239252BC3DC8D00D830ED /* XMarkButton.swift */; };
@@ -111,7 +110,6 @@
 		751E98C72B98A78E0061A088 /* Favorite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorite.swift; sourceTree = "<group>"; };
 		752BD2E82BAB0FA500ED5C5A /* ViewConditionModifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewConditionModifier.swift; sourceTree = "<group>"; };
 		752BD2EA2BAB1BED00ED5C5A /* NavigationContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationContent.swift; sourceTree = "<group>"; };
-		7532391D2BC06BD700D830ED /* FeaturedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturedViewModel.swift; sourceTree = "<group>"; };
 		7532391F2BC06E9800D830ED /* PaginationError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaginationError.swift; sourceTree = "<group>"; };
 		753239212BC06FB000D830ED /* FeaturedProducts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturedProducts.swift; sourceTree = "<group>"; };
 		753239252BC3DC8D00D830ED /* XMarkButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XMarkButton.swift; sourceTree = "<group>"; };
@@ -409,7 +407,6 @@
 			isa = PBXGroup;
 			children = (
 				756455DF2BBAD77E00A960BA /* ProductViewModel.swift */,
-				7532391D2BC06BD700D830ED /* FeaturedViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -647,7 +644,6 @@
 				753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */,
 				758871642B9B08060012DE5C /* SettingsView.swift in Sources */,
 				758871612B9B051F0012DE5C /* Favorites.swift in Sources */,
-				7532391E2BC06BD700D830ED /* FeaturedViewModel.swift in Sources */,
 				758425DF2B91EEE800077C30 /* Sticker.swift in Sources */,
 				75CA03B02B8F8F3E005B1C0C /* ContentView.swift in Sources */,
 				75CA03D92B9091E4005B1C0C /* FetchingViewModel.swift in Sources */,

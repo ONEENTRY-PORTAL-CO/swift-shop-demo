@@ -9,24 +9,16 @@ import SwiftUI
 import Shimmer
 
 struct FeaturedProducts: View {
-    @StateObject var featuredModel: FeaturedViewModel
+    var products: [Product]?
     @Binding var selection: Product?
     
-    let columns: [GridItem] = [.init(.adaptive(minimum: 150))]        
-    
-    init(for product: any ProductType, selection: Binding<Product?> = .constant(nil)) {
-        self._featuredModel = .init(wrappedValue: .init(product: product, limit: 10))
-        self._selection = selection
-    }
+    let columns: [GridItem] = [.init(.adaptive(minimum: 150))]
     
     var body: some View {
-        if let products = featuredModel.products {
+        if let products {
             ProductsPreview(products)
         } else {
             LoadingPreview()
-                .task {
-                    await featuredModel.fetch()
-                }
         }
     }
     
@@ -43,19 +35,11 @@ struct FeaturedProducts: View {
                                 }
                         }
                     }
-                    
-                    if featuredModel.hasMore {
-                        LoadingPreview()
-                            .task {
-                                await featuredModel.fetch()
-                            }
-                    }
                 }
             } header: {
                 Text("Featured objects")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .animation(.default, value: featuredModel.hasMore)
         }
     }
     
@@ -83,6 +67,6 @@ struct FeaturedProducts: View {
 }
 
 #Preview {
-    FeaturedProducts(for: Product.cat)
+    FeaturedProducts(selection: .constant(nil))
         .padding()
 }
