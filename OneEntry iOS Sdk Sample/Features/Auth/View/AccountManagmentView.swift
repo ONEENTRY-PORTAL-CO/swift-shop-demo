@@ -1,0 +1,76 @@
+//
+//  WelcomeView.swift
+//  OneEntry iOS Sdk Sample
+//
+//  Created by Archibbald on 19.07.2024.
+//
+
+import SwiftUI
+
+struct AccountManagmentView: View {
+    @State private var destination: AuthenticationDestination? = nil
+    
+    var body: some View {
+        VStack(spacing: 35) {
+            Image("logo.small")
+                .resizable()
+                .scaledToFit()
+                .frame(idealWidth: 200, idealHeight: 200)
+                .fixedSize()
+            
+            Text("Sign in or create account to quickly manage order")
+                .font(.title3)
+                .foregroundStyle(.gray)
+            
+            ButtonsView()
+                .frame(maxHeight: .infinity)
+        }
+        .padding()
+        .navigationDestination(item: $destination) { destination in
+            switch destination {
+                case .email:
+                    Text("Email")
+                case .phone:
+                    Text("Phone")
+                case .signUp:
+                    CreatingAccountView()
+            }
+        }
+    }
+    
+    @ViewBuilder
+    private func ButtonsView() -> some View {
+        VStack(spacing: 20) {
+            AuthButton(title: "Login With Email", image: .init(systemName: "envelope")) {
+                destination = .email
+            }
+            .weight(.bold)
+            .foregroundStyle(.white)
+            
+            AuthButton(title: "Login With Phone", image: .init(systemName: "phone")) {
+                destination = .phone
+            }
+            .fill(.yellow)
+            .weight(.bold)
+            .foregroundStyle(.white)
+            
+            AuthButton(title: "CREATE AN ACCOUNT") {
+                destination = .signUp
+            }
+            .foregroundStyle(.accent)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+extension AccountManagmentView {
+    enum AuthenticationDestination: Hashable {
+        case email, phone, signUp
+    }
+}
+
+#Preview {
+    NavigationStack {
+        AccountManagmentView()
+    }
+}
