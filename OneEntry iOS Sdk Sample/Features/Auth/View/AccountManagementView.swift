@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct AccountManagementView: View {
-    @State private var destination: AuthenticationDestination? = nil
+    @State private var destination: Destination? = nil
     
     var body: some View {
         VStack(spacing: 35) {
@@ -64,7 +64,7 @@ struct AccountManagementView: View {
 }
 
 extension AccountManagementView {
-    enum AuthenticationDestination: Hashable {
+    enum Destination: Hashable {
         case email, phone, signUp
     }
 }
