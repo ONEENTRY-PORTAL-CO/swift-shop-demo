@@ -26,6 +26,8 @@ struct AccountManagementView: View {
                 .frame(maxHeight: .infinity)
         }
         .padding()
+        .navigationTitle("Auth")
+        .toolbar(.hidden)
         .navigationDestination(item: $destination) { destination in
             switch destination {
                 case .email:
