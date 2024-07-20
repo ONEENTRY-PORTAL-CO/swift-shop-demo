@@ -11,8 +11,6 @@ import Combine
 struct CreatingAccountView: View {
     @ObservedObject var registrationModel = RegistrationViewModel()
     
-    @State private var height: CGFloat = .zero
-    
     @FocusState private var focus: Focus?
     
     var body: some View {
@@ -39,10 +37,7 @@ struct CreatingAccountView: View {
             .weight(.bold)
             .foregroundStyle(.white)
             .padding()
-            .offset(y: height)
-        }
-        .onReceive(Publishers.keyboardHeight) {
-            self.height = $0
+            .opacity(focus == nil ? 1 : 0)
         }
     }
     

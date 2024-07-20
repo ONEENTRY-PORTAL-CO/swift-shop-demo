@@ -36,7 +36,6 @@
 		753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */; };
 		753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EC2BA8300000F10698 /* SizeViewModifier.swift */; };
 		7545EE0E2C4BD56B0090C0EB /* RegistrationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */; };
-		7545EE112C4BF8300090C0EB /* KeyboardHeight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7545EE102C4BF8300090C0EB /* KeyboardHeight.swift */; };
 		754C835D2BC81D1000864800 /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835C2BC81D1000864800 /* HeaderView.swift */; };
 		754C835F2BC8239700864800 /* Offet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835E2BC8239700864800 /* Offet.swift */; };
 		756455DE2BBA8D5C00A960BA /* HEXColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756455DD2BBA8D5C00A960BA /* HEXColor.swift */; };
@@ -123,7 +122,6 @@
 		753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModifier.swift; sourceTree = "<group>"; };
 		753535EC2BA8300000F10698 /* SizeViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SizeViewModifier.swift; sourceTree = "<group>"; };
 		7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationViewModel.swift; sourceTree = "<group>"; };
-		7545EE102C4BF8300090C0EB /* KeyboardHeight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardHeight.swift; sourceTree = "<group>"; };
 		754C835C2BC81D1000864800 /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
 		754C835E2BC8239700864800 /* Offet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Offet.swift; sourceTree = "<group>"; };
 		756455DD2BBA8D5C00A960BA /* HEXColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HEXColor.swift; sourceTree = "<group>"; };
@@ -220,14 +218,6 @@
 				75F9D48E2C3C6A3900D9CA6B /* View */,
 			);
 			path = Catalog;
-			sourceTree = "<group>";
-		};
-		7545EE0F2C4BF8240090C0EB /* Shared */ = {
-			isa = PBXGroup;
-			children = (
-				7545EE102C4BF8300090C0EB /* KeyboardHeight.swift */,
-			);
-			path = Shared;
 			sourceTree = "<group>";
 		};
 		7567A2E32B976B0500D416A4 /* Home */ = {
@@ -531,7 +521,6 @@
 		75FAEBFC2C4ADBD9000E5B5F /* Auth */ = {
 			isa = PBXGroup;
 			children = (
-				7545EE0F2C4BF8240090C0EB /* Shared */,
 				75FAEBFE2C4ADC26000E5B5F /* ViewModel */,
 				75FAEBFD2C4ADC1A000E5B5F /* View */,
 			);
@@ -660,7 +649,6 @@
 				751E98C82B98A78E0061A088 /* Favorite.swift in Sources */,
 				754C835F2BC8239700864800 /* Offet.swift in Sources */,
 				75C736822BDBB1FE0075F2DB /* CategoryView.swift in Sources */,
-				7545EE112C4BF8300090C0EB /* KeyboardHeight.swift in Sources */,
 				7545EE0E2C4BD56B0090C0EB /* RegistrationViewModel.swift in Sources */,
 				7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */,
 				753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */,
