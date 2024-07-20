@@ -6,9 +6,12 @@
 //
 
 import SwiftUI
+import Combine
 
 struct CreatingAccountView: View {
     @ObservedObject var registrationModel = RegistrationViewModel()
+    
+    @State private var height: CGFloat = .zero
     
     @FocusState private var focus: Focus?
     
@@ -36,8 +39,11 @@ struct CreatingAccountView: View {
             .weight(.bold)
             .foregroundStyle(.white)
             .padding()
+            .offset(y: height)
         }
-        .ignoresSafeArea(.keyboard, edges: .all)
+        .onReceive(Publishers.keyboardHeight) {
+            self.height = $0
+        }
     }
     
     @ViewBuilder
@@ -48,28 +54,33 @@ struct CreatingAccountView: View {
                 .focused($focus, equals: .email)
                 .textContentType(.emailAddress)
                 .keyboardType(.emailAddress)
+                .submitLabel(.next)
             
             UnderlinedTextField("Create password", text: $registrationModel.password)
                 .placeholder("password")
                 .secure()
                 .focused($focus, equals: .password)
                 .textContentType(.newPassword)
+                .submitLabel(.next)
             
             UnderlinedTextField("Confirm password", text: $registrationModel.confirmation)
                 .placeholder("password")
                 .secure()
                 .focused($focus, equals: .confirmation)
                 .textContentType(.newPassword)
+                .submitLabel(.next)
             
             UnderlinedTextField("First name", text: $registrationModel.name)
                 .placeholder("ONE")
                 .focused($focus, equals: .name)
                 .textContentType(.name)
+                .submitLabel(.next)
             
             UnderlinedTextField("Surname", text: $registrationModel.surname)
                 .placeholder("ENTRY")
                 .focused($focus, equals: .surname)
                 .textContentType(.familyName)
+                .submitLabel(.done)
         }
     }
 }
