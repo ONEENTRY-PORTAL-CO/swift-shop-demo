@@ -12,18 +12,22 @@ struct ContentView: View {
     @StateObject var fetchingModel = FetchingViewModel()
     
     var body: some View {
-        switch fetchingModel.status {
-            case .success:
-                AppNavigationView()
-                    .environmentObject(fetchingModel)
-                    .initializeToasts()
-                
-            case .failure(let error):
-                FailureView(error: error)
-                
-            case .loading:
-                LoadingView()
-                    .task { await fetchingModel.fetch() }
+//        switch fetchingModel.status {
+//            case .success:
+//                AppNavigationView()
+//                    .environmentObject(fetchingModel)
+//                    .initializeToasts()
+//                
+//            case .failure(let error):
+//                FailureView(error: error)
+//                
+//            case .loading:
+//                LoadingView()
+//                    .task { await fetchingModel.fetch() }
+//        }
+        
+        NavigationStack {
+            AccountManagementView()
         }
     }
 }

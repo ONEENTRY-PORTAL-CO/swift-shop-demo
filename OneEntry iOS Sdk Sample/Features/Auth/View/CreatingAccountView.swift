@@ -8,11 +8,93 @@
 import SwiftUI
 
 struct CreatingAccountView: View {
+    @ObservedObject var registrationModel = RegistrationViewModel()
+    
+    @FocusState private var focus: Focus?
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ScrollView {
+            VStack {
+                Text("Sign in or create account to quickly manage order")
+                    .font(.subheadline)
+                    .frame(height: 150)
+                    .foregroundStyle(.gray)
+                
+                FormView()
+            }
+            .padding()
+            .navigationTitle("Sign up")
+            .navigationBarTitleDisplayMode(.inline)
+            .onSubmit(of: .text) {
+                focus.nextValue()
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            AuthButton(title: "SIGN UP") {
+                
+            }
+            .weight(.bold)
+            .foregroundStyle(.white)
+            .padding()
+        }
+        .ignoresSafeArea(.keyboard, edges: .all)
+    }
+    
+    @ViewBuilder
+    private func FormView() -> some View {
+        VStack(spacing: 20) {
+            UnderlinedTextField("Your e-mail", text: $registrationModel.email)
+                .placeholder("oneentry@sample.com")
+                .focused($focus, equals: .email)
+                .textContentType(.emailAddress)
+                .keyboardType(.emailAddress)
+            
+            UnderlinedTextField("Create password", text: $registrationModel.password)
+                .placeholder("password")
+                .secure()
+                .focused($focus, equals: .password)
+                .textContentType(.newPassword)
+            
+            UnderlinedTextField("Confirm password", text: $registrationModel.confirmation)
+                .placeholder("password")
+                .secure()
+                .focused($focus, equals: .confirmation)
+                .textContentType(.newPassword)
+            
+            UnderlinedTextField("First name", text: $registrationModel.name)
+                .placeholder("ONE")
+                .focused($focus, equals: .name)
+                .textContentType(.name)
+            
+            UnderlinedTextField("Surname", text: $registrationModel.surname)
+                .placeholder("ENTRY")
+                .focused($focus, equals: .surname)
+                .textContentType(.familyName)
+        }
+    }
+}
+
+extension CreatingAccountView {
+    enum Focus {
+        case email, password, confirmation, name, surname
+    }
+}
+
+extension CreatingAccountView.Focus? {
+    mutating func nextValue() {
+        self = switch self {
+            case .email: .password
+            case .password: .confirmation
+            case .confirmation: .name
+            case .name: .surname
+            case .surname: nil
+            default: nil
+        }
     }
 }
 
 #Preview {
-    CreatingAccountView()
+    NavigationStack {
+        CreatingAccountView()
+    }
 }

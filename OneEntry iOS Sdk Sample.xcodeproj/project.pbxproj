@@ -35,6 +35,7 @@
 		753535E92BA82E6300F10698 /* SideBarViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535E82BA82E6300F10698 /* SideBarViewModel.swift */; };
 		753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */; };
 		753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EC2BA8300000F10698 /* SizeViewModifier.swift */; };
+		7545EE0E2C4BD56B0090C0EB /* RegistrationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */; };
 		754C835D2BC81D1000864800 /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835C2BC81D1000864800 /* HeaderView.swift */; };
 		754C835F2BC8239700864800 /* Offet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835E2BC8239700864800 /* Offet.swift */; };
 		756455DE2BBA8D5C00A960BA /* HEXColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756455DD2BBA8D5C00A960BA /* HEXColor.swift */; };
@@ -66,6 +67,7 @@
 		75A524302C48266800B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A5242F2C48266800B81EF3 /* OneEntry */; };
 		75A524332C48273300B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A524322C48273300B81EF3 /* OneEntry */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
+		75BC64262C4BC0DB003F78A2 /* UnderlinedTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BC64252C4BC0DB003F78A2 /* UnderlinedTextField.swift */; };
 		75C736802BDBB1200075F2DB /* CategoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C7367F2BDBB1200075F2DB /* CategoryViewModel.swift */; };
 		75C736822BDBB1FE0075F2DB /* CategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C736812BDBB1FE0075F2DB /* CategoryView.swift */; };
 		75C736842BDBB2E40075F2DB /* ProductPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C736832BDBB2E40075F2DB /* ProductPlaceholder.swift */; };
@@ -119,6 +121,7 @@
 		753535E82BA82E6300F10698 /* SideBarViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModel.swift; sourceTree = "<group>"; };
 		753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModifier.swift; sourceTree = "<group>"; };
 		753535EC2BA8300000F10698 /* SizeViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SizeViewModifier.swift; sourceTree = "<group>"; };
+		7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationViewModel.swift; sourceTree = "<group>"; };
 		754C835C2BC81D1000864800 /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
 		754C835E2BC8239700864800 /* Offet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Offet.swift; sourceTree = "<group>"; };
 		756455DD2BBA8D5C00A960BA /* HEXColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HEXColor.swift; sourceTree = "<group>"; };
@@ -143,6 +146,7 @@
 		759D75632BE8FD5D0096C6C1 /* FilterReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterReceiver.swift; sourceTree = "<group>"; };
 		75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductSet.swift; sourceTree = "<group>"; };
 		75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetView.swift; sourceTree = "<group>"; };
+		75BC64252C4BC0DB003F78A2 /* UnderlinedTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnderlinedTextField.swift; sourceTree = "<group>"; };
 		75C7367F2BDBB1200075F2DB /* CategoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryViewModel.swift; sourceTree = "<group>"; };
 		75C736812BDBB1FE0075F2DB /* CategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryView.swift; sourceTree = "<group>"; };
 		75C736832BDBB2E40075F2DB /* ProductPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductPlaceholder.swift; sourceTree = "<group>"; };
@@ -526,6 +530,7 @@
 		75FAEBFD2C4ADC1A000E5B5F /* View */ = {
 			isa = PBXGroup;
 			children = (
+				75BC64252C4BC0DB003F78A2 /* UnderlinedTextField.swift */,
 				75FAEBFF2C4ADC48000E5B5F /* AccountManagementView.swift */,
 				75FAEC012C4ADD64000E5B5F /* AuthButton.swift */,
 				75FAEC032C4AE888000E5B5F /* CreatingAccountView.swift */,
@@ -536,6 +541,7 @@
 		75FAEBFE2C4ADC26000E5B5F /* ViewModel */ = {
 			isa = PBXGroup;
 			children = (
+				7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -643,6 +649,7 @@
 				751E98C82B98A78E0061A088 /* Favorite.swift in Sources */,
 				754C835F2BC8239700864800 /* Offet.swift in Sources */,
 				75C736822BDBB1FE0075F2DB /* CategoryView.swift in Sources */,
+				7545EE0E2C4BD56B0090C0EB /* RegistrationViewModel.swift in Sources */,
 				7588CE1C2BA0B9A300DC7CAC /* FilterViewModel.swift in Sources */,
 				753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */,
 				75DEA37A2BB6B0290082AB8F /* DetailProductView.swift in Sources */,
@@ -684,6 +691,7 @@
 				751E98AA2B9851550061A088 /* BadgeColorViewModifier.swift in Sources */,
 				758425E12B91EF7900077C30 /* ContentBlock.swift in Sources */,
 				751E98C22B98A5C90061A088 /* ProductView.swift in Sources */,
+				75BC64262C4BC0DB003F78A2 /* UnderlinedTextField.swift in Sources */,
 				759D75522BE52A210096C6C1 /* SearchView.swift in Sources */,
 				75FAEC002C4ADC48000E5B5F /* AccountManagementView.swift in Sources */,
 				75A23B2F2BBDB3AD00AAF2F6 /* SetView.swift in Sources */,
