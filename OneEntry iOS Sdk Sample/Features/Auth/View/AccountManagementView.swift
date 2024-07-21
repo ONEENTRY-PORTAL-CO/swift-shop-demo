@@ -49,13 +49,6 @@ struct AccountManagementView: View {
             .weight(.bold)
             .foregroundStyle(.white)
             
-            AuthButton(title: "Login With Phone", image: .init(systemName: "phone")) {
-                destination = .phone
-            }
-            .fill(.yellow)
-            .weight(.bold)
-            .foregroundStyle(.white)
-            
             AuthButton(title: "CREATE AN ACCOUNT") {
                 destination = .signUp
             }
