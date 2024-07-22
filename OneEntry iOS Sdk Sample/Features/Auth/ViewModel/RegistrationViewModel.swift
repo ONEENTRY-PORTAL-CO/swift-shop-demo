@@ -21,6 +21,8 @@ final class RegistrationViewModel: PhoneViewModel {
     @Published var code = ""
     @Published var navigate = false
     
+    @Published private(set) var loading = false
+    
     func signUp() async {
         do {
             guard let phone else { throw RegistrationError.phoneNumberNotFound }

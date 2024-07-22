@@ -48,7 +48,8 @@ struct CreatingAccountView: View {
             }
         }
         .navigationDestination(isPresented: $registrationModel.navigate) {
-            Text("Validation code sent to your phone")
+            VerificationView()
+                .environmentObject(registrationModel)
         }
     }
     
