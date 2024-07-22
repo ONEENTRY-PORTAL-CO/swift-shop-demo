@@ -39,10 +39,12 @@ struct VerificationView: View {
         .frame(maxHeight: .infinity)
         .safeAreaInset(edge: .bottom) {
             AuthButton(title: "Verify now") {
-                
+                Task(operation: registrationModel.activate)
             }
             .weight(.bold)
-            .foregroundStyle(.white)
+            .loadable(registrationModel.loading)
+            .tint(.white)
+            .animation(.snappy, value: registrationModel.loading)
         }
         .padding()
     }

@@ -35,9 +35,11 @@ struct CreatingAccountView: View {
                 Task(operation: registrationModel.signUp)
             }
             .weight(.bold)
-            .foregroundStyle(.white)
+            .loadable(registrationModel.loading)
+            .tint(.white)
             .padding()
             .opacity(focus == nil ? 1 : 0)
+            .animation(.snappy, value: registrationModel.loading)
         }
         .toolbar {
             ToolbarItem(placement: .keyboard) {

@@ -24,6 +24,8 @@ final class RegistrationViewModel: PhoneViewModel {
     @Published private(set) var loading = false
     
     func signUp() async {
+        loading = true
+        
         do {
             guard let phone else { throw RegistrationError.phoneNumberNotFound }
             
@@ -66,9 +68,13 @@ final class RegistrationViewModel: PhoneViewModel {
 //                tint: .red
 //            )
         }
+        
+        loading = false
     }
     
     func activate() async {
+        loading = true
+        
         do {
             // TODO: Удалить костыль в Xcode 16 Beta 4
             let code = code
@@ -83,6 +89,8 @@ final class RegistrationViewModel: PhoneViewModel {
         } catch {
             SwiftyBeaver.error(error)
         }
+        
+        loading = false
     }
 }
 
