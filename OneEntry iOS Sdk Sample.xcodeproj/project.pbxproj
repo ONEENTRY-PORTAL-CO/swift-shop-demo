@@ -80,6 +80,7 @@
 		75CA03D22B908CCA005B1C0C /* StringError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03D12B908CCA005B1C0C /* StringError.swift */; };
 		75CA03D92B9091E4005B1C0C /* FetchingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03D82B9091E4005B1C0C /* FetchingViewModel.swift */; };
 		75D2399D2BA1CD4B00027BF9 /* ProductColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D2399C2BA1CD4B00027BF9 /* ProductColor.swift */; };
+		75D4A6BF2C4D0C980028493B /* PhoneViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D4A6BE2C4D0C980028493B /* PhoneViewModel.swift */; };
 		75DC85B62BDE6E7D007D6DE0 /* Paginate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DC85B52BDE6E7D007D6DE0 /* Paginate.swift */; };
 		75DEA37A2BB6B0290082AB8F /* DetailProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DEA3792BB6B0290082AB8F /* DetailProductView.swift */; };
 		75DEA37C2BB729470082AB8F /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DEA37B2BB729470082AB8F /* RatingView.swift */; };
@@ -159,6 +160,7 @@
 		75CA03D12B908CCA005B1C0C /* StringError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringError.swift; sourceTree = "<group>"; };
 		75CA03D82B9091E4005B1C0C /* FetchingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FetchingViewModel.swift; sourceTree = "<group>"; };
 		75D2399C2BA1CD4B00027BF9 /* ProductColor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductColor.swift; sourceTree = "<group>"; };
+		75D4A6BE2C4D0C980028493B /* PhoneViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneViewModel.swift; sourceTree = "<group>"; };
 		75DC85B52BDE6E7D007D6DE0 /* Paginate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paginate.swift; sourceTree = "<group>"; };
 		75DEA3792BB6B0290082AB8F /* DetailProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailProductView.swift; sourceTree = "<group>"; };
 		75DEA37B2BB729470082AB8F /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
@@ -542,6 +544,7 @@
 			isa = PBXGroup;
 			children = (
 				7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */,
+				75D4A6BE2C4D0C980028493B /* PhoneViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -685,6 +688,7 @@
 				753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */,
 				758871642B9B08060012DE5C /* SettingsView.swift in Sources */,
 				758871612B9B051F0012DE5C /* Favorites.swift in Sources */,
+				75D4A6BF2C4D0C980028493B /* PhoneViewModel.swift in Sources */,
 				758425DF2B91EEE800077C30 /* Sticker.swift in Sources */,
 				75CA03B02B8F8F3E005B1C0C /* ContentView.swift in Sources */,
 				75CA03D92B9091E4005B1C0C /* FetchingViewModel.swift in Sources */,

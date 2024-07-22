@@ -9,7 +9,7 @@ import SwiftUI
 import Combine
 
 struct CreatingAccountView: View {
-    @ObservedObject var registrationModel = RegistrationViewModel()
+    @StateObject var registrationModel = RegistrationViewModel()
     
     @FocusState private var focus: Focus?
     
@@ -32,18 +32,36 @@ struct CreatingAccountView: View {
         }
         .safeAreaInset(edge: .bottom) {
             AuthButton(title: "SIGN UP") {
-                
+                Task(operation: registrationModel.signUp)
             }
             .weight(.bold)
             .foregroundStyle(.white)
             .padding()
             .opacity(focus == nil ? 1 : 0)
         }
+        .toolbar {
+            ToolbarItem(placement: .keyboard) {
+                Button("Done") {
+                    focus = nil
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+        .navigationDestination(isPresented: $registrationModel.navigate) {
+            Text("Validation code sent to your phone")
+        }
     }
     
     @ViewBuilder
     private func FormView() -> some View {
         VStack(spacing: 20) {
+            UnderlinedTextField("Your phone", text: registrationModel.value)
+                .placeholder("+0 (000) 000-00-00")
+                .focused($focus, equals: .phone)
+                .textContentType(.telephoneNumber)
+                .keyboardType(.phonePad)
+                .submitLabel(.next)
+            
             UnderlinedTextField("Your e-mail", text: $registrationModel.email)
                 .placeholder("oneentry@sample.com")
                 .focused($focus, equals: .email)
@@ -82,13 +100,14 @@ struct CreatingAccountView: View {
 
 extension CreatingAccountView {
     enum Focus {
-        case email, password, confirmation, name, surname
+        case phone, email, password, confirmation, name, surname
     }
 }
 
 extension CreatingAccountView.Focus? {
     mutating func nextValue() {
         self = switch self {
+            case .phone: .email
             case .email: .password
             case .password: .confirmation
             case .confirmation: .name

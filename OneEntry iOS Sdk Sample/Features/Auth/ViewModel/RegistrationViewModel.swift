@@ -11,33 +11,36 @@ import HMToasts
 import OneEntry
 
 @MainActor
-final class RegistrationViewModel: ObservableObject {
-    @Published var email = ""
-    @Published var phone = ""
-    @Published var password = ""
-    @Published var confirmation = ""
-    @Published var name = ""
-    @Published var surname = ""
+final class RegistrationViewModel: PhoneViewModel {
+    @Published var email = "danilov985@icloud.com"
+    @Published var password = "password"
+    @Published var confirmation = "password"
+    @Published var name = "name"
+    @Published var surname = "surname"
+    
+    @Published var code = ""
+    @Published var navigate = false
     
     func signUp() async {
         do {
-            // TODO: Удалить костыль в Xcode 16 Beta 4
-            var email = email
-            var phone = phone
-            var password = password
-            var confirmation = confirmation
-            var name = name
-            var surname = surname
+            guard let phone else { throw RegistrationError.phoneNumberNotFound }
             
-            let user = try await AuthService.shared.signUp(marker: "email", form: "user", langCode: "en_US") {
+            // TODO: Удалить костыль в Xcode 16 Beta 4
+            let email = email
+            let formatted = "+\(phone)"
+            let password = password
+            let name = name
+            let surname = surname
+            
+            try await AuthService.shared.signUp(marker: "email", form: "user", langCode: "en_US") {
                 AuthDataContainer {
                     AuthData(marker: "login", value: email)
-                    AuthData(marker: "email", value: email)
-                    AuthData(marker: "phone", value: phone)
                     AuthData(marker: "password", value: password)
                 }
                 
                 FormDataContainer {
+                    FormData(marker: "email", value: email)
+                    FormData(marker: "phone", value: formatted)
                     FormData(marker: "name", value: name)
                     FormData(marker: "surname", value: surname)
                 }
@@ -45,17 +48,47 @@ final class RegistrationViewModel: ObservableObject {
                 NotificationData(
                     email: email,
                     phonePush: "push.token",
-                    phoneSMS: phone
+                    phoneSMS: formatted
                 )
             }
+            
+            navigate = true
+            
         } catch {
             SwiftyBeaver.error(error)
             
-            Toast.shared.present(
-                title: "Ошибка регистрации",
-                symbol: "exclamationmark.shield",
-                tint: .red
-            )
+            // TODO: Обновить библиотеку уведомлений
+//            Toast.shared.present(
+//                title: "Ошибка регистрации",
+//                symbol: "exclamationmark.shield",
+//                tint: .red
+//            )
         }
+    }
+    
+    func activate() async {
+        do {
+            // TODO: Удалить костыль в Xcode 16 Beta 4
+            let code = code
+            let email = email
+            
+            let success = try await AuthService.shared.activate(user: email, code: code, with: "email")
+            
+            if !success {
+                throw RegistrationError.activationFailed
+            }
+            
+        } catch {
+            SwiftyBeaver.error(error)
+        }
+    }
+}
+
+extension RegistrationViewModel {
+    enum RegistrationError: String, LocalizedError, Sendable {
+        case phoneNumberNotFound = "Phone number not found"
+        case activationFailed = "Activation failed"
+        
+        var errorDescription: String? { rawValue }
     }
 }
