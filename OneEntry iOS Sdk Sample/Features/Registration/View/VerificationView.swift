@@ -13,7 +13,10 @@ struct VerificationView: View {
     var body: some View {
         VStack {
             Section {
-                OTPView(code: $registrationModel.code)
+                OTPView(
+                    quantity: registrationModel.codeLength,
+                    code: $registrationModel.code
+                )
             } header: {
                 Text("Enter your OTP code here")
                     .font(.callout)
@@ -23,11 +26,15 @@ struct VerificationView: View {
                 HStack {
                     Text("Did not receive the OTP?")
                     
-                    Button("RESEND") {
-                        
+                    if registrationModel.showTimer {
+                        Text(timerInterval: registrationModel.codeLifeInterval)
+                    } else {
+                        Button("RESEND") {
+                            Task(operation: registrationModel.resend)
+                        }
+                        .bold()
+                        .foregroundStyle(.accent)
                     }
-                    .bold()
-                    .foregroundStyle(.accent)
                 }
                 .font(.callout)
                 .foregroundStyle(.gray)

@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ArchiProger/HummelToasts.git",
       "state" : {
-        "revision" : "1a629122dcbdc64f3f1fa0a07dd1a60fa6f49554",
-        "version" : "1.1.4"
+        "revision" : "abc9531b5242b85fc46ab10b1c7f845f013bb3e5",
+        "version" : "1.1.6"
       }
     },
     {

@@ -333,7 +333,7 @@
 		75F9D4882C3C668400D9CA6B /* Features */ = {
 			isa = PBXGroup;
 			children = (
-				75FAEBFC2C4ADBD9000E5B5F /* Auth */,
+				75FAEBFC2C4ADBD9000E5B5F /* Registration */,
 				75F9D4972C3C6D8000D9CA6B /* Navigation */,
 				751E98AE2B9854590061A088 /* Common */,
 				7567A2E32B976B0500D416A4 /* Home */,
@@ -524,13 +524,13 @@
 			path = Modifiers;
 			sourceTree = "<group>";
 		};
-		75FAEBFC2C4ADBD9000E5B5F /* Auth */ = {
+		75FAEBFC2C4ADBD9000E5B5F /* Registration */ = {
 			isa = PBXGroup;
 			children = (
 				75FAEBFE2C4ADC26000E5B5F /* ViewModel */,
 				75FAEBFD2C4ADC1A000E5B5F /* View */,
 			);
-			path = Auth;
+			path = Registration;
 			sourceTree = "<group>";
 		};
 		75FAEBFD2C4ADC1A000E5B5F /* View */ = {

@@ -27,7 +27,8 @@ struct ContentView: View {
 //        }
         
         NavigationStack {
-            AccountManagementView()            
+            AccountManagementView()
+                .initializeToasts()
         }
     }
 }
