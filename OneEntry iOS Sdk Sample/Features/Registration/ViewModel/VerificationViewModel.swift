@@ -76,6 +76,12 @@ final class VerificationViewModel: ObservableObject {
                 object: nil
             )
             
+            Toast.shared.present(
+                title: "Successful verification",
+                symbol: "bell.badge",
+                tint: .green
+            )
+            
         } catch {
             SwiftyBeaver.error(error)
             
