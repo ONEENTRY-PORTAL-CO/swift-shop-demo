@@ -50,8 +50,11 @@ struct CreatingAccountView: View {
             }
         }
         .navigationDestination(isPresented: $registrationModel.navigate) {
-            VerificationView()
-                .environmentObject(registrationModel)
+            VerificationView(
+                registrationModel.email,
+                lifetime: registrationModel.codeLifetime,
+                length: registrationModel.codeLength
+            )
         }
     }
     

@@ -8,14 +8,18 @@
 import SwiftUI
 
 struct VerificationView: View {
-    @EnvironmentObject var registrationModel: RegistrationViewModel
+    @ObservedObject var verificationModel: VerificationViewModel
+    
+    init(_ identifier: String, lifetime: Int = 120, length: Int = 6) {
+        self.verificationModel = .init(identifier: identifier, lifetime: lifetime, length: length)
+    }
     
     var body: some View {
         VStack {
             Section {
                 OTPView(
-                    quantity: registrationModel.codeLength,
-                    code: $registrationModel.code
+                    quantity: verificationModel.codeLength,
+                    code: $verificationModel.code
                 )
             } header: {
                 Text("Enter your OTP code here")
@@ -26,11 +30,11 @@ struct VerificationView: View {
                 HStack {
                     Text("Did not receive the OTP?")
                     
-                    if registrationModel.showTimer {
-                        Text(timerInterval: registrationModel.codeLifeInterval)
+                    if verificationModel.showTimer {
+                        Text(timerInterval: verificationModel.codeLifeInterval)
                     } else {
                         Button("RESEND") {
-                            Task(operation: registrationModel.resend)
+                            Task(operation: verificationModel.resend)
                         }
                         .bold()
                         .foregroundStyle(.accent)
@@ -46,18 +50,17 @@ struct VerificationView: View {
         .frame(maxHeight: .infinity)
         .safeAreaInset(edge: .bottom) {
             AuthButton(title: "Verify now") {
-                Task(operation: registrationModel.activate)
+                Task(operation: verificationModel.activate)
             }
             .weight(.bold)
-            .loadable(registrationModel.loading)
+            .loadable(verificationModel.loading)
             .tint(.white)
-            .animation(.snappy, value: registrationModel.loading)
+            .animation(.snappy, value: verificationModel.loading)
         }
         .padding()
     }
 }
 
 #Preview {
-    VerificationView()
-        .environmentObject(RegistrationViewModel())
+    VerificationView("danilov985@icloud.com")
 }

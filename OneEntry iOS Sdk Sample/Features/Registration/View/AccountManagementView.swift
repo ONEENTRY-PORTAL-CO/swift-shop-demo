@@ -38,6 +38,12 @@ struct AccountManagementView: View {
                     CreatingAccountView()
             }
         }
+        .onReceive(
+            NotificationCenter.default
+                .publisher(for: VerificationViewModel.didFinishActivation)
+        ) { _ in
+            destination = nil
+        }
     }
     
     @ViewBuilder
