@@ -39,7 +39,10 @@ struct CreatingAccountView: View {
             .tint(.white)
             .padding()
             .opacity(focus == nil ? 1 : 0)
+            .opacity(registrationModel.isValid ? 1 : 0.6)
+            .disabled(!registrationModel.isValid)
             .animation(.snappy, value: registrationModel.loading)
+            .animation(.snappy, value: registrationModel.isValid)
         }
         .toolbar {
             ToolbarItem(placement: .keyboard) {
@@ -61,8 +64,20 @@ struct CreatingAccountView: View {
     @ViewBuilder
     private func FormView() -> some View {
         VStack(spacing: 20) {
+            let phoneMessage = registrationModel.phoneFailureMessage
+            let emailFailureMessage = registrationModel.emailFailureMessage
+            let passwordFailureMessage = registrationModel.passwordFailureMessage
+            let confirmPasswordFailureMessage = registrationModel.confirmationFailureMessage
+            let nameFailureMessage = registrationModel.nameFailureMessage
+            let surnameFailureMessage = registrationModel.surnameFailureMessage
+            
             UnderlinedTextField("Your phone", text: registrationModel.value)
                 .placeholder("+0 (000) 000-00-00")
+                .failure(
+                    phoneMessage != nil,
+                    title: "Problems with phone number",
+                    description: phoneMessage?.localized
+                )
                 .focused($focus, equals: .phone)
                 .textContentType(.telephoneNumber)
                 .keyboardType(.phonePad)
@@ -70,6 +85,11 @@ struct CreatingAccountView: View {
             
             UnderlinedTextField("Your e-mail", text: $registrationModel.email)
                 .placeholder("oneentry@sample.com")
+                .failure(
+                    emailFailureMessage != nil,
+                    title: "Problems with e-mail",
+                    description: emailFailureMessage?.localized
+                )
                 .focused($focus, equals: .email)
                 .textContentType(.emailAddress)
                 .keyboardType(.emailAddress)
@@ -78,6 +98,11 @@ struct CreatingAccountView: View {
             UnderlinedTextField("Create password", text: $registrationModel.password)
                 .placeholder("password")
                 .secure()
+                .failure(
+                    passwordFailureMessage != nil,
+                    title: "Problems with password",
+                    description: passwordFailureMessage?.localized
+                )
                 .focused($focus, equals: .password)
                 .textContentType(.newPassword)
                 .submitLabel(.next)
@@ -85,18 +110,33 @@ struct CreatingAccountView: View {
             UnderlinedTextField("Confirm password", text: $registrationModel.confirmation)
                 .placeholder("password")
                 .secure()
+                .failure(
+                    confirmPasswordFailureMessage != nil,
+                    title: "Problems with password confirmation",
+                    description: confirmPasswordFailureMessage?.localized
+                )
                 .focused($focus, equals: .confirmation)
                 .textContentType(.newPassword)
                 .submitLabel(.next)
             
             UnderlinedTextField("First name", text: $registrationModel.name)
                 .placeholder("ONE")
+                .failure(
+                    nameFailureMessage != nil,
+                    title: "Problems with name",
+                    description: nameFailureMessage?.localized
+                )
                 .focused($focus, equals: .name)
                 .textContentType(.name)
                 .submitLabel(.next)
             
             UnderlinedTextField("Surname", text: $registrationModel.surname)
                 .placeholder("ENTRY")
+                .failure(
+                    surnameFailureMessage != nil,
+                    title: "Problems with surname",
+                    description: surnameFailureMessage?.localized
+                )
                 .focused($focus, equals: .surname)
                 .textContentType(.familyName)
                 .submitLabel(.done)

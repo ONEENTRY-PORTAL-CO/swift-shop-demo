@@ -22,7 +22,7 @@ struct UnderlinedTextFieldTip: View {
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(.red)
-                .frame(maxWidth: 50, maxHeight: 50)
+                .frame(maxWidth: 30, maxHeight: 30)
             
             VStack(alignment: .leading) {
                 Text(title)
@@ -35,6 +35,8 @@ struct UnderlinedTextFieldTip: View {
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
+            
+            Spacer()
             
             Button(action: dismiss.callAsFunction) {
                 Image(systemName: "xmark")

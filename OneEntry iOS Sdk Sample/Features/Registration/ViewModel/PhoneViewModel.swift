@@ -13,7 +13,7 @@ import SwiftUI
 class PhoneViewModel: ObservableObject {
     @Published private(set) var phone: Int?
     @Published private(set) var formattedPhone = ""
-    @Published private(set) var unformattedPhone = "79777179540"
+    @Published private(set) var unformattedPhone = ""
     
     private var cancellable: Set<AnyCancellable> = []
     
