@@ -14,11 +14,15 @@ struct UnderlinedTextField: View {
     @State private var height: CGFloat = .zero
     @State private var unlock = false
     
+    @State var popover = false
+    
     @FocusState private var focused: Bool
     @Namespace private var namespace
     
     private var promt = ""
     private var secured = false
+    private var failure: Bool = false
+    private var tip: UnderlinedTextFieldTip = .init(title: "")
     
     init(_ title: String, text: Binding<String>) {
         self.title = title
@@ -33,7 +37,7 @@ struct UnderlinedTextField: View {
         VStack {
             Text(title)
                 .font(.subheadline)
-                .foregroundStyle(.gray)
+                .foregroundStyle(failure ? .red : .gray)
                 .frame(maxWidth: .infinity, alignment: .leading)
             
             HStack {
@@ -56,21 +60,33 @@ struct UnderlinedTextField: View {
                     .tint(.primary)
                     .contentTransition(.symbolEffect(.replace))
                 }
+                
+                if failure {
+                    Button {
+                        popover = true
+                    } label: {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                    }
+                    .tint(.red)
+                    .popover(isPresented: $popover) { tip }
+                }
             }
         }
         .padding(.bottom, 8)
         .background(alignment: .bottom) {
             Capsule()
-                .fill(.primary.opacity(0.2))
+                .fill(failure ? .red : .primary.opacity(0.2))
                 .frame(height: 1.5)
                 .overlay {
-                    GeometryReader {
-                        let width = $0.size.width
-                        
-                        Capsule()
-                            .fill(.primary)
-                            .frame(width: focused ? width : 0)
-                            .animation(.easeInOut, value: focused)
+                    if !failure {
+                        GeometryReader {
+                            let width = $0.size.width
+                            
+                            Capsule()
+                                .fill(.primary)
+                                .frame(width: focused ? width : 0)
+                                .animation(.easeInOut, value: focused)
+                        }
                     }
                 }
         }
@@ -101,16 +117,38 @@ extension UnderlinedTextField {
         
         return view
     }
+    
+    func failure(
+        _ condition: Bool = true,
+        title: LocalizedStringKey,
+        description: LocalizedStringKey? = nil,
+        image: Image? = nil
+    ) -> Self {
+        var view = self
+        view.failure = condition
+        view.tip = .init(
+            title: title,
+            description: description,
+            image: image
+        )
+        
+        return view
+    }
 }
 
 #Preview {
     @Previewable @State var text = ""
     
-    UnderlinedTextField("Your email", text: $text)
-        .placeholder("oneentry@sample.com")
-        .padding()
-    
-    UnderlinedTextField("Your password", text: .constant("password"))
-        .secure()
-        .padding()
+    Group {
+        UnderlinedTextField("Your email", text: $text)
+            .placeholder("oneentry@sample.com")
+        
+        UnderlinedTextField("Your password", text: .constant("password"))
+            .secure()
+        
+        UnderlinedTextField("Confirmation", text: .constant("pass"))
+            .secure()
+            .failure(title: "Passwords don't match", description: "Please re-enter your password.")
+    }
+    .padding()
 }

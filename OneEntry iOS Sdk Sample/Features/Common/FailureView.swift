@@ -25,7 +25,7 @@ struct FailureView: View {
                 
                 if let error = error as? OneEntryError,
                    let page = error.pageData,
-                   let attribute = page.localizeAttribute("image", languageCode: "en_US"),
+                   let attribute = page.attributeValues?.en_US.image,
                    let url = attribute.imageValues?.first?.downloadLink {
 
                     WebImage(url: URL(string: url))
