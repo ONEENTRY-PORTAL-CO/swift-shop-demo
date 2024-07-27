@@ -10,6 +10,7 @@ import SwiftyBeaver
 import Combine
 import HMToasts
 import OneEntry
+import SwiftUI
 
 @MainActor
 final class VerificationViewModel: ObservableObject {
@@ -19,6 +20,7 @@ final class VerificationViewModel: ObservableObject {
     
     @Published var code = ""
     
+    @Published private(set) var border = AnyShapeStyle(.clear)
     @Published private(set) var loading = false
     @Published private(set) var showTimer = true
     @Published private(set) var codeLifeInterval = Date.now...(Date.now + 5)
@@ -71,14 +73,20 @@ final class VerificationViewModel: ObservableObject {
                 throw VerificationError.activationFailed
             }
             
+            withAnimation {
+                border = .init(.green)
+            }
+            
+            try await Task.sleep(for: .seconds(1))
+            
             NotificationCenter.default.post(
                 name: VerificationViewModel.didFinishActivation,
                 object: nil
             )
             
             Toast.shared.present(
-                title: "Successful verification",
-                symbol: "bell.badge",
+                title: "Success",
+                symbol: "checkmark",
                 tint: .green
             )
             
@@ -90,6 +98,10 @@ final class VerificationViewModel: ObservableObject {
                 symbol: "exclamationmark.shield",
                 tint: .red
             )
+            
+            withAnimation {
+                border = .init(.red)
+            }
         }
         
         loading = false

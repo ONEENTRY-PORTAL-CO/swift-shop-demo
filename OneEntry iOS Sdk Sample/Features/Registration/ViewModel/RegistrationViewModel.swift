@@ -13,11 +13,11 @@ import Combine
 
 @MainActor
 final class RegistrationViewModel: PhoneViewModel {
-    @Published var email = ""
-    @Published var password = ""
-    @Published var confirmation = ""
-    @Published var name = ""
-    @Published var surname = ""
+    @Published var email = "danilov985@icloud.com"
+    @Published var password = "password"
+    @Published var confirmation = "password"
+    @Published var name = "name"
+    @Published var surname = "surname"
     
     @Published var navigate = false
     

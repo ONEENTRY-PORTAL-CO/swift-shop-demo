@@ -21,6 +21,7 @@ struct VerificationView: View {
                     quantity: verificationModel.codeLength,
                     code: $verificationModel.code
                 )
+                .border(verificationModel.border)                
             } header: {
                 Text("Enter your OTP code here")
                     .font(.callout)

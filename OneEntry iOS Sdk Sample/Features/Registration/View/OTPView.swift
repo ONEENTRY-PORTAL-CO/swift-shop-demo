@@ -19,10 +19,17 @@ extension Binding<String> {
 }
 
 struct OTPView: View {
-    var quantity: Int = 6
+    var quantity: Int
     @Binding var code: String
     
     @FocusState private var focused: Bool
+    
+    private var borderStyle: AnyShapeStyle = .init(.clear)
+    
+    init(quantity: Int = 6, code: Binding<String>) {
+        self.quantity = quantity
+        self._code = code
+    }
     
     var body: some View {
         HStack(spacing: 15) {
@@ -47,6 +54,8 @@ struct OTPView: View {
     
     @ViewBuilder
     private func FieldView(_ index: Int) -> some View {
+        let corners = RoundedRectangle(cornerRadius: 8)
+        
         ZStack {
             if code.count > index {
                 let start = code.startIndex
@@ -60,7 +69,20 @@ struct OTPView: View {
         }
         .font(.title)
         .frame(width: 40, height: 60)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
+        .background {
+            corners
+                .strokeBorder(borderStyle, lineWidth: 1.5)
+        }
+        .background(.regularMaterial, in: corners)
+    }
+}
+
+extension OTPView {
+    func border<S: ShapeStyle>(_ style: S) -> Self {
+        var view = self
+        view.borderStyle = .init(style)
+        
+        return view
     }
 }
 
