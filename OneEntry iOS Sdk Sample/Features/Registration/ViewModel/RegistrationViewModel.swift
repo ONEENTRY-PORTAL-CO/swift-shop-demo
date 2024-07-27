@@ -164,7 +164,7 @@ private extension RegistrationViewModel {
     // MARK: - Fields publishers
     var phoneValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         $phone
-            .debounce(for: 0.2, scheduler: RunLoop.main)
+            .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
             .compactMap { $0 }
             .map {
@@ -180,7 +180,7 @@ private extension RegistrationViewModel {
     
     var emailValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         $email
-            .debounce(for: 0.2, scheduler: RunLoop.main)
+            .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
             .map {
                 guard $0.isValidEmail else { return ValidatorMessage.emailFormat }
@@ -192,7 +192,7 @@ private extension RegistrationViewModel {
     
     var passwordValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         $password
-            .debounce(for: 0.2, scheduler: RunLoop.main)
+            .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
             .map {
                 guard $0.count >= 6 else { return ValidatorMessage.passwordQuantity }
@@ -204,7 +204,7 @@ private extension RegistrationViewModel {
     
     var confirmationValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         $confirmation
-            .debounce(for: 0.2, scheduler: RunLoop.main)
+            .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
             .map {
                 guard $0 == self.password else { return ValidatorMessage.confirmationPassword }
@@ -216,7 +216,7 @@ private extension RegistrationViewModel {
     
     var nameValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         $name
-            .debounce(for: 0.2, scheduler: RunLoop.main)
+            .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
             .map {
                 guard !$0.isEmpty else { return ValidatorMessage.emptyName }
@@ -228,7 +228,7 @@ private extension RegistrationViewModel {
     
     var surnameValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         $surname
-            .debounce(for: 0.2, scheduler: RunLoop.main)
+            .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
             .map {
                 guard !$0.isEmpty else { return ValidatorMessage.emptySurName }

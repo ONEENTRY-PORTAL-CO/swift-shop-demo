@@ -82,6 +82,7 @@ struct CreatingAccountView: View {
                 .textContentType(.telephoneNumber)
                 .keyboardType(.phonePad)
                 .submitLabel(.next)
+                .animation(.snappy, value: phoneMessage)
             
             UnderlinedTextField("Your e-mail", text: $registrationModel.email)
                 .placeholder("oneentry@sample.com")
@@ -94,6 +95,7 @@ struct CreatingAccountView: View {
                 .textContentType(.emailAddress)
                 .keyboardType(.emailAddress)
                 .submitLabel(.next)
+                .animation(.snappy, value: emailFailureMessage)
             
             UnderlinedTextField("Create password", text: $registrationModel.password)
                 .placeholder("password")
@@ -106,6 +108,7 @@ struct CreatingAccountView: View {
                 .focused($focus, equals: .password)
                 .textContentType(.newPassword)
                 .submitLabel(.next)
+                .animation(.snappy, value: passwordFailureMessage)
             
             UnderlinedTextField("Confirm password", text: $registrationModel.confirmation)
                 .placeholder("password")
@@ -118,6 +121,7 @@ struct CreatingAccountView: View {
                 .focused($focus, equals: .confirmation)
                 .textContentType(.newPassword)
                 .submitLabel(.next)
+                .animation(.snappy, value: confirmPasswordFailureMessage)
             
             UnderlinedTextField("First name", text: $registrationModel.name)
                 .placeholder("ONE")
@@ -129,6 +133,7 @@ struct CreatingAccountView: View {
                 .focused($focus, equals: .name)
                 .textContentType(.name)
                 .submitLabel(.next)
+                .animation(.snappy, value: nameFailureMessage)
             
             UnderlinedTextField("Surname", text: $registrationModel.surname)
                 .placeholder("ENTRY")
@@ -140,6 +145,7 @@ struct CreatingAccountView: View {
                 .focused($focus, equals: .surname)
                 .textContentType(.familyName)
                 .submitLabel(.done)
+                .animation(.snappy, value: surnameFailureMessage)
         }
     }
 }
