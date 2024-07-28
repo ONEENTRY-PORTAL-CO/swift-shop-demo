@@ -10,6 +10,8 @@ import SwiftUI
 struct EmailAuthView: View {
     @State private var destination: Destination?
     
+    @ObservedObject private var authModel = EmailAuthViewModel()
+    
     var body: some View {
         VStack(spacing: 20) {
             Form()
@@ -33,20 +35,24 @@ struct EmailAuthView: View {
     
     @ViewBuilder
     private func Form() -> some View {
-        UnderlinedTextField("Email", text: .constant(""))
+        UnderlinedTextField("Email", text: $authModel.email)
             .placeholder("oneentry@example.com")
+            .textContentType(.emailAddress)
+            .keyboardType(.emailAddress)
         
-        UnderlinedTextField("Password", text: .constant(""))
+        UnderlinedTextField("Password", text: $authModel.password)
             .placeholder("password")
             .secure()
+            .textContentType(.password)
     }
     
     @ViewBuilder
     private func NavigationButtons() -> some View {
         AuthButton(title: "SIGN IN") {
-            
+            Task(operation: authModel.signIn)
         }
         .weight(.bold)
+        .loadable(authModel.loading)
         .foregroundStyle(.white)
         
         HStack {

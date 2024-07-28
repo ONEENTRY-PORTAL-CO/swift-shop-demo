@@ -31,9 +31,7 @@ struct AccountManagementView: View {
         .navigationDestination(item: $destination) { destination in
             switch destination {
                 case .email:
-                    Text("Email")
-                case .phone:
-                    Text("Phone")
+                    EmailAuthView()
                 case .signUp:
                     CreatingAccountView()
             }
@@ -66,7 +64,7 @@ struct AccountManagementView: View {
 
 extension AccountManagementView {
     enum Destination: Hashable {
-        case email, phone, signUp
+        case email, signUp
     }
 }
 

@@ -10,6 +10,7 @@ import OneEntry
 import TipKit
 import SwiftyBeaver
 import SDWebImageSVGCoder
+import HMToasts
 
 extension View {
     @ViewBuilder
@@ -39,6 +40,7 @@ struct OneEntry_iOS_Sdk_SampleApp: App {
         WindowGroup {
             ContentView()
                 .adjustModelContainer()
+                .initializeToasts()
         }
     }
 }

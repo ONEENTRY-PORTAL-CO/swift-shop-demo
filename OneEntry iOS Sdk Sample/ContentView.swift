@@ -6,29 +6,35 @@
 //
 
 import SwiftUI
-import HMToasts
+import FetchingResult
 
 struct ContentView: View {
     @StateObject var fetchingModel = FetchingViewModel()
+    @StateObject var authModel = AuthViewModel()
     
     var body: some View {
-//        switch fetchingModel.status {
-//            case .success:
-//                AppNavigationView()
-//                    .environmentObject(fetchingModel)
-//                    .initializeToasts()
-//                
-//            case .failure(let error):
-//                FailureView(error: error)
-//                
-//            case .loading:
-//                LoadingView()
-//                    .task { await fetchingModel.fetch() }
-//        }
-        
-        NavigationStack {
-            AccountManagementView()
-                .initializeToasts()
+        FetchingResultView(authModel.user) { user in
+            Group {
+                switch fetchingModel.status {
+                    case .success:
+                        AppNavigationView()
+                            .environmentObject(fetchingModel)
+                        
+                    case .failure(let error):
+                        FailureView(error: error)
+                        
+                    case .loading:
+                        LoadingView()
+                            .task { await fetchingModel.fetch() }
+                }
+            }
+        } loading: {
+            ProgressView()
+                .task(authModel.fetchUser)
+        } failure: { _ in
+            NavigationStack {
+                AccountManagementView()
+            }
         }
     }
 }
