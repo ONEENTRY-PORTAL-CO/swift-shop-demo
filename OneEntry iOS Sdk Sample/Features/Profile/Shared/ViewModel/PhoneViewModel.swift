@@ -11,9 +11,10 @@ import SwiftUI
 
 @MainActor
 class PhoneViewModel: ObservableObject {
+    @Published var unformattedPhone = ""
+    
     @Published private(set) var phone: Int?
     @Published private(set) var formattedPhone = ""
-    @Published private(set) var unformattedPhone = ""
     
     private var cancellable: Set<AnyCancellable> = []
     

@@ -11,14 +11,9 @@ import SwiftyBeaver
 import HMToasts
 
 @MainActor
-final class UserViewModel: ObservableObject {
-    @Published private(set) var user: User
+final class UserViewModel: UserUpdatingViewModel {    
     @Published private(set) var loading = false
-    
-    init(_ user: User) {
-        self.user = user
-    }
-    
+           
     func logout() async {
         loading = true
         

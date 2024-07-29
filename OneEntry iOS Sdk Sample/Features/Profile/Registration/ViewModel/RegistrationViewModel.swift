@@ -38,7 +38,7 @@ final class RegistrationViewModel: PhoneViewModel {
     
     init() {
         super.init()
-        
+                
         Publishers.CombineLatest3(
             connectionsValidatorPublishers,
             passwordsValidatorPublishers,
@@ -48,37 +48,43 @@ final class RegistrationViewModel: PhoneViewModel {
         .assign(to: \.isValid, on: self)
         .store(in: &cancellable)
         
-        phoneValidatorPublisher
+        $phone
+            .phoneValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.phoneFailureMessage, on: self)
             .store(in: &cancellable)
         
-        emailValidatorPublisher
+        $email
+            .emailValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.emailFailureMessage, on: self)
             .store(in: &cancellable)
         
-        passwordValidatorPublisher
+        $password
+            .passwordValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.passwordFailureMessage, on: self)
             .store(in: &cancellable)
         
-        confirmationValidatorPublisher
+        $confirmation
+            .confirmationValidatorPublisher(self.password)
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.confirmationFailureMessage, on: self)
             .store(in: &cancellable)
         
-        nameValidatorPublisher
+        $name
+            .nameValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.nameFailureMessage, on: self)
             .store(in: &cancellable)
         
-        surnameValidatorPublisher
+        $surname
+            .surnameValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.surnameFailureMessage, on: self)
@@ -144,116 +150,36 @@ final class RegistrationViewModel: PhoneViewModel {
 private extension RegistrationViewModel {
     // MARK: - Grouped publishers
     var connectionsValidatorPublishers: AnyPublisher<Bool, Never> {
-        Publishers.CombineLatest(phoneValidatorPublisher, emailValidatorPublisher)
-            .map { $0 == nil && $1 == nil}
-            .eraseToAnyPublisher()
+        Publishers.CombineLatest(
+            $phone.phoneValidatorPublisher,
+            $email.emailValidatorPublisher
+        )
+        .map { $0 == nil && $1 == nil}
+        .eraseToAnyPublisher()
     }
     
     var passwordsValidatorPublishers: AnyPublisher<Bool, Never> {
-        Publishers.CombineLatest(passwordValidatorPublisher, confirmationValidatorPublisher)
-            .map { $0 == nil && $1 == nil}
-            .eraseToAnyPublisher()
+        Publishers.CombineLatest(
+            $password.passwordValidatorPublisher,
+            $confirmation.confirmationValidatorPublisher(self.password)
+        )
+        .map { $0 == nil && $1 == nil}
+        .eraseToAnyPublisher()
     }
     
     var contactsValidatorPublishers: AnyPublisher<Bool, Never> {
-        Publishers.CombineLatest(nameValidatorPublisher, surnameValidatorPublisher)
-            .map { $0 == nil && $1 == nil }
-            .eraseToAnyPublisher()
-    }
-    
-    // MARK: - Fields publishers
-    var phoneValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
-        $phone
-            .debounce(for: 0.4, scheduler: RunLoop.main)
-            .removeDuplicates()
-            .compactMap { $0 }
-            .map {
-                let phone = "\($0)"
-                
-                guard (10...15).contains(phone.count) else { return ValidatorMessage.phoneQuantity }
-                guard phone.isValidPhone else { return ValidatorMessage.phoneFormat }
-                
-                return nil
-            }
-            .eraseToAnyPublisher()
-    }
-    
-    var emailValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
-        $email
-            .debounce(for: 0.4, scheduler: RunLoop.main)
-            .removeDuplicates()
-            .map {
-                guard $0.isValidEmail else { return ValidatorMessage.emailFormat }
-                
-                return nil
-            }
-            .eraseToAnyPublisher()
-    }
-    
-    var passwordValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
-        $password
-            .debounce(for: 0.4, scheduler: RunLoop.main)
-            .removeDuplicates()
-            .map {
-                guard $0.count >= 6 else { return ValidatorMessage.passwordQuantity }
-                
-                return nil
-            }
-            .eraseToAnyPublisher()
-    }
-    
-    var confirmationValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
-        $confirmation
-            .debounce(for: 0.4, scheduler: RunLoop.main)
-            .removeDuplicates()
-            .map {
-                guard $0 == self.password else { return ValidatorMessage.confirmationPassword }
-                
-                return nil
-            }
-            .eraseToAnyPublisher()
-    }
-    
-    var nameValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
-        $name
-            .debounce(for: 0.4, scheduler: RunLoop.main)
-            .removeDuplicates()
-            .map {
-                guard !$0.isEmpty else { return ValidatorMessage.emptyName }
-                
-                return nil
-            }
-            .eraseToAnyPublisher()
-    }
-    
-    var surnameValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
-        $surname
-            .debounce(for: 0.4, scheduler: RunLoop.main)
-            .removeDuplicates()
-            .map {
-                guard !$0.isEmpty else { return ValidatorMessage.emptySurName }
-                
-                return nil
-            }
-            .eraseToAnyPublisher()
+        Publishers.CombineLatest(
+            $name.nameValidatorPublisher,
+            $surname.surnameValidatorPublisher
+        )
+        .map { $0 == nil && $1 == nil }
+        .eraseToAnyPublisher()
     }
 }
 
 extension RegistrationViewModel {
     enum RegistrationError: String, LocalizedError, Sendable {
         case phoneNumberNotFound = "Phone number not found"
-        
-        var errorDescription: String? { rawValue }
-    }
-    
-    enum ValidatorMessage: String, LocalizedError {
-        case passwordQuantity = "The password must be longer than 5 characters"
-        case phoneQuantity = "The phone must be longer than 10 characters and shorter than 15"
-        case phoneFormat = "Incorrect phone format"
-        case emailFormat = "Incorrect email format"
-        case confirmationPassword = "Passwords do not match"
-        case emptyName = "The name should not be empty"
-        case emptySurName = "The surname should not be empty"
         
         var errorDescription: String? { rawValue }
     }
