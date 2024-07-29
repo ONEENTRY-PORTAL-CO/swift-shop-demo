@@ -50,7 +50,7 @@ final class AuthViewModel: ObservableObject {
                                     
             self.user = try .authenticated(.init(from: user))
         } catch {
-            SwiftyBeaver.error(error)
+            SwiftyBeaver.debug(error)
             
             self.user = .unauthenticated
         }

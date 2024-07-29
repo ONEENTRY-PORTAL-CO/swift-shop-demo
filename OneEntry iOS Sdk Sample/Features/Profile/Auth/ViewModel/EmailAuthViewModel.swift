@@ -25,13 +25,15 @@ final class EmailAuthViewModel: ObservableObject {
     private var cancellable = Set<AnyCancellable>()
     
     init() {
-        emailValidatorPublisher
+        $email
+            .emailValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.emailMessage, on: self)
             .store(in: &cancellable)
         
-        passwordValidatorPublisher
+        $password
+            .passwordValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.passwordMessage, on: self)
@@ -81,37 +83,6 @@ final class EmailAuthViewModel: ObservableObject {
     }
 }
 
-private extension EmailAuthViewModel {
-    var emailValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
-        $email
-            .debounce(for: 0.4, scheduler: RunLoop.main)
-            .removeDuplicates()
-            .map {
-                guard $0.isValidEmail else { return ValidatorMessage.emailFormat }
-                
-                return nil
-            }
-            .eraseToAnyPublisher()
-    }
-    
-    var passwordValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
-        $password
-            .debounce(for: 0.4, scheduler: RunLoop.main)
-            .removeDuplicates()
-            .map {
-                guard !$0.isEmpty else { return ValidatorMessage.emptyPassword }
-                
-                return nil
-            }
-            .eraseToAnyPublisher()
-    }
-}
-
 extension EmailAuthViewModel {
     static let didFinishAuthorization = Notification.Name("didFinishAuthorization")
-    
-    enum ValidatorMessage: String {
-        case emailFormat = "Incorrect email format"
-        case emptyPassword = "The password cannot be empty "
-    }
 }

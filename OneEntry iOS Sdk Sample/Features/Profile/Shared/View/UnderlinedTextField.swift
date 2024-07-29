@@ -22,6 +22,7 @@ struct UnderlinedTextField: View {
     private var promt = ""
     private var secured = false
     private var failure: Bool = false
+    private var failureAccent: AnyShapeStyle = .init(.red)
     private var tip: UnderlinedTextFieldTip = .init(title: "")
     
     init(_ title: String, text: Binding<String>) {
@@ -37,7 +38,7 @@ struct UnderlinedTextField: View {
         VStack {
             Text(title)
                 .font(.subheadline)
-                .foregroundStyle(failure ? .red : .gray)
+                .foregroundStyle(failure ? failureAccent : .init(.gray))
                 .frame(maxWidth: .infinity, alignment: .leading)
             
             HStack {
@@ -67,7 +68,7 @@ struct UnderlinedTextField: View {
                     } label: {
                         Image(systemName: "exclamationmark.triangle.fill")
                     }
-                    .tint(.red)
+                    .tint(failureAccent)
                     .popover(isPresented: $popover) { tip }
                 }
             }
@@ -75,7 +76,7 @@ struct UnderlinedTextField: View {
         .padding(.bottom, 8)
         .background(alignment: .bottom) {
             Capsule()
-                .fill(failure ? .red : .primary.opacity(0.2))
+                .fill(failure ? failureAccent : AnyShapeStyle(Color.primary.opacity(0.2)))
                 .frame(height: 1.5)
                 .overlay {
                     if !failure {
@@ -118,14 +119,16 @@ extension UnderlinedTextField {
         return view
     }
     
-    func failure(
+    func failure<S: ShapeStyle>(
         _ condition: Bool = true,
         title: LocalizedStringKey,
         description: LocalizedStringKey? = nil,
-        image: Image? = nil
+        image: Image? = nil,
+        accent: S = Color.red
     ) -> Self {
         var view = self
         view.failure = condition
+        view.failureAccent = .init(accent)
         view.tip = .init(
             title: title,
             description: description,
@@ -149,6 +152,9 @@ extension UnderlinedTextField {
         UnderlinedTextField("Confirmation", text: .constant("pass"))
             .secure()
             .failure(title: "Passwords don't match", description: "Please re-enter your password.")
+        
+        UnderlinedTextField("Name", text: .constant("Archibbald"))
+            .failure(title: "Warning", description: "Name has been lock", accent: .orange)
     }
     .padding()
 }
