@@ -9,6 +9,7 @@ import Foundation
 import OneEntry
 import HMToasts
 import SwiftyBeaver
+import Combine
 
 @MainActor
 final class EmailAuthViewModel: ObservableObject {
@@ -16,6 +17,29 @@ final class EmailAuthViewModel: ObservableObject {
     @Published var password = "password"
     
     @Published private(set) var loading = false
+    @Published private(set) var isValid = false
+    
+    @Published private(set) var emailMessage: String?
+    @Published private(set) var passwordMessage: String?
+    
+    private var cancellable = Set<AnyCancellable>()
+    
+    init() {
+        emailValidatorPublisher
+            .map(\.?.rawValue)
+            .assign(to: \.emailMessage, on: self)
+            .store(in: &cancellable)
+        
+        passwordValidatorPublisher
+            .map(\.?.rawValue)
+            .assign(to: \.passwordMessage, on: self)
+            .store(in: &cancellable)
+        
+        Publishers.CombineLatest($emailMessage, $passwordMessage)
+            .map { $0 == nil && $1 == nil }
+            .assign(to: \.isValid, on: self)
+            .store(in: &cancellable)
+    }
     
     func signIn() async {
         loading = true
@@ -54,6 +78,37 @@ final class EmailAuthViewModel: ObservableObject {
     }
 }
 
+private extension EmailAuthViewModel {
+    var emailValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
+        $email
+            .debounce(for: 0.4, scheduler: RunLoop.main)
+            .removeDuplicates()
+            .map {
+                guard $0.isValidEmail else { return ValidatorMessage.emailFormat }
+                
+                return nil
+            }
+            .eraseToAnyPublisher()
+    }
+    
+    var passwordValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
+        $password
+            .debounce(for: 0.4, scheduler: RunLoop.main)
+            .removeDuplicates()
+            .map {
+                guard !$0.isEmpty else { return ValidatorMessage.emptyPassword }
+                
+                return nil
+            }
+            .eraseToAnyPublisher()
+    }
+}
+
 extension EmailAuthViewModel {
-    static let didFinishAuthorization = Notification.Name("didFinishAuthorization")        
+    static let didFinishAuthorization = Notification.Name("didFinishAuthorization")
+    
+    enum ValidatorMessage: String {
+        case emailFormat = "Incorrect email format"
+        case emptyPassword = "The password cannot be empty "
+    }
 }

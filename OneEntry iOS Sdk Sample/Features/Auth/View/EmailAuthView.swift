@@ -35,15 +35,30 @@ struct EmailAuthView: View {
     
     @ViewBuilder
     private func Form() -> some View {
+        let emailMessage = authModel.emailMessage
+        let passwordMessage = authModel.passwordMessage
+        
         UnderlinedTextField("Email", text: $authModel.email)
             .placeholder("oneentry@example.com")
+            .failure(
+                emailMessage != nil,
+                title: "Incorrect email",
+                description: emailMessage?.localized
+            )
             .textContentType(.emailAddress)
             .keyboardType(.emailAddress)
+            .animation(.easeInOut, value: emailMessage)
         
         UnderlinedTextField("Password", text: $authModel.password)
             .placeholder("password")
             .secure()
+            .failure(
+                passwordMessage != nil,
+                title: "Incorrect email",
+                description: passwordMessage?.localized
+            )
             .textContentType(.password)
+            .animation(.easeInOut, value: passwordMessage)
     }
     
     @ViewBuilder
@@ -54,6 +69,10 @@ struct EmailAuthView: View {
         .weight(.bold)
         .loadable(authModel.loading)
         .foregroundStyle(.white)
+        .opacity(authModel.isValid ? 1 : 0.5)
+        .disabled(!authModel.isValid)
+        .animation(.snappy, value: authModel.loading)
+        .animation(.snappy, value: authModel.isValid)
         
         HStack {
             Text("Forgot Password?")
