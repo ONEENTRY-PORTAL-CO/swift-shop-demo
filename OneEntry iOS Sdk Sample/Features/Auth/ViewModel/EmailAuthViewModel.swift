@@ -26,16 +26,19 @@ final class EmailAuthViewModel: ObservableObject {
     
     init() {
         emailValidatorPublisher
+            .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.emailMessage, on: self)
             .store(in: &cancellable)
         
         passwordValidatorPublisher
+            .dropFirst()
             .map(\.?.rawValue)
             .assign(to: \.passwordMessage, on: self)
             .store(in: &cancellable)
         
         Publishers.CombineLatest($emailMessage, $passwordMessage)
+            .dropFirst()
             .map { $0 == nil && $1 == nil }
             .assign(to: \.isValid, on: self)
             .store(in: &cancellable)
