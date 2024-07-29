@@ -9,32 +9,19 @@ import SwiftUI
 import FetchingResult
 
 struct ContentView: View {
-    @StateObject var fetchingModel = FetchingViewModel()
     @StateObject var authModel = AuthViewModel()
     
     var body: some View {
-        FetchingResultView(authModel.user) { user in
-            Group {
-                switch fetchingModel.status {
-                    case .success:
-                        AppNavigationView()
-                            .environmentObject(fetchingModel)
-                        
-                    case .failure(let error):
-                        FailureView(error: error)
-                        
-                    case .loading:
-                        LoadingView()
-                            .task { await fetchingModel.fetch() }
-                }
-            }
-        } loading: {
-            ProgressView()
-                .task(authModel.fetchUser)
-        } failure: { _ in
-            NavigationStack {
+        switch authModel.user {
+            case .authenticated(let user):
+                DataFetchingView()
+                
+            case .unauthenticated:
                 AccountManagementView()
-            }
+                
+            case .loading:
+                ProgressView()
+                    .task(authModel.fetchUser)
         }
     }
 }

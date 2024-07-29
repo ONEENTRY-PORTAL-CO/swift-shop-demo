@@ -11,36 +11,38 @@ struct AccountManagementView: View {
     @State private var destination: Destination? = nil
     
     var body: some View {
-        VStack(spacing: 35) {
-            Image("logo.small")
-                .resizable()
-                .scaledToFit()
-                .frame(idealWidth: 200, idealHeight: 200)
-                .fixedSize()
-            
-            Text("Sign in or create account to quickly manage order")
-                .font(.title3)
-                .foregroundStyle(.gray)
-            
-            ButtonsView()
-                .frame(maxHeight: .infinity)
-        }
-        .padding()
-        .navigationTitle("Auth")
-        .toolbar(.hidden)
-        .navigationDestination(item: $destination) { destination in
-            switch destination {
-                case .email:
-                    EmailAuthView()
-                case .signUp:
-                    CreatingAccountView()
+        NavigationStack {
+            VStack(spacing: 35) {
+                Image("logo.small")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(idealWidth: 200, idealHeight: 200)
+                    .fixedSize()
+                
+                Text("Sign in or create account to quickly manage order")
+                    .font(.title3)
+                    .foregroundStyle(.gray)
+                
+                ButtonsView()
+                    .frame(maxHeight: .infinity)
             }
-        }
-        .onReceive(
-            NotificationCenter.default
-                .publisher(for: VerificationViewModel.didFinishActivation)
-        ) { _ in
-            destination = nil
+            .padding()
+            .navigationTitle("Auth")
+            .toolbar(.hidden)
+            .navigationDestination(item: $destination) { destination in
+                switch destination {
+                    case .email:
+                        EmailAuthView()
+                    case .signUp:
+                        CreatingAccountView()
+                }
+            }
+            .onReceive(
+                NotificationCenter.default
+                    .publisher(for: VerificationViewModel.didFinishActivation)
+            ) { _ in
+                destination = nil
+            }
         }
     }
     

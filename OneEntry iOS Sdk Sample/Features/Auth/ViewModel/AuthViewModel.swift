@@ -14,18 +14,27 @@ import SwiftUI
 
 @MainActor
 final class AuthViewModel: ObservableObject {
-    @Published private(set) var user: FetchingResult<User> = .loading
+    @Published private(set) var user: AuthState = .loading
     
     private var cancellable: Set<AnyCancellable> = []
     
     init() {
         // Слушаем события авторизации, чтобы обновить данные и дать пользователю доступ в приложение
-        NotificationCenter.default
-            .publisher(for: EmailAuthViewModel.didFinishAuthorization)
-            .compactMap { $0.object as? User }
+        let center = NotificationCenter.default
+        let authorizationEvent = center.publisher(for: EmailAuthViewModel.didFinishAuthorization)
+        let logoutEvent = center.publisher(for: EmailAuthViewModel.didFinishAuthorization)
+        
+        Publishers.Merge(authorizationEvent, logoutEvent)
+            .map { notification -> AuthState in
+                let object = notification.object
+                
+                guard let object, let user = object as? User else { return .unauthenticated }
+                
+                return .authenticated(user)
+            }
             .sink { user in
                 withAnimation {
-                    self.user = .success(user)
+                    self.user = user
                 }
             }
             .store(in: &cancellable)
@@ -39,11 +48,11 @@ final class AuthViewModel: ObservableObject {
         do {
             let user = try await AuthService.shared.user
                                     
-            self.user = try .success(.init(from: user))
+            self.user = try .authenticated(.init(from: user))
         } catch {
             SwiftyBeaver.error(error)
             
-            self.user = .failure(error)
+            self.user = .unauthenticated
         }
     }
 }
