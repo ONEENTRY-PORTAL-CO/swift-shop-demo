@@ -36,7 +36,7 @@ struct AppNavigationView: View {
                     Label("Favorites", systemImage: "heart")
                 }
             
-            SettingsView()
+            UserView()
                 .tag(AppViewModel.AppScreen.settings)
                 .tabItem {
                     Label("Profile", systemImage: "person")

@@ -13,12 +13,15 @@ import HMToasts
 @MainActor
 final class UserViewModel: ObservableObject {
     @Published private(set) var user: User
+    @Published private(set) var loading = false
     
     init(_ user: User) {
         self.user = user
     }
     
     func logout() async {
+        loading = true
+        
         do {
             try await AuthService.shared.logout()
             
@@ -33,6 +36,8 @@ final class UserViewModel: ObservableObject {
                 tint: .red
             )
         }
+        
+        loading = false
     }
 }
 

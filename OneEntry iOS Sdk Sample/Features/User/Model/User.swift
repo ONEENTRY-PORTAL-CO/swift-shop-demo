@@ -38,3 +38,13 @@ extension User {
         self.phone = phone
     }
 }
+
+extension User {
+    static let preview = User(
+        id: -1,
+        name: "Archibbald",
+        surname: "Danilov",
+        email: "danilov.archibbald@gmail.com",
+        phone: "79111234567"
+    )
+}

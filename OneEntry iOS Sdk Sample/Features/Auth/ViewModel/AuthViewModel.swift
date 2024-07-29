@@ -22,7 +22,7 @@ final class AuthViewModel: ObservableObject {
         // Слушаем события авторизации, чтобы обновить данные и дать пользователю доступ в приложение
         let center = NotificationCenter.default
         let authorizationEvent = center.publisher(for: EmailAuthViewModel.didFinishAuthorization)
-        let logoutEvent = center.publisher(for: EmailAuthViewModel.didFinishAuthorization)
+        let logoutEvent = center.publisher(for: UserViewModel.didLogoutNotification)
         
         Publishers.Merge(authorizationEvent, logoutEvent)
             .map { notification -> AuthState in
