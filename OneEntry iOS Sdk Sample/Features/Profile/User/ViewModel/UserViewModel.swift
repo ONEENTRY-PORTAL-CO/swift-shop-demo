@@ -19,18 +19,20 @@ final class UserViewModel: UserUpdatingViewModel {
         
         do {
             try await AuthService.shared.logout()
-            
-            NotificationCenter.default.post(
-                name: UserViewModel.didLogoutNotification,
-                object: nil
-            )
         } catch {
+            SwiftyBeaver.error(error)
+            
             Toast.shared.present(
                 title: error.localizedDescription,
                 symbol: "door.garage.open.trianglebadge.exclamationmark",
                 tint: .red
             )
         }
+        
+        NotificationCenter.default.post(
+            name: UserViewModel.didLogoutNotification,
+            object: nil
+        )
         
         loading = false
     }
