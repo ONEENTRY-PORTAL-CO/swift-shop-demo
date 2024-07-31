@@ -15,9 +15,6 @@ struct ProductView: View {
     var product: any ProductType
     var style: Style = .catalog
     
-    @State private var imagePlaceholder = true
-    @State private var stickerPlaceholder = true
-    
     @Query var favorites: [Favorite]
     @Environment(\.modelContext) var context
     @Environment(\.colorScheme) var scheme
@@ -38,20 +35,8 @@ struct ProductView: View {
     @ViewBuilder
     func CompactProduct() -> some View {
         VStack {
-            WebImage(url: product.image)
-                .resizable()
-                .onSuccess {_,_,_ in
-                    withAnimation {
-                        imagePlaceholder = false
-                    }
-                }
-                .overlay {
-                    if imagePlaceholder {
-                        Circle()
-                            .fill(Color(uiColor: .systemGray5))
-                            .shimmering()
-                    }
-                }
+            AsyncImageView(url: product.image)
+                .placeholder(.shimmeringCircle)
                 .scaledToFit()
             
             Spacer()
@@ -92,20 +77,8 @@ struct ProductView: View {
             .foregroundStyle(.accent)
         }
         .overlay(alignment: .topLeading) {
-            WebImage(url: product.sticker?.icon)
-                .resizable()
-                .onSuccess { _, _, _ in
-                    withAnimation {
-                        stickerPlaceholder = false
-                    }
-                }
-                .overlay {
-                    if stickerPlaceholder {
-                        Circle()
-                            .fill(Color(.systemGray5))
-                            .shimmering()
-                    }
-                }
+            AsyncImageView(url: product.sticker?.icon)
+                .placeholder(.shimmeringCircle)
                 .scaledToFit()
                 .frame(maxWidth: 30, maxHeight: 30)
                 .padding()
@@ -115,20 +88,8 @@ struct ProductView: View {
     @ViewBuilder
     private func MediumProduct() -> some View {
         HStack {
-            WebImage(url: product.image)
-                .resizable()
-                .onSuccess {_,_,_ in 
-                    withAnimation {
-                        imagePlaceholder = false
-                    }
-                }
-                .overlay {
-                    if imagePlaceholder {
-                        Circle()
-                            .fill(Color(uiColor: .systemGray5))
-                            .shimmering()
-                    }
-                }
+            AsyncImageView(url: product.image)
+                .placeholder(.shimmeringCircle)
                 .scaledToFit()
                 .padding()
                 .background(Color(uiColor: .systemGray6))

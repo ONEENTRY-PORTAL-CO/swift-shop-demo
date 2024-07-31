@@ -1,0 +1,63 @@
+//
+//  Cart.swift
+//  OneEntry iOS Sdk Sample
+//
+//  Created by Archibbald on 31.07.2024.
+//
+
+import Foundation
+
+struct Cart {
+    typealias DictionaryType = [Product : UInt]
+    
+    private var products = DictionaryType()
+    
+    init(_ products: DictionaryType = DictionaryType()) {
+        self.products = products
+    }
+}
+
+extension Cart: Collection {
+    typealias Index = DictionaryType.Index
+    typealias Element = DictionaryType.Element
+    
+    var startIndex: Index {
+        products.startIndex
+    }
+    
+    var endIndex: Index {
+        products.endIndex
+    }
+    
+    subscript(position: Index) -> Element {
+        get {
+            products[position]
+        }
+    }
+    
+    func index(after i: Index) -> Index {
+        products.index(after: i)
+    }
+}
+
+extension Cart {
+    var tupled: [(product: Product, quantity: UInt)] {
+        products.map { ($0, $1) }
+    }
+}
+
+extension Cart {
+    subscript(_ product: Product) -> UInt {
+        get {
+            products[product] ?? 0
+        }
+        
+        set {
+            if newValue > 0 {
+                products[product] = newValue
+            } else {
+                products.removeValue(forKey: product)
+            }
+        }
+    }
+}

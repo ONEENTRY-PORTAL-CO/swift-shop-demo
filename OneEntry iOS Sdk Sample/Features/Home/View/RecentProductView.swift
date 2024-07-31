@@ -11,19 +11,20 @@ import SDWebImageSwiftUI
 import OneEntry
 
 struct RecentProductView: View {
-    
     var block: RecentBlock
     
     var body: some View {
-        
         ZStack {
-            WebImage(url: block.background)
-                .resizable()
+            AsyncImageView(url: block.background)
+                .placeholder {
+                    Rectangle()
+                        .fill(Color(uiColor: .systemGray5))
+                        .frame(width: 250, height: 600)
+                }
                 .scaledToFit()
             
-            WebImage(url: block.content)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
+            AsyncImageView(url: block.content)
+                .placeholder(.shimmeringCircle)
                 .padding()
         }
         .frame(maxWidth: 185, maxHeight: 260)

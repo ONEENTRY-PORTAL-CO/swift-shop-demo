@@ -75,6 +75,12 @@
 		75A524332C48273300B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A524322C48273300B81EF3 /* OneEntry */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75BC64262C4BC0DB003F78A2 /* UnderlinedTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BC64252C4BC0DB003F78A2 /* UnderlinedTextField.swift */; };
+		75C1C9122C5A74260044E27E /* OrderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C1C9112C5A74260044E27E /* OrderViewModel.swift */; };
+		75C1C9182C5A79E00044E27E /* Cart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C1C9172C5A79E00044E27E /* Cart.swift */; };
+		75C1C91C2C5A852C0044E27E /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C1C91B2C5A852C0044E27E /* CartView.swift */; };
+		75C1C91E2C5A9CC50044E27E /* CartProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C1C91D2C5A9CC50044E27E /* CartProductView.swift */; };
+		75C1C9202C5AA0970044E27E /* AsyncImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C1C91F2C5AA0970044E27E /* AsyncImageView.swift */; };
+		75C1C9262C5AA69D0044E27E /* Placeholders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C1C9252C5AA69D0044E27E /* Placeholders.swift */; };
 		75C467B82C55A08C00B80DCA /* EmailAuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C467B72C55A08C00B80DCA /* EmailAuthView.swift */; };
 		75C467BA2C56845800B80DCA /* EmailAuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C467B92C56845800B80DCA /* EmailAuthViewModel.swift */; };
 		75C467BF2C5694B400B80DCA /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C467BE2C5694B400B80DCA /* AuthViewModel.swift */; };
@@ -169,6 +175,12 @@
 		75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductSet.swift; sourceTree = "<group>"; };
 		75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetView.swift; sourceTree = "<group>"; };
 		75BC64252C4BC0DB003F78A2 /* UnderlinedTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnderlinedTextField.swift; sourceTree = "<group>"; };
+		75C1C9112C5A74260044E27E /* OrderViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderViewModel.swift; sourceTree = "<group>"; };
+		75C1C9172C5A79E00044E27E /* Cart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cart.swift; sourceTree = "<group>"; };
+		75C1C91B2C5A852C0044E27E /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
+		75C1C91D2C5A9CC50044E27E /* CartProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartProductView.swift; sourceTree = "<group>"; };
+		75C1C91F2C5AA0970044E27E /* AsyncImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsyncImageView.swift; sourceTree = "<group>"; };
+		75C1C9252C5AA69D0044E27E /* Placeholders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Placeholders.swift; sourceTree = "<group>"; };
 		75C467B72C55A08C00B80DCA /* EmailAuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailAuthView.swift; sourceTree = "<group>"; };
 		75C467B92C56845800B80DCA /* EmailAuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailAuthViewModel.swift; sourceTree = "<group>"; };
 		75C467BE2C5694B400B80DCA /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
@@ -333,6 +345,66 @@
 			path = Favorites;
 			sourceTree = "<group>";
 		};
+		75C1C90E2C5A58A90044E27E /* Order */ = {
+			isa = PBXGroup;
+			children = (
+				75C1C9162C5A79D20044E27E /* Model */,
+				75C1C9102C5A59310044E27E /* ViewModel */,
+				75C1C90F2C5A59230044E27E /* View */,
+			);
+			path = Order;
+			sourceTree = "<group>";
+		};
+		75C1C90F2C5A59230044E27E /* View */ = {
+			isa = PBXGroup;
+			children = (
+				75C1C91B2C5A852C0044E27E /* CartView.swift */,
+				75C1C91D2C5A9CC50044E27E /* CartProductView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		75C1C9102C5A59310044E27E /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				75C1C9112C5A74260044E27E /* OrderViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		75C1C9162C5A79D20044E27E /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				75C1C9172C5A79E00044E27E /* Cart.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		75C1C9222C5AA6630044E27E /* AsyncImage */ = {
+			isa = PBXGroup;
+			children = (
+				75C1C9242C5AA68C0044E27E /* Shared */,
+				75C1C9232C5AA67D0044E27E /* View */,
+			);
+			path = AsyncImage;
+			sourceTree = "<group>";
+		};
+		75C1C9232C5AA67D0044E27E /* View */ = {
+			isa = PBXGroup;
+			children = (
+				75C1C91F2C5AA0970044E27E /* AsyncImageView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		75C1C9242C5AA68C0044E27E /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				75C1C9252C5AA69D0044E27E /* Placeholders.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		75C467B42C55A01A00B80DCA /* Auth */ = {
 			isa = PBXGroup;
 			children = (
@@ -468,6 +540,8 @@
 		75F9D4882C3C668400D9CA6B /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				75C1C9222C5AA6630044E27E /* AsyncImage */,
+				75C1C90E2C5A58A90044E27E /* Order */,
 				750E60EC2C57B5F000D973D8 /* Profile */,
 				75F9D4972C3C6D8000D9CA6B /* Navigation */,
 				751E98AE2B9854590061A088 /* Common */,
@@ -796,6 +870,7 @@
 				753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */,
 				75DEA37A2BB6B0290082AB8F /* DetailProductView.swift in Sources */,
 				759D75502BE4DB320096C6C1 /* Sort.swift in Sources */,
+				75C1C9182C5A79E00044E27E /* Cart.swift in Sources */,
 				75D4A6C32C4EBA210028493B /* OTPView.swift in Sources */,
 				75E2CCAF2BEB6B70002709CE /* Filter.swift in Sources */,
 				750D870E2BA336DD00D2E057 /* LoadingView.swift in Sources */,
@@ -831,6 +906,7 @@
 				75E2CCB32BEBD525002709CE /* StickerView.swift in Sources */,
 				750E60E92C579B1B00D973D8 /* UserView.swift in Sources */,
 				753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */,
+				75C1C9202C5AA0970044E27E /* AsyncImageView.swift in Sources */,
 				75D4A6C12C4EAE3A0028493B /* VerificationView.swift in Sources */,
 				758871612B9B051F0012DE5C /* Favorites.swift in Sources */,
 				75D4A6BF2C4D0C980028493B /* PhoneViewModel.swift in Sources */,
@@ -838,6 +914,8 @@
 				75CA03B02B8F8F3E005B1C0C /* ContentView.swift in Sources */,
 				75CA03D92B9091E4005B1C0C /* FetchingViewModel.swift in Sources */,
 				751E98AA2B9851550061A088 /* BadgeColorViewModifier.swift in Sources */,
+				75C1C91C2C5A852C0044E27E /* CartView.swift in Sources */,
+				75C1C9122C5A74260044E27E /* OrderViewModel.swift in Sources */,
 				758425E12B91EF7900077C30 /* ContentBlock.swift in Sources */,
 				751E98C22B98A5C90061A088 /* ProductView.swift in Sources */,
 				75BC64262C4BC0DB003F78A2 /* UnderlinedTextField.swift in Sources */,
@@ -853,6 +931,7 @@
 				754C835D2BC81D1000864800 /* HeaderView.swift in Sources */,
 				755C19862C5398420049117E /* VerificationViewModel.swift in Sources */,
 				75DEA4992C5790C30006808D /* UserViewModel.swift in Sources */,
+				75C1C91E2C5A9CC50044E27E /* CartProductView.swift in Sources */,
 				75FAEC042C4AE888000E5B5F /* CreatingAccountView.swift in Sources */,
 				753239222BC06FB000D830ED /* FeaturedProducts.swift in Sources */,
 				75C736842BDBB2E40075F2DB /* ProductPlaceholder.swift in Sources */,
@@ -867,6 +946,7 @@
 				751E98B82B9862820061A088 /* Product.swift in Sources */,
 				751E98BA2B9864200061A088 /* Category.swift in Sources */,
 				75E2CCAA2BEB529D002709CE /* CatalogConfig.swift in Sources */,
+				75C1C9262C5AA69D0044E27E /* Placeholders.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1112,7 +1192,7 @@
 			repositoryURL = "https://github.com/SDWebImage/SDWebImageSwiftUI.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.2.6;
+				minimumVersion = 3.0.0;
 			};
 		};
 		756E7C552BC5B56500E11C4D /* XCRemoteSwiftPackageReference "HummelToasts" */ = {

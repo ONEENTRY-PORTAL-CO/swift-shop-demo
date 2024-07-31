@@ -10,22 +10,11 @@ import SwiftUI
 import SDWebImageSwiftUI
 
 struct BannerView: View {
-    
     let block: ContentBlock
     
     var body: some View {
-        WebImage(url: block.image)
-            .resizable()            
-            .placeholder {
-                GeometryReader { geometry in
-                    let size = geometry.size
-                    
-                    Rectangle()
-                        .fill(.regularMaterial)
-                        .frame(width: size.width, height: size.height / 2)
-                        .frame(maxHeight: .infinity)
-                }
-            }
+        AsyncImageView(url: block.image)
+            .placeholder(.shimmeringRectangle)
             .scaledToFit()
             .frame(maxWidth: .infinity)
     }

@@ -8,13 +8,11 @@
 import SwiftUI
 import SDWebImageSwiftUI
 import FetchingResult
-import Shimmer
 
 struct DetailProduct: View {
     @StateObject var productModel: ProductViewModel
     
     @State private var selection: Product? = nil
-    @State private var showPlaceholder = true
     @State private var detent: PresentationDetent = .medium
     
     @Environment(\.dismiss) var dismiss
@@ -63,22 +61,9 @@ struct DetailProduct: View {
     private func ProductHeader() -> some View {
         LazyVStack(spacing: 25, pinnedViews: .sectionFooters) {
             Section {
-                WebImage(url: product.image)
-                    .resizable()
-                    .onSuccess {_, _, _ in
-                        withAnimation {
-                            showPlaceholder = false
-                        }
-                    }
-                    .overlay {
-                        if showPlaceholder {
-                            Circle()
-                                .fill(Color(uiColor: .systemGray5))
-                                .shimmering()
-                        }
-                    }
-                    .scaledToFit()
-                    .frame(maxHeight: 200)
+                AsyncImageView(url: product.image)
+                    .placeholder(.shimmeringCircle)
+                    .frame(maxHeight: 150)
                 
                 ProductContent()
                 
@@ -86,15 +71,18 @@ struct DetailProduct: View {
                     .font(.subheadline)
                     .foregroundStyle(.gray)
             } footer: {
-                Button("ADD TO CART") {
+                Button {
                     
+                } label: {
+                    Text("ADD TO CART")
+                        .fontWeight(.bold)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(.accent)
+                        .clipShape(Capsule())
                 }
-                .fontWeight(.bold)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(.accent)
-                .clipShape(Capsule())
+                .buttonStyle(.plain)
             }
         }
     }
