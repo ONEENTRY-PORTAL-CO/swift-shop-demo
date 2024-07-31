@@ -21,7 +21,7 @@ struct AsyncImageView: View {
     }
     
     var body: some View {
-        WebImage(url: url) { image in
+        WebImage(url: url, options: .fromLoaderOnly) { image in
             image.resizable()
         } placeholder: {
             placeholder
