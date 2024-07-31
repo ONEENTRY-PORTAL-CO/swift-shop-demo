@@ -9,6 +9,7 @@ import SwiftUI
 
 struct EmailAuthView: View {
     @State private var destination: Destination?
+    @FocusState private var focus: Focus?
     
     @ObservedObject private var authModel = EmailAuthViewModel()
     
@@ -31,6 +32,9 @@ struct EmailAuthView: View {
                     CreatingAccountView()
             }
         }
+        .onSubmit(of: .text) {
+            focus.next()
+        }
     }
     
     @ViewBuilder
@@ -48,6 +52,7 @@ struct EmailAuthView: View {
             .textContentType(.emailAddress)
             .keyboardType(.emailAddress)
             .animation(.easeInOut, value: emailMessage)
+            .focused($focus, equals: .email)
         
         UnderlinedTextField("Password", text: $authModel.password)
             .placeholder("password")
@@ -59,6 +64,7 @@ struct EmailAuthView: View {
             )
             .textContentType(.password)
             .animation(.easeInOut, value: passwordMessage)
+            .focused($focus, equals: .password)
     }
     
     @ViewBuilder
@@ -100,6 +106,24 @@ extension EmailAuthView {
     enum Destination {
         case resetPassword
         case createAccount
+    }
+    
+    enum Focus {
+        case email
+        case password
+    }
+}
+
+extension EmailAuthView.Focus? {
+    mutating func next() {
+        switch self {
+            case .none:
+                self = .email
+            case .email:
+                self = .password
+            case .password:
+                self = nil
+        }
     }
 }
 
