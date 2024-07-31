@@ -12,7 +12,9 @@ struct UserView: View {
     
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack {
+            VStack(spacing: 30) {
+                Image("logo.small")
+                
                 FormView()
             }
             .padding()
@@ -44,41 +46,43 @@ struct UserView: View {
         let emailFailureMessage = userModel.emailFailureMessage?.localized
         let phoneFailureMessage = userModel.phoneFailureMessage?.localized
         
-        UnderlinedTextField("First name", text: $userModel.name)
-            .placeholder("One")
-            .failure(
-                userModel.nameChanged || nameFailureMessage != nil,
-                title: nameFailureMessage != nil ? "Invalid name" : "Save the name",
-                description: nameFailureMessage ?? warningDescription,
-                accent: nameFailureMessage != nil ? .red : .orange
-            )
-        
-        UnderlinedTextField("Surname", text: $userModel.surname)
-            .placeholder("Entry")
-            .failure(
-                userModel.surnameChanged || surnameFailureMessage != nil,
-                title: surnameFailureMessage != nil ? "Invalid surname" : "Save the surname",
-                description: surnameFailureMessage ?? warningDescription,
-                accent: surnameFailureMessage != nil ? .red : .orange
-            )
-        
-        UnderlinedTextField("E-main", text: $userModel.email)
-            .placeholder("oneentry@cloud.com")
-            .failure(
-                userModel.emailChanged || emailFailureMessage != nil,
-                title: emailFailureMessage != nil ? "Invalid email" : "Save the email",
-                description: emailFailureMessage ?? warningDescription,
-                accent: emailFailureMessage != nil ? .red : .orange
-            )
-        
-        UnderlinedTextField("Phone", text: userModel.value)
-            .placeholder("00000000000")
-            .failure(
-                userModel.phoneChanged || phoneFailureMessage != nil,
-                title: phoneFailureMessage != nil ? "Invalid phone" : "Save the phone",
-                description: phoneFailureMessage ?? warningDescription,
-                accent: phoneFailureMessage != nil ? .red : .orange
-            )
+        VStack {
+            UnderlinedTextField("First name", text: $userModel.name)
+                .placeholder("One")
+                .failure(
+                    userModel.nameChanged || nameFailureMessage != nil,
+                    title: nameFailureMessage != nil ? "Invalid name" : "Save the name",
+                    description: nameFailureMessage ?? warningDescription,
+                    accent: nameFailureMessage != nil ? .red : .orange
+                )
+            
+            UnderlinedTextField("Surname", text: $userModel.surname)
+                .placeholder("Entry")
+                .failure(
+                    userModel.surnameChanged || surnameFailureMessage != nil,
+                    title: surnameFailureMessage != nil ? "Invalid surname" : "Save the surname",
+                    description: surnameFailureMessage ?? warningDescription,
+                    accent: surnameFailureMessage != nil ? .red : .orange
+                )
+            
+            UnderlinedTextField("E-main", text: $userModel.email)
+                .placeholder("oneentry@cloud.com")
+                .failure(
+                    userModel.emailChanged || emailFailureMessage != nil,
+                    title: emailFailureMessage != nil ? "Invalid email" : "Save the email",
+                    description: emailFailureMessage ?? warningDescription,
+                    accent: emailFailureMessage != nil ? .red : .orange
+                )
+            
+            UnderlinedTextField("Phone", text: userModel.value)
+                .placeholder("00000000000")
+                .failure(
+                    userModel.phoneChanged || phoneFailureMessage != nil,
+                    title: phoneFailureMessage != nil ? "Invalid phone" : "Save the phone",
+                    description: phoneFailureMessage ?? warningDescription,
+                    accent: phoneFailureMessage != nil ? .red : .orange
+                )
+        }
     }
 }
 
