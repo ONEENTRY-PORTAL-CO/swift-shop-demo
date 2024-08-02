@@ -51,8 +51,7 @@ class UserUpdatingViewModel: PhoneViewModel {
             $phoneChanged
         )
         .map { $0 || $1 || $2 || $3 }
-        .assign(to: \.shouldSave, on: self)
-        .store(in: &cancellable)
+        .assign(to: &$shouldSave)
         
         Publishers.CombineLatest(
             $name,

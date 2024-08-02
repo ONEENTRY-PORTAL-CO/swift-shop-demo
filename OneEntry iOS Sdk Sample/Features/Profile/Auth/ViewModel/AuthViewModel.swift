@@ -32,9 +32,9 @@ final class AuthViewModel: ObservableObject {
                 
                 return .authenticated(user)
             }
-            .sink { user in
+            .sink { [weak self] user in
                 withAnimation {
-                    self.user = user
+                    self?.user = user
                 }
             }
             .store(in: &cancellable)

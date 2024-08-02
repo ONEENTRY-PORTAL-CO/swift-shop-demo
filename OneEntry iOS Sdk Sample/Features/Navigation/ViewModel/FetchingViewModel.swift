@@ -52,9 +52,9 @@ final class FetchingViewModel: ObservableObject {
     init() {
         fetchingStatusPublisher
             .receive(on: RunLoop.main)
-            .sink { status in
+            .sink { [weak self] status in
                 withAnimation {
-                    self.status = status
+                    self?.status = status
                 }
             }
             .store(in: &cancellable)

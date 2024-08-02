@@ -26,16 +26,16 @@ final class ProductViewModel: ObservableObject {
         self.product = product
         
         $product
-            .sink { new in
-                let old = self.product as? Product
+            .sink { [weak self] new in
+                let old = self?.product as? Product
                 let new = new as? Product
-                let similar = self.similar.value
+                let similar = self?.similar.value
                 
                 if let old, let new, var similar, new != old {
                     similar.remove(new)
                     similar.insert(old)
                     
-                    self.similar = .success(similar)
+                    self?.similar = .success(similar)
                 }
             }
             .store(in: &cancellable)

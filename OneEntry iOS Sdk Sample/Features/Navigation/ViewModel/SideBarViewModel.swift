@@ -31,11 +31,13 @@ final class SideBarViewModel: ObservableObject {
                         
         $x
             .receive(on: RunLoop.main)
-            .sink {
-                let progress = $0 / self.width
+            .sink { [weak self] x in
+                guard let weak = self else { return }
                 
-                self.progress = max(0, min(1, progress))                
-                self.transferOver = $0 == self.width || $0 == 0
+                let progress = x / weak.width
+                
+                self?.progress = max(0, min(1, progress))
+                self?.transferOver = x == weak.width || x == 0
             }
             .store(in: &cancellable)
         
@@ -43,18 +45,20 @@ final class SideBarViewModel: ObservableObject {
             .receive(on: RunLoop.main)
             .filter { (0...self.width).contains($0) }
             .removeDuplicates()
-            .sink { value in
+            .sink { [weak self] value in
                 withAnimation {
-                    self.x = value
+                    self?.x = value
                 }
             }
             .store(in: &cancellable)
         
         $isActive
             .receive(on: RunLoop.main)
-            .sink {
-                self.position = $0 ? self.width : 0
-                self.direction = nil
+            .sink { [weak self] active in
+                guard let weak = self else { return }
+                
+                self?.position = active ? weak.width : 0
+                self?.direction = nil
             }
             .store(in: &cancellable)
     }

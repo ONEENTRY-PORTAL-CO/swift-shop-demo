@@ -22,28 +22,23 @@ final class EmailAuthViewModel: ObservableObject {
     @Published private(set) var emailMessage: String?
     @Published private(set) var passwordMessage: String?
     
-    private var cancellable = Set<AnyCancellable>()
-    
     init() {
         $email
             .emailValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
-            .assign(to: \.emailMessage, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$emailMessage)
         
         $password
             .passwordValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
-            .assign(to: \.passwordMessage, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$passwordMessage)
         
         Publishers.CombineLatest($emailMessage, $passwordMessage)
             .dropFirst()
             .map { $0 == nil && $1 == nil }
-            .assign(to: \.isValid, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$isValid)
     }
     
     func signIn() async {

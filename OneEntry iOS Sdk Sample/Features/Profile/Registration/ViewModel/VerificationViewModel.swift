@@ -44,16 +44,16 @@ final class VerificationViewModel: ObservableObject {
             .filter { _ in
                 self.showTimer
             }
-            .sink { _ in
-                self.timer -= 1
+            .sink { [weak self] _ in
+                self?.timer -= 1
             }
             .store(in: &cancellable)
         
         $timer
-            .sink { time in
+            .sink { [weak self] time in
                 if time <= 0 {
-                    self.showTimer = false
-                    self.timer = self.codeLifetime
+                    self?.showTimer = false
+                    self?.timer = lifetime
                 }
             }
             .store(in: &cancellable)

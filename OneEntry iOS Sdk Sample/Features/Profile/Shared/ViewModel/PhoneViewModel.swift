@@ -16,8 +16,6 @@ class PhoneViewModel: ObservableObject {
     @Published private(set) var phone: Int?
     @Published private(set) var formattedPhone = ""
     
-    private var cancellable: Set<AnyCancellable> = []
-    
     var value: Binding<String> {
         Binding(
             get: { self.formattedPhone },
@@ -35,8 +33,7 @@ class PhoneViewModel: ObservableObject {
     init(_ mask: String = "+X (XXX) XXX-XXXX") {
         phoneFormatPublisher
             .map { self.format(with: mask, phone: $0) }
-            .assign(to: \.formattedPhone, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$formattedPhone)
         
         phoneFormatPublisher
             .map { phone in
@@ -44,8 +41,7 @@ class PhoneViewModel: ObservableObject {
                 
                 return Int(components.joined())
             }
-            .assign(to: \.phone, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$phone)
     }
     
     private func format(with mask: String, phone: String) -> String {

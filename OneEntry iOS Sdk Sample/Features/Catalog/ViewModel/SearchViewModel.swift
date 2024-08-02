@@ -27,8 +27,8 @@ final class SearchViewModel: ObservableObject {
             .debounce(for: 0.8, scheduler: RunLoop.main)
             .removeDuplicates()
             .receive(on: RunLoop.main)
-            .sink { text in
-                self.executeSearch(text)
+            .sink { [weak self] text in
+                self?.executeSearch(text)
             }
             .store(in: &cancellable)
     }

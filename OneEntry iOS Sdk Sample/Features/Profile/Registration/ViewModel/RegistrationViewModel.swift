@@ -45,50 +45,43 @@ final class RegistrationViewModel: PhoneViewModel {
             contactsValidatorPublishers
         )
         .map { $0 && $1 && $2 }
-        .assign(to: \.isValid, on: self)
-        .store(in: &cancellable)
+        .assign(to: &$isValid)
         
         $phone
             .phoneValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
-            .assign(to: \.phoneFailureMessage, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$phoneFailureMessage)
         
         $email
             .emailValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
-            .assign(to: \.emailFailureMessage, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$emailFailureMessage)
         
         $password
             .passwordValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
-            .assign(to: \.passwordFailureMessage, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$passwordFailureMessage)
         
         $confirmation
             .confirmationValidatorPublisher(self.password)
             .dropFirst()
             .map(\.?.rawValue)
-            .assign(to: \.confirmationFailureMessage, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$confirmationFailureMessage)
         
         $name
             .nameValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
-            .assign(to: \.nameFailureMessage, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$nameFailureMessage)
         
         $surname
             .surnameValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
-            .assign(to: \.surnameFailureMessage, on: self)
-            .store(in: &cancellable)
+            .assign(to: &$surnameFailureMessage)
     }
     
     func signUp() async {
