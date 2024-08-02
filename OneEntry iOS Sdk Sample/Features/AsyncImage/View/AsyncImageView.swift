@@ -15,6 +15,7 @@ struct AsyncImageView: View {
     @State private var animate = false
     
     private var placeholder: AnyView = .init(Color.clear)
+    private var render: Image.TemplateRenderingMode? = nil
     
     init(url: URL? = nil) {
         self.url = url
@@ -22,13 +23,16 @@ struct AsyncImageView: View {
     
     var body: some View {
         WebImage(url: url, options: .fromLoaderOnly) { image in
-            image.resizable()
+            image
+                .resizable()
+                .renderingMode(render)
         } placeholder: {
             placeholder
         }
         .onSuccess { _, _, _ in
             animate = true
         }
+        .renderingMode(render)
         .animation(.default, value: animate)
         .scaledToFit()
     }
@@ -45,6 +49,13 @@ extension AsyncImageView {
     func placeholder<Content: View>(_ content: Content) -> Self {
         var view = self
         view.placeholder = .init(content)
+        
+        return view
+    }
+    
+    func renderMode(_ mode: Image.TemplateRenderingMode? = nil) -> Self {
+        var view = self
+        view.render = mode
         
         return view
     }

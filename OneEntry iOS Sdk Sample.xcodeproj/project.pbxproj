@@ -88,6 +88,9 @@
 		75C736802BDBB1200075F2DB /* CategoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C7367F2BDBB1200075F2DB /* CategoryViewModel.swift */; };
 		75C736822BDBB1FE0075F2DB /* CategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C736812BDBB1FE0075F2DB /* CategoryView.swift */; };
 		75C736842BDBB2E40075F2DB /* ProductPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C736832BDBB2E40075F2DB /* ProductPlaceholder.swift */; };
+		75C81E382C5CFEAD0006D08A /* Delivery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C81E372C5CFEAD0006D08A /* Delivery.swift */; };
+		75C81E3D2C5D0C220006D08A /* DeliveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C81E3C2C5D0C220006D08A /* DeliveryView.swift */; };
+		75C81E3F2C5D22120006D08A /* OrderInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C81E3E2C5D22120006D08A /* OrderInput.swift */; };
 		75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03AD2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift */; };
 		75CA03B02B8F8F3E005B1C0C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */; };
 		75CA03B22B8F8F3F005B1C0C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 75CA03B12B8F8F3F005B1C0C /* Assets.xcassets */; };
@@ -188,6 +191,9 @@
 		75C7367F2BDBB1200075F2DB /* CategoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryViewModel.swift; sourceTree = "<group>"; };
 		75C736812BDBB1FE0075F2DB /* CategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryView.swift; sourceTree = "<group>"; };
 		75C736832BDBB2E40075F2DB /* ProductPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductPlaceholder.swift; sourceTree = "<group>"; };
+		75C81E372C5CFEAD0006D08A /* Delivery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Delivery.swift; sourceTree = "<group>"; };
+		75C81E3C2C5D0C220006D08A /* DeliveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeliveryView.swift; sourceTree = "<group>"; };
+		75C81E3E2C5D22120006D08A /* OrderInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderInput.swift; sourceTree = "<group>"; };
 		75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneEntry iOS Sdk Sample.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		75CA03AD2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneEntry_iOS_Sdk_SampleApp.swift; sourceTree = "<group>"; };
 		75CA03AF2B8F8F3E005B1C0C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -360,6 +366,8 @@
 			children = (
 				75C1C91B2C5A852C0044E27E /* CartView.swift */,
 				75C1C91D2C5A9CC50044E27E /* CartProductView.swift */,
+				75C81E3C2C5D0C220006D08A /* DeliveryView.swift */,
+				75C81E3E2C5D22120006D08A /* OrderInput.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -376,6 +384,7 @@
 			isa = PBXGroup;
 			children = (
 				75C1C9172C5A79E00044E27E /* Cart.swift */,
+				75C81E372C5CFEAD0006D08A /* Delivery.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -881,6 +890,7 @@
 				7583E57B2BA32865009C6927 /* SideBar.swift in Sources */,
 				750E60F22C57B6A800D973D8 /* Publisher+Validators.swift in Sources */,
 				751E98A12B984A740061A088 /* RecentProductView.swift in Sources */,
+				75C81E3F2C5D22120006D08A /* OrderInput.swift in Sources */,
 				756455E02BBAD77E00A960BA /* ProductViewModel.swift in Sources */,
 				755C19892C53FF740049117E /* String+Validators.swift in Sources */,
 				751E98A02B984A740061A088 /* BannerView.swift in Sources */,
@@ -907,6 +917,7 @@
 				750E60E92C579B1B00D973D8 /* UserView.swift in Sources */,
 				753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */,
 				75C1C9202C5AA0970044E27E /* AsyncImageView.swift in Sources */,
+				75C81E382C5CFEAD0006D08A /* Delivery.swift in Sources */,
 				75D4A6C12C4EAE3A0028493B /* VerificationView.swift in Sources */,
 				758871612B9B051F0012DE5C /* Favorites.swift in Sources */,
 				75D4A6BF2C4D0C980028493B /* PhoneViewModel.swift in Sources */,
@@ -944,6 +955,7 @@
 				756455E92BBB0AF300A960BA /* Localized.swift in Sources */,
 				75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */,
 				751E98B82B9862820061A088 /* Product.swift in Sources */,
+				75C81E3D2C5D0C220006D08A /* DeliveryView.swift in Sources */,
 				751E98BA2B9864200061A088 /* Category.swift in Sources */,
 				75E2CCAA2BEB529D002709CE /* CatalogConfig.swift in Sources */,
 				75C1C9262C5AA69D0044E27E /* Placeholders.swift in Sources */,

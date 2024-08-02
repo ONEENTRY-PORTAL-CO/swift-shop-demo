@@ -22,36 +22,30 @@ struct Product: ProductType, Sendable {
 
 extension Product {
     init?(from product: OneEntryProduct) {
-        let image = product
-            .localizeAttribute("image", languageCode: "en_US")?
+        let image = product.attributeValues?.en_US.image?
             .imageValues?.first?
             .downloadLink
         
-        let title = product
-            .localizeInfo(languageCode: "en_US")?
+        let title = product.localizeInfos?.en_US?
             .title
         
-        let price = product
-            .localizeAttribute("price", languageCode: "en_US")?
+        let price = product.attributeValues?.en_US.price?
             .doubleValue
         
-        let description = product
-            .localizeAttribute("description", languageCode: "en_US")?
+        let description = product.attributeValues?.en_US.description?
             .textValues?
             .first?
             .plainValue
         
-        let color = product
-            .localizeAttribute("color", languageCode: "en_US")?
+        let color = product.attributeValues?.en_US.color?
             .listValues
         
-        let rate = product
-            .localizeAttribute("rate", languageCode: "en_US")?
+        let rate = product.attributeValues?.en_US.rate?
             .doubleValue
         
         guard let title, let price, let image else { return nil }
         
-        let sticker = product.localizeAttribute("sticker", languageCode: "en_US")?.listValues
+        let sticker = product.attributeValues?.en_US.sticker?.listValues
         
         self.id = product.id
         self.title = title
@@ -94,5 +88,5 @@ extension Product {
         image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/13/image/ninja.black.png"),
         sticker: .bestSeller,
         color: .purple
-    )
+    )        
 }
