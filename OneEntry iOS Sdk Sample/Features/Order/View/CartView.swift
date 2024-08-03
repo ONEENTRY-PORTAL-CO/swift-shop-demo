@@ -12,37 +12,51 @@ struct CartView: View {
     
     var body: some View {
         ScrollView {
-            ProductsView()
-                .safeAreaInset(edge: .bottom, spacing: 40) {
-                    InputsView()
-                }
+            VStack {
+                ProductsView()
+            }
+            .safeAreaInset(edge: .bottom, spacing: 40) {
+                InputsView()
+            }
+            .padding()
+            .scrollIndicators(.hidden)
+            .animation(.default, value: orderModel.cart)
         }
         .navigationTitle("Placing an Order")
     }
-
+    
     @ViewBuilder
     private func ProductsView() -> some View {
-        VStack {
-            ForEach(orderModel.cart.tupled, id: \.product.id) { product, quantity in
-                ProductView(product: product, quantity: quantity) {
-                    orderModel.removeProduct(product)
-                } plus: {
-                    orderModel.addProduct(product)
-                } trash: {
-                    orderModel.removeAll(product)
-                }
+        ForEach(orderModel.cart.tupled, id: \.product.id) { product, quantity in
+            ProductView(product: product, quantity: quantity) {
+                orderModel.removeProduct(product)
+            } plus: {
+                orderModel.addProduct(product)
+            } trash: {
+                orderModel.removeAll(product)
             }
-            
-            DeliveryView(delivery: orderModel.delivery)
         }
-        .padding()
-        .scrollIndicators(.hidden)
-        .animation(.default, value: orderModel.cart)
+        
+        DeliveryView(delivery: orderModel.delivery)
     }
     
     @ViewBuilder
     private func InputsView() -> some View {
-        
+        VStack {
+            OrderInput(title: "Date:", icon: "calendar"){
+                OrderDatePicker(displayedComponents: .date, selection: .constant(.now))
+            }
+            
+            OrderInput(title: "Time:", icon: "clock") {
+                OrderDatePicker(displayedComponents: .hourAndMinute, selection: .constant(.now))
+            }
+            
+            OrderInput(title: "Address:") {
+                TextField("", text: .constant("str. Glavnaya"))
+                    .labelsHidden()
+                    .textContentType(.fullStreetAddress)
+            }
+        }
     }
 }
 

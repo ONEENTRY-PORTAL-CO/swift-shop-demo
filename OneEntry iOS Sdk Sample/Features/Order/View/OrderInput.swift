@@ -31,8 +31,8 @@ struct OrderInput<Input: View>: View {
         }
         .safeAreaInset(edge: .bottom) {
             Capsule()
-                .frame(height: 1.5)
-                .foregroundStyle(.gray)
+                .fill(.gray)
+                .frame(height: 1)
         }
     }
 }
