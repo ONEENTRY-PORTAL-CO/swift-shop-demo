@@ -76,6 +76,7 @@
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75BC64262C4BC0DB003F78A2 /* UnderlinedTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BC64252C4BC0DB003F78A2 /* UnderlinedTextField.swift */; };
 		75BDDBFF2C5E4B0E006F3DF4 /* OrderDatePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BDDBFE2C5E4B0E006F3DF4 /* OrderDatePicker.swift */; };
+		75BDDC022C5E65E6006F3DF4 /* RectModififer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BDDC012C5E65E6006F3DF4 /* RectModififer.swift */; };
 		75C1C9122C5A74260044E27E /* OrderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C1C9112C5A74260044E27E /* OrderViewModel.swift */; };
 		75C1C9182C5A79E00044E27E /* Cart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C1C9172C5A79E00044E27E /* Cart.swift */; };
 		75C1C91C2C5A852C0044E27E /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C1C91B2C5A852C0044E27E /* CartView.swift */; };
@@ -180,6 +181,7 @@
 		75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetView.swift; sourceTree = "<group>"; };
 		75BC64252C4BC0DB003F78A2 /* UnderlinedTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnderlinedTextField.swift; sourceTree = "<group>"; };
 		75BDDBFE2C5E4B0E006F3DF4 /* OrderDatePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderDatePicker.swift; sourceTree = "<group>"; };
+		75BDDC012C5E65E6006F3DF4 /* RectModififer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectModififer.swift; sourceTree = "<group>"; };
 		75C1C9112C5A74260044E27E /* OrderViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderViewModel.swift; sourceTree = "<group>"; };
 		75C1C9172C5A79E00044E27E /* Cart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cart.swift; sourceTree = "<group>"; };
 		75C1C91B2C5A852C0044E27E /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
@@ -353,6 +355,14 @@
 			path = Favorites;
 			sourceTree = "<group>";
 		};
+		75BDDC002C5E65CF006F3DF4 /* Modifier */ = {
+			isa = PBXGroup;
+			children = (
+				75BDDC012C5E65E6006F3DF4 /* RectModififer.swift */,
+			);
+			path = Modifier;
+			sourceTree = "<group>";
+		};
 		75C1C90E2C5A58A90044E27E /* Order */ = {
 			isa = PBXGroup;
 			children = (
@@ -366,6 +376,7 @@
 		75C1C90F2C5A59230044E27E /* View */ = {
 			isa = PBXGroup;
 			children = (
+				75BDDC002C5E65CF006F3DF4 /* Modifier */,
 				75C1C91B2C5A852C0044E27E /* CartView.swift */,
 				75C1C91D2C5A9CC50044E27E /* CartProductView.swift */,
 				75C81E3C2C5D0C220006D08A /* DeliveryView.swift */,
@@ -919,6 +930,7 @@
 				75C736802BDBB1200075F2DB /* CategoryViewModel.swift in Sources */,
 				75E2CCB32BEBD525002709CE /* StickerView.swift in Sources */,
 				750E60E92C579B1B00D973D8 /* UserView.swift in Sources */,
+				75BDDC022C5E65E6006F3DF4 /* RectModififer.swift in Sources */,
 				753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */,
 				75C1C9202C5AA0970044E27E /* AsyncImageView.swift in Sources */,
 				75C81E382C5CFEAD0006D08A /* Delivery.swift in Sources */,

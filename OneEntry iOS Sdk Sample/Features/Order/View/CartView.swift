@@ -10,34 +10,46 @@ import SwiftUI
 struct CartView: View {
     @EnvironmentObject var orderModel: OrderViewModel
     
+    @State private var contentPosition: CGFloat = .zero
+    @State private var navigationPosition: CGFloat = .zero
+    
     var body: some View {
         ScrollView {
-            VStack {
+            VStack(spacing: 40) {
                 ProductsView()
-            }
-            .safeAreaInset(edge: .bottom, spacing: 40) {
                 InputsView()
             }
             .padding()
+            .rect { rect in
+                contentPosition = rect.maxY
+            }
             .scrollIndicators(.hidden)
             .animation(.default, value: orderModel.cart)
         }
         .navigationTitle("Placing an Order")
+        .safeAreaInset(edge: .bottom) {
+            PaymentButton()
+                .rect { rect in
+                    navigationPosition = rect.minY
+                }
+        }
     }
     
     @ViewBuilder
     private func ProductsView() -> some View {
-        ForEach(orderModel.cart.tupled, id: \.product.id) { product, quantity in
-            ProductView(product: product, quantity: quantity) {
-                orderModel.removeProduct(product)
-            } plus: {
-                orderModel.addProduct(product)
-            } trash: {
-                orderModel.removeAll(product)
+        VStack {
+            ForEach(orderModel.cart.tupled, id: \.product.id) { product, quantity in
+                ProductView(product: product, quantity: quantity) {
+                    orderModel.removeProduct(product)
+                } plus: {
+                    orderModel.addProduct(product)
+                } trash: {
+                    orderModel.removeAll(product)
+                }
             }
+            
+            DeliveryView(delivery: orderModel.delivery)
         }
-        
-        DeliveryView(delivery: orderModel.delivery)
     }
     
     @ViewBuilder
@@ -57,6 +69,31 @@ struct CartView: View {
                     .textContentType(.fullStreetAddress)
             }
         }
+    }
+    
+    @ViewBuilder
+    private func PaymentButton() -> some View {
+        let condition = contentPosition >= navigationPosition
+        
+        VStack {
+            HStack {
+                Text("Total amount:")
+                
+                Spacer()
+                
+                Text("$ \(36)")
+            }
+            .fontWeight(.medium)
+            
+            AuthButton(title: "GO TO PAY") {
+                
+            }
+            .weight(.bold)
+            .foregroundStyle(.white)
+        }
+        .padding()
+        .background(.regularMaterial.opacity(condition ? 1 : 0))
+        .animation(.default, value: condition)
     }
 }
 
