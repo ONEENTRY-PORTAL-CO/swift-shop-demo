@@ -51,7 +51,7 @@ struct CatalogView: View {
                 CategoriesView()
                 
                 ForEach(categories) { category in
-                    CategoryView(category, orderModel, sort: $sort, filter: $filter)
+                    CategoryView(category, sort: $sort, filter: $filter)
                         .hidden(self.category == category)
                         .animation(.default, value: self.category)
                 }
