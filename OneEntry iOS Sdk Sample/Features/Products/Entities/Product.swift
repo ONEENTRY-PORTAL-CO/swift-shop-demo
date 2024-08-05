@@ -22,6 +22,14 @@ struct Product: ProductType, Sendable {
 
 extension Product {
     init?(from product: OneEntryProduct) {
+        /*
+         MARK: Just a heads up, the delivery might end up in our app’s product listing.
+
+         Either way, each product opens in this init function for easier viewing in View mode.
+         So, this is the perfect spot to search for delivery product and remove it from the catalog.
+         */
+        guard product.sku != "sh.dv" else { return nil }
+        
         let image = product.attributeValues?.en_US.image?
             .imageValues?.first?
             .downloadLink

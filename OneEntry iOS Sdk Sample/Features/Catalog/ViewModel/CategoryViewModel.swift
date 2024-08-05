@@ -85,19 +85,35 @@ final class CategoryViewModel: ObservableObject {
     private func filters() -> [OneEntryFilter] {
         if let filter {
             if let min = filter.price?.min {
-                OneEntryFilter(attributeMarker: "price", conditionMarker: .mth, conditionValue: min)
+                OneEntryFilter(
+                    attributeMarker: "price",
+                    conditionMarker: .mth,
+                    conditionValue: min
+                )
             }
             
             if let max = filter.price?.max {
-                OneEntryFilter(attributeMarker: "price", conditionMarker: .lth, conditionValue: max)
+                OneEntryFilter(
+                    attributeMarker: "price",
+                    conditionMarker: .lth,
+                    conditionValue: max
+                )
             }
             
             if let color = filter.color {
-                OneEntryFilter(attributeMarker: "color", conditionMarker: .in, conditionValue: color.value)
+                OneEntryFilter(
+                    attributeMarker: "color",
+                    conditionMarker: .in,
+                    conditionValue: color.value
+                )
             }
             
             if let sticker = filter.sticker {
-                OneEntryFilter(attributeMarker: "sticker", conditionMarker: .in, conditionValue: sticker.value)
+                OneEntryFilter(
+                    attributeMarker: "sticker",
+                    conditionMarker: .in,
+                    conditionValue: sticker.value
+                )
             }
         }
     }
@@ -105,8 +121,6 @@ final class CategoryViewModel: ObservableObject {
     private func fetchResult() async throws -> OneEntryResult<OneEntryProduct> {
         var offset = offset
         var limit = limit
-        var sort = sort
-        var filters = filters
         // TODO: - Нужно убрать костыль в Xcode 16 beta 4
         
         return if category == .all {

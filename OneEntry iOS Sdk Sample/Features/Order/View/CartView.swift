@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CartView: View {
     @EnvironmentObject var orderModel: OrderViewModel
+    @EnvironmentObject var appModel: AppViewModel
     
     @State private var contentPosition: CGFloat = .zero
     @State private var navigationPosition: CGFloat = .zero
@@ -27,6 +28,15 @@ struct CartView: View {
             .animation(.default, value: orderModel.cart)
         }
         .navigationTitle("Placing an Order")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    appModel.sideBarActive.toggle()
+                } label: {
+                    Image(systemName: "sidebar.left")
+                }
+            }
+        }
         .safeAreaInset(edge: .bottom) {
             PaymentButton()
                 .rect { rect in
@@ -104,6 +114,7 @@ struct CartView: View {
         CartView()
     }
     .environmentObject(orderModel)
+    .environmentObject(AppViewModel())
     .task {
         await orderModel.fetchDeliveryDetails()
         
