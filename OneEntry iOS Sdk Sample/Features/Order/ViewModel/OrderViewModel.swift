@@ -33,7 +33,18 @@ extension OrderViewModel {
     // MARK: - Delivery
     func fetchDeliveryDetails() async {
         do {
-            let products = try await CatalogService.shared.products(page: "delivery.details", langCode: "en_US")
+            /*
+             MARK: OneEntry does not offer a delivery module.
+             To get out of this situation, we added delivery to the product catalog.
+             Let's use a filter, we will find it by SKU and convert it to a Swift model
+             */
+            let products = try await CatalogService.shared.products(page: "shared", langCode: "en_US") {
+                OneEntryFilter(
+                    attributeMarker: "sku",
+                    conditionMarker: .eq,
+                    conditionValue: "sh.dv"
+                )
+            }
             let product = products.items.first
             
             guard let product, let delivery = Delivery(from: product) else { throw OrderError.deliveryDetailsError }
