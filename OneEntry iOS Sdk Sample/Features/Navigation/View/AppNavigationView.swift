@@ -13,6 +13,7 @@ struct AppNavigationView: View {
     @State private var filter: Filter? = nil
     
     @StateObject private var appModel = AppViewModel()
+    @StateObject private var orderModel = OrderViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
     
@@ -36,6 +37,12 @@ struct AppNavigationView: View {
                     Label("Favorites", systemImage: "heart")
                 }
             
+            CartView()
+                .tag(AppViewModel.AppScreen.orders)
+                .tabItem {
+                    Label("Cart", systemImage: "cart")
+                }
+            
             UserView()
                 .tag(AppViewModel.AppScreen.settings)
                 .tabItem {
@@ -46,6 +53,7 @@ struct AppNavigationView: View {
             SideBar()
         }        
         .environmentObject(appModel)
+        .environmentObject(orderModel)
     }
     
     @ViewBuilder

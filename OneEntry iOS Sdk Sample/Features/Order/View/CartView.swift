@@ -27,6 +27,30 @@ struct CartView: View {
             .scrollIndicators(.hidden)
             .animation(.default, value: orderModel.cart)
         }
+        .safeAreaInset(edge: .bottom) {
+            PaymentButton()
+                .rect { rect in
+                    navigationPosition = rect.minY
+                }
+        }
+        .task(orderModel.fetchDeliveryDetails)
+        .modify { view in
+            if orderModel.cart.isEmpty {
+                VStack {
+                    Text("Add products to cart")
+                        .font(.headline)
+                        
+                    Image(systemName: "cart.badge.plus")
+                        .symbolRenderingMode(.multicolor)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 30, height: 30)
+                }
+                .padding()
+            } else {
+                view
+            }
+        }
         .navigationTitle("Placing an Order")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -36,12 +60,6 @@ struct CartView: View {
                     Image(systemName: "sidebar.left")
                 }
             }
-        }
-        .safeAreaInset(edge: .bottom) {
-            PaymentButton()
-                .rect { rect in
-                    navigationPosition = rect.minY
-                }
         }
     }
     
@@ -115,9 +133,7 @@ struct CartView: View {
     }
     .environmentObject(orderModel)
     .environmentObject(AppViewModel())
-    .task {
-        await orderModel.fetchDeliveryDetails()
-        
+    .onAppear {
         orderModel.addProduct(.cat)
         orderModel.addProduct(.ninja)
     }
