@@ -11,16 +11,18 @@ import Shimmer
 
 struct CategoryView: View {
     @StateObject var categoryModel: CategoryViewModel
-    @Binding var sort: Sort?    
+    @Binding var sort: Sort?
     @Binding var filter: Filter?
     
-    @State private var selection: Product? = nil
+    @State private var selection: AnyProduct? = nil
     
+    private var orderModel: OrderViewModel
     private var display = true
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
     init(
         _ category: Category,
+        _ orderModel: OrderViewModel,
         sort: Binding<Sort?> = .constant(nil),
         filter: Binding<Filter?> = .constant(nil)
     ) {
@@ -30,6 +32,7 @@ struct CategoryView: View {
             filter: filter.wrappedValue
         )
         
+        self.orderModel = orderModel
         self._categoryModel = .init(wrappedValue: categoryModel)
         self._sort = sort
         self._filter = filter
@@ -39,7 +42,7 @@ struct CategoryView: View {
         VStack {
             if display {
                 if categoryModel.products?.count != 0 {
-                    ProductsGrid()                    
+                    ProductsGrid()
                 } else {
                     Text("No products were found 😢")
                 }
@@ -65,7 +68,9 @@ struct CategoryView: View {
         }
         .zIndex(display ? 2 : 1)
         .sheet(item: $selection) { product in
-            DetailProduct(product: product)
+            DetailProduct(product: product) { product in
+                orderModel.addProduct(product, notification: true)
+            }
         }
     }
     
@@ -73,11 +78,13 @@ struct CategoryView: View {
     private func ProductsGrid() -> some View {
         LazyVGrid(columns: columns) {
             ForEach(categoryModel.products ?? []) { product in
-                ProductView(product: product)
-                    .onTapGesture {
-                        selection = product
-                    }
-                    .disabled(!display)
+                ProductView(product: product) { product in
+                    orderModel.addProduct(product, notification: true)
+                }
+                .onTapGesture {
+                    selection = product
+                }
+                .disabled(!display)
             }
             
             if categoryModel.hasMore {
@@ -108,7 +115,7 @@ struct CategoryView: View {
 
 #Preview {
     ScrollView {
-        CategoryView(.all)
+        CategoryView(.all, .init())
             .hidden(true)
     }
 }

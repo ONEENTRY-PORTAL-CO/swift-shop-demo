@@ -10,7 +10,7 @@ import FetchingResult
 import Shimmer
 
 struct SearchView: View {
-    var result: FetchingResult<[Product]>
+    var result: FetchingResult<[AnyProduct]>
     
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     

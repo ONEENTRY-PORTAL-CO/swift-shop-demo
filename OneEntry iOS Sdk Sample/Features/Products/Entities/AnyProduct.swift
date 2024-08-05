@@ -8,7 +8,7 @@
 import Foundation
 import OneEntry
 
-struct Product: ProductType, Sendable {
+struct AnyProduct: ProductType, Sendable {
     var id: Int
     var title: String
     var description: String
@@ -20,7 +20,7 @@ struct Product: ProductType, Sendable {
     var color: ProductColor?
 }
 
-extension Product {
+extension AnyProduct {
     init?(from product: OneEntryProduct) {
         /*
          MARK: Just a heads up, the delivery might end up in our app’s product listing.
@@ -71,10 +71,22 @@ extension Product {
             self.sticker = .init(from: sticker)
         }
     }
+    
+    init(_ product: any ProductType) {
+        self.id = product.id
+        self.title = product.title
+        self.description = product.description
+        self.status = product.status
+        self.price = product.price
+        self.rate = product.rate
+        self.image = product.image
+        self.sticker = product.sticker
+        self.color = product.color
+    }
 }
 
-extension Product {
-    static let cat = Product(
+extension AnyProduct {
+    static let cat = AnyProduct(
         id: 17,
         title: "Green Cat",
         description: "The developers' and CMS users' vast, unique experience became the basis of HeadlessCMS OneEntry. We know what the users want, so we took into account the needs of business owners, users and developers to create our product. All the tools we've developed are aimed to improve the processes of project management.",
@@ -86,7 +98,7 @@ extension Product {
         color: .blue
     )
     
-    static let ninja = Product(
+    static let ninja = AnyProduct(
         id: 20,
         title: "Black Ninja",
         description: "The developers' and CMS users' vast, unique experience became the basis of HeadlessCMS OneEntry. We know what the users want, so we took into account the needs of business owners, users and developers to create our product. All the tools we've developed are aimed to improve the processes of project management.",

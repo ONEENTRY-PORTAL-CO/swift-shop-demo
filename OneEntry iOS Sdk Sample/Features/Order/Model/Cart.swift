@@ -8,7 +8,7 @@
 import Foundation
 
 struct Cart: Hashable {
-    typealias DictionaryType = [Product : Int]
+    typealias DictionaryType = [AnyProduct : Int]
     
     private var products = DictionaryType()
     
@@ -41,13 +41,13 @@ extension Cart: Collection {
 }
 
 extension Cart {
-    var tupled: [(product: Product, quantity: Int)] {
+    var tupled: [(product: AnyProduct, quantity: Int)] {
         products.map { ($0, $1) }
     }
 }
 
 extension Cart {
-    subscript(_ product: Product) -> Int {
+    subscript(_ product: AnyProduct) -> Int {
         get {
             products[product] ?? 0
         }

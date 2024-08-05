@@ -22,6 +22,8 @@ struct CatalogView: View {
     
     private let filterModel: FilterViewModel
     
+    @EnvironmentObject var orderModel: OrderViewModel
+    
     init(
         categories: [Category],
         config: CatalogConfig,
@@ -49,7 +51,7 @@ struct CatalogView: View {
                 CategoriesView()
                 
                 ForEach(categories) { category in
-                    CategoryView(category, sort: $sort, filter: $filter)
+                    CategoryView(category, orderModel, sort: $sort, filter: $filter)
                         .hidden(self.category == category)
                         .animation(.default, value: self.category)
                 }

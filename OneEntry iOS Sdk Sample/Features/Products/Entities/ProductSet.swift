@@ -12,8 +12,8 @@ struct ProductSet: Identifiable {
     var id: Int
     var title: String
     var price: Double
-    var parent: Product
-    var products: [Product]
+    var parent: AnyProduct
+    var products: [AnyProduct]
 }
 
 extension ProductSet: ProductType {
@@ -47,10 +47,10 @@ extension ProductSet: ProductType {
             .reduce(0, +)
     }
     
-    init?(from product: OneEntryProduct, products: [Product]) {
+    init?(from product: OneEntryProduct, products: [AnyProduct]) {
         let title = product.localizeInfo(languageCode: "en_US")?.title
         let price = product.localizeAttribute("price", languageCode: "en_US")?.doubleValue
-        let parent = Product(from: product)
+        let parent = AnyProduct(from: product)
         
         guard let title, let price, let parent else { return nil }
                         

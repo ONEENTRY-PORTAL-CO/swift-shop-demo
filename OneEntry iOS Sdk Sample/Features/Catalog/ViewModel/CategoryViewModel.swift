@@ -21,7 +21,7 @@ final class CategoryViewModel: ObservableObject {
     
     @Published private(set) var total: Int?
     
-    @Published private(set) var products: [Product]? = nil
+    @Published private(set) var products: [AnyProduct]? = nil
     @Published private(set) var quantity = 30
     @Published private(set) var limit = 30
     @Published private(set) var offset = 0
@@ -44,7 +44,7 @@ final class CategoryViewModel: ObservableObject {
             }
                                 
             let result = try await fetchResult()
-            let products = result.items.compactMap { Product(from: $0) }
+            let products = result.items.compactMap { AnyProduct(from: $0) }
             
             withAnimation {
                 self.total = result.total

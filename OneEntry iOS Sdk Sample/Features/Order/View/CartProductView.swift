@@ -10,7 +10,7 @@ import SDWebImageSwiftUI
 
 extension CartView {
     struct ProductView: View {
-        var product: Product
+        var product: AnyProduct
         var quantity: Int
         var minus: () -> Void
         var plus: () -> Void

@@ -11,14 +11,16 @@ import FetchingResult
 
 struct DetailProduct: View {
     @StateObject var productModel: ProductViewModel
+    var action: ProductView.CartAction
     
-    @State private var selection: Product? = nil
+    @State private var selection: AnyProduct? = nil
     @State private var detent: PresentationDetent = .medium
     
     @Environment(\.dismiss) var dismiss
     
-    init(product: any ProductType) {
+    init(product: any ProductType, action: @escaping ProductView.CartAction = { _ in }) {
         self._productModel = .init(wrappedValue: .init(product: product))
+        self.action = action
     }
     
     var product: any ProductType {
@@ -41,7 +43,7 @@ struct DetailProduct: View {
             .padding()
         }
         .sheet(item: $selection) { product in
-            DetailProduct(product: product)
+            DetailProduct(product: product, action: action)
         }
         .presentationBackground {
             RoundedRectangle(cornerRadius: 25.0)
@@ -52,9 +54,7 @@ struct DetailProduct: View {
         .presentationDetents([.medium, .large], selection: $detent)
         .presentationDragIndicator(.hidden)
         .scrollIndicators(.hidden)
-        .task {
-            await productModel.fetch()
-        }
+        .task(productModel.fetch)
     }
     
     @ViewBuilder
@@ -71,18 +71,23 @@ struct DetailProduct: View {
                     .font(.subheadline)
                     .foregroundStyle(.gray)
             } footer: {
+                let status = product.status
+                let condition = status == .unavailable
+                let statusColor: Color = condition ? .gray : .accent
+                
                 Button {
-                    
+                    action(.init(productModel.product))
                 } label: {
-                    Text("ADD TO CART")
+                    Text(status.title.localized)
                         .fontWeight(.bold)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(.accent)
+                        .background(statusColor)
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                .disabled(condition)
             }
         }
     }
@@ -163,6 +168,6 @@ struct DetailProduct: View {
 #Preview {
     Text("Hello, World")
         .sheet(isPresented: .constant(true)) {
-            DetailProduct(product: Product.cat)
+            DetailProduct(product: AnyProduct.cat)
         }
 }

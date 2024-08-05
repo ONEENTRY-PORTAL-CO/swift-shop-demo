@@ -9,6 +9,7 @@ import Foundation
 import SwiftyBeaver
 import HMToasts
 import OneEntry
+import UIKit
 
 @MainActor
 final class OrderViewModel: ObservableObject {
@@ -18,15 +19,26 @@ final class OrderViewModel: ObservableObject {
 
 extension OrderViewModel {
     // MARK: - Working with products
-    func addProduct(_ product: Product) {
+    func addProduct(_ product: AnyProduct, notification: Bool = false) {
+        if notification {
+            let feedback = UINotificationFeedbackGenerator()
+            feedback.notificationOccurred(.success)
+            
+            Toast.shared.present(
+                title: "Successfully",
+                symbol: "checkmark.seal",
+                tint: .green
+            )
+        }
+        
         cart[product] += 1
     }
     
-    func removeProduct(_ product: Product) {
+    func removeProduct(_ product: AnyProduct) {
         cart[product] -= 1
     }
     
-    func removeAll(_ product: Product) {
+    func removeAll(_ product: AnyProduct) {
         cart[product] = 0
     }
     

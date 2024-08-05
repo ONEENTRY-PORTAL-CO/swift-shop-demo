@@ -9,8 +9,8 @@ import SwiftUI
 import Shimmer
 
 struct FeaturedProducts: View {
-    var products: [Product]?
-    @Binding var selection: Product?
+    var products: [AnyProduct]?
+    @Binding var selection: AnyProduct?
     
     let columns: [GridItem] = [.init(.adaptive(minimum: 150))]
     
@@ -23,7 +23,7 @@ struct FeaturedProducts: View {
     }
     
     @ViewBuilder
-    private func ProductsPreview(_ products: [Product]) -> some View {
+    private func ProductsPreview(_ products: [AnyProduct]) -> some View {
         if !products.isEmpty {
             Section {
                 LazyVStack {

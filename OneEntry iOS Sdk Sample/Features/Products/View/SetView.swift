@@ -11,11 +11,11 @@ import Shimmer
 
 struct SetView: View {
     var set: ProductSet? = nil
-    @Binding var selection: Product?
+    @Binding var selection: AnyProduct?
     
     @Environment(\.colorScheme) var scheme
     
-    init(set: ProductSet? = nil, selection: Binding<Product?> = .constant(nil)) {
+    init(set: ProductSet? = nil, selection: Binding<AnyProduct?> = .constant(nil)) {
         self.set = set
         self._selection = selection
     }
@@ -93,7 +93,7 @@ struct SetView: View {
     }
     
     @ViewBuilder
-    func SimilarProduct(_ product: Product) -> some View {
+    func SimilarProduct(_ product: AnyProduct) -> some View {
         WebImage(url: product.image)
             .resizable()
             .scaledToFit()

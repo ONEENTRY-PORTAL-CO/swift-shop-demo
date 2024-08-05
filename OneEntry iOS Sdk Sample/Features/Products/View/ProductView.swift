@@ -12,8 +12,11 @@ import SwiftData
 import Shimmer
 
 struct ProductView: View {
+    typealias CartAction = (_ product: AnyProduct) -> Void
+    
     var product: any ProductType
     var style: Style = .catalog
+    var action: CartAction = { _ in }
     
     @Query var favorites: [Favorite]
     @Environment(\.modelContext) var context
@@ -47,18 +50,24 @@ struct ProductView: View {
                 .fontWeight(.medium)
             
             let status = product.status
-            let statusColor: Color = status == .unavailable ? .gray : .accent
+            let condition = status == .unavailable
+            let statusColor: Color = condition ? .gray : .accent
             
-            Text(status.title.localized)
-                .font(.footnote)
-                .frame(maxWidth: .infinity)
-                .padding(5)
-                .clipShape(Capsule())
-                .background(
-                    Capsule()
-                        .stroke(statusColor, style: .init(lineWidth: 1))
-                )
-                .foregroundStyle(statusColor)
+            Button {
+                action(.init(product))
+            } label: {
+                Text(status.title.localized)
+                    .font(.footnote)
+                    .frame(maxWidth: .infinity)
+                    .padding(5)
+                    .clipShape(Capsule())
+                    .background(
+                        Capsule()
+                            .stroke(statusColor, style: .init(lineWidth: 1))
+                    )
+                    .foregroundStyle(statusColor)
+            }
+            .disabled(condition)
         }
         .padding()
         .aspectRatio(1/1.5, contentMode: .fit)
@@ -154,11 +163,11 @@ struct ProductView: View {
 }
 
 #Preview("Catalog product", traits: .sizeThatFitsLayout) {
-    ProductView(product: Product.cat)
+    ProductView(product: AnyProduct.cat)
         .adjustModelContainer()
 }
 
 #Preview("Favorite product", traits: .sizeThatFitsLayout) {
-    ProductView(product: Product.cat, style: .favorites)
+    ProductView(product: AnyProduct.cat, style: .favorites)
         .adjustModelContainer()
 }

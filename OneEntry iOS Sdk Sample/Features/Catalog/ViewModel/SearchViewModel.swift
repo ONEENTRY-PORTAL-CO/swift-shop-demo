@@ -16,7 +16,7 @@ import SwiftUI
 final class SearchViewModel: ObservableObject {
     @Published var text = ""
     
-    @Published private(set) var result: FetchingResult<[Product]> = .loading
+    @Published private(set) var result: FetchingResult<[AnyProduct]> = .loading
     
     private var task: Task<Void, Never>? = nil
     private var cancellable: Set<AnyCancellable> = []
@@ -67,8 +67,8 @@ final class SearchViewModel: ObservableObject {
         }
     }
     
-    nonisolated private func processSearching(_ results: [OneEntrySearchProduct]) async throws -> [Product] {
-        let products: [Product] = await withTaskGroup(of: Product?.self) { group in
+    nonisolated private func processSearching(_ results: [OneEntrySearchProduct]) async throws -> [AnyProduct] {
+        let products: [AnyProduct] = await withTaskGroup(of: AnyProduct?.self) { group in
             for result in results {
                 group.addTask {
                     let product = try? await CatalogService
@@ -81,7 +81,7 @@ final class SearchViewModel: ObservableObject {
                 }
             }
             
-            var result: [Product] = []
+            var result: [AnyProduct] = []
             for await product in group {
                 if let product {
                     result.append(product)

@@ -16,9 +16,9 @@ import Combine
 final class ProductViewModel: ObservableObject {
     @Published var product: any ProductType
     
-    @Published private(set) var similar: FetchingResult<Set<Product>> = .loading
+    @Published private(set) var similar: FetchingResult<Set<AnyProduct>> = .loading
     @Published private(set) var set: FetchingResult<ProductSet> = .loading
-    @Published private(set) var related: FetchingResult<[Product]> = .loading
+    @Published private(set) var related: FetchingResult<[AnyProduct]> = .loading
     
     private var cancellable: Set<AnyCancellable> = []
     
@@ -27,8 +27,8 @@ final class ProductViewModel: ObservableObject {
         
         $product
             .sink { [weak self] new in
-                let old = self?.product as? Product
-                let new = new as? Product
+                let old = self?.product as? AnyProduct
+                let new = new as? AnyProduct
                 let similar = self?.similar.value
                 
                 if let old, let new, var similar, new != old {
@@ -66,7 +66,7 @@ final class ProductViewModel: ObservableObject {
             let similar = try await CatalogService.shared
                 .relatedProducts(product: product.id, langCode: "en_US")
                 .items
-                .compactMap { Product(from: $0) }
+                .compactMap { AnyProduct(from: $0) }
             
             withAnimation {
                 self.similar = .success(Set(similar))
@@ -90,7 +90,7 @@ final class ProductViewModel: ObservableObject {
                 .shared
                 .products(similar.identifier, langCode: "en_US")
                 .items
-                .compactMap { Product(from: $0) }
+                .compactMap { AnyProduct(from: $0) }
             
             withAnimation {
                 self.related = .success(products)
@@ -140,7 +140,7 @@ final class ProductViewModel: ObservableObject {
         
         let skus = sku.components(separatedBy: ".")
         
-        let products: [Product] = await withTaskGroup(of: Product?.self) { group in
+        let products: [AnyProduct] = await withTaskGroup(of: AnyProduct?.self) { group in
             for sku in skus {
                 group.addTask {
                     let product = try? await CatalogService.shared
@@ -148,7 +148,7 @@ final class ProductViewModel: ObservableObject {
                             OneEntryFilter(attributeMarker: "sku", conditionMarker: .eq, conditionValue: sku)
                         }
                         .items
-                        .compactMap { Product(from: $0) }
+                        .compactMap { AnyProduct(from: $0) }
                         .first
                     
                     return product
