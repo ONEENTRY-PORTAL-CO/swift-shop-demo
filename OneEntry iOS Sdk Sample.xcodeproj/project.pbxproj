@@ -43,6 +43,8 @@
 		7545EE0E2C4BD56B0090C0EB /* RegistrationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */; };
 		754C835D2BC81D1000864800 /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835C2BC81D1000864800 /* HeaderView.swift */; };
 		754C835F2BC8239700864800 /* Offet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835E2BC8239700864800 /* Offet.swift */; };
+		7559BD5B2C6384550090622D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7559BD5A2C6384550090622D /* GoogleService-Info.plist */; };
+		7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 7559BD5D2C6385750090622D /* FirebaseMessaging */; };
 		755C19862C5398420049117E /* VerificationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755C19852C5398420049117E /* VerificationViewModel.swift */; };
 		755C19892C53FF740049117E /* String+Validators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755C19882C53FF740049117E /* String+Validators.swift */; };
 		755C198E2C5416110049117E /* UnderlinedTextFieldTip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755C198D2C5416110049117E /* UnderlinedTextFieldTip.swift */; };
@@ -155,6 +157,9 @@
 		7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationViewModel.swift; sourceTree = "<group>"; };
 		754C835C2BC81D1000864800 /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
 		754C835E2BC8239700864800 /* Offet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Offet.swift; sourceTree = "<group>"; };
+		7559BD5A2C6384550090622D /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		7559BD5F2C63967F0090622D /* OneEntry iOS Sdk Sample.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "OneEntry iOS Sdk Sample.entitlements"; sourceTree = "<group>"; };
+		7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "OneEntry-iOS-Sdk-Sample-Info.plist"; sourceTree = SOURCE_ROOT; };
 		755C19852C5398420049117E /* VerificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationViewModel.swift; sourceTree = "<group>"; };
 		755C19882C53FF740049117E /* String+Validators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Validators.swift"; sourceTree = "<group>"; };
 		755C198D2C5416110049117E /* UnderlinedTextFieldTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnderlinedTextFieldTip.swift; sourceTree = "<group>"; };
@@ -236,6 +241,7 @@
 				756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */,
 				75BC38972BADD672006440B8 /* Sliders in Frameworks */,
 				75088A092C270AEA003C6A17 /* OneEntry in Frameworks */,
+				7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */,
 				75A524302C48266800B81EF3 /* OneEntry in Frameworks */,
 				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
 				756455E72BBAF54400A960BA /* Shimmer in Frameworks */,
@@ -493,6 +499,7 @@
 		75CA03A12B8F8F3E005B1C0C = {
 			isa = PBXGroup;
 			children = (
+				7559BD5A2C6384550090622D /* GoogleService-Info.plist */,
 				75CA03AC2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample */,
 				75CA03AB2B8F8F3E005B1C0C /* Products */,
 			);
@@ -509,6 +516,8 @@
 		75CA03AC2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample */ = {
 			isa = PBXGroup;
 			children = (
+				7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */,
+				7559BD5F2C63967F0090622D /* OneEntry iOS Sdk Sample.entitlements */,
 				75CA03C02B906984005B1C0C /* Resources */,
 				75CA03CC2B908AF6005B1C0C /* Common */,
 				75F9D4882C3C668400D9CA6B /* Features */,
@@ -813,6 +822,7 @@
 				75E55B722C454F01007524FD /* OneEntry */,
 				75A5242F2C48266800B81EF3 /* OneEntry */,
 				75A524322C48273300B81EF3 /* OneEntry */,
+				7559BD5D2C6385750090622D /* FirebaseMessaging */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
@@ -851,6 +861,7 @@
 				756455E52BBAF54400A960BA /* XCRemoteSwiftPackageReference "SwiftUI-Shimmer" */,
 				756E7C552BC5B56500E11C4D /* XCRemoteSwiftPackageReference "HummelToasts" */,
 				75A524312C48273300B81EF3 /* XCLocalSwiftPackageReference "../../Swift/OneEntry/Source code/OneEntry" */,
+				7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -868,6 +879,7 @@
 			files = (
 				75CA03B52B8F8F3F005B1C0C /* Preview Assets.xcassets in Resources */,
 				75CA03B22B8F8F3F005B1C0C /* Assets.xcassets in Resources */,
+				7559BD5B2C6384550090622D /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1105,12 +1117,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "OneEntry iOS Sdk Sample/OneEntry iOS Sdk Sample.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"OneEntry iOS Sdk Sample/Preview Content\"";
 				DEVELOPMENT_TEAM = Q56448M5KU;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OneEntry-iOS-Sdk-Sample-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1139,12 +1153,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "OneEntry iOS Sdk Sample/OneEntry iOS Sdk Sample.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"OneEntry iOS Sdk Sample/Preview Content\"";
 				DEVELOPMENT_TEAM = Q56448M5KU;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OneEntry-iOS-Sdk-Sample-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1207,6 +1223,14 @@
 				minimumVersion = 1.7.0;
 			};
 		};
+		7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.0.0;
+			};
+		};
 		756455E52BBAF54400A960BA /* XCRemoteSwiftPackageReference "SwiftUI-Shimmer" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/markiv/SwiftUI-Shimmer";
@@ -1266,6 +1290,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */;
 			productName = SDWebImageSVGCoder;
+		};
+		7559BD5D2C6385750090622D /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
 		};
 		756455E62BBAF54400A960BA /* Shimmer */ = {
 			isa = XCSwiftPackageProductDependency;
