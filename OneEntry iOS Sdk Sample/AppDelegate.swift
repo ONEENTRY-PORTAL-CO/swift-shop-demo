@@ -12,7 +12,6 @@ import SDWebImage
 import SDWebImageSVGCoder
 import FirebaseCore
 import FirebaseMessaging
-import Logging
 
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(

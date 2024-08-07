@@ -575,12 +575,12 @@
 				75C1C9222C5AA6630044E27E /* AsyncImage */,
 				75C1C90E2C5A58A90044E27E /* Order */,
 				750E60EC2C57B5F000D973D8 /* Profile */,
-				75F9D4972C3C6D8000D9CA6B /* Navigation */,
 				751E98AE2B9854590061A088 /* Common */,
 				7567A2E32B976B0500D416A4 /* Home */,
 				75DEA3782BB6B00F0082AB8F /* Products */,
 				751E98B32B985D050061A088 /* Catalog */,
 				7588715F2B9B050D0012DE5C /* Favorites */,
+				75F9D4972C3C6D8000D9CA6B /* Navigation */,
 			);
 			path = Features;
 			sourceTree = "<group>";

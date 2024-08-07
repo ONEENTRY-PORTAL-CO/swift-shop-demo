@@ -15,6 +15,8 @@ import UIKit
 final class OrderViewModel: ObservableObject {
     @Published private(set) var cart = Cart()
     @Published private(set) var delivery: Delivery?
+    
+    
 }
 
 extension OrderViewModel {

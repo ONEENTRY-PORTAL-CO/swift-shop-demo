@@ -15,6 +15,18 @@ struct Cart: Hashable {
     init(_ products: DictionaryType = DictionaryType()) {
         self.products = products
     }
+    
+    var totalPrice: Double {
+        products.reduce(into: 0) { result, item in
+            result += item.key.price * Double(item.value)
+        }
+    }
+    
+    var quantity: Int {
+        products.reduce(into: 0) { result, item in
+            result += item.value
+        }
+    }
 }
 
 extension Cart: Collection {

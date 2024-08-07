@@ -42,6 +42,8 @@ struct AppNavigationView: View {
                 .tabItem {
                     Label("Cart", systemImage: "cart")
                 }
+                .badge(orderModel.cart.quantity)
+                .badgeColor(.accent)
             
             UserView()
                 .tag(AppViewModel.AppScreen.settings)
