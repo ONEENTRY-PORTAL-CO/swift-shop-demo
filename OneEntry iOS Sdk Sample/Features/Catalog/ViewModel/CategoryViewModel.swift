@@ -65,7 +65,11 @@ final class CategoryViewModel: ObservableObject {
             }
             
         } catch {
-            SwiftyBeaver.error(error)
+            if let error = error as? PaginationError, error == .paginationEnd {
+                SwiftyBeaver.info(error)
+            } else {
+                SwiftyBeaver.error(error)
+            }
             
             withAnimation {
                 products = products ?? []

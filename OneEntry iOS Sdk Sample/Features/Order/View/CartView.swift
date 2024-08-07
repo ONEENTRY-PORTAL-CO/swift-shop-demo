@@ -32,6 +32,7 @@ struct CartView: View {
                     navigationPosition = rect.minY
                 }
         }
+        .ignoresSafeArea(.keyboard, edges: .all)
         .task(orderModel.fetchDeliveryDetails)
         .modify { view in
             if orderModel.cart.isEmpty {
@@ -91,6 +92,7 @@ struct CartView: View {
     @ViewBuilder
     private func PaymentButton() -> some View {
         let condition = contentPosition >= navigationPosition
+        let total = orderModel.cart.totalPrice
         
         VStack {
             HStack {
@@ -98,7 +100,11 @@ struct CartView: View {
                 
                 Spacer()
                 
-                Text("$ \(36)")
+                let specifier = total.isInteger ? "%.0f" : "%.2f"
+                
+                Text("$ \(total, specifier: specifier)")
+                    .contentTransition(.numericText(value: total))
+                    .animation(.default, value: total)
             }
             .fontWeight(.medium)
             

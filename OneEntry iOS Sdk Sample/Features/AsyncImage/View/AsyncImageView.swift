@@ -7,12 +7,13 @@
 
 import SwiftUI
 import SDWebImageSwiftUI
+import SwiftyBeaver
 import Shimmer
 
 struct AsyncImageView: View {
     var url: URL?
-    
-    @State private var animate = false
+                    
+    @StateObject private var manager = ImageManager()
     
     private var placeholder: AnyView = .init(Color.clear)
     private var render: Image.TemplateRenderingMode? = nil
@@ -22,19 +23,29 @@ struct AsyncImageView: View {
     }
     
     var body: some View {
-        WebImage(url: url, options: .fromLoaderOnly) { image in
-            image
-                .resizable()
-                .renderingMode(render)
-        } placeholder: {
-            placeholder
+        ZStack {
+            if let image = manager.image {
+                Image(uiImage: image)
+                    .resizable()
+                    .renderingMode(render)
+            } else {
+                placeholder
+            }
         }
-        .onSuccess { _, _, _ in
-            animate = true
-        }
-        .renderingMode(render)
-        .animation(.default, value: animate)
         .scaledToFit()
+        .animation(.default, value: manager.image)
+        .onAppear {
+            manager.load(url: url)
+            manager.setOnFailure { error in
+                SwiftyBeaver.error("Fail to load image: \(error)")
+            }
+        }
+        .onChange(of: url) { _, _ in
+            manager.load(url: url)
+        }
+        .onDisappear {
+            manager.cancel()
+        }
     }
 }
 

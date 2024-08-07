@@ -60,6 +60,8 @@ extension CartView {
                     Text("\(quantity)")
                         .font(.callout)
                         .fontWeight(.semibold)
+                        .contentTransition(.numericText(value: Double(quantity)))
+                        .animation(.default, value: quantity)
                     
                     Button("+", action: plus)
                         .font(.system(size: 18))

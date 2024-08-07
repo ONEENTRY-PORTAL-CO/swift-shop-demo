@@ -45,6 +45,7 @@
 		754C835F2BC8239700864800 /* Offet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835E2BC8239700864800 /* Offet.swift */; };
 		7559BD5B2C6384550090622D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7559BD5A2C6384550090622D /* GoogleService-Info.plist */; };
 		7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 7559BD5D2C6385750090622D /* FirebaseMessaging */; };
+		7559BD832C63B43F0090622D /* Double+isInteger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7559BD822C63B43F0090622D /* Double+isInteger.swift */; };
 		755C19862C5398420049117E /* VerificationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755C19852C5398420049117E /* VerificationViewModel.swift */; };
 		755C19892C53FF740049117E /* String+Validators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755C19882C53FF740049117E /* String+Validators.swift */; };
 		755C198E2C5416110049117E /* UnderlinedTextFieldTip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755C198D2C5416110049117E /* UnderlinedTextFieldTip.swift */; };
@@ -160,6 +161,7 @@
 		7559BD5A2C6384550090622D /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		7559BD5F2C63967F0090622D /* OneEntry iOS Sdk Sample.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "OneEntry iOS Sdk Sample.entitlements"; sourceTree = "<group>"; };
 		7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "OneEntry-iOS-Sdk-Sample-Info.plist"; sourceTree = SOURCE_ROOT; };
+		7559BD822C63B43F0090622D /* Double+isInteger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Double+isInteger.swift"; sourceTree = "<group>"; };
 		755C19852C5398420049117E /* VerificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationViewModel.swift; sourceTree = "<group>"; };
 		755C19882C53FF740049117E /* String+Validators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Validators.swift"; sourceTree = "<group>"; };
 		755C198D2C5416110049117E /* UnderlinedTextFieldTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnderlinedTextFieldTip.swift; sourceTree = "<group>"; };
@@ -554,6 +556,7 @@
 				756455E82BBB0AF300A960BA /* Localized.swift */,
 				7532391F2BC06E9800D830ED /* PaginationError.swift */,
 				756E7C5A2BC5BA5100E11C4D /* FilterError.swift */,
+				7559BD822C63B43F0090622D /* Double+isInteger.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -979,6 +982,7 @@
 				75DEA37C2BB729470082AB8F /* RatingView.swift in Sources */,
 				75C467B82C55A08C00B80DCA /* EmailAuthView.swift in Sources */,
 				75C467BF2C5694B400B80DCA /* AuthViewModel.swift in Sources */,
+				7559BD832C63B43F0090622D /* Double+isInteger.swift in Sources */,
 				752BD2E92BAB0FA500ED5C5A /* ViewConditionModifier.swift in Sources */,
 				756455E92BBB0AF300A960BA /* Localized.swift in Sources */,
 				75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */,
