@@ -37,7 +37,7 @@ struct AppNavigationView: View {
                     Label("Favorites", systemImage: "heart")
                 }
             
-            CartView()
+            Cart()
                 .tag(AppViewModel.AppScreen.orders)
                 .tabItem {
                     Label("Cart", systemImage: "cart")
@@ -99,6 +99,14 @@ struct AppNavigationView: View {
                 Text(error.localizedDescription)
             }
             .navigationContent(title: "Catalog")
+        }
+    }
+    
+    @ViewBuilder
+    private func Cart() -> some View {
+        NavigationStack {
+            CartView()
+                .navigationContent(title: "Placing an Order")
         }
     }
 }

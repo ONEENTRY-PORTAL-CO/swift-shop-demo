@@ -9,7 +9,6 @@ import SwiftUI
 
 struct CartView: View {
     @EnvironmentObject var orderModel: OrderViewModel
-    @EnvironmentObject var appModel: AppViewModel
     
     @State private var contentPosition: CGFloat = .zero
     @State private var navigationPosition: CGFloat = .zero
@@ -49,16 +48,6 @@ struct CartView: View {
                 .padding()
             } else {
                 view
-            }
-        }
-        .navigationTitle("Placing an Order")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    appModel.sideBarActive.toggle()
-                } label: {
-                    Image(systemName: "sidebar.left")
-                }
             }
         }
     }
@@ -128,13 +117,11 @@ struct CartView: View {
 #Preview {
     @Previewable @ObservedObject var orderModel = OrderViewModel()
     
-    NavigationStack {
-        CartView()
-    }
-    .environmentObject(orderModel)
-    .environmentObject(AppViewModel())
-    .onAppear {
-        orderModel.addProduct(.cat)
-        orderModel.addProduct(.ninja)
-    }
+    CartView()
+        .environmentObject(orderModel)
+        .environmentObject(AppViewModel())
+        .onAppear {
+            orderModel.addProduct(.cat)
+            orderModel.addProduct(.ninja)
+        }
 }
