@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import Shimmer
 
 struct CartView: View {
     @EnvironmentObject var orderModel: OrderViewModel
     
     @State private var contentPosition: CGFloat = .zero
     @State private var navigationPosition: CGFloat = .zero
+    @FocusState private var active: Bool
     
     var body: some View {
         ScrollView {
@@ -27,12 +29,13 @@ struct CartView: View {
             .animation(.default, value: orderModel.cart)
         }
         .safeAreaInset(edge: .bottom) {
-            PaymentButton()
-                .rect { rect in
-                    navigationPosition = rect.minY
-                }
+            if !active {
+                PaymentButton()
+                    .rect { rect in
+                        navigationPosition = rect.minY
+                    }
+            }
         }
-        .ignoresSafeArea(.keyboard, edges: .all)
         .task(orderModel.fetchDeliveryDetails)
         .modify { view in
             if orderModel.cart.isEmpty {
@@ -74,17 +77,18 @@ struct CartView: View {
     private func InputsView() -> some View {
         VStack {
             OrderInput(title: "Date:", icon: "calendar"){
-                OrderDatePicker(displayedComponents: .date, selection: .constant(.now))
+                OrderDatePicker(displayedComponents: .date, selection: $orderModel.date)
             }
             
             OrderInput(title: "Time:", icon: "clock") {
-                OrderDatePicker(displayedComponents: .hourAndMinute, selection: .constant(.now))
+                OrderDatePicker(displayedComponents: .hourAndMinute, selection: $orderModel.date)
             }
             
             OrderInput(title: "Address:") {
-                TextField("", text: .constant("str. Glavnaya"))
+                TextField("Apple Park Way Cupertino, CA 95014 United States", text: $orderModel.address)
                     .labelsHidden()
                     .textContentType(.fullStreetAddress)
+                    .focused($active)
             }
         }
     }
@@ -92,7 +96,8 @@ struct CartView: View {
     @ViewBuilder
     private func PaymentButton() -> some View {
         let condition = contentPosition >= navigationPosition
-        let total = orderModel.cart.totalPrice
+        let deliveryExists = orderModel.delivery != nil
+        let total = orderModel.cart.totalPrice + (orderModel.delivery?.price ?? 0)
         
         VStack {
             HStack {
@@ -105,6 +110,8 @@ struct CartView: View {
                 Text("$ \(total, specifier: specifier)")
                     .contentTransition(.numericText(value: total))
                     .animation(.default, value: total)
+                    .redacted(reason: deliveryExists ? .invalidated : .placeholder)
+                    .shimmering(active: !deliveryExists)
             }
             .fontWeight(.medium)
             
@@ -116,7 +123,7 @@ struct CartView: View {
         }
         .padding()
         .background(.regularMaterial.opacity(condition ? 1 : 0))
-        .animation(.default, value: condition)
+        .animation(.default.speed(1.5), value: condition)
     }
 }
 

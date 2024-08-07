@@ -13,10 +13,11 @@ import UIKit
 
 @MainActor
 final class OrderViewModel: ObservableObject {
+    @Published var date: Date = .now
+    @Published var address = ""
+    
     @Published private(set) var cart = Cart()
     @Published private(set) var delivery: Delivery?
-    
-    
 }
 
 extension OrderViewModel {
