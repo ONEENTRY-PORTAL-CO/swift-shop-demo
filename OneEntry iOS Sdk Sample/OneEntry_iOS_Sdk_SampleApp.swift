@@ -33,6 +33,13 @@ struct OneEntry_iOS_Sdk_SampleApp: App {
             ContentView()
                 .adjustModelContainer()
                 .initializeToasts()
+                .task {
+                    do {
+                        try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
+                    } catch {
+                        SwiftyBeaver.error(error)
+                    }
+                }
         }
     }
 }

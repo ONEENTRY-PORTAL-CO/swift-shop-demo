@@ -78,7 +78,11 @@ struct CategoryView: View {
         LazyVGrid(columns: columns) {
             ForEach(categoryModel.products ?? []) { product in
                 ProductView(product: product) { product in
-                    orderModel.addProduct(product, notification: true)
+                    if product.status == .available {
+                        orderModel.addProduct(product, notification: true)
+                    } else {
+                        UserViewModel.subscribe(to: product)
+                    }
                 }
                 .onTapGesture {
                     selection = product

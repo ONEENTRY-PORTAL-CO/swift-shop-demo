@@ -67,7 +67,6 @@ struct ProductView: View {
                     )
                     .foregroundStyle(statusColor)
             }
-            .disabled(condition)
         }
         .padding()
         .aspectRatio(1/1.5, contentMode: .fit)

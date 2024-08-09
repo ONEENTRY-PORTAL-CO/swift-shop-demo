@@ -32,7 +32,7 @@ class UserUpdatingViewModel: PhoneViewModel {
     @Published private(set) var emailFailureMessage: String? = nil
     @Published private(set) var phoneFailureMessage: String? = nil
     
-    private var cancellable: Set<AnyCancellable> = []
+    var cancellable: Set<AnyCancellable> = []
     
     init(_ user: User) {
         self.user = user

@@ -42,13 +42,6 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Messaging.messaging().delegate = self
         UNUserNotificationCenter.current().delegate = self
         
-        let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
-        UNUserNotificationCenter.current().requestAuthorization(options: authOptions) { _, error in
-            if let error {
-                SwiftyBeaver.error(error)
-            }
-        }
-        
         application.registerForRemoteNotifications()
         
         // Downloading vector images from the network
@@ -73,6 +66,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         _ application: UIApplication,
         didReceiveRemoteNotification userInfo: [AnyHashable : Any]
     ) async -> UIBackgroundFetchResult {
+        SwiftyBeaver.info("Notification: \(userInfo)")
         
         return .newData
     }
