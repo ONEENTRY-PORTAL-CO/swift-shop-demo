@@ -13,26 +13,12 @@ struct StickerView: View {
     var sticker: Sticker
     var selected: Bool = false
     
-    @State private var placeholder = true
-    
     var body: some View {
         HStack {
-            WebImage(url: sticker.icon)
-                .resizable()
-                .onSuccess { _, _, _ in
-                    withAnimation {
-                        placeholder = false
-                    }
-                }
-                .scaledToFit()
+            // TODO: Исправить на AsyncImageView
+            AsyncImageView(url: sticker.icon)
+                .placeholder(.shimmeringCircle)
                 .frame(width: 25, height: 25)
-                .overlay {
-                    if placeholder {
-                        Circle()
-                            .fill(Color(.systemGray4))
-                            .shimmering()
-                    }
-                }
                 .padding(3)
                 .overlay {
                     Circle()
