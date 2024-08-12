@@ -65,7 +65,7 @@ struct CategoryView: View {
         }
         .zIndex(display ? 2 : 1)
         .sheet(item: $selection) { product in
-            DetailProduct(product: product) { product in
+            DetailProduct(productModel: .init(product: product)) { product in
                 orderModel.addProduct(product, notification: true)
             }
         }

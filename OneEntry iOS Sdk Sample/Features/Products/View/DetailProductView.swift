@@ -11,17 +11,12 @@ import FetchingResult
 
 struct DetailProduct: View {
     @StateObject var productModel: ProductViewModel
-    var action: ProductView.CartAction
+    var action: ProductView.CartAction = { _ in }
     
     @State private var selection: AnyProduct? = nil
     @State private var detent: PresentationDetent = .medium
     
     @Environment(\.dismiss) var dismiss
-    
-    init(product: any ProductType, action: @escaping ProductView.CartAction = { _ in }) {
-        self._productModel = .init(wrappedValue: .init(product: product))
-        self.action = action
-    }
     
     var product: any ProductType {
         productModel.product
@@ -43,7 +38,10 @@ struct DetailProduct: View {
             .padding()
         }
         .sheet(item: $selection) { product in
-            DetailProduct(product: product, action: action)
+            DetailProduct(
+                productModel: .init(product: product),
+                action: action
+            )
         }
         .presentationBackground {
             RoundedRectangle(cornerRadius: 25.0)
@@ -167,6 +165,6 @@ struct DetailProduct: View {
 #Preview {
     Text("Hello, World")
         .sheet(isPresented: .constant(true)) {
-            DetailProduct(product: AnyProduct.cat)
+            DetailProduct(productModel: .init(product: AnyProduct.cat))
         }
 }
