@@ -22,17 +22,11 @@ struct CategoryView: View {
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
     
     init(
-        _ category: Category,
+        _ category: @autoclosure @escaping () -> CategoryViewModel,
         sort: Binding<Sort?> = .constant(nil),
         filter: Binding<Filter?> = .constant(nil)
     ) {
-        let categoryModel = CategoryViewModel(
-            category,
-            sort: sort.wrappedValue,
-            filter: filter.wrappedValue
-        )
-        
-        self._categoryModel = .init(wrappedValue: categoryModel)
+        self._categoryModel = .init(wrappedValue: category())
         self._sort = sort
         self._filter = filter
     }
@@ -48,6 +42,10 @@ struct CategoryView: View {
             }
         }
         .padding(display ? 16 : 0)
+        .onAppear {
+            categoryModel.sort = sort
+            categoryModel.filter = filter
+        }
         .onChange(of: sort) { _, _ in
             categoryModel.sort = sort
             categoryModel.filter = filter
@@ -118,7 +116,7 @@ struct CategoryView: View {
 
 #Preview {
     ScrollView {
-        CategoryView(.all)
+        CategoryView(.init(.all))
             .hidden(true)
     }
     .environmentObject(OrderViewModel())

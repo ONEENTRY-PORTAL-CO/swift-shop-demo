@@ -14,8 +14,7 @@ struct ContentView: View {
     var body: some View {
         switch authModel.user {
             case .authenticated(let user):
-                DataFetchingView()
-                    .environmentObject(UserViewModel(user))
+                DataFetchingView(userModel: .init(user))
                 
             case .unauthenticated:
                 AccountManagementView()

@@ -29,10 +29,8 @@ final class CategoryViewModel: ObservableObject {
     
     private var cancellable: Set<AnyCancellable> = []
     
-    init(_ category: Category, sort: Sort? = nil, filter: Filter? = nil) {
+    init(_ category: Category) {
         self.category = category
-        self.sort = sort
-        self.filter = filter
     }
         
     func fetch(replace: Bool = false) async {

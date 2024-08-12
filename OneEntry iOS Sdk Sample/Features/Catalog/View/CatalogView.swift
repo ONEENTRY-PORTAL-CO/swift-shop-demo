@@ -51,9 +51,13 @@ struct CatalogView: View {
                 CategoriesView()
                 
                 ForEach(categories) { category in
-                    CategoryView(category, sort: $sort, filter: $filter)
-                        .hidden(self.category == category)
-                        .animation(.default, value: self.category)
+                    CategoryView(
+                        .init(category),
+                        sort: $sort,
+                        filter: $filter
+                    )
+                    .hidden(self.category == category)
+                    .animation(.default, value: self.category)
                 }
             }
             .opacity(progress)
