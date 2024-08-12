@@ -10,30 +10,78 @@ import SwiftUI
 struct OrderInput<Input: View>: View {
     var title: LocalizedStringKey
     var icon: String?
-    @ViewBuilder var input: Input
+    var input: Input
+    
+    private var message: FieldMessage? = nil
+    
+    init(
+        title: LocalizedStringKey,
+        icon: String? = nil,
+        @ViewBuilder input: () -> Input
+    ) {
+        self.title = title
+        self.icon = icon
+        self.input = input()
+    }
     
     var body: some View {
-        HStack(spacing: 30) {
-            Text(title)
-                .foregroundStyle(.gray)
-            
-            input
+        VStack(alignment: .leading) {
+            HStack(spacing: 30) {
+                Text(title)
+                    .foregroundStyle(.gray)
                 
-            Spacer()
+                input
+                
+                Spacer()
+                
+                if let icon {
+                    Image(systemName: icon)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 15, height: 15)
+                        .foregroundColor(.gray)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                Capsule()
+                    .fill(message?.color ?? .gray)
+                    .frame(height: 1)
+            }
             
-            if let icon {
-                Image(systemName: icon)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 15, height: 15)
-                    .foregroundColor(.gray)
+            if let message {
+                HStack {
+                    message.image?
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 13, height: 13)
+                    
+                    Text(message.message)
+                        .font(.subheadline)
+                }
+                .foregroundColor(message.color)
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            Capsule()
-                .fill(.gray)
-                .frame(height: 1)
+    }
+}
+
+extension OrderInput {
+    func message(
+        _ message: LocalizedStringKey? = nil,
+        image: Image = .init(systemName: "exclamationmark.circle"),
+        color: Color = .red
+    ) -> Self {
+        var view = self
+        view.message = if let message {
+            .init(
+                image: image,
+                message: message,
+                color: color
+            )
+        } else {
+            nil
         }
+        
+        return view
     }
 }
 
@@ -53,6 +101,7 @@ struct OrderInput<Input: View>: View {
             TextField("", text: .constant("str. Glavnaya"))
                 .labelsHidden()
         }
+        .message("Some failure")
     }
     .padding()
 }

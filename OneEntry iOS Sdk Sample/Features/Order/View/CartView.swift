@@ -76,13 +76,20 @@ struct CartView: View {
     @ViewBuilder
     private func InputsView() -> some View {
         VStack {
+            let dateMessage = orderModel.dateMessage
+            let addressMessage = orderModel.addressMessage
+            
             OrderInput(title: "Date:", icon: "calendar"){
                 OrderDatePicker(displayedComponents: .date, selection: $orderModel.date)
             }
+            .message(dateMessage?.localized)
+            .animation(.default, value: dateMessage)
             
             OrderInput(title: "Time:", icon: "clock") {
                 OrderDatePicker(displayedComponents: .hourAndMinute, selection: $orderModel.date)
             }
+            .message(dateMessage?.localized)
+            .animation(.default, value: dateMessage)
             
             OrderInput(title: "Address:") {
                 TextField("Apple Park Way Cupertino, CA 95014 United States", text: $orderModel.address)
@@ -90,6 +97,8 @@ struct CartView: View {
                     .textContentType(.fullStreetAddress)
                     .focused($active)
             }
+            .message(addressMessage?.localized)
+            .animation(.default, value: addressMessage)
         }
     }
     
@@ -98,6 +107,7 @@ struct CartView: View {
         let condition = contentPosition >= navigationPosition
         let deliveryExists = orderModel.delivery != nil
         let total = orderModel.cart.totalPrice + (orderModel.delivery?.price ?? 0)
+        let isValid = orderModel.isValid
         
         VStack {
             HStack {
@@ -120,6 +130,9 @@ struct CartView: View {
             }
             .weight(.bold)
             .foregroundStyle(.white)
+            .opacity(isValid ? 1 : 0.4)
+            .disabled(!isValid)
+            .animation(.default, value: isValid)
         }
         .padding()
         .background(.regularMaterial.opacity(condition ? 1 : 0))

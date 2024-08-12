@@ -108,6 +108,7 @@
 		75D4A6BF2C4D0C980028493B /* PhoneViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D4A6BE2C4D0C980028493B /* PhoneViewModel.swift */; };
 		75D4A6C12C4EAE3A0028493B /* VerificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D4A6C02C4EAE3A0028493B /* VerificationView.swift */; };
 		75D4A6C32C4EBA210028493B /* OTPView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D4A6C22C4EBA210028493B /* OTPView.swift */; };
+		75D4EE5E2C6AB20600140C0A /* FieldMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D4EE5D2C6AB20600140C0A /* FieldMessage.swift */; };
 		75DC85B62BDE6E7D007D6DE0 /* Paginate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DC85B52BDE6E7D007D6DE0 /* Paginate.swift */; };
 		75DEA37A2BB6B0290082AB8F /* DetailProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DEA3792BB6B0290082AB8F /* DetailProductView.swift */; };
 		75DEA37C2BB729470082AB8F /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DEA37B2BB729470082AB8F /* RatingView.swift */; };
@@ -217,6 +218,7 @@
 		75D4A6BE2C4D0C980028493B /* PhoneViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneViewModel.swift; sourceTree = "<group>"; };
 		75D4A6C02C4EAE3A0028493B /* VerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationView.swift; sourceTree = "<group>"; };
 		75D4A6C22C4EBA210028493B /* OTPView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPView.swift; sourceTree = "<group>"; };
+		75D4EE5D2C6AB20600140C0A /* FieldMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldMessage.swift; sourceTree = "<group>"; };
 		75DC85B52BDE6E7D007D6DE0 /* Paginate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paginate.swift; sourceTree = "<group>"; };
 		75DEA3792BB6B0290082AB8F /* DetailProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailProductView.swift; sourceTree = "<group>"; };
 		75DEA37B2BB729470082AB8F /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
@@ -407,6 +409,7 @@
 			children = (
 				75C1C9172C5A79E00044E27E /* Cart.swift */,
 				75C81E372C5CFEAD0006D08A /* Delivery.swift */,
+				75D4EE5D2C6AB20600140C0A /* FieldMessage.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -972,6 +975,7 @@
 				752BD2EB2BAB1BED00ED5C5A /* NavigationContent.swift in Sources */,
 				754C835D2BC81D1000864800 /* HeaderView.swift in Sources */,
 				755C19862C5398420049117E /* VerificationViewModel.swift in Sources */,
+				75D4EE5E2C6AB20600140C0A /* FieldMessage.swift in Sources */,
 				75DEA4992C5790C30006808D /* UserViewModel.swift in Sources */,
 				75C1C91E2C5A9CC50044E27E /* CartProductView.swift in Sources */,
 				75FAEC042C4AE888000E5B5F /* CreatingAccountView.swift in Sources */,
@@ -1134,7 +1138,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1170,7 +1174,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

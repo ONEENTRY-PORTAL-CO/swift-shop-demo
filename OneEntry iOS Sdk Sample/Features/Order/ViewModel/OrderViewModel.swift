@@ -27,11 +27,13 @@ final class OrderViewModel: ObservableObject {
     init() {
         $date
             .deliveryDateValidationPublisher
+            .dropFirst()
             .map(\.?.rawValue)
             .assign(to: &$dateMessage)
         
         $address
             .addressValidatorPublisher
+            .dropFirst()
             .map(\.?.rawValue)
             .assign(to: &$addressMessage)
         
