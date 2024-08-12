@@ -123,10 +123,6 @@ final class CategoryViewModel: ObservableObject {
     }
     
     private func fetchResult() async throws -> OneEntryResult<OneEntryProduct> {
-        var offset = offset
-        var limit = limit
-        // TODO: - Нужно убрать костыль в Xcode 16 beta 4
-        
         return if category == .all {
             try await CatalogService.shared
                 .products(

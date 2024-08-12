@@ -63,11 +63,7 @@ final class VerificationViewModel: ObservableObject {
         loading = true
         
         do {
-            // TODO: Удалить костыль в Xcode 16 Beta 4
-            let code = code
-            let email = identifier
-            
-            let success = try await AuthService.shared.activate(user: email, code: code, with: "email")
+            let success = try await AuthService.shared.activate(user: identifier, code: code, with: "email")
             
             if !success {
                 throw VerificationError.activationFailed

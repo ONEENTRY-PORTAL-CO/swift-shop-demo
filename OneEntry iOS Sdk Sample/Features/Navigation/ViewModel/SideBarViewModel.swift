@@ -13,6 +13,7 @@ enum GestureDirection {
     case left, right
 }
 
+@MainActor
 final class SideBarViewModel: ObservableObject {
     @Published var isActive = false
     
@@ -67,7 +68,9 @@ final class SideBarViewModel: ObservableObject {
         let distanceRestriction: CGFloat = 50
         
         return DragGesture(minimumDistance: distanceRestriction)
-            .onChanged { value in
+            .onChanged { [weak self] value in
+                guard let self else { return }
+                
                 let width = value.translation.width
                 
                 guard abs(width) >= distanceRestriction else { return }
@@ -85,7 +88,9 @@ final class SideBarViewModel: ObservableObject {
                         self.position
                 }
             }
-            .onEnded { value in
+            .onEnded { [weak self] value in
+                guard let self else { return }
+                
                 let condition = self.position > self.width / 2
                 
                 self.isActive = condition

@@ -15,7 +15,6 @@ struct StickerView: View {
     
     var body: some View {
         HStack {
-            // TODO: Исправить на AsyncImageView
             AsyncImageView(url: sticker.icon)
                 .placeholder(.shimmeringCircle)
                 .frame(width: 25, height: 25)

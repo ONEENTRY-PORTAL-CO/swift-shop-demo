@@ -43,7 +43,6 @@
 		7545EE0E2C4BD56B0090C0EB /* RegistrationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */; };
 		754C835D2BC81D1000864800 /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835C2BC81D1000864800 /* HeaderView.swift */; };
 		754C835F2BC8239700864800 /* Offet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835E2BC8239700864800 /* Offet.swift */; };
-		7559BD5B2C6384550090622D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7559BD5A2C6384550090622D /* GoogleService-Info.plist */; };
 		7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 7559BD5D2C6385750090622D /* FirebaseMessaging */; };
 		7559BD832C63B43F0090622D /* Double+isInteger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7559BD822C63B43F0090622D /* Double+isInteger.swift */; };
 		755C19862C5398420049117E /* VerificationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755C19852C5398420049117E /* VerificationViewModel.swift */; };
@@ -76,6 +75,7 @@
 		75A23B2F2BBDB3AD00AAF2F6 /* SetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */; };
 		75A524302C48266800B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A5242F2C48266800B81EF3 /* OneEntry */; };
 		75A524332C48273300B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A524322C48273300B81EF3 /* OneEntry */; };
+		75B955142C66542F0014CAC0 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 75B955132C66542F0014CAC0 /* GoogleService-Info.plist */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75BC64262C4BC0DB003F78A2 /* UnderlinedTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BC64252C4BC0DB003F78A2 /* UnderlinedTextField.swift */; };
 		75BDDBFF2C5E4B0E006F3DF4 /* OrderDatePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BDDBFE2C5E4B0E006F3DF4 /* OrderDatePicker.swift */; };
@@ -158,7 +158,6 @@
 		7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationViewModel.swift; sourceTree = "<group>"; };
 		754C835C2BC81D1000864800 /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
 		754C835E2BC8239700864800 /* Offet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Offet.swift; sourceTree = "<group>"; };
-		7559BD5A2C6384550090622D /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		7559BD5F2C63967F0090622D /* OneEntry iOS Sdk Sample.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "OneEntry iOS Sdk Sample.entitlements"; sourceTree = "<group>"; };
 		7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "OneEntry-iOS-Sdk-Sample-Info.plist"; sourceTree = SOURCE_ROOT; };
 		7559BD822C63B43F0090622D /* Double+isInteger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Double+isInteger.swift"; sourceTree = "<group>"; };
@@ -186,6 +185,7 @@
 		759D75632BE8FD5D0096C6C1 /* FilterReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterReceiver.swift; sourceTree = "<group>"; };
 		75A23B182BBD7EE200AAF2F6 /* ProductSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductSet.swift; sourceTree = "<group>"; };
 		75A23B2E2BBDB3AD00AAF2F6 /* SetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetView.swift; sourceTree = "<group>"; };
+		75B955132C66542F0014CAC0 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		75BC64252C4BC0DB003F78A2 /* UnderlinedTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnderlinedTextField.swift; sourceTree = "<group>"; };
 		75BDDBFE2C5E4B0E006F3DF4 /* OrderDatePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderDatePicker.swift; sourceTree = "<group>"; };
 		75BDDC012C5E65E6006F3DF4 /* RectModififer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectModififer.swift; sourceTree = "<group>"; };
@@ -501,7 +501,7 @@
 		75CA03A12B8F8F3E005B1C0C = {
 			isa = PBXGroup;
 			children = (
-				7559BD5A2C6384550090622D /* GoogleService-Info.plist */,
+				75B955132C66542F0014CAC0 /* GoogleService-Info.plist */,
 				75CA03AC2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample */,
 				75CA03AB2B8F8F3E005B1C0C /* Products */,
 			);
@@ -882,7 +882,7 @@
 			files = (
 				75CA03B52B8F8F3F005B1C0C /* Preview Assets.xcassets in Resources */,
 				75CA03B22B8F8F3F005B1C0C /* Assets.xcassets in Resources */,
-				7559BD5B2C6384550090622D /* GoogleService-Info.plist in Resources */,
+				75B955142C66542F0014CAC0 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1125,7 +1125,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"OneEntry iOS Sdk Sample/Preview Content\"";
-				DEVELOPMENT_TEAM = Q56448M5KU;
+				DEVELOPMENT_TEAM = H4S5B9F55T;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "OneEntry-iOS-Sdk-Sample-Info.plist";
@@ -1140,7 +1140,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hummel.OneEntry-iOS-Sdk-Sample";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hummel.oneentry;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1161,7 +1161,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"OneEntry iOS Sdk Sample/Preview Content\"";
-				DEVELOPMENT_TEAM = Q56448M5KU;
+				DEVELOPMENT_TEAM = H4S5B9F55T;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "OneEntry-iOS-Sdk-Sample-Info.plist";
@@ -1176,7 +1176,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hummel.OneEntry-iOS-Sdk-Sample";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hummel.oneentry;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;

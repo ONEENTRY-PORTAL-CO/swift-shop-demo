@@ -90,12 +90,7 @@ final class RegistrationViewModel: PhoneViewModel {
         do {
             guard let phone else { throw RegistrationError.phoneNumberNotFound }
             
-            // TODO: Удалить костыль в Xcode 16 Beta 4
-            let email = email
             let formatted = "+\(phone)"
-            let password = password
-            let name = name
-            let surname = surname
             
             try await AuthService.shared.signUp(marker: "email", form: "user", langCode: "en_US") {
                 AuthDataContainer {
