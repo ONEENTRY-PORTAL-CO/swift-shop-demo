@@ -10,6 +10,7 @@ import SwiftyBeaver
 import HMToasts
 import OneEntry
 import UIKit
+import Combine
 
 @MainActor
 final class OrderViewModel: ObservableObject {
@@ -18,6 +19,31 @@ final class OrderViewModel: ObservableObject {
     
     @Published private(set) var cart = Cart()
     @Published private(set) var delivery: Delivery?
+    
+    @Published private(set) var dateMessage: String?
+    @Published private(set) var addressMessage: String?
+    @Published private(set) var isValid: Bool = false
+    
+    init() {
+        $date
+            .deliveryDateValidationPublisher
+            .map(\.?.rawValue)
+            .assign(to: &$dateMessage)
+        
+        $address
+            .addressValidatorPublisher
+            .map(\.?.rawValue)
+            .assign(to: &$addressMessage)
+        
+        Publishers.CombineLatest($dateMessage, $addressMessage)
+            .map { $0 == nil && $1 == nil }
+            .combineLatest(
+                $delivery
+                    .map { $0 != nil }
+            )
+            .map { $0 && $1 }
+            .assign(to: &$isValid)
+    }
 }
 
 extension OrderViewModel {

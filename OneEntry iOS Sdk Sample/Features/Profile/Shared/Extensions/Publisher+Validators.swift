@@ -8,17 +8,31 @@
 import Foundation
 import Combine
 
+extension Published<Date>.Publisher {
+    var deliveryDateValidationPublisher: AnyPublisher<ValidatorMessage?, Never> {
+        self
+            .receive(on: RunLoop.main)
+            .removeDuplicates()
+            .map { date -> ValidatorMessage? in
+                guard date > .now else { return .incorrectDeliveryDate }
+                
+                return nil
+            }
+            .eraseToAnyPublisher()
+    }
+}
+
 extension Published<Int?>.Publisher {
     var phoneValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         self
             .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
             .compactMap { $0 }
-            .map {
-                let phone = "\($0)"
+            .map { phone -> ValidatorMessage? in
+                let phone = "\(phone)"
                 
-                guard (10...15).contains(phone.count) else { return ValidatorMessage.phoneQuantity }
-                guard phone.isValidPhone else { return ValidatorMessage.phoneFormat }
+                guard (10...15).contains(phone.count) else { return .phoneQuantity }
+                guard phone.isValidPhone else { return .phoneFormat }
                 
                 return nil
             }
@@ -27,12 +41,24 @@ extension Published<Int?>.Publisher {
 }
 
 extension Published<String>.Publisher {
+    var addressValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
+        self
+            .debounce(for: 0.4, scheduler: RunLoop.main)
+            .removeDuplicates()
+            .map { address -> ValidatorMessage? in
+                guard !address.isEmpty else { return .incorrectDeliveryAddress }
+                
+                return nil
+            }
+            .eraseToAnyPublisher()
+    }
+    
     var emailValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         self
             .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
-            .map {
-                guard $0.isValidEmail else { return ValidatorMessage.emailFormat }
+            .map { email -> ValidatorMessage? in
+                guard email.isValidEmail else { return .emailFormat }
                 
                 return nil
             }
@@ -43,8 +69,8 @@ extension Published<String>.Publisher {
         self
             .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
-            .map {
-                guard $0.count >= 6 else { return ValidatorMessage.passwordQuantity }
+            .map { password -> ValidatorMessage? in
+                guard password.count >= 6 else { return .passwordQuantity }
                 
                 return nil
             }
@@ -55,8 +81,8 @@ extension Published<String>.Publisher {
         self
             .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
-            .map {
-                guard $0 == confirmation else { return ValidatorMessage.confirmationPassword }
+            .map { password -> ValidatorMessage? in
+                guard password == confirmation else { return .confirmationPassword }
                 
                 return nil
             }
@@ -67,8 +93,8 @@ extension Published<String>.Publisher {
         self
             .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
-            .map {
-                guard !$0.isEmpty else { return ValidatorMessage.emptyName }
+            .map { name -> ValidatorMessage? in
+                guard !name.isEmpty else { return .emptyName }
                 
                 return nil
             }
@@ -79,8 +105,8 @@ extension Published<String>.Publisher {
         self
             .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
-            .map {
-                guard !$0.isEmpty else { return ValidatorMessage.emptySurName }
+            .map { surname -> ValidatorMessage? in
+                guard !surname.isEmpty else { return .emptySurName }
                 
                 return nil
             }
@@ -97,5 +123,7 @@ extension Published.Publisher {
         case confirmationPassword = "Passwords do not match"
         case emptyName = "The name should not be empty"
         case emptySurName = "The surname should not be empty"
+        case incorrectDeliveryDate = "The delivery date should be in the future"
+        case incorrectDeliveryAddress = "The delivery address should not be empty"
     }
 }
