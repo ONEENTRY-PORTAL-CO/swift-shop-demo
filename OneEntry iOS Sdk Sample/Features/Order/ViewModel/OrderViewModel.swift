@@ -37,14 +37,17 @@ final class OrderViewModel: ObservableObject {
             .map(\.?.rawValue)
             .assign(to: &$addressMessage)
         
-        Publishers.CombineLatest($dateMessage, $addressMessage)
-            .map { $0 == nil && $1 == nil }
-            .combineLatest(
-                $delivery
-                    .map { $0 != nil }
-            )
-            .map { $0 && $1 }
-            .assign(to: &$isValid)
+        Publishers.CombineLatest(
+            $date.deliveryDateValidationPublisher,
+            $address.addressValidatorPublisher
+        )
+        .map { $0 == nil && $1 == nil }
+        .combineLatest(
+            $delivery
+                .map { $0 != nil }
+        )
+        .map { $0 && $1 }
+        .assign(to: &$isValid)
     }
 }
 
