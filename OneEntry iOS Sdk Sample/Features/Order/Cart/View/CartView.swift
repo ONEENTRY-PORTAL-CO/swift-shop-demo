@@ -13,6 +13,8 @@ struct CartView: View {
     
     @State private var contentPosition: CGFloat = .zero
     @State private var navigationPosition: CGFloat = .zero
+    @State private var navigate = false
+    
     @FocusState private var active: Bool
     
     var body: some View {
@@ -126,7 +128,7 @@ struct CartView: View {
             .fontWeight(.medium)
             
             AuthButton(title: "GO TO PAY") {
-                
+                navigate = true
             }
             .weight(.bold)
             .foregroundStyle(.white)

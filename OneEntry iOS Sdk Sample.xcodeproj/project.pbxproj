@@ -40,6 +40,9 @@
 		753535E92BA82E6300F10698 /* SideBarViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535E82BA82E6300F10698 /* SideBarViewModel.swift */; };
 		753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */; };
 		753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EC2BA8300000F10698 /* SizeViewModifier.swift */; };
+		753616572C6B61FB00B7DEBF /* PaymentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753616562C6B61FB00B7DEBF /* PaymentViewModel.swift */; };
+		7536165A2C6B620C00B7DEBF /* PaymentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753616592C6B620C00B7DEBF /* PaymentView.swift */; };
+		7536165D2C6B626F00B7DEBF /* PaymentMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7536165C2C6B626F00B7DEBF /* PaymentMethod.swift */; };
 		7545EE0E2C4BD56B0090C0EB /* RegistrationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */; };
 		754C835D2BC81D1000864800 /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835C2BC81D1000864800 /* HeaderView.swift */; };
 		754C835F2BC8239700864800 /* Offet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754C835E2BC8239700864800 /* Offet.swift */; };
@@ -156,6 +159,9 @@
 		753535E82BA82E6300F10698 /* SideBarViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModel.swift; sourceTree = "<group>"; };
 		753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModifier.swift; sourceTree = "<group>"; };
 		753535EC2BA8300000F10698 /* SizeViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SizeViewModifier.swift; sourceTree = "<group>"; };
+		753616562C6B61FB00B7DEBF /* PaymentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentViewModel.swift; sourceTree = "<group>"; };
+		753616592C6B620C00B7DEBF /* PaymentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentView.swift; sourceTree = "<group>"; };
+		7536165C2C6B626F00B7DEBF /* PaymentMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentMethod.swift; sourceTree = "<group>"; };
 		7545EE0D2C4BD56B0090C0EB /* RegistrationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationViewModel.swift; sourceTree = "<group>"; };
 		754C835C2BC81D1000864800 /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
 		754C835E2BC8239700864800 /* Offet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Offet.swift; sourceTree = "<group>"; };
@@ -338,6 +344,50 @@
 			path = Catalog;
 			sourceTree = "<group>";
 		};
+		753616522C6B5DBC00B7DEBF /* Cart */ = {
+			isa = PBXGroup;
+			children = (
+				75C1C9162C5A79D20044E27E /* Model */,
+				75C1C9102C5A59310044E27E /* ViewModel */,
+				75C1C90F2C5A59230044E27E /* View */,
+			);
+			path = Cart;
+			sourceTree = "<group>";
+		};
+		753616532C6B5DC800B7DEBF /* Payment */ = {
+			isa = PBXGroup;
+			children = (
+				753616582C6B620000B7DEBF /* Model */,
+				753616552C6B604F00B7DEBF /* ViewModel */,
+				753616542C6B604A00B7DEBF /* View */,
+			);
+			path = Payment;
+			sourceTree = "<group>";
+		};
+		753616542C6B604A00B7DEBF /* View */ = {
+			isa = PBXGroup;
+			children = (
+				753616592C6B620C00B7DEBF /* PaymentView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		753616552C6B604F00B7DEBF /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				753616562C6B61FB00B7DEBF /* PaymentViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		753616582C6B620000B7DEBF /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				7536165C2C6B626F00B7DEBF /* PaymentMethod.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
 		7567A2E32B976B0500D416A4 /* Home */ = {
 			isa = PBXGroup;
 			children = (
@@ -376,9 +426,8 @@
 		75C1C90E2C5A58A90044E27E /* Order */ = {
 			isa = PBXGroup;
 			children = (
-				75C1C9162C5A79D20044E27E /* Model */,
-				75C1C9102C5A59310044E27E /* ViewModel */,
-				75C1C90F2C5A59230044E27E /* View */,
+				753616522C6B5DBC00B7DEBF /* Cart */,
+				753616532C6B5DC800B7DEBF /* Payment */,
 			);
 			path = Order;
 			sourceTree = "<group>";
@@ -899,6 +948,7 @@
 				75DC85B62BDE6E7D007D6DE0 /* Paginate.swift in Sources */,
 				753239202BC06E9800D830ED /* PaginationError.swift in Sources */,
 				7599D3EC2BC958DB00466356 /* ImagesResult.swift in Sources */,
+				7536165D2C6B626F00B7DEBF /* PaymentMethod.swift in Sources */,
 				750D870A2BA3301700D2E057 /* SearchViewModel.swift in Sources */,
 				753239262BC3DC8D00D830ED /* XMarkButton.swift in Sources */,
 				75A23B192BBD7EE200AAF2F6 /* ProductSet.swift in Sources */,
@@ -968,6 +1018,7 @@
 				75FAEC002C4ADC48000E5B5F /* AccountManagementView.swift in Sources */,
 				75C467C22C56950B00B80DCA /* User.swift in Sources */,
 				75A23B2F2BBDB3AD00AAF2F6 /* SetView.swift in Sources */,
+				7536165A2C6B620C00B7DEBF /* PaymentView.swift in Sources */,
 				751E98982B9846620061A088 /* HomeView.swift in Sources */,
 				758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */,
 				751E98A62B984ED60061A088 /* AppNavigationView.swift in Sources */,
@@ -987,6 +1038,7 @@
 				75C467B82C55A08C00B80DCA /* EmailAuthView.swift in Sources */,
 				75C467BF2C5694B400B80DCA /* AuthViewModel.swift in Sources */,
 				7559BD832C63B43F0090622D /* Double+isInteger.swift in Sources */,
+				753616572C6B61FB00B7DEBF /* PaymentViewModel.swift in Sources */,
 				752BD2E92BAB0FA500ED5C5A /* ViewConditionModifier.swift in Sources */,
 				756455E92BBB0AF300A960BA /* Localized.swift in Sources */,
 				75CA03AE2B8F8F3E005B1C0C /* OneEntry_iOS_Sdk_SampleApp.swift in Sources */,
