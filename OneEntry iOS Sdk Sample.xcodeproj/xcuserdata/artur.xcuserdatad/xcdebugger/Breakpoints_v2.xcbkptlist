@@ -3,4 +3,52 @@
    uuid = "D408B2F8-D633-423B-B27A-F1463FF23A53"
    type = "1"
    version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "15B0CBEB-8640-4477-AD6D-2052EDB8C8D4"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "OneEntry iOS Sdk Sample/Features/Order/Payment/Model/StripeIntent.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "24"
+            endingLineNumber = "24"
+            landmarkName = "StripeIntent"
+            landmarkType = "21">
+            <Locations>
+               <Location
+                  uuid = "15B0CBEB-8640-4477-AD6D-2052EDB8C8D4 - 5781556c0c937862"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "OneEntry_iOS_Sdk_Sample.StripeIntent.init(connected: OneEntry.PaymentsConnected, session: OneEntry.PaymentSession) throws(OneEntry_iOS_Sdk_Sample.StripeIntent.StripeError) -&gt; OneEntry_iOS_Sdk_Sample.StripeIntent"
+                  moduleName = "OneEntry iOS Sdk Sample.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/Features/Order/Payment/Model/StripeIntent.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "24"
+                  endingLineNumber = "24">
+               </Location>
+               <Location
+                  uuid = "15B0CBEB-8640-4477-AD6D-2052EDB8C8D4 - 5781556c0c937862"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "OneEntry_iOS_Sdk_Sample.StripeIntent.init(connected: OneEntry.PaymentsConnected, session: OneEntry.PaymentSession) throws(OneEntry_iOS_Sdk_Sample.StripeIntent.StripeError) -&gt; OneEntry_iOS_Sdk_Sample.StripeIntent"
+                  moduleName = "OneEntry iOS Sdk Sample.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/Features/Order/Payment/Model/StripeIntent.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "24"
+                  endingLineNumber = "24">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
 </Bucket>

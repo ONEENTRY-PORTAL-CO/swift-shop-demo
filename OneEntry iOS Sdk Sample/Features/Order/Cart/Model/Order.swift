@@ -1,0 +1,14 @@
+//
+//  Order.swift
+//  OneEntry iOS Sdk Sample
+//
+//  Created by Archibbald on 8/14/24.
+//
+
+import Foundation
+
+struct Order {
+    var date: Date
+    var address: String
+    var cart: Cart
+}

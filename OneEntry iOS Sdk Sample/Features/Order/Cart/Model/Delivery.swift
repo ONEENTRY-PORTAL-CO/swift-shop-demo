@@ -25,6 +25,17 @@ extension Delivery {
         currency: "USD"
     )
     
+    var asProduct: AnyProduct {
+        .init(
+            id: id,
+            title: title,
+            description: "Delivery",
+            status: .available,
+            price: price,
+            rate: 5
+        )
+    }
+    
     init?(from product: OneEntryProduct) {
         let title = product.localizeInfos?.en_US?.title
         let image = product.attributeValues?.en_US.image?.imageValues?.first?.downloadLink

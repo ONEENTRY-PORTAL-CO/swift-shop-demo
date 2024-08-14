@@ -1,5 +1,5 @@
 {
-  "originHash" : "8a435a1f2212028970106fd2999eeee836eff18d4fd5a49b75d4ed5423bf53f9",
+  "originHash" : "a5aa623f236b097aea05073ac2786a550687688b59bc6871e62adeea43fc9282",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -179,6 +179,15 @@
       "state" : {
         "revision" : "8013da119a4bb350c91550631e0f8bdc0d8c951c",
         "version" : "1.0.2"
+      }
+    },
+    {
+      "identity" : "stripe-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stripe/stripe-ios-spm",
+      "state" : {
+        "revision" : "96381080ea0a26f4829458920a6f8bfcdc9e1711",
+        "version" : "23.29.1"
       }
     },
     {

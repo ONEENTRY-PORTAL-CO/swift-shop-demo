@@ -17,6 +17,8 @@ struct CartView: View {
     
     @FocusState private var active: Bool
     
+    @StateObject private var paymentModel = StripeViewModel()
+    
     var body: some View {
         ScrollView {
             VStack(spacing: 40) {
@@ -128,9 +130,12 @@ struct CartView: View {
             .fontWeight(.medium)
             
             AuthButton(title: "GO TO PAY") {
-                navigate = true
+                Task {
+                    await paymentModel.generateIntent(for: orderModel.order)
+                }
             }
             .weight(.bold)
+            .loadable(paymentModel.loading)
             .foregroundStyle(.white)
             .opacity(isValid ? 1 : 0.4)
             .disabled(!isValid)

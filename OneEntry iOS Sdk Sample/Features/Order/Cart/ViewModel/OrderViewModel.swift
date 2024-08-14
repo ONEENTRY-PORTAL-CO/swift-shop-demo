@@ -49,6 +49,20 @@ final class OrderViewModel: ObservableObject {
         .map { $0 && $1 }
         .assign(to: &$isValid)
     }
+    
+    var order: Order {
+        var cart = cart
+        
+        if let delivery {
+            cart[delivery.asProduct] = 1
+        }
+        
+        return .init(
+            date: date,
+            address: address,
+            cart: cart
+        )
+    }
 }
 
 extension OrderViewModel {
