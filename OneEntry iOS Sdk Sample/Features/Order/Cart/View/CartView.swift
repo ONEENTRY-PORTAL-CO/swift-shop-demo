@@ -130,6 +130,7 @@ struct CartView: View {
             .fontWeight(.medium)
             
             AuthButton(title: "GO TO PAY") {
+                // TODO: Используя StripePaymentSheet, оплатить продукты
                 Task {
                     await paymentModel.generateIntent(for: orderModel.order)
                 }
