@@ -28,8 +28,6 @@ struct PaymentSheetRepresentable: UIViewControllerRepresentable {
         guard let intent, !isPresenting else { return }
         
         if present {
-            // TODO: Разобраться, какой ключ использовать: OneEntry или Stripe
-//            STPAPIClient.shared.publishableKey = intent.publishedKey
             STPAPIClient.shared.publishableKey = "pk_test_51PnfcKPKdJ9kv8TKGj6gDTEu0DIESE2mf28Tp0gzcDRfeccX7ni9CKgKqKS3WMPe3hxwMbsKLlnjTfNMGtl8gKzC00UVRirJku"
             
             var configuration = PaymentSheet.Configuration()
