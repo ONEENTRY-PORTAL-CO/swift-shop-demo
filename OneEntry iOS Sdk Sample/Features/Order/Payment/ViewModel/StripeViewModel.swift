@@ -13,6 +13,8 @@ import HMToasts
 
 @MainActor
 final class StripeViewModel: ObservableObject {
+    @Published var showPaymentSheet = false
+    
     @Published private(set) var loading = false
     @Published private(set) var intent: StripeIntent?
     
@@ -27,6 +29,8 @@ final class StripeViewModel: ObservableObject {
                 connected: connected,
                 session: session
             )
+            
+            showPaymentSheet = true
             
         } catch {
             SwiftyBeaver.error("Failed to generate Stripe intent: \(error)")

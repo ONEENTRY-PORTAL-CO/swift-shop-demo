@@ -40,7 +40,6 @@
 		753535E92BA82E6300F10698 /* SideBarViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535E82BA82E6300F10698 /* SideBarViewModel.swift */; };
 		753535EB2BA82E8E00F10698 /* SideBarViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */; };
 		753535ED2BA8300000F10698 /* SizeViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753535EC2BA8300000F10698 /* SizeViewModifier.swift */; };
-		7536165A2C6B620C00B7DEBF /* PaymentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753616592C6B620C00B7DEBF /* PaymentView.swift */; };
 		7536165D2C6B626F00B7DEBF /* PaymentMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7536165C2C6B626F00B7DEBF /* PaymentMethod.swift */; };
 		753616682C6CE19000B7DEBF /* Stripe in Frameworks */ = {isa = PBXBuildFile; productRef = 753616672C6CE19000B7DEBF /* Stripe */; };
 		7536166A2C6CE19000B7DEBF /* StripeApplePay in Frameworks */ = {isa = PBXBuildFile; productRef = 753616692C6CE19000B7DEBF /* StripeApplePay */; };
@@ -113,6 +112,8 @@
 		75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */ = {isa = PBXBuildFile; productRef = 75CA03C62B9069C8005B1C0C /* SwiftyBeaver */; };
 		75CA03D22B908CCA005B1C0C /* StringError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03D12B908CCA005B1C0C /* StringError.swift */; };
 		75CA03D92B9091E4005B1C0C /* FetchingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CA03D82B9091E4005B1C0C /* FetchingViewModel.swift */; };
+		75CD2F5C2C6F35B600B1F68E /* PaymentSheetRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CD2F5B2C6F35B600B1F68E /* PaymentSheetRepresentable.swift */; };
+		75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = 75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */; };
 		75D2399D2BA1CD4B00027BF9 /* ProductColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D2399C2BA1CD4B00027BF9 /* ProductColor.swift */; };
 		75D4A6BF2C4D0C980028493B /* PhoneViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D4A6BE2C4D0C980028493B /* PhoneViewModel.swift */; };
 		75D4A6C12C4EAE3A0028493B /* VerificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D4A6C02C4EAE3A0028493B /* VerificationView.swift */; };
@@ -165,7 +166,6 @@
 		753535E82BA82E6300F10698 /* SideBarViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModel.swift; sourceTree = "<group>"; };
 		753535EA2BA82E8E00F10698 /* SideBarViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarViewModifier.swift; sourceTree = "<group>"; };
 		753535EC2BA8300000F10698 /* SizeViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SizeViewModifier.swift; sourceTree = "<group>"; };
-		753616592C6B620C00B7DEBF /* PaymentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentView.swift; sourceTree = "<group>"; };
 		7536165C2C6B626F00B7DEBF /* PaymentMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentMethod.swift; sourceTree = "<group>"; };
 		7536166F2C6CE20600B7DEBF /* StripeIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StripeIntent.swift; sourceTree = "<group>"; };
 		753616712C6CE25E00B7DEBF /* StripeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StripeViewModel.swift; sourceTree = "<group>"; };
@@ -228,6 +228,7 @@
 		75CA03BC2B906919005B1C0C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		75CA03D12B908CCA005B1C0C /* StringError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringError.swift; sourceTree = "<group>"; };
 		75CA03D82B9091E4005B1C0C /* FetchingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FetchingViewModel.swift; sourceTree = "<group>"; };
+		75CD2F5B2C6F35B600B1F68E /* PaymentSheetRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentSheetRepresentable.swift; sourceTree = "<group>"; };
 		75D2399C2BA1CD4B00027BF9 /* ProductColor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductColor.swift; sourceTree = "<group>"; };
 		75D4A6BE2C4D0C980028493B /* PhoneViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneViewModel.swift; sourceTree = "<group>"; };
 		75D4A6C02C4EAE3A0028493B /* VerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationView.swift; sourceTree = "<group>"; };
@@ -267,6 +268,7 @@
 				75A524302C48266800B81EF3 /* OneEntry in Frameworks */,
 				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
 				756455E72BBAF54400A960BA /* Shimmer in Frameworks */,
+				75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */,
 				751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -379,7 +381,7 @@
 		753616542C6B604A00B7DEBF /* View */ = {
 			isa = PBXGroup;
 			children = (
-				753616592C6B620C00B7DEBF /* PaymentView.swift */,
+				75CD2F5B2C6F35B600B1F68E /* PaymentSheetRepresentable.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -569,6 +571,7 @@
 			children = (
 				75B955132C66542F0014CAC0 /* GoogleService-Info.plist */,
 				75CA03AC2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample */,
+				75CD2F5D2C6F36D900B1F68E /* Frameworks */,
 				75CA03AB2B8F8F3E005B1C0C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -625,6 +628,13 @@
 				7559BD822C63B43F0090622D /* Double+isInteger.swift */,
 			);
 			path = Common;
+			sourceTree = "<group>";
+		};
+		75CD2F5D2C6F36D900B1F68E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		75DEA3782BB6B00F0082AB8F /* Products */ = {
@@ -896,6 +906,7 @@
 				753616692C6CE19000B7DEBF /* StripeApplePay */,
 				7536166B2C6CE19000B7DEBF /* StripeCardScan */,
 				7536166D2C6CE19000B7DEBF /* StripePayments */,
+				75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
@@ -1038,7 +1049,6 @@
 				753616762C6D356F00B7DEBF /* Order.swift in Sources */,
 				75C467C22C56950B00B80DCA /* User.swift in Sources */,
 				75A23B2F2BBDB3AD00AAF2F6 /* SetView.swift in Sources */,
-				7536165A2C6B620C00B7DEBF /* PaymentView.swift in Sources */,
 				751E98982B9846620061A088 /* HomeView.swift in Sources */,
 				758425DB2B91EE6700077C30 /* HomeReceiver.swift in Sources */,
 				751E98A62B984ED60061A088 /* AppNavigationView.swift in Sources */,
@@ -1050,6 +1060,7 @@
 				75D4EE5E2C6AB20600140C0A /* FieldMessage.swift in Sources */,
 				75DEA4992C5790C30006808D /* UserViewModel.swift in Sources */,
 				75C1C91E2C5A9CC50044E27E /* CartProductView.swift in Sources */,
+				75CD2F5C2C6F35B600B1F68E /* PaymentSheetRepresentable.swift in Sources */,
 				75FAEC042C4AE888000E5B5F /* CreatingAccountView.swift in Sources */,
 				753239222BC06FB000D830ED /* FeaturedProducts.swift in Sources */,
 				75C736842BDBB2E40075F2DB /* ProductPlaceholder.swift in Sources */,
@@ -1442,6 +1453,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 75CA03C52B9069C8005B1C0C /* XCRemoteSwiftPackageReference "SwiftyBeaver" */;
 			productName = SwiftyBeaver;
+		};
+		75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
+			productName = StripePaymentSheet;
 		};
 		75E55B6F2C454E35007524FD /* OneEntry */ = {
 			isa = XCSwiftPackageProductDependency;

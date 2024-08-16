@@ -13,7 +13,6 @@ struct CartView: View {
     
     @State private var contentPosition: CGFloat = .zero
     @State private var navigationPosition: CGFloat = .zero
-    @State private var navigate = false
     
     @FocusState private var active: Bool
     
@@ -41,6 +40,10 @@ struct CartView: View {
             }
         }
         .task(orderModel.fetchDeliveryDetails)
+        .paymentSheet(
+            present: $paymentModel.showPaymentSheet,
+            intent: paymentModel.intent
+        )
         .modify { view in
             if orderModel.cart.isEmpty {
                 VStack {
@@ -130,7 +133,6 @@ struct CartView: View {
             .fontWeight(.medium)
             
             AuthButton(title: "GO TO PAY") {
-                // TODO: Используя StripePaymentSheet, оплатить продукты
                 Task {
                     await paymentModel.generateIntent(for: orderModel.order)
                 }
