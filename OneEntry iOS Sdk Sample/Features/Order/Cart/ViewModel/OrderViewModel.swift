@@ -48,6 +48,11 @@ final class OrderViewModel: ObservableObject {
         )
         .map { $0 && $1 }
         .assign(to: &$isValid)
+        
+        NotificationCenter.default
+            .publisher(for: StripeViewModel.successPaymentNotification)
+            .map { _ in Cart() }
+            .assign(to: &$cart)
     }
     
     var order: Order {

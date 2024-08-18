@@ -31,6 +31,12 @@ final class StripeViewModel: ObservableObject {
                 symbol = "checkmark.seal.text.page.rtl"
                 tint = .green
                 feedbackType = .success
+                
+                NotificationCenter.default.post(
+                    name: Self.successPaymentNotification,
+                    object: nil
+                )
+                
             case .canceled:
                 title = "Payment cancelled"
                 symbol = "creditcard.trianglebadge.exclamationmark"
@@ -87,6 +93,10 @@ final class StripeViewModel: ObservableObject {
         
         loading = false
     }
+}
+
+extension StripeViewModel {
+    static let successPaymentNotification = Notification.Name("StripeViewModel.successPaymentNotification")
 }
 
 private extension StripeViewModel {
