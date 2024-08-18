@@ -1,0 +1,28 @@
+//
+//  PaymentSheet.swift
+//  OneEntry iOS Sdk Sample
+//
+//  Created by Archibbald on 8/18/24.
+//
+
+import Foundation
+import StripePaymentSheet
+import OneEntry
+import SwiftyBeaver
+
+@MainActor
+extension PaymentSheet {
+    static let none = PaymentSheet(paymentIntentClientSecret: "", configuration: .init())
+    
+    enum StripeError: String, LocalizedError {
+        case missingClientSecret = "Missing client secret"
+    }
+            
+    convenience init(session: PaymentSession, configuration: Configuration) throws(StripeError) {
+        guard let clientSecret = session.clientSecret else { throw .missingClientSecret }
+        
+        SwiftyBeaver.info("Stripe session client secret: \(clientSecret)")
+        
+        self.init(paymentIntentClientSecret: clientSecret, configuration: configuration)
+    }
+}

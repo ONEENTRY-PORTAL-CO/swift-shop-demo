@@ -41,8 +41,9 @@ struct CartView: View {
         }
         .task(orderModel.fetchDeliveryDetails)
         .paymentSheet(
-            present: $paymentModel.showPaymentSheet,
-            intent: paymentModel.intent
+            isPresented: $paymentModel.showPaymentSheet,
+            paymentSheet: paymentModel.paymentSheet,
+            onCompletion: paymentModel.processPaymentResult(_:)
         )
         .modify { view in
             if orderModel.cart.isEmpty {
