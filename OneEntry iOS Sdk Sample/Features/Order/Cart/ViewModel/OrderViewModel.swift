@@ -55,7 +55,7 @@ final class OrderViewModel: ObservableObject {
             .assign(to: &$cart)
     }
     
-    var order: Order {
+    var order: PaymentOrder {
         var cart = cart
         
         if let delivery {

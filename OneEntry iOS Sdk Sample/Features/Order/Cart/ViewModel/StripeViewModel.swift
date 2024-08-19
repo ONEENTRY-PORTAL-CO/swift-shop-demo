@@ -62,7 +62,7 @@ final class StripeViewModel: ObservableObject {
         showPaymentSheet = false
     }
     
-    func generateIntent(for order: Order) async {
+    func generateIntent(for order: PaymentOrder) async {
         loading = true
         
         do {
@@ -100,13 +100,12 @@ extension StripeViewModel {
 }
 
 private extension StripeViewModel {
-    func createPaymentSession(for order: Order) async throws -> PaymentSession {
+    func createPaymentSession(for order: PaymentOrder) async throws -> PaymentSession {
         async let order = OrdersService.shared
             .create(
                 storage: "delivery",
                 form: "delivery",
                 payment: "stripe",
-                status: "processing",
                 langCode: "en_US") {
                     FormDataContainer {
                         FormData(marker: "address", value: order.address)

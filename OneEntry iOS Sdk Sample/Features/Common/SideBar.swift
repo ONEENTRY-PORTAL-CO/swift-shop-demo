@@ -19,18 +19,17 @@ struct SideBar: View {
             
             SideBarItem("My Profile", image: Image(systemName: "person.circle")) {
                 appModel.screen = .settings
+                appModel.sideBarActive = false
             }
             
             SideBarItem("My Orders", image: Image(systemName: "list.bullet.rectangle")) {
                 appModel.screen = .orders
+                appModel.sideBarActive = false
             }
             
             SideBarItem("Favorites", image: Image(systemName: "heart")) {
                 appModel.screen = .favorites
-            }
-            
-            SideBarItem("Payments", image: Image(systemName: "creditcard")) {
-
+                appModel.sideBarActive = false
             }
             
             SideBarItem("Contacts", image: Image(systemName: "phone.bubble.left")) {

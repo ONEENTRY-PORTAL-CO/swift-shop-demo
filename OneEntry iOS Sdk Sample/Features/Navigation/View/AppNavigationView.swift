@@ -9,6 +9,8 @@ import SwiftUI
 import FetchingResult
 
 struct AppNavigationView: View {
+    typealias Destination = AppViewModel.AppScreen
+    
     @State private var category: Category = .all
     @State private var filter: Filter? = nil
     
@@ -38,7 +40,7 @@ struct AppNavigationView: View {
                 }
             
             Cart()
-                .tag(AppViewModel.AppScreen.orders)
+                .tag(AppViewModel.AppScreen.cart)
                 .tabItem {
                     Label("Cart", systemImage: "cart")
                 }
@@ -50,7 +52,13 @@ struct AppNavigationView: View {
                 .tabItem {
                     Label("Profile", systemImage: "person")
                 }
-        }        
+            
+            OrdersView()
+                .tag(AppViewModel.AppScreen.orders)
+                .tabItem {
+                    Label("Orders", systemImage: "list.bullet")
+                }
+        }
         .navigationInsert(isActive: $appModel.sideBarActive) {
             SideBar()
         }        

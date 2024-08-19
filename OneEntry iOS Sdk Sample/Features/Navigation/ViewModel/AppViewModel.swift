@@ -13,6 +13,6 @@ final class AppViewModel: ObservableObject {
     
     // MARK: - Screen that can be accessed using the TabView
     enum AppScreen {
-        case home, catalog, settings, favorites, orders
+        case home, catalog, settings, favorites, orders, cart
     }
 }

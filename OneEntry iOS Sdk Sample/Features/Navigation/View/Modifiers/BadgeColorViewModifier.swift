@@ -17,7 +17,6 @@ extension View {
 }
 
 struct BadgeColorViewModifier: ViewModifier {
-    
     init(color: UIColor) {
         UITabBarItem.appearance().badgeColor = color
     }

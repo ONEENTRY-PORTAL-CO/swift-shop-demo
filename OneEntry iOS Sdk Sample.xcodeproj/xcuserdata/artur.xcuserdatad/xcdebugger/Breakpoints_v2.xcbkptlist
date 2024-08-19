@@ -7,22 +7,6 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "15B0CBEB-8640-4477-AD6D-2052EDB8C8D4"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "OneEntry iOS Sdk Sample/Features/Order/Payment/Model/StripeIntent.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "24"
-            endingLineNumber = "24"
-            landmarkName = "StripeIntent"
-            landmarkType = "21">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
             uuid = "0D521FE7-4528-41A3-B98C-08491E46A307"
             shouldBeEnabled = "No"
             ignoreCount = "0"
@@ -39,16 +23,17 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "5190ADD8-68F6-41A5-820A-D482CDB9950E"
-            shouldBeEnabled = "Yes"
+            uuid = "22DEA75A-7B28-43CA-B56B-013FD306781F"
+            shouldBeEnabled = "No"
+            condition = "status == nil || delivery == nil || address == nil"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "OneEntry iOS Sdk Sample/Features/Order/Payment/View/PaymentSheetRepresentable.swift"
+            filePath = "OneEntry iOS Sdk Sample/Features/Order/Orders/Model/Order.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "70"
-            endingLineNumber = "70"
-            landmarkName = "presentationControllerDidDismiss(_:)"
+            startingLineNumber = "28"
+            endingLineNumber = "28"
+            landmarkName = "init?(from:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

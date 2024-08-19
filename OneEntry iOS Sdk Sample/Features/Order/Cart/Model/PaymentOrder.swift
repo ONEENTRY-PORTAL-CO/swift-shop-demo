@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Order {
+struct PaymentOrder {
     var date: Date
     var address: String
     var cart: Cart
