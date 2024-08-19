@@ -78,18 +78,20 @@ struct CatalogView: View {
                 }
                 
                 Menu {
-                    Button("Price: Low to High") {
-                        sort = sort == .priceASC ? nil : .priceASC
-                    }
-                    
-                    Button("Price: High to Low") {
-                        sort = sort == .priceDESC ? nil : .priceDESC
+                    Menu("Price") {
+                        Button("Low to High") {
+                            sort = sort == .priceASC ? nil : .priceASC
+                        }
+                        
+                        Button("High to Low") {
+                            sort = sort == .priceDESC ? nil : .priceDESC
+                        }
                     }
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                 }
             }
-        }        
+        }
         .sheet(isPresented: $sheetActive) {
             FilterView(
                 colors: colors,
