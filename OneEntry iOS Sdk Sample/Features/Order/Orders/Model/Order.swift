@@ -66,7 +66,7 @@ extension Order {
         case failurePayment = "failure-payment"
         case awaitingPayment = "awaiting-payment"
         
-        var title: LocalizedStringKey {
+        var title: String {
             switch self {
                 case .processing:
                     "In Processing"

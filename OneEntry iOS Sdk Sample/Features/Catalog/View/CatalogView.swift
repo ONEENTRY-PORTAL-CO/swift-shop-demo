@@ -78,15 +78,17 @@ struct CatalogView: View {
                 }
                 
                 Menu {
-                    Menu("Price") {
-                        Button("Low to High") {
-                            sort = sort == .priceASC ? nil : .priceASC
-                        }
+                    Picker("Sorting", systemImage: "arrow.up.arrow.down", selection: $sort) {
+                        Text("Default: disable")
+                            .tag(Optional<Sort>(nil))
                         
-                        Button("High to Low") {
-                            sort = sort == .priceDESC ? nil : .priceDESC
-                        }
+                        Text("Low to High")
+                            .tag(Sort.priceASC)
+                        
+                        Text("High to Low")
+                            .tag(Sort.priceDESC)
                     }
+                    .pickerStyle(.menu)
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                 }

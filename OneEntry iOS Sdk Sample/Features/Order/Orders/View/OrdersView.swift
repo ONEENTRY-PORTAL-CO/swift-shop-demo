@@ -10,24 +10,33 @@ import Shimmer
 
 struct OrdersView: View {
     @State var selection: Order? = nil
+    @State var grouping: Grouping = .none
     
     @StateObject var ordersModel = OrdersViewModel()
     
     var body: some View {
         List {
-            let orders = ordersModel.orders ?? []
+            let grouped = grouping.apply(to: ordersModel.orders ?? [])
             
-            ForEach(orders) { order in
-                OrderRow(order)
+            ForEach(Array(grouped.keys), id: \.self) { key in
+                let orders = grouped[key]
+                
+                if let orders, !orders.isEmpty {
+                    Section(key) {
+                        ForEach(orders) { order in
+                            OrderRow(order)
+                        }
+                    }
+                }
+            }
+            
+            ForEach(0..<ordersModel.remains, id: \.self) { i in
+                OrderPlaceholder()
                     .onAppear {
-                        guard order == orders.last else { return }
+                        guard i == 0 else { return }
                         
                         ordersModel.fetch()
                     }
-            }
-            
-            ForEach(0..<ordersModel.remains, id: \.self) { _ in
-                OrderPlaceholder()
             }
         }
         .animation(.default, value: ordersModel.orders)
@@ -40,6 +49,20 @@ struct OrdersView: View {
                 Text("My Orders")
                     .font(.headline)
                     .fontWeight(.semibold)
+            }
+            
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu("", systemImage: "ellipsis.circle") {
+                    Picker("Group", systemImage: "rectangle.3.group", selection: $grouping) {
+                        Text("Disable")
+                            .tag(Grouping.none)
+                        
+                        Text("By status")
+                            .tag(Grouping.status)
+                    }
+                    .pickerStyle(.menu)
+                }
+                .labelStyle(.iconOnly)
             }
         }
         .overlay {
@@ -87,6 +110,21 @@ struct OrdersView: View {
         }
         .redacted(reason: .placeholder)
         .shimmering()
+    }
+}
+
+extension OrdersView {
+    enum Grouping {
+        case none, status
+        
+        func apply(to orders: [Order]) -> [String : [Order]] {
+            switch self {
+                case .none:
+                    ["All" : orders]
+                case .status:
+                    .init(grouping: orders, by: \.status.title)
+            }
+        }
     }
 }
 

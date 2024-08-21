@@ -8,7 +8,7 @@
 import Foundation
 import OneEntry
 
-struct Sort: Equatable, Sendable {
+struct Sort: Hashable, Sendable {
     var key: String
     var direction: SortDirection
 }
