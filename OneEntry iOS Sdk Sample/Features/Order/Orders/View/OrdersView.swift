@@ -53,7 +53,7 @@ struct OrdersView: View {
     
     @ViewBuilder
     private func OrderRow(_ order: Order) -> some View {
-        // TODO: Контекстное меню заказа с подробным View
+        // TODO: Добавить кнопку "Напомнить" и Preview в контекстное меню
         NavigationLink {
             Text("Order: \(order.id)")
         } label: {
@@ -65,6 +65,13 @@ struct OrdersView: View {
                 
                 Text(order.status.title)
                     .foregroundStyle(order.status.color)
+            }
+        }
+        .contextMenu {
+            Button {
+                UIPasteboard.general.string = String(order.id)
+            } label: {
+                Label("Copy ID", systemImage: "document.on.clipboard")
             }
         }
     }
