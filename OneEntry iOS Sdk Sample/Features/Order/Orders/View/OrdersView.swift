@@ -57,8 +57,11 @@ struct OrdersView: View {
                         Text("Disable")
                             .tag(Grouping.none)
                         
-                        Text("By status")
+                        Text("Status")
                             .tag(Grouping.status)
+                        
+                        Text("Creation date")
+                            .tag(Grouping.creationDate)
                     }
                     .pickerStyle(.menu)
                 }
@@ -76,9 +79,8 @@ struct OrdersView: View {
     
     @ViewBuilder
     private func OrderRow(_ order: Order) -> some View {
-        // TODO: Добавить кнопку "Напомнить" и Preview в контекстное меню
         NavigationLink {
-            Text("Order: \(order.id)")
+            DetailOrderView(order: order)
         } label: {
             HStack {
                 Text("№\(order.id)")
@@ -91,6 +93,9 @@ struct OrdersView: View {
             }
         }
         .contextMenu {
+            // TODO: Детальное preview
+            // TODO: Кнопка "уведомить", для подписки на push-уведомления
+            // TODO: Для статуса "Awaiting Payment" сделать кнопку "оплатить"
             Button {
                 UIPasteboard.general.string = String(order.id)
             } label: {
@@ -115,7 +120,7 @@ struct OrdersView: View {
 
 extension OrdersView {
     enum Grouping {
-        case none, status
+        case none, status, creationDate
         
         func apply(to orders: [Order]) -> [String : [Order]] {
             switch self {
@@ -123,6 +128,9 @@ extension OrdersView {
                     ["All" : orders]
                 case .status:
                     .init(grouping: orders, by: \.status.title)
+                    
+                case .creationDate:
+                    .init(grouping: orders, by: \.createdDate)
             }
         }
     }

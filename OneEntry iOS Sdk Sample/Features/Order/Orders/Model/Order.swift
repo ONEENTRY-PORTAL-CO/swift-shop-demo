@@ -15,23 +15,28 @@ struct Order: Identifiable, Hashable {
     var products: [Product]
     var delivery: Date
     var address: String
+    var currency: String
+    var total: Double
+    var createdDate: String
 }
 
 extension Order {
-    static let paid = Order(id: 1, status: .paid, products: [], delivery: Date(), address: "")
-    
     init?(from order: OneEntry.Order) {
         let status = Status(rawValue: order.statusIdentifier)
         let delivery = order.formData.date?.dateValue?.date
         let address = order.formData.address?.stringValue
+        let total = Double(order.totalSum)
         
-        guard let status, let delivery, let address else { return nil }
+        guard let status, let delivery, let address, let total else { return nil }
         
         self.id = order.id
         self.status = status
         self.products = order.products.map { .init(from: $0) }
         self.delivery = delivery
         self.address = address
+        self.currency = order.currency
+        self.total = total
+        self.createdDate = order.createdDate
     }
 }
 
@@ -41,6 +46,7 @@ extension Order.Product {
         self.title = product.title
         self.price = product.price
         self.sku = product.sku
+        self.quantity = product.quantity
         
         if let link = product.previewImage?.first?.downloadLink {
             self.image = .init(string: link)
@@ -53,6 +59,7 @@ extension Order {
         var id: Int
         var title: String
         var sku: String?
+        var quantity: Int
         var price: Double
         var image: URL?
     }
@@ -101,3 +108,30 @@ extension Order {
         }
     }
 }
+
+// MARK: - Placeholders
+#if DEBUG
+extension Order {
+    static let paid = Order(
+        id: 1,
+        status: .paid,
+        products: [.ninja],
+        delivery: Date(),
+        address: "",
+        currency: "USD",
+        total: 12,
+        createdDate: "10.01.2003"
+    )
+}
+
+extension Order.Product {
+    static let ninja = Self(
+        id: 0,
+        title: "Ninja",
+        sku: "st0101",
+        quantity: 2,
+        price: 6,
+        image: .init(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/8/image/ninja.black.png")
+    )
+}
+#endif
