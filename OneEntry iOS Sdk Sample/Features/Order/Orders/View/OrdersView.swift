@@ -9,6 +9,8 @@ import SwiftUI
 import Shimmer
 
 struct OrdersView: View {
+    @State var selection: Order? = nil
+    
     @StateObject var ordersModel = OrdersViewModel()
     
     var body: some View {
@@ -16,31 +18,16 @@ struct OrdersView: View {
             let orders = ordersModel.orders ?? []
             
             ForEach(orders) { order in
-                HStack {
-                    Text("№\(order.id)")
-                    
-                    Spacer()
-                    
-                    Text(order.status.title)
-                        .foregroundStyle(order.status.color)
-                }
-                .onAppear {
-                    guard order == orders.last else { return }
-                    
-                    ordersModel.fetch()
-                }
+                OrderRow(order)
+                    .onAppear {
+                        guard order == orders.last else { return }
+                        
+                        ordersModel.fetch()
+                    }
             }
             
-            ForEach(0..<ordersModel.remains, id: \.self) { i in
-                HStack {
-                    Text("Identifier")
-                    
-                    Spacer()
-                    
-                    Text("Processing")
-                }
-                .redacted(reason: .placeholder)
-                .shimmering()
+            ForEach(0..<ordersModel.remains, id: \.self) { _ in
+                OrderPlaceholder()
             }
         }
         .animation(.default, value: ordersModel.orders)
@@ -48,6 +35,7 @@ struct OrdersView: View {
         .onAppear(perform: ordersModel.fetch)
         .refreshable(action: ordersModel.refresh)
         .toolbar {
+            // TODO: Разноплановая сортировка заказов и разбиение их по секциям
             ToolbarItem(placement: .principal) {
                 Text("My Orders")
                     .font(.headline)
@@ -61,6 +49,37 @@ struct OrdersView: View {
                     .padding()
             }
         }
+    }
+    
+    @ViewBuilder
+    private func OrderRow(_ order: Order) -> some View {
+        // TODO: Контекстное меню заказа с подробным View
+        NavigationLink {
+            Text("Order: \(order.id)")
+        } label: {
+            HStack {
+                Text("№\(order.id)")
+                    .foregroundStyle(.primary)
+                
+                Spacer()
+                
+                Text(order.status.title)
+                    .foregroundStyle(order.status.color)
+            }
+        }
+    }
+    
+    @ViewBuilder
+    private func OrderPlaceholder() -> some View {
+        HStack {
+            Text("Identifier")
+            
+            Spacer()
+            
+            Text("Processing")
+        }
+        .redacted(reason: .placeholder)
+        .shimmering()
     }
 }
 
