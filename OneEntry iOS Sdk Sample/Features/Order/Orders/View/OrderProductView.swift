@@ -16,14 +16,14 @@ extension DetailOrderView {
                 AsyncImageView(url: product.image)
                     .aspectRatio(0.8, contentMode: .fit)
                     .frame(maxHeight: .infinity)
-                    .padding(8)
+                    .padding()
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
                 
                 ProductContent()
                 
                 Spacer()
             }
-            .frame(height: 127)
+            .frame(height: 110)
         }
         
         @ViewBuilder

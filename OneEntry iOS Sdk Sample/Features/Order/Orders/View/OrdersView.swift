@@ -105,13 +105,6 @@ struct OrdersView: View {
                 Label("Copy ID", systemImage: "document.on.clipboard")
             }
             
-            // TODO: Рассылка об изменении заказа
-            Button {
-                
-            } label: {
-                Label("Subscribe to the newsletter", systemImage: "bell.badge")
-            }
-            
             if case .awaitingPayment = order.status {
                 Button {
                     Task {
@@ -121,7 +114,6 @@ struct OrdersView: View {
                     Label("Pay", systemImage: "creditcard")
                 }
             }
-
         } preview: {
             DetailOrderView(order: order, prefix: 2)
         }
