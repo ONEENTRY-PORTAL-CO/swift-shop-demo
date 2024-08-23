@@ -9,18 +9,32 @@ import SwiftUI
 
 struct DetailOrderView: View {
     var order: Order
+    var prefix: Int? = nil
     
     var body: some View {
         ScrollView(showsIndicators: false) {
             LazyVStack(alignment: .leading, spacing: 15) {
                 Section {
-                    ForEach(order.products) { product in
+                    let total = order.products.count
+                    let prefix = prefix ?? total
+                    
+                    ForEach(order.products.prefix(prefix)) { product in
                         ProductView(product: product)
                         
                         Divider()
                     }
+                    
+                    if prefix < total {
+                        Text("View more")
+                            .font(.subheadline)
+                            .fontWeight(.semibold)
+                            .underline()
+                            .padding(.vertical, 8)
+                            .foregroundStyle(.accent)
+                    }
                 } footer: {
                     DetailsView()
+                        .font(.subheadline.weight(.regular))
                 }
             }
             .padding()

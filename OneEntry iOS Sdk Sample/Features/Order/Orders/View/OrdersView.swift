@@ -93,7 +93,6 @@ struct OrdersView: View {
             }
         }
         .contextMenu {
-            // TODO: Детальное preview
             // TODO: Кнопка "уведомить", для подписки на push-уведомления
             // TODO: Для статуса "Awaiting Payment" сделать кнопку "оплатить"
             Button {
@@ -101,6 +100,8 @@ struct OrdersView: View {
             } label: {
                 Label("Copy ID", systemImage: "document.on.clipboard")
             }
+        } preview: {
+            DetailOrderView(order: order, prefix: 2)
         }
     }
     
