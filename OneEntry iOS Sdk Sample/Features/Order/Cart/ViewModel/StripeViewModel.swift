@@ -62,24 +62,29 @@ final class StripeViewModel: ObservableObject {
         showPaymentSheet = false
     }
     
-    func generateIntent(for order: PaymentOrder) async {
+    func generateOrderAndPay(from details: PaymentOrder) async {
         loading = true
         
         do {
-            async let session = createPaymentSession(for: order)
-            
-            var configuration = PaymentSheet.Configuration()
-            configuration.merchantDisplayName = "OneEntry"
-            configuration.primaryButtonColor = .accent
-            configuration.applePay = .init(
-                merchantId: "merchant.hummel.oneentry",
-                merchantCountryCode: "US"
-            )
+            let details = try await OrdersService.shared
+                .create(
+                    storage: "delivery",
+                    form: "delivery",
+                    payment: "stripe",
+                    langCode: "en_US") {
+                        FormDataContainer {
+                            FormData(marker: "address", value: details.address)
+                            FormData(type: \.dateTime, marker: "date", value: .init(details.date))
+                        }
                         
-            STPAPIClient.shared.publishableKey = "pk_test_51PnfcKPKdJ9kv8TKGj6gDTEu0DIESE2mf28Tp0gzcDRfeccX7ni9CKgKqKS3WMPe3hxwMbsKLlnjTfNMGtl8gKzC00UVRirJku"
+                        ProductsContainer {
+                            for (product, quantity) in details.cart {
+                                OrderProduct(id: product.id, quantity: quantity)
+                            }
+                        }
+                    }
             
-            paymentSheet = try await .init(session: session, configuration: configuration)
-            showPaymentSheet = true
+            await pay(order: details.id)
             
         } catch {
             SwiftyBeaver.error("Failed to generate Stripe intent: \(error)")
@@ -93,33 +98,37 @@ final class StripeViewModel: ObservableObject {
         
         loading = false
     }
+    
+    func pay(order id: Int) async {
+        do {
+            let session = try await PaymentService.shared
+                .createSession(order: id, type: .intent)
+            
+            var configuration = PaymentSheet.Configuration()
+            configuration.merchantDisplayName = "OneEntry"
+            configuration.primaryButtonColor = .accent
+            configuration.applePay = .init(
+                merchantId: "merchant.hummel.oneentry",
+                merchantCountryCode: "US"
+            )
+                        
+            STPAPIClient.shared.publishableKey = "pk_test_51PnfcKPKdJ9kv8TKGj6gDTEu0DIESE2mf28Tp0gzcDRfeccX7ni9CKgKqKS3WMPe3hxwMbsKLlnjTfNMGtl8gKzC00UVRirJku"
+            
+            paymentSheet = try .init(session: session, configuration: configuration)
+            showPaymentSheet = true
+            
+        } catch {
+            SwiftyBeaver.error("Failed to generate Stripe intent: \(error)")
+            
+            Toast.shared.present(
+                title: "Failed to generate Stripe intent",
+                symbol: "bitcoinsign.bank.building",
+                tint: .red
+            )
+        }
+    }
 }
 
 extension StripeViewModel {
     static let successPaymentNotification = Notification.Name("StripeViewModel.successPaymentNotification")
-}
-
-private extension StripeViewModel {
-    func createPaymentSession(for order: PaymentOrder) async throws -> PaymentSession {
-        async let order = OrdersService.shared
-            .create(
-                storage: "delivery",
-                form: "delivery",
-                payment: "stripe",
-                langCode: "en_US") {
-                    FormDataContainer {
-                        FormData(marker: "address", value: order.address)
-                        FormData(type: \.dateTime, marker: "date", value: .init(order.date))
-                    }
-                    
-                    ProductsContainer {
-                        for (product, quantity) in order.cart {
-                            OrderProduct(id: product.id, quantity: quantity)
-                        }
-                    }
-                }
-        
-        return try await PaymentService.shared
-            .createSession(order: order.id, type: .intent)
-    }
 }

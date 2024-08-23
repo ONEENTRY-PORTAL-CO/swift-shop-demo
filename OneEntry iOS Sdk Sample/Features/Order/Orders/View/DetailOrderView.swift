@@ -6,10 +6,13 @@
 //
 
 import SwiftUI
+import StripePaymentSheet
 
 struct DetailOrderView: View {
     var order: Order
     var prefix: Int? = nil
+    
+    @StateObject var paymentModel = StripeViewModel()
     
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -46,17 +49,28 @@ struct DetailOrderView: View {
                     .fontWeight(.semibold)
             }
         }
+        .paymentSheet(
+            isPresented: $paymentModel.showPaymentSheet,
+            paymentSheet: paymentModel.paymentSheet,
+            onCompletion: paymentModel.processPaymentResult(_:)
+        )
     }
     
     @ViewBuilder
     private func DetailsView() -> some View {
         Text("**Total Amount:** \(order.currency) \(order.total, specifier: "%.0f")")
         
-        Text("**Status Of Payment**: ") +
-        
-        // TODO: Для статуса "Awaiting Payment" сделать кнопкой "оплатить"
-        Text("\(order.status.title)")
+        HStack {
+            Text("**Status Of Payment**: ")
+            
+            Button("\(order.status.title)") {
+                Task {
+                    await paymentModel.pay(order: order.id)
+                }
+            }
+            .disabled(order.status != .awaitingPayment)
             .foregroundStyle(order.status.color)
+        }
         
         Text("**Delivery:** \(order.delivery.formatted())")
         

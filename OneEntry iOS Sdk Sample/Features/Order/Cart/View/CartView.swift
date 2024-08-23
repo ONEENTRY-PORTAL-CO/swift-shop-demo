@@ -135,7 +135,7 @@ struct CartView: View {
             
             AuthButton(title: "GO TO PAY") {
                 Task {
-                    await paymentModel.generateIntent(for: orderModel.order)
+                    await paymentModel.generateOrderAndPay(from: orderModel.order)
                 }
             }
             .weight(.bold)

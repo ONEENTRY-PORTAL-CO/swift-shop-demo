@@ -26,7 +26,7 @@ final class OrdersViewModel: ObservableObject {
         task?.cancel()
         task = .init(operation: executeOrdersReceiving)
     }
-    
+            
     func refresh() {
         orders = nil
         remains = 30

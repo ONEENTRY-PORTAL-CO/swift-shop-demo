@@ -7,12 +7,14 @@
 
 import SwiftUI
 import Shimmer
+import StripePaymentSheet
 
 struct OrdersView: View {
     @State var selection: Order? = nil
     @State var grouping: Grouping = .none
     
     @StateObject var ordersModel = OrdersViewModel()
+    @StateObject var paymentModel = StripeViewModel()
     
     var body: some View {
         List {
@@ -43,8 +45,12 @@ struct OrdersView: View {
         .animation(.default, value: ordersModel.remains)
         .onAppear(perform: ordersModel.fetch)
         .refreshable(action: ordersModel.refresh)
+        .paymentSheet(
+            isPresented: $paymentModel.showPaymentSheet,
+            paymentSheet: paymentModel.paymentSheet,
+            onCompletion: paymentModel.processPaymentResult(_:)
+        )
         .toolbar {
-            // TODO: Разноплановая сортировка заказов и разбиение их по секциям
             ToolbarItem(placement: .principal) {
                 Text("My Orders")
                     .font(.headline)
@@ -93,13 +99,30 @@ struct OrdersView: View {
             }
         }
         .contextMenu {
-            // TODO: Кнопка "уведомить", для подписки на push-уведомления
-            // TODO: Для статуса "Awaiting Payment" сделать кнопку "оплатить"
             Button {
                 UIPasteboard.general.string = String(order.id)
             } label: {
                 Label("Copy ID", systemImage: "document.on.clipboard")
             }
+            
+            // TODO: Рассылка об изменении заказа
+            Button {
+                
+            } label: {
+                Label("Subscribe to the newsletter", systemImage: "bell.badge")
+            }
+            
+            if case .awaitingPayment = order.status {
+                // TODO: Оплата неоплаченого заказа
+                Button {
+                    Task {
+                        await paymentModel.pay(order: order.id)
+                    }
+                } label: {
+                    Label("Pay", systemImage: "creditcard")
+                }
+            }
+
         } preview: {
             DetailOrderView(order: order, prefix: 2)
         }
