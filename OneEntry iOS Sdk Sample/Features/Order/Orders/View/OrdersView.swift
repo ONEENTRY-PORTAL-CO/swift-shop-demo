@@ -113,7 +113,6 @@ struct OrdersView: View {
             }
             
             if case .awaitingPayment = order.status {
-                // TODO: Оплата неоплаченого заказа
                 Button {
                     Task {
                         await paymentModel.pay(order: order.id)
