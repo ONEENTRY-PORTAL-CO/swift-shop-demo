@@ -28,8 +28,8 @@ final class OrdersViewModel: ObservableObject {
     }
             
     func refresh() {
+        remains = orders?.count ?? 30
         orders = nil
-        remains = 30
         offset = 0
         limit = 30
         hasMore = true

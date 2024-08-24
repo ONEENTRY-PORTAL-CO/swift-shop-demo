@@ -133,6 +133,7 @@ struct CartView: View {
             }
             .fontWeight(.medium)
             
+            // TODO: Анимация кнопки
             AuthButton(title: "GO TO PAY") {
                 Task {
                     await paymentModel.generateOrderAndPay(from: orderModel.order)

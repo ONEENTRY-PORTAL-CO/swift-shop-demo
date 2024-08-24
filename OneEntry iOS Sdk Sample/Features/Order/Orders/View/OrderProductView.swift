@@ -16,7 +16,7 @@ extension DetailOrderView {
                 AsyncImageView(url: product.image)
                     .aspectRatio(0.8, contentMode: .fit)
                     .frame(maxHeight: .infinity)
-                    .padding()
+                    .padding(8)
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
                 
                 ProductContent()

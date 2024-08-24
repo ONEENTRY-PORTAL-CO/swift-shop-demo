@@ -75,6 +75,11 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
 extension AppDelegate: @preconcurrency MessagingDelegate {
     func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
         SwiftyBeaver.info("FCM token: \(fcmToken ?? "(nil)")")
+        
+        if let fcmToken {
+            EventsService.shared
+                .registerForPushNotifications(fcm: fcmToken)
+        }
     }
 }
 

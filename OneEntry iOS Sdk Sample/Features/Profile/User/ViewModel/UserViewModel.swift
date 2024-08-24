@@ -51,8 +51,7 @@ final class UserViewModel: UserUpdatingViewModel {
     }
     
     func subscribe(to product: AnyProduct) async {
-        do {
-            try await EventsService.shared.setFCMToken(Messaging.messaging().token())
+        do {            
             try await EventsService.shared.subscribe(
                 event: "product-receipt",
                 product: product.id
