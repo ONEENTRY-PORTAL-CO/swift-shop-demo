@@ -17,68 +17,65 @@ struct OrdersView: View {
     @StateObject var paymentModel = StripeViewModel()
     
     var body: some View {
-        List {
-            let grouped = grouping.apply(to: ordersModel.orders ?? [])
-            
-            ForEach(Array(grouped.keys), id: \.self) { key in
-                let orders = grouped[key]
+        NavigationStack {
+            List {
+                let grouped = grouping.apply(to: ordersModel.orders ?? [])
                 
-                if let orders, !orders.isEmpty {
-                    Section(key) {
-                        ForEach(orders) { order in
-                            OrderRow(order)
+                ForEach(Array(grouped.keys), id: \.self) { key in
+                    let orders = grouped[key]
+                    
+                    if let orders, !orders.isEmpty {
+                        Section(key) {
+                            ForEach(orders) { order in
+                                OrderRow(order)
+                            }
                         }
                     }
                 }
-            }
-            
-            ForEach(0..<ordersModel.remains, id: \.self) { i in
-                OrderPlaceholder()
-                    .onAppear {
-                        guard i == 0 else { return }
-                        
-                        ordersModel.fetch()
-                    }
-            }
-        }
-        .animation(.default, value: ordersModel.orders)
-        .animation(.default, value: ordersModel.remains)
-        .onAppear(perform: ordersModel.fetch)
-        .refreshable(action: ordersModel.refresh)
-        .paymentSheet(
-            isPresented: $paymentModel.showPaymentSheet,
-            paymentSheet: paymentModel.paymentSheet,
-            onCompletion: paymentModel.processPaymentResult(_:)
-        )
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("My Orders")
-                    .font(.headline)
-                    .fontWeight(.semibold)
-            }
-            
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu("", systemImage: "ellipsis.circle") {
-                    Picker("Group", systemImage: "rectangle.3.group", selection: $grouping) {
-                        Text("Disable")
-                            .tag(Grouping.none)
-                        
-                        Text("Status")
-                            .tag(Grouping.status)
-                        
-                        Text("Creation date")
-                            .tag(Grouping.creationDate)
-                    }
-                    .pickerStyle(.menu)
+                
+                ForEach(0..<ordersModel.remains, id: \.self) { i in
+                    OrderPlaceholder()
+                        .onAppear {
+                            guard i == 0 else { return }
+                            
+                            ordersModel.fetch()
+                        }
                 }
-                .labelStyle(.iconOnly)
             }
-        }
-        .overlay {
-            if let orders = ordersModel.orders, orders.isEmpty {
-                Text("You haven’t had a chance to place an order in our system yet. 📦")
-                    .font(.title3)
-                    .padding()
+            .animation(.default, value: ordersModel.orders)
+            .animation(.default, value: ordersModel.remains)
+            .onAppear(perform: ordersModel.fetch)
+            .refreshable(action: ordersModel.refresh)
+            .paymentSheet(
+                isPresented: $paymentModel.showPaymentSheet,
+                paymentSheet: paymentModel.paymentSheet,
+                onCompletion: paymentModel.processPaymentResult(_:)
+            )
+            .navigationTitle("My Orders")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu("", systemImage: "ellipsis.circle") {
+                        Picker("Group", systemImage: "rectangle.3.group", selection: $grouping) {
+                            Text("Disable")
+                                .tag(Grouping.none)
+                            
+                            Text("Status")
+                                .tag(Grouping.status)
+                            
+                            Text("Creation date")
+                                .tag(Grouping.creationDate)
+                        }
+                        .pickerStyle(.menu)
+                    }
+                    .labelStyle(.iconOnly)
+                }
+            }
+            .overlay {
+                if let orders = ordersModel.orders, orders.isEmpty {
+                    Text("You haven’t had a chance to place an order in our system yet. 📦")
+                        .font(.title3)
+                        .padding()
+                }
             }
         }
     }

@@ -47,17 +47,21 @@ struct AppNavigationView: View {
                 .badge(orderModel.cart.quantity)
                 .badgeColor(.accent)
             
-            UserView()
-                .tag(AppViewModel.AppScreen.settings)
-                .tabItem {
-                    Label("Profile", systemImage: "person")
-                }
+            if appModel.screen != .orders {
+                UserView()
+                    .tag(AppViewModel.AppScreen.settings)
+                    .tabItem {
+                        Label("Profile", systemImage: "person")                            
+                    }
+            }
             
-            OrdersView()
-                .tag(AppViewModel.AppScreen.orders)
-                .tabItem {
-                    Label("Orders", systemImage: "list.bullet")
-                }
+            if appModel.screen == .orders {
+                OrdersView()
+                    .tag(AppViewModel.AppScreen.orders)
+                    .tabItem {
+                        Label("Orders", systemImage: "list.bullet")
+                    }
+            }
         }
         .navigationInsert(isActive: $appModel.sideBarActive) {
             SideBar()
