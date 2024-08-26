@@ -77,11 +77,12 @@ extension Published<String>.Publisher {
             .eraseToAnyPublisher()
     }
     
-    func confirmationValidatorPublisher(_ confirmation: String) -> AnyPublisher<ValidatorMessage?, Never> {
+    func confirmationValidatorPublisher(_ password: Published<String>.Publisher) -> AnyPublisher<ValidatorMessage?, Never> {
         self
             .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
-            .map { password -> ValidatorMessage? in
+            .combineLatest(password)
+            .map { confirmation, password -> ValidatorMessage? in
                 guard password == confirmation else { return .confirmationPassword }
                 
                 return nil

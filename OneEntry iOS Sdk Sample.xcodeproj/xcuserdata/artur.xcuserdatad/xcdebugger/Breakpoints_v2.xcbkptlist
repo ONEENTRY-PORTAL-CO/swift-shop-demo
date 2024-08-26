@@ -53,5 +53,59 @@
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "635F9B56-D76D-4033-AECA-057329DBACFD"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "Yes"
+            filePath = "OneEntry iOS Sdk Sample/Features/Profile/Shared/Extensions/Publisher+Validators.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "86"
+            endingLineNumber = "86"
+            landmarkName = "confirmationValidatorPublisher(_:)"
+            landmarkType = "9">
+            <Actions>
+               <BreakpointActionProxy
+                  ActionExtensionID = "Xcode.BreakpointAction.DebuggerCommand">
+                  <ActionContent
+                     consoleCommand = "po (password, confirmation)">
+                  </ActionContent>
+               </BreakpointActionProxy>
+            </Actions>
+            <Locations>
+               <Location
+                  uuid = "635F9B56-D76D-4033-AECA-057329DBACFD - 4dbc7c1faa544531"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 (Swift.String) -&gt; Swift.Optional&lt;Combine.Published&lt;Swift.String&gt;.Publisher.ValidatorMessage&gt; in Combine.Published.Publisher&lt;&#x3c4;_0_0 where &#x3c4;_0_0 == Swift.String&gt;.confirmationValidatorPublisher(Swift.String) -&gt; Combine.AnyPublisher&lt;Swift.Optional&lt;Combine.Published&lt;Swift.String&gt;.Publisher.ValidatorMessage&gt;, Swift.Never&gt;"
+                  moduleName = "OneEntry iOS Sdk Sample.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/Features/Profile/Shared/Extensions/Publisher+Validators.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "87"
+                  endingLineNumber = "87">
+               </Location>
+               <Location
+                  uuid = "635F9B56-D76D-4033-AECA-057329DBACFD - 18fe3f821ce7e4b7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 (Swift.String, Swift.String) -&gt; Swift.Optional&lt;Combine.Published&lt;Swift.String&gt;.Publisher.ValidatorMessage&gt; in Combine.Published.Publisher&lt;&#x3c4;_0_0 where &#x3c4;_0_0 == Swift.String&gt;.confirmationValidatorPublisher(Combine.Published&lt;Swift.String&gt;.Publisher) -&gt; Combine.AnyPublisher&lt;Swift.Optional&lt;Combine.Published&lt;Swift.String&gt;.Publisher.ValidatorMessage&gt;, Swift.Never&gt;"
+                  moduleName = "OneEntry iOS Sdk Sample.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20iOS%20Sdk%20Sample/OneEntry%20iOS%20Sdk%20Sample/Features/Profile/Shared/Extensions/Publisher+Validators.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "86"
+                  endingLineNumber = "86">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
    </Breakpoints>
 </Bucket>

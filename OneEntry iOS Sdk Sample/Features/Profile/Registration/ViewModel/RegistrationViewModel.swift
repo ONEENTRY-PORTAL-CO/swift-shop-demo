@@ -66,7 +66,7 @@ final class RegistrationViewModel: PhoneViewModel {
             .assign(to: &$passwordFailureMessage)
         
         $confirmation
-            .confirmationValidatorPublisher(self.password)
+            .confirmationValidatorPublisher($password)
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: &$confirmationFailureMessage)
@@ -149,7 +149,7 @@ private extension RegistrationViewModel {
     var passwordsValidatorPublishers: AnyPublisher<Bool, Never> {
         Publishers.CombineLatest(
             $password.passwordValidatorPublisher,
-            $confirmation.confirmationValidatorPublisher(self.password)
+            $confirmation.confirmationValidatorPublisher($password)
         )
         .map { $0 == nil && $1 == nil}
         .eraseToAnyPublisher()
