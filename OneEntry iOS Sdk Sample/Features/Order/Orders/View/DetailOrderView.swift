@@ -42,13 +42,8 @@ struct DetailOrderView: View {
             }
             .padding()
         }
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("№\(order.id)")
-                    .font(.headline)
-                    .fontWeight(.semibold)
-            }
-        }
+        .navigationTitle("№\(order.id)")
+        .navigationBarTitleDisplayMode(.inline)
         .paymentSheet(
             isPresented: $paymentModel.showPaymentSheet,
             paymentSheet: paymentModel.paymentSheet,

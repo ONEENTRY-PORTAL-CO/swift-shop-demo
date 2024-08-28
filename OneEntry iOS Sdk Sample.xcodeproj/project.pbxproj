@@ -13,6 +13,7 @@
 		7536166A2C6CE19000B7DEBF /* StripeApplePay in Frameworks */ = {isa = PBXBuildFile; productRef = 753616692C6CE19000B7DEBF /* StripeApplePay */; };
 		7536166C2C6CE19000B7DEBF /* StripeCardScan in Frameworks */ = {isa = PBXBuildFile; productRef = 7536166B2C6CE19000B7DEBF /* StripeCardScan */; };
 		7536166E2C6CE19000B7DEBF /* StripePayments in Frameworks */ = {isa = PBXBuildFile; productRef = 7536166D2C6CE19000B7DEBF /* StripePayments */; };
+		754CABA62C7F2BDE00A60A25 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 754CABA52C7F2BDE00A60A25 /* OneEntry */; };
 		7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 7559BD5D2C6385750090622D /* FirebaseMessaging */; };
 		756455E72BBAF54400A960BA /* Shimmer in Frameworks */ = {isa = PBXBuildFile; productRef = 756455E62BBAF54400A960BA /* Shimmer */; };
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
@@ -58,6 +59,7 @@
 				7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */,
 				75A524302C48266800B81EF3 /* OneEntry in Frameworks */,
 				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
+				754CABA62C7F2BDE00A60A25 /* OneEntry in Frameworks */,
 				756455E72BBAF54400A960BA /* Shimmer in Frameworks */,
 				75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */,
 				751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */,
@@ -123,6 +125,7 @@
 				7536166B2C6CE19000B7DEBF /* StripeCardScan */,
 				7536166D2C6CE19000B7DEBF /* StripePayments */,
 				75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */,
+				754CABA52C7F2BDE00A60A25 /* OneEntry */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
@@ -160,9 +163,9 @@
 				75BC38952BADD672006440B8 /* XCRemoteSwiftPackageReference "sliders" */,
 				756455E52BBAF54400A960BA /* XCRemoteSwiftPackageReference "SwiftUI-Shimmer" */,
 				756E7C552BC5B56500E11C4D /* XCRemoteSwiftPackageReference "HummelToasts" */,
-				75A524312C48273300B81EF3 /* XCLocalSwiftPackageReference "../../Swift/OneEntry/Source code/OneEntry" */,
 				7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
+				754CABA42C7F2BDE00A60A25 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -413,13 +416,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		75A524312C48273300B81EF3 /* XCLocalSwiftPackageReference "../../Swift/OneEntry/Source code/OneEntry" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../Swift/OneEntry/Source code/OneEntry";
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
 		751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -435,6 +431,14 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 23.29.1;
+			};
+		};
+		754CABA42C7F2BDE00A60A25 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/OneEntry/oneentry-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.2.2;
 			};
 		};
 		7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
@@ -524,6 +528,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
 			productName = StripePayments;
+		};
+		754CABA52C7F2BDE00A60A25 /* OneEntry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 754CABA42C7F2BDE00A60A25 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntry;
 		};
 		7559BD5D2C6385750090622D /* FirebaseMessaging */ = {
 			isa = XCSwiftPackageProductDependency;
