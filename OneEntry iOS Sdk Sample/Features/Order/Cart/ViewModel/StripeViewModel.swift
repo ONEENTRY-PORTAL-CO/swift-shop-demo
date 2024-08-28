@@ -108,7 +108,7 @@ final class StripeViewModel: ObservableObject {
             configuration.merchantDisplayName = "OneEntry"
             configuration.primaryButtonColor = .accent
             configuration.applePay = .init(
-                merchantId: "merchant.hummel.oneentry",
+                merchantId: "merchant.oneentry.shop.swift",
                 merchantCountryCode: "US"
             )
                         

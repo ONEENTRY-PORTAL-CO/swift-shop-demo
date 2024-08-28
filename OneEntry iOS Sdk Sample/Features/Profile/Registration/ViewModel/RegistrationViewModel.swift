@@ -10,6 +10,7 @@ import SwiftyBeaver
 import HMToasts
 import OneEntry
 import Combine
+import FirebaseMessaging
 
 @MainActor
 final class RegistrationViewModel: PhoneViewModel {
@@ -90,7 +91,16 @@ final class RegistrationViewModel: PhoneViewModel {
         do {
             guard let phone else { throw RegistrationError.phoneNumberNotFound }
             
+            // Форматирование номера телефона
             let formatted = "+\(phone)"
+            
+            // Получение FCM токена, для отправки на сервер и рассылки пушей
+            let token = try? await Messaging.messaging().token()
+            let phonePush: [String] = if let token {
+                [token]
+            } else {
+                []
+            }
             
             try await AuthService.shared.signUp(marker: "email", form: "user", langCode: "en_US") {
                 AuthDataContainer {
@@ -107,7 +117,7 @@ final class RegistrationViewModel: PhoneViewModel {
                 
                 NotificationData(
                     email: email,
-                    phonePush: [],
+                    phonePush: phonePush,
                     phoneSMS: formatted
                 )
             }
