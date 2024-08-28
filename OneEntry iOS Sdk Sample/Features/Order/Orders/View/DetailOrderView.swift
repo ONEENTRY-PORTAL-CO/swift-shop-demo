@@ -75,6 +75,8 @@ struct DetailOrderView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     DetailOrderView(order: .paid)
 }
+#endif

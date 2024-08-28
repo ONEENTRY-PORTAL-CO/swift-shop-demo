@@ -42,7 +42,9 @@ extension DetailOrderView {
     }
 }
 
+#if DEBUG
 #Preview("Product", traits: .sizeThatFitsLayout) {
     DetailOrderView.ProductView(product: .ninja)
         .padding()
 }
+#endif
