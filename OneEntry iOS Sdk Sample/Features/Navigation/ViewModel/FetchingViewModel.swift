@@ -35,7 +35,7 @@ final class FetchingViewModel: ObservableObject {
                 .eraseToAnyPublisher(),
         ]
         
-        let initial = AnyPublisher(list[0].map { [$0] })
+        let initial = AnyPublisher(list[0].map { [$0] })                
         
         return list
             .dropFirst()

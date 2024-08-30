@@ -113,6 +113,18 @@ extension Published<String>.Publisher {
             }
             .eraseToAnyPublisher()
     }
+    
+    var textValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
+        self
+            .debounce(for: 0.4, scheduler: RunLoop.main)
+            .removeDuplicates()
+            .map { topic -> ValidatorMessage? in
+                guard !topic.isEmpty else { return .emptyText }
+                
+                return nil
+            }
+            .eraseToAnyPublisher()
+    }
 }
 
 extension Published.Publisher {
@@ -126,5 +138,6 @@ extension Published.Publisher {
         case emptySurName = "The surname should not be empty"
         case incorrectDeliveryDate = "The delivery date should be in the future"
         case incorrectDeliveryAddress = "The delivery address should not be empty"
+        case emptyText = "The text should not be empty"
     }
 }

@@ -10,11 +10,13 @@ import Shimmer
 import StripePaymentSheet
 
 struct OrdersView: View {
-    @State var selection: Order? = nil
     @State var grouping: Grouping = .none
+    @State var destination: Destination? = nil
     
     @StateObject var ordersModel = OrdersViewModel()
     @StateObject var paymentModel = StripeViewModel()
+    
+    @EnvironmentObject var userModel: UserViewModel
     
     var body: some View {
         NavigationStack {
@@ -77,17 +79,25 @@ struct OrdersView: View {
                         .padding()
                 }
             }
+            .navigationDestination(item: $destination) { destination in
+                switch destination {
+                    case .details(let order):
+                        DetailOrderView(order: order)
+                    case .support(let order):
+                        OrderSupportView(supporModel: .init(order, user: userModel.user))
+                }
+            }
         }
     }
     
     @ViewBuilder
     private func OrderRow(_ order: Order) -> some View {
-        NavigationLink {
-            DetailOrderView(order: order)
+        Button {
+            destination = .details(order)
         } label: {
             HStack {
                 Text("№\(order.id)")
-                    .foregroundStyle(.primary)
+                    .tint(.primary)
                 
                 Spacer()
                 
@@ -100,6 +110,12 @@ struct OrdersView: View {
                 UIPasteboard.general.string = String(order.id)
             } label: {
                 Label("Copy ID", systemImage: "document.on.clipboard")
+            }
+            
+            Button {
+                destination = .support(order)
+            } label: {
+                Label("Appeal to support", systemImage: "person.badge.shield.checkmark")
             }
             
             if case .awaitingPayment = order.status {
@@ -146,8 +162,14 @@ extension OrdersView {
             }
         }
     }
+    
+    enum Destination: Hashable {
+        case details(_ order: Order)
+        case support(_ order: Order)
+    }
 }
 
 #Preview {
     OrdersView()
+        .environmentObject(UserViewModel(.preview))
 }
