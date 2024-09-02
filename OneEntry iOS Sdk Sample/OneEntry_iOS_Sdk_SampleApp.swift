@@ -22,6 +22,18 @@ extension View {
                 ]
             )
     }
+    
+    @ViewBuilder
+    func configureTips() -> some View {
+        self
+            .onAppear {
+                do {
+                    try Tips.configure()
+                } catch {
+                    SwiftyBeaver.error(error)
+                }
+            }
+    }
 }
 
 @main
@@ -33,13 +45,7 @@ struct OneEntry_iOS_Sdk_SampleApp: App {
             ContentView()
                 .adjustModelContainer()
                 .initializeToasts()
-                .task {
-                    do {
-                        try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
-                    } catch {
-                        SwiftyBeaver.error(error)
-                    }
-                }
+                .configureTips()
         }
     }
 }

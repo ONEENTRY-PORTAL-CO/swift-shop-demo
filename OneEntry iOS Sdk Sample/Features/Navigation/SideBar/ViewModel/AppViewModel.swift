@@ -1,0 +1,41 @@
+//
+//  AppViewModel.swift
+//  OneEntry iOS Sdk Sample
+//
+//  Created by Archibbald on 08.03.2024.
+//
+
+import SwiftUI
+
+@MainActor
+final class AppViewModel: ObservableObject {
+    @Published var sideBarActive = false
+    @Published var screen: AppScreen = .home
+}
+
+extension AppViewModel {
+    enum AppScreen {
+        case home, catalog, favorites, cart, settings, orders
+    }
+}
+
+extension AppViewModel.AppScreen: TabItem {
+    var id: Self { self }
+    
+    var label: some View {
+        switch self {
+            case .home:
+                SwiftUI.Label("Home", systemImage: "house")
+            case .catalog:
+                SwiftUI.Label("Catalog", systemImage: "square.grid.2x2.fill")
+            case .favorites:
+                SwiftUI.Label("Favorites", systemImage: "heart")
+            case .cart:
+                SwiftUI.Label("Cart", systemImage: "cart")
+            case .settings:
+                SwiftUI.Label("Profile", systemImage: "person")
+            case .orders:
+                SwiftUI.Label("Orders", systemImage: "list.bullet")
+        }
+    }
+}

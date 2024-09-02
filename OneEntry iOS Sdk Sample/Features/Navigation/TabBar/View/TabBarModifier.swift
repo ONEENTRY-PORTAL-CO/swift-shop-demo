@@ -1,0 +1,79 @@
+//
+//  TabBarModifier.swift
+//  OneEntry iOS Sdk Sample
+//
+//  Created by Archibbald on 9/2/24.
+//
+
+import SwiftUI
+
+struct TabBarModifier<T: TabItem>: ViewModifier {
+    @Binding var selection: T
+    @Binding var pinned: T
+    
+    var allCases: [T] {
+        var allCases = Array(T.allCases)
+        
+        if let index = allCases.firstIndex(of: pinned), allCases.count > 5 {
+            allCases.swapAt(index, allCases.prefix(5).count - 1)
+            
+            print(index)
+        }
+        
+        return allCases
+    }
+    
+    func body(content: Content) -> some View {
+        content
+            .safeAreaInset(edge: .bottom, content: RowsView)
+    }
+    
+    @ViewBuilder
+    private func RowsView() -> some View {
+        HStack {
+            let prefix = allCases.prefix(5)
+            
+            ForEach(prefix) { tab in
+                tab.label
+                    .labelStyle(.bar)
+                    .foregroundStyle(selection == tab ? Color.accent : Color(uiColor: #colorLiteral(red: 0.6642268896, green: 0.6642268896, blue: 0.6642268896, alpha: 1)))
+                    .frame(maxWidth: .infinity)
+                    .onTapGesture {
+                        selection = tab
+                    }
+                    .modify { view in
+                        if allCases.count > 5 && tab == prefix.last {
+                            view
+                                .popoverTip(PinedTabTip())
+                                .contextMenu {
+                                    ForEach(allCases.dropFirst(5)) { contextTab in
+                                        Button {
+                                            selection = contextTab
+                                            pinned = contextTab
+                                        } label: {
+                                            contextTab.label
+                                        }
+                                    }
+                                }
+                        }
+                    }
+            }
+        }
+        .padding(7)
+        .background(.bar)
+        .overlay(alignment: .top) {
+            Divider()
+        }
+    }
+}
+
+@available(iOS 18.0, *)
+#Preview {
+    @Previewable @State var selection: AppViewModel.AppScreen = .cart
+    @Previewable @State var pined: AppViewModel.AppScreen = .settings
+    
+    Text("Hello, world!")
+        .configureTips()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .modifier(TabBarModifier(selection: $selection, pinned: $pined))
+}
