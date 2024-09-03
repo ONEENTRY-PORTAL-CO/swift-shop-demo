@@ -7,6 +7,13 @@
 
 import SwiftUI
 
+extension View {
+    func tabBarInsert<T: TabItem>(selection: Binding<T>, pinned: Binding<T>) -> some View {
+        self
+            .modifier(TabBarModifier(selection: selection, pinned: pinned))
+    }
+}
+
 struct TabBarModifier<T: TabItem>: ViewModifier {
     @Binding var selection: T
     @Binding var pinned: T
@@ -16,8 +23,6 @@ struct TabBarModifier<T: TabItem>: ViewModifier {
         
         if let index = allCases.firstIndex(of: pinned), allCases.count > 5 {
             allCases.swapAt(index, allCases.prefix(5).count - 1)
-            
-            print(index)
         }
         
         return allCases

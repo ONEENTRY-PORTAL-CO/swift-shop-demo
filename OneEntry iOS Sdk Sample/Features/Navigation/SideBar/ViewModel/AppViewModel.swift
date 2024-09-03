@@ -14,7 +14,7 @@ final class AppViewModel: ObservableObject {
 }
 
 extension AppViewModel {
-    enum AppScreen {
+    enum AppScreen: Int {
         case home, catalog, favorites, cart, settings, orders
     }
 }

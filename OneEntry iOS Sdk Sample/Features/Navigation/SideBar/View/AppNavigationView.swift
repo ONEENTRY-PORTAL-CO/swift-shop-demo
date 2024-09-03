@@ -14,6 +14,8 @@ struct AppNavigationView: View {
     @State private var category: Category = .all
     @State private var filter: Filter? = nil
     
+    @AppStorage("pinned-tab") var pinnedTab: AppViewModel.AppScreen = .settings
+    
     @StateObject private var appModel = AppViewModel()
     @StateObject private var orderModel = OrderViewModel()
     
@@ -23,49 +25,30 @@ struct AppNavigationView: View {
         TabView(selection: $appModel.screen) {
             Home()
                 .tag(AppViewModel.AppScreen.home)
-                .toolbar(.hidden, for: .tabBar)
-                .tabItem {
-                    Label("Home", systemImage: "house")
-                }
+                .toolbar(.hidden, for: .tabBar)                
             
             Catalog()
                 .tag(AppViewModel.AppScreen.catalog)
                 .toolbar(.hidden, for: .tabBar)
-                .tabItem {
-                    Label("Catalog", systemImage: "square.grid.2x2.fill")
-                }
             
             Favorites()
                 .tag(AppViewModel.AppScreen.favorites)
                 .toolbar(.hidden, for: .tabBar)
-                .tabItem {
-                    Label("Favorites", systemImage: "heart")
-                }
             
             Cart()
                 .tag(AppViewModel.AppScreen.cart)
                 .toolbar(.hidden, for: .tabBar)
-                .tabItem {
-                    Label("Cart", systemImage: "cart")
-                }
-                .badge(orderModel.cart.quantity)
-                .badgeColor(.accent)
             
             UserView()
                 .tag(AppViewModel.AppScreen.settings)
-                .tabItem {
-                    Label("Profile", systemImage: "person")
-                }
-            
-            
+                .toolbar(.hidden, for: .tabBar)
+                                        
             OrdersView()
                 .tag(AppViewModel.AppScreen.orders)
                 .toolbar(.hidden, for: .tabBar)
-                .tabItem {
-                    Label("Orders", systemImage: "list.bullet")
-                }                        
+                .hideMoreTab()
         }
-        .t
+        .tabBarInsert(selection: $appModel.screen, pinned: $pinnedTab)
         .navigationInsert(isActive: $appModel.sideBarActive) {
             SideBar()
         }
