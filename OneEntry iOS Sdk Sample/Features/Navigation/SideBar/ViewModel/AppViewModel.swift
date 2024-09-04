@@ -27,7 +27,7 @@ extension AppViewModel.AppScreen: TabItem {
             case .home:
                 SwiftUI.Label("Home", systemImage: "house")
             case .catalog:
-                SwiftUI.Label("Catalog", systemImage: "square.grid.2x2.fill")
+                SwiftUI.Label("Catalog", systemImage: "square.grid.2x2")
             case .favorites:
                 SwiftUI.Label("Favorites", systemImage: "heart")
             case .cart:

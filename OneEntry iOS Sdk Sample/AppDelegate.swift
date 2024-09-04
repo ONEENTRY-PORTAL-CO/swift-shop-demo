@@ -42,7 +42,15 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Messaging.messaging().delegate = self
         UNUserNotificationCenter.current().delegate = self
         
-        application.registerForRemoteNotifications()
+        Task {
+            do {
+                try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
+                
+                application.registerForRemoteNotifications()
+            } catch {
+                SwiftyBeaver.error(error)
+            }
+        }
         
         // Downloading vector images from the network
         SDImageCodersManager.shared.addCoder(SDImageSVGCoder.shared)

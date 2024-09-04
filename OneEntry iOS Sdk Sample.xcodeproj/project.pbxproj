@@ -22,18 +22,18 @@
 		7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */ = {isa = PBXBuildFile; productRef = 7588CE172BA0740400DC7CAC /* FetchingResult */; };
 		75A524302C48266800B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A5242F2C48266800B81EF3 /* OneEntry */; };
 		75A524332C48273300B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A524322C48273300B81EF3 /* OneEntry */; };
-		75B955142C66542F0014CAC0 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 75B955132C66542F0014CAC0 /* GoogleService-Info.plist */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */ = {isa = PBXBuildFile; productRef = 75CA03C62B9069C8005B1C0C /* SwiftyBeaver */; };
 		75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = 75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */; };
 		75E55B702C454E35007524FD /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75E55B6F2C454E35007524FD /* OneEntry */; };
 		75E55B732C454F01007524FD /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75E55B722C454F01007524FD /* OneEntry */; };
+		75EB70B32C887391001DE50B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 75EB70B22C887391001DE50B /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "OneEntry-iOS-Sdk-Sample-Info.plist"; sourceTree = SOURCE_ROOT; };
-		75B955132C66542F0014CAC0 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneEntry iOS Sdk Sample.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		75EB70B22C887391001DE50B /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -74,8 +74,8 @@
 		75CA03A12B8F8F3E005B1C0C = {
 			isa = PBXGroup;
 			children = (
+				75EB70B22C887391001DE50B /* GoogleService-Info.plist */,
 				7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */,
-				75B955132C66542F0014CAC0 /* GoogleService-Info.plist */,
 				757B05A22C7240FB0007D754 /* OneEntry iOS Sdk Sample */,
 				75CA03AB2B8F8F3E005B1C0C /* Products */,
 			);
@@ -184,7 +184,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				75B955142C66542F0014CAC0 /* GoogleService-Info.plist in Resources */,
+				75EB70B32C887391001DE50B /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
