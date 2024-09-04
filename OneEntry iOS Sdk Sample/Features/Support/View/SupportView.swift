@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-struct OrderSupportView: View {
-    @StateObject var supporModel: OrderSupportViewModel
+struct SupportView: View {
+    @StateObject var supportModel: SupportViewModel
     
     @FocusState var focus: FieldFocus?
     
@@ -18,9 +18,9 @@ struct OrderSupportView: View {
         Form {
             FormSection(
                 title: "E-mail",
-                error: supporModel.emailError?.localized
+                error: supportModel.emailError?.localized
             ) {
-                TextField("oneentry@sample.com", text: $supporModel.email)
+                TextField("oneentry@sample.com", text: $supportModel.email)
                     .textContentType(.emailAddress)
                     .submitLabel(.continue)
                     .focused($focus, equals: .email)
@@ -28,9 +28,9 @@ struct OrderSupportView: View {
             
             FormSection(
                 title: "First name",
-                error: supporModel.nameError?.localized
+                error: supportModel.nameError?.localized
             ) {
-                TextField("One", text: $supporModel.name)
+                TextField("One", text: $supportModel.name)
                     .textContentType(.name)
                     .submitLabel(.continue)
                     .focused($focus, equals: .name)
@@ -38,9 +38,9 @@ struct OrderSupportView: View {
                 
             FormSection(
                 title: "Second name",
-                error: supporModel.surnameError?.localized
+                error: supportModel.surnameError?.localized
             ) {
-                TextField("Entry", text: $supporModel.surname)
+                TextField("Entry", text: $supportModel.surname)
                     .textContentType(.familyName)
                     .submitLabel(.continue)
                     .focused($focus, equals: .surname)
@@ -48,18 +48,18 @@ struct OrderSupportView: View {
             
             FormSection(
                 title: "Title",
-                error: supporModel.titleError?.localized
+                error: supportModel.titleError?.localized
             ) {
-                TextField("Topic", text: $supporModel.title)
+                TextField("Topic", text: $supportModel.title)
                     .submitLabel(.continue)
                     .focused($focus, equals: .title)
             }
             
             FormSection(
                 title: "Text",
-                error: supporModel.bodyError?.localized
+                error: supportModel.bodyError?.localized
             ) {
-                TextEditor(text: $supporModel.body)
+                TextEditor(text: $supportModel.body)
                     .focused($focus, equals: .body)
                     .frame(minHeight: 100)
             }
@@ -67,14 +67,14 @@ struct OrderSupportView: View {
             Section {
                 AuthButton(title: "Submit", action: submit)
                     .weight(.bold)
-                    .loadable(supporModel.loading)
-                    .disabled(!supporModel.isValid)
-                    .opacity(supporModel.isValid ? 1 : 0.5)
+                    .loadable(supportModel.loading)
+                    .disabled(!supportModel.isValid)
+                    .opacity(supportModel.isValid ? 1 : 0.5)
                     .tint(Color.white)
                     .listRowBackground(Color.clear)
                     .frame(maxWidth: .infinity)
-                    .animation(.default, value: supporModel.isValid)
-                    .animation(.default, value: supporModel.loading)
+                    .animation(.default, value: supportModel.isValid)
+                    .animation(.default, value: supportModel.loading)
             }
         }
         .navigationTitle("Support")
@@ -124,10 +124,10 @@ struct OrderSupportView: View {
     }
 }
 
-extension OrderSupportView {
+extension SupportView {
     func submit() {
         Task {
-            await supporModel.submit()
+            await supportModel.submit()
             
             dismiss()
         }
@@ -145,7 +145,7 @@ extension OrderSupportView {
 #if DEBUG
 #Preview {
     NavigationStack {
-        OrderSupportView(supporModel: .init(.paid, user: .preview))
+        SupportView(supportModel: OrderSupportViewModel(.paid, user: .preview))
     }
 }
 #endif

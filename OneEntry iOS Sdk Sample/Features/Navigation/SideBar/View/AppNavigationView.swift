@@ -20,34 +20,37 @@ struct AppNavigationView: View {
     @StateObject private var orderModel = OrderViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
+    @EnvironmentObject var userModel: UserViewModel
     
     var body: some View {
         TabView(selection: $appModel.screen) {
-            Home()
-                .tag(AppViewModel.AppScreen.home)
-                .toolbar(.hidden, for: .tabBar)                
-            
-            Catalog()
-                .tag(AppViewModel.AppScreen.catalog)
-                .toolbar(.hidden, for: .tabBar)
-            
-            Favorites()
-                .tag(AppViewModel.AppScreen.favorites)
-                .toolbar(.hidden, for: .tabBar)
-            
-            Cart()
-                .tag(AppViewModel.AppScreen.cart)
-                .toolbar(.hidden, for: .tabBar)
-            
-            UserView()
-                .tag(AppViewModel.AppScreen.settings)
-                .toolbar(.hidden, for: .tabBar)
-                .hideMoreTab()
-                                        
-            OrdersView()
-                .tag(AppViewModel.AppScreen.orders)
-                .toolbar(.hidden, for: .tabBar)
-                .hideMoreTab()
+            Group {
+                Home()
+                    .tag(AppViewModel.AppScreen.home)
+                
+                Catalog()
+                    .tag(AppViewModel.AppScreen.catalog)
+                
+                Favorites()
+                    .tag(AppViewModel.AppScreen.favorites)
+                
+                Cart()
+                    .tag(AppViewModel.AppScreen.cart)
+                
+                UserView()
+                    .tag(AppViewModel.AppScreen.settings)
+                    .hideMoreTab()
+                
+                OrdersView()
+                    .tag(AppViewModel.AppScreen.orders)
+                    .hideMoreTab()
+                
+                SupportView(supportModel: .init(with: userModel.user))
+                    .tag(AppViewModel.AppScreen.support)
+                    .tabBarInsets()
+                    .hideMoreTab()
+            }
+            .toolbar(.hidden, for: .tabBar)
         }
         .tabBarInsert(selection: $appModel.screen, pinned: $pinnedTab)
         .navigationInsert(isActive: $appModel.sideBarActive) {

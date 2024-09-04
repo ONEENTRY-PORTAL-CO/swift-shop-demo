@@ -83,8 +83,10 @@ struct OrdersView: View {
                 switch destination {
                     case .details(let order):
                         DetailOrderView(order: order)
+                            .tabBarVisible(false)
                     case .support(let order):
-                        OrderSupportView(supporModel: .init(order, user: userModel.user))
+                        SupportView(supportModel: OrderSupportViewModel(order, user: userModel.user))
+                            .tabBarVisible(false)
                 }
             }
             .tabBarInsets()

@@ -15,7 +15,7 @@ final class AppViewModel: ObservableObject {
 
 extension AppViewModel {
     enum AppScreen: Int {
-        case home, catalog, favorites, cart, settings, orders
+        case home, catalog, favorites, cart, settings, orders, support
     }
 }
 
@@ -35,7 +35,9 @@ extension AppViewModel.AppScreen: TabItem {
             case .settings:
                 SwiftUI.Label("Profile", systemImage: "person")
             case .orders:
-                SwiftUI.Label("Orders", systemImage: "list.bullet")
+                SwiftUI.Label("Orders", systemImage: "list.bullet.clipboard")
+            case .support:
+                SwiftUI.Label("Support", systemImage: "person.2.badge.gearshape")
         }
     }
 }

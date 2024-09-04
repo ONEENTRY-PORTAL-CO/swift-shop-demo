@@ -44,7 +44,6 @@ struct DetailOrderView: View {
         }
         .navigationTitle("№\(order.id)")
         .navigationBarTitleDisplayMode(.inline)
-        .tabBarVisible(false)
         .paymentSheet(
             isPresented: $paymentModel.showPaymentSheet,
             paymentSheet: paymentModel.paymentSheet,

@@ -33,7 +33,8 @@ struct SideBar: View {
             }
             
             SideBarItem("Contacts", image: Image(systemName: "phone.bubble.left")) {
-                
+                appModel.screen = .support
+                appModel.sideBarActive = false
             }
             
             Spacer()
