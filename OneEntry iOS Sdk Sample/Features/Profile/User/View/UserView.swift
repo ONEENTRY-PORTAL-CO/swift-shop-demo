@@ -36,6 +36,7 @@ struct UserView: View {
             .animation(.snappy, value: userModel.loading)
             .animation(.snappy, value: userModel.shouldSave)
         }
+        .tabBarInsets()
     }
     
     @ViewBuilder

@@ -87,6 +87,7 @@ struct OrdersView: View {
                         OrderSupportView(supporModel: .init(order, user: userModel.user))
                 }
             }
+            .tabBarInsets()
         }
     }
     

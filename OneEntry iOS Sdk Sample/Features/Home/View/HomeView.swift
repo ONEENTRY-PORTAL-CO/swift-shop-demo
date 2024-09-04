@@ -75,6 +75,7 @@ struct HomeView: View {
                     .opacity(opacity)
             }
         }
+        .tabBarInsets()
     }
     
     @ViewBuilder

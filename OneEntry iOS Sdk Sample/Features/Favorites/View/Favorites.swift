@@ -26,6 +26,7 @@ struct Favorites: View {
                         }
                     }
                 }
+                .tabBarInsets()
         }
     }
     

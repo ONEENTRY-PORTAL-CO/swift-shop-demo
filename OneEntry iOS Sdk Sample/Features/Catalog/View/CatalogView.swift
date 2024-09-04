@@ -103,7 +103,8 @@ struct CatalogView: View {
             .presentationDetents([.height(500), .large])
             .presentationDragIndicator(.visible)
             .environmentObject(filterModel)
-        }        
+        }
+        .tabBarInsets()
     }
     
     @ViewBuilder

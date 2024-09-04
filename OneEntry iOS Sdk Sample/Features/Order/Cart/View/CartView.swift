@@ -62,6 +62,7 @@ struct CartView: View {
                 view
             }
         }
+        .tabBarInsets()
     }
     
     @ViewBuilder

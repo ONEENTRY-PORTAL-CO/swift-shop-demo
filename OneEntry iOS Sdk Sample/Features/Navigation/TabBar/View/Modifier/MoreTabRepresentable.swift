@@ -11,11 +11,35 @@ extension View {
     @ViewBuilder
     func hideMoreTab() -> some View {
         self
-            .background(MoreTabRepresentable())
+            .modifier(MoreTabHidingModifier())
     }
 }
 
-struct MoreTabRepresentable: UIViewRepresentable {
+fileprivate struct MoreTabHidingModifier: ViewModifier {
+    @State var hided = false
+    
+    func body(content: Content) -> some View {
+        content
+            .overlay {
+                if !hided {
+                    Color.primary.colorInvert()
+                }
+            }
+            .background {
+                if !hided {
+                    MoreTabRepresentable {
+                        withAnimation(.default.speed(1.5)) {
+                            hided = true
+                        }
+                    }
+                }
+            }
+    }
+}
+
+fileprivate struct MoreTabRepresentable: UIViewRepresentable {
+    var perform: () -> Void
+    
     func makeUIView(context: Context) -> some UIView {
         let view = UIView(frame: .zero)
         view.backgroundColor = .clear
@@ -23,15 +47,14 @@ struct MoreTabRepresentable: UIViewRepresentable {
         DispatchQueue.main.async {
             if let controller = view.tabBarController {
                 controller.moreNavigationController.navigationBar.isHidden = true
+                perform()
             }
         }
         
         return view
     }
     
-    func updateUIView(_ uiView: UIViewType, context: Context) {
-        
-    }
+    func updateUIView(_ uiView: UIViewType, context: Context) { }
 }
 
 extension UIView {
