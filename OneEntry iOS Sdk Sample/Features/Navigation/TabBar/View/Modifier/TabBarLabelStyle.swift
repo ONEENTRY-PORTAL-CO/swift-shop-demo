@@ -15,10 +15,12 @@ struct TabBarLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         VStack(spacing: 7) {
             configuration.icon
-                .font(.system(size: 18, weight: .medium))
+                .font(.title3)
+                .fontWeight(.medium)
             
             configuration.title
-                .font(.system(size: 10, weight: .medium))
+                .font(.caption2)
+                .fontWeight(.medium)
         }
     }
 }

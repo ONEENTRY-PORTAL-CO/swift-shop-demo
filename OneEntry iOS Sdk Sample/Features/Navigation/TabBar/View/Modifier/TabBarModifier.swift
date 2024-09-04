@@ -53,36 +53,31 @@ struct TabBarModifier<T: TabItem>: ViewModifier {
                 let prefix = allCases.prefix(5)
                 
                 ForEach(prefix) { tab in
-                    Button {
-                        selection = tab
-                    } label: {
-                        tab.label
-                            .labelStyle(.bar)
-                            .foregroundStyle(selection == tab ? Color.accent : Color(uiColor: #colorLiteral(red: 0.6642268896, green: 0.6642268896, blue: 0.6642268896, alpha: 1)))
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.plain)
-                    .modify { view in
-                        if allCases.count > 5 && tab == prefix.last {
-                            view
-                                .contextMenu {
-                                    ForEach(allCases.dropFirst(5)) { contextTab in
-                                        Button {
-                                            selection = contextTab
-                                            pinned = contextTab
-                                        } label: {
-                                            contextTab.label
-                                        }
+                    tab.label
+                        .labelStyle(.bar)
+                        .foregroundStyle(selection == tab ? Color.accent : Color(uiColor: #colorLiteral(red: 0.6642268896, green: 0.6642268896, blue: 0.6642268896, alpha: 1)))
+                        .frame(maxWidth: .infinity)
+                        .contextMenu {
+                            if allCases.count > 5 && tab == prefix.last {
+                                ForEach(allCases.dropFirst(5)) { contextTab in
+                                    Button {
+                                        selection = contextTab
+                                        pinned = contextTab
+                                    } label: {
+                                        contextTab.label
                                     }
                                 }
+                            }
                         }
-                    }
-                    .background {
-                        if tab == prefix.last {
-                            Color.clear
-                                .popoverTip(PinedTabTip())
+                        .background {
+                            if tab == prefix.last {
+                                Color.clear
+                                    .popoverTip(PinedTabTip())
+                            }
                         }
-                    }
+                        .onTapGesture {
+                            selection = tab
+                        }
                 }
             }
             .size { size in
