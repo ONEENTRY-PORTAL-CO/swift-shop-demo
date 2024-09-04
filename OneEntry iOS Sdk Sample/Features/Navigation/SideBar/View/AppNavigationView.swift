@@ -42,6 +42,7 @@ struct AppNavigationView: View {
             UserView()
                 .tag(AppViewModel.AppScreen.settings)
                 .toolbar(.hidden, for: .tabBar)
+                .hideMoreTab()
                                         
             OrdersView()
                 .tag(AppViewModel.AppScreen.orders)
