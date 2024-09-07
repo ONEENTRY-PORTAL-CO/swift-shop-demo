@@ -14,6 +14,7 @@ struct User: Identifiable, Hashable {
     var surname: String
     var email: String
     var phone: String
+    var address: String?
 }
 
 extension User {
@@ -28,6 +29,7 @@ extension User {
         let surname = user.formData.en_US.surname?.stringValue
         let email = user.formData.en_US.email?.stringValue
         let phone = user.formData.en_US.phone?.stringValue
+        let address = user.formData.en_US.address?.stringValue
         
         guard let name, let surname, let email, let phone else { throw UserError.decrypted }
         
@@ -36,6 +38,7 @@ extension User {
         self.surname = surname
         self.email = email
         self.phone = phone
+        self.address = address
     }
 }
 

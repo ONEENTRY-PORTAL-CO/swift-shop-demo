@@ -19,6 +19,7 @@ final class RegistrationViewModel: PhoneViewModel {
     @Published var confirmation = ""
     @Published var name = ""
     @Published var surname = ""
+    @Published var address = ""
     
     @Published var navigate = false
     
@@ -113,6 +114,10 @@ final class RegistrationViewModel: PhoneViewModel {
                     FormData(marker: "phone", value: formatted)
                     FormData(marker: "name", value: name)
                     FormData(marker: "surname", value: surname)
+                    
+                    if !address.isEmpty {
+                        FormData(marker: "address", value: address)
+                    }
                 }
                 
                 NotificationData(

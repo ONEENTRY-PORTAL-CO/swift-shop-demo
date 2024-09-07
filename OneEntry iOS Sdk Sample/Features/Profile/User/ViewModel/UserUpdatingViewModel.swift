@@ -17,6 +17,7 @@ class UserUpdatingViewModel: PhoneViewModel {
     @Published var name = ""
     @Published var surname = ""
     @Published var email = ""
+    @Published var address = ""
     @Published var loading = false
     
     @Published private(set) var user: User
@@ -26,6 +27,7 @@ class UserUpdatingViewModel: PhoneViewModel {
     @Published private(set) var surnameChanged = false
     @Published private(set) var emailChanged = false
     @Published private(set) var phoneChanged = false
+    @Published private(set) var addressChanged = false
     
     @Published private(set) var nameFailureMessage: String? = nil
     @Published private(set) var surnameFailureMessage: String? = nil
@@ -43,6 +45,7 @@ class UserUpdatingViewModel: PhoneViewModel {
         self.surname = user.surname
         self.email = user.email
         self.unformattedPhone = user.phone
+        self.address = user.address ?? ""
         
         Publishers.CombineLatest4(
             $nameChanged,
@@ -51,6 +54,8 @@ class UserUpdatingViewModel: PhoneViewModel {
             $phoneChanged
         )
         .map { $0 || $1 || $2 || $3 }
+        .combineLatest($addressChanged)
+        .map { $0 || $1 }
         .assign(to: &$shouldSave)
         
         Publishers.CombineLatest(
@@ -100,6 +105,13 @@ class UserUpdatingViewModel: PhoneViewModel {
             }
         }
         .store(in: &cancellable)
+        
+        $address
+            .debounce(for: 0.2, scheduler: RunLoop.main)
+            .sink { [weak self] address in
+                self?.addressChanged = address != (self?.user.address ?? "")
+            }
+            .store(in: &cancellable)
     }
     
     func save() async {
@@ -118,6 +130,10 @@ class UserUpdatingViewModel: PhoneViewModel {
                     FormData(marker: "phone", value: "\(phone)")
                     FormData(marker: "name", value: name)
                     FormData(marker: "surname", value: surname)
+                    
+                    if !address.isEmpty {
+                        FormData(marker: "address", value: address)
+                    }
                 }
             }
         } catch {

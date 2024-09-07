@@ -83,6 +83,15 @@ struct UserView: View {
                     description: phoneFailureMessage ?? warningDescription,
                     accent: phoneFailureMessage != nil ? .red : .orange
                 )
+            
+            UnderlinedTextField("Address (optional)", text: $userModel.address)
+                .placeholder("New York")
+                .failure(
+                    userModel.addressChanged,
+                    title: "Save the address",
+                    description: warningDescription,
+                    accent: .orange
+                )
         }
     }
 }

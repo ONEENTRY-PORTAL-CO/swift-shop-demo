@@ -97,6 +97,12 @@ struct CreatingAccountView: View {
                 .submitLabel(.next)
                 .animation(.snappy, value: emailFailureMessage)
             
+            UnderlinedTextField("Your address (optional)", text: $registrationModel.address)
+                .placeholder("New York")
+                .focused($focus, equals: .address)
+                .textContentType(.fullStreetAddress)
+                .submitLabel(.next)
+            
             UnderlinedTextField("Create password", text: $registrationModel.password)
                 .placeholder("password")
                 .secure()
@@ -152,7 +158,7 @@ struct CreatingAccountView: View {
 
 extension CreatingAccountView {
     enum Focus {
-        case phone, email, password, confirmation, name, surname
+        case phone, email, address, password, confirmation, name, surname
     }
 }
 
@@ -160,7 +166,8 @@ extension CreatingAccountView.Focus? {
     mutating func nextValue() {
         self = switch self {
             case .phone: .email
-            case .email: .password
+            case .email: .address
+            case .address: .password
             case .password: .confirmation
             case .confirmation: .name
             case .name: .surname

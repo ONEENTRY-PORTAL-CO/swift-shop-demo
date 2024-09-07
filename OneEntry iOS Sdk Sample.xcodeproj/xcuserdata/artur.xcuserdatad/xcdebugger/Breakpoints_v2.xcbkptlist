@@ -56,22 +56,22 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "635F9B56-D76D-4033-AECA-057329DBACFD"
+            uuid = "D9EEAC08-1E26-48FB-B2A6-4AA072188A3B"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "Yes"
-            filePath = "OneEntry iOS Sdk Sample/Features/Profile/Shared/Extensions/Publisher+Validators.swift"
+            filePath = "../../Swift/OneEntry/Source code/OneEntry/Sources/Features/Auth/Services/AuthService.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "86"
-            endingLineNumber = "86"
-            landmarkName = "confirmationValidatorPublisher(_:)"
-            landmarkType = "9">
+            startingLineNumber = "39"
+            endingLineNumber = "39"
+            landmarkName = "token"
+            landmarkType = "24">
             <Actions>
                <BreakpointActionProxy
                   ActionExtensionID = "Xcode.BreakpointAction.DebuggerCommand">
                   <ActionContent
-                     consoleCommand = "po (password, confirmation)">
+                     consoleCommand = "po accessToken">
                   </ActionContent>
                </BreakpointActionProxy>
             </Actions>
