@@ -10,6 +10,7 @@ import Shimmer
 
 struct CartView: View {
     @EnvironmentObject var orderModel: OrderViewModel
+    @EnvironmentObject var userModel: UserViewModel
     
     @State private var contentPosition: CGFloat = .zero
     @State private var navigationPosition: CGFloat = .zero
@@ -63,6 +64,9 @@ struct CartView: View {
             }
         }
         .tabBarInsets()
+        .onAppear {
+            orderModel.address = userModel.address
+        }
     }
     
     @ViewBuilder
