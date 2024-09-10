@@ -30,30 +30,46 @@ extension AnyProduct {
          */
         guard product.sku != "sh.dv" else { return nil }
         
-        let image = product.attributeValues?.en_US.image?
+        let langCode = Locale.current.identifier
+        
+        let image = product
+            .attributeValues?[langCode]
+            .image?
             .imageValues?.first?
             .downloadLink
         
-        let title = product.localizeInfos?.en_US?
+        let title = product
+            .localizeInfos?[langCode]?
             .title
         
-        let price = product.attributeValues?.en_US.price?
+        let price = product
+            .attributeValues?[langCode]
+            .price?
             .doubleValue
         
-        let description = product.attributeValues?.en_US.description?
+        let description = product
+            .attributeValues?[langCode]
+            .description?
             .textValues?
             .first?
             .plainValue
         
-        let color = product.attributeValues?.en_US.color?
+        let color = product
+            .attributeValues?[langCode]
+            .color?
             .listValues
         
-        let rate = product.attributeValues?.en_US.rate?
+        let rate = product
+            .attributeValues?[langCode]
+            .rate?
             .doubleValue
         
         guard let title, let price, let image else { return nil }
         
-        let sticker = product.attributeValues?.en_US.sticker?.listValues
+        let sticker = product
+            .attributeValues?[langCode]
+            .sticker?
+            .listValues
         
         self.id = product.id
         self.title = title

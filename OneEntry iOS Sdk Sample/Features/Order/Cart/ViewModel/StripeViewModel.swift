@@ -66,12 +66,14 @@ final class StripeViewModel: ObservableObject {
         loading = true
         
         do {
+            let langCode = Locale.current.identifier
             let details = try await OrdersService.shared
                 .create(
                     storage: "delivery",
                     form: "delivery",
                     payment: "stripe",
-                    langCode: "en_US") {
+                    langCode: langCode
+                ) {
                         FormDataContainer {
                             FormData(marker: "address", value: details.address)
                             FormData(type: \.dateTime, marker: "date", value: .init(details.date))

@@ -63,8 +63,9 @@ final class ProductViewModel: ObservableObject {
     
     private func fetchSimilar() async {
         do {
+            let langCode = Locale.current.identifier
             let similar = try await CatalogService.shared
-                .relatedProducts(product: product.id, langCode: "en_US")
+                .relatedProducts(product: product.id, langCode: langCode)
                 .items
                 .compactMap { AnyProduct(from: $0) }
             
@@ -82,13 +83,14 @@ final class ProductViewModel: ObservableObject {
     
     private func fetchRelated(blocks: [OneEntryBlock]) async {
         do {
+            let langCode = Locale.current.identifier
             let similar = blocks.first { $0.identifier.contains("related-products") }
             
             guard let similar else { throw FetchingError.relatedBlockNotFound }
             
             let products = try await BlocksService
                 .shared
-                .products(similar.identifier, langCode: "en_US")
+                .products(similar.identifier, langCode: langCode)
                 .items
                 .compactMap { AnyProduct(from: $0) }
             
@@ -126,8 +128,9 @@ final class ProductViewModel: ObservableObject {
         
         guard let sets else { throw FetchingError.setBlockNotFound }
         
+        let langCode = Locale.current.identifier
         let similar = try await BlocksService.shared
-            .similarProducts(sets.identifier, langCode: "en_US")
+            .similarProducts(sets.identifier, langCode: langCode)
             .items
             .filter { product in
                 let skus = product.sku?.components(separatedBy: ".")
@@ -144,7 +147,7 @@ final class ProductViewModel: ObservableObject {
             for sku in skus {
                 group.addTask {
                     let product = try? await CatalogService.shared
-                        .products(langCode: "en_US") {
+                        .products(langCode: langCode) {
                             OneEntryFilter(attributeMarker: "sku", conditionMarker: .eq, conditionValue: sku)
                         }
                         .items

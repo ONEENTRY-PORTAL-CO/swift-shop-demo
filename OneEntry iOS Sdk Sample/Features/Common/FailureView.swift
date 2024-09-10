@@ -13,6 +13,8 @@ import OneEntry
 struct FailureView: View {
     let error: any Error
     
+    @Environment(\.locale) var locale
+    
     var body: some View {
         ZStack {
             PlanetsBackgroundView()
@@ -25,7 +27,7 @@ struct FailureView: View {
                 
                 if let error = error as? OneEntryError,
                    let page = error.pageData,
-                   let attribute = page.attributeValues?.en_US.image,
+                   let attribute = page.attributeValues?[locale.identifier].image,
                    let url = attribute.imageValues?.first?.downloadLink {
 
                     WebImage(url: URL(string: url))

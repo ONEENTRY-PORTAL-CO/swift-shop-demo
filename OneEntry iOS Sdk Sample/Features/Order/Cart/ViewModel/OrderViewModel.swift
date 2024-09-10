@@ -103,7 +103,8 @@ extension OrderViewModel {
              To get out of this situation, we added delivery to the product catalog.
              Let's use a filter, we will find it by SKU and convert it to a Swift model
              */
-            let products = try await CatalogService.shared.products(page: "shared", langCode: "en_US") {
+            let langCode = Locale.current.identifier
+            let products = try await CatalogService.shared.products(page: "shared", langCode: langCode) {
                 OneEntryFilter(
                     attributeMarker: "sku",
                     conditionMarker: .eq,

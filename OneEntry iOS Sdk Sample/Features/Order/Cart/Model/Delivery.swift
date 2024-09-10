@@ -37,10 +37,25 @@ extension Delivery {
     }
     
     init?(from product: OneEntryProduct) {
-        let title = product.localizeInfos?.en_US?.title
-        let image = product.attributeValues?.en_US.image?.imageValues?.first?.downloadLink
+        let langCode = Locale.current.identifier
+        
+        let title = product
+            .localizeInfos?[langCode]?
+            .title
+        
+        let image = product
+            .attributeValues?[langCode]
+            .image?
+            .imageValues?
+            .first?
+            .downloadLink
+        
+        let currency = product
+            .attributeValues?[langCode]
+            .currency?
+            .stringValue
+        
         let price = product.price
-        let currency = product.attributeValues?.en_US.currency?.stringValue
         
         guard let title, let image, let price, let currency else { return nil }
         

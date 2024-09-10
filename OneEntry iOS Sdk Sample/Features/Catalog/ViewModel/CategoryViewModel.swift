@@ -121,12 +121,14 @@ final class CategoryViewModel: ObservableObject {
     }
     
     private func fetchResult() async throws -> OneEntryResult<OneEntryProduct> {
+        let langCode = Locale.current.identifier
+        
         return if category == .all {
             try await CatalogService.shared
                 .products(
                     offset: offset,
                     limit: limit,
-                    langCode: "en_US",
+                    langCode: langCode,
                     sortKey: sort?.key,
                     sortOrder: sort?.direction,
                     filters: filters
@@ -137,7 +139,7 @@ final class CategoryViewModel: ObservableObject {
                     page: category.url,
                     offset: offset,
                     limit: limit,
-                    langCode: "en_US",
+                    langCode: langCode,
                     sortKey: sort?.key,
                     sortOrder: sort?.direction,
                     filters: filters

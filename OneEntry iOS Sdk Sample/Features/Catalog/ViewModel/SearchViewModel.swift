@@ -48,9 +48,10 @@ final class SearchViewModel: ObservableObject {
             
     private func search(_ text: String) async {
         do {
+            let langCode = Locale.current.identifier
             let result = try await CatalogService
                 .shared
-                .quickSearch(text, langCode: "en_US")
+                .quickSearch(text, langCode: langCode)
             
             let products = try await processSearching(result)
             
@@ -68,12 +69,14 @@ final class SearchViewModel: ObservableObject {
     }
     
     nonisolated private func processSearching(_ results: [OneEntrySearchProduct]) async throws -> [AnyProduct] {
+        let langCode = Locale.current.identifier
+        
         let products: [AnyProduct] = await withTaskGroup(of: AnyProduct?.self) { group in
             for result in results {
                 group.addTask {
                     let product = try? await CatalogService
                         .shared
-                        .product(with: result.id, langCode: "en_US")
+                        .product(with: result.id, langCode: langCode)
                     
                     guard let product else { return nil }
                     

@@ -41,12 +41,13 @@ final class OrdersViewModel: ObservableObject {
 private extension OrdersViewModel {
     func executeOrdersReceiving() async {
         do {
+            let langCode = Locale.current.identifier
             let result = try await OrdersService.shared
                 .orders(
                     storage: "delivery",
                     offset: offset,
                     limit: limit,
-                    langCode: "en_US"
+                    langCode: langCode
                 )
             
             guard !Task.isCancelled else { return }

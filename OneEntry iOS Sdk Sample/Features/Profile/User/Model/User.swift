@@ -25,11 +25,32 @@ extension User {
     /// Преобразуем "некрасивые" данные OneEntry в более удобные формат
     /// - Parameter user: Модель данных OneEntry
     init(from user: OneEntry.User) throws {
-        let name = user.formData.en_US.name?.stringValue
-        let surname = user.formData.en_US.surname?.stringValue
-        let email = user.formData.en_US.email?.stringValue
-        let phone = user.formData.en_US.phone?.stringValue
-        let address = user.formData.en_US.address?.stringValue
+        let langCode = Locale.current.identifier
+        
+        let name = user
+            .formData[dynamicMember: langCode]
+            .name?
+            .stringValue
+        
+        let surname = user
+            .formData[dynamicMember: langCode]
+            .surname?
+            .stringValue
+        
+        let email = user
+            .formData[dynamicMember: langCode]
+            .email?
+            .stringValue
+        
+        let phone = user
+            .formData[dynamicMember: langCode]
+            .phone?
+            .stringValue
+        
+        let address = user
+            .formData[dynamicMember: langCode]
+            .address?
+            .stringValue
         
         guard let name, let surname, let email, let phone else { throw UserError.decrypted }
         

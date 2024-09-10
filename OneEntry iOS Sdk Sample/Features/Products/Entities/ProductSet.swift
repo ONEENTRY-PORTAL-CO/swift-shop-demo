@@ -48,8 +48,17 @@ extension ProductSet: ProductType {
     }
     
     init?(from product: OneEntryProduct, products: [AnyProduct]) {
-        let title = product.localizeInfo(languageCode: "en_US")?.title
-        let price = product.localizeAttribute("price", languageCode: "en_US")?.doubleValue
+        let langCode = Locale.current.identifier
+        
+        let title = product
+            .localizeInfos?[langCode]?
+            .title
+        
+        let price = product
+            .attributeValues?[langCode]
+            .price?
+            .doubleValue
+        
         let parent = AnyProduct(from: product)
         
         guard let title, let price, let parent else { return nil }

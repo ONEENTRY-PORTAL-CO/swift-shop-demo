@@ -18,24 +18,29 @@ struct RecentBlock: Identifiable {
 
 extension RecentBlock {
     init?(from block: OneEntryBlock) {
+        let langCode = Locale.current.identifier
+        
         let background = block
-            .localizeAttribute("background", languageCode: "en_US")?
+            .attributeValues?[langCode]
+            .background?
             .imageValues?
             .first?
             .downloadLink
         
         let title = block
-            .localizeInfo(languageCode: "en_US")?
+            .localizeInfos?[langCode]?
             .title
         
         let content = block
-            .localizeAttribute("image", languageCode: "en_US")?
+            .attributeValues?[langCode]
+            .image?
             .imageValues?
             .first?
             .downloadLink
         
         let sticker = block
-            .localizeAttribute("sticker", languageCode: "en_US")?
+            .attributeValues?[langCode]
+            .sticker?
             .listValues
         
         guard let background, let title, let content else { return nil }

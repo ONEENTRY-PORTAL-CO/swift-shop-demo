@@ -24,12 +24,20 @@ final class HomeReceiver {
         
     private func fetchImages() async {
         do {
+            let langCode = Locale.current.identifier
             let page = try await PagesService
                 .shared
-                .page(with: "home_header", langCode: "en_US")
+                .page(with: "home_header", langCode: langCode)
                         
-            let header = page.localizeAttribute("header", languageCode: "en_US")?.imageValues
-            let group = page.localizeAttribute("logo", languageCode: "en_US")?.imageValues
+            let header = page
+                .attributeValues?[langCode]
+                .header?
+                .imageValues
+            
+            let group = page
+                .attributeValues?[langCode]
+                .logo?
+                .imageValues
             
             let darkBackground = header?.first { $0.filename.contains("dark") }
             let lightBackground = header?.first { $0.filename.contains("light") }
@@ -66,16 +74,18 @@ final class HomeReceiver {
     
     private func fetchContent() async {
         do {
+            let langCode = Locale.current.identifier
+            
             async let recent = PagesService.shared
-                .blocks(page: "home_recent", langCode: "en_US")
+                .blocks(page: "home_recent", langCode: langCode)
                 .compactMap { RecentBlock(from: $0) }
             
             async let categories = PagesService.shared
-                .children(for: "catalog", langCode: "en_US")
+                .children(for: "catalog", langCode: langCode)
                 .compactMap { Category(from: $0) }
             
             async let content = PagesService.shared
-                .blocks(page: "home_content", langCode: "en_US")
+                .blocks(page: "home_content", langCode: langCode)
                 .compactMap { ContentBlock(from: $0) }
             
             let result = try await ContentResult(

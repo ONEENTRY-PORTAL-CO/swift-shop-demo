@@ -103,7 +103,8 @@ final class RegistrationViewModel: PhoneViewModel {
                 []
             }
             
-            try await AuthService.shared.signUp(marker: "email", form: "user", langCode: "en_US") {
+            let langCode = Locale.current.identifier
+            try await AuthService.shared.signUp(marker: "email", form: "user", langCode: langCode) {
                 AuthDataContainer {
                     AuthData(marker: "login", value: email)
                     AuthData(marker: "password", value: password)
@@ -127,7 +128,7 @@ final class RegistrationViewModel: PhoneViewModel {
                 )
             }
             
-            let provider = try? await AuthService.shared.provider(with: "email", langCode: "en_US")
+            let provider = try? await AuthService.shared.provider(with: "email", langCode: langCode)
             
             if let config = provider?.config {
                 codeLifetime = config.systemCodeTlsSec

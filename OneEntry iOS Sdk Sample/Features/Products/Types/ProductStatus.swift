@@ -16,8 +16,9 @@ struct ProductStatus: Identifiable, Codable, Hashable, Sendable {
 // MARK: - Inits
 extension ProductStatus {
     init(from product: OneEntryProduct) {
+        let langCode = Locale.current.identifier
         let identifier = product.statusIdentifier
-        let title = product.statusLocalizeInfos?["en_US"]?.title
+        let title = product.statusLocalizeInfos?[langCode]?.title
         
         guard let identifier, let title else { self = .unavailable; return }
         

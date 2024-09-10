@@ -26,8 +26,9 @@ final class FilterReceiver {
     
     func fetchColors() async {
         do {
+            let langCode = Locale.current.identifier
             let colors = try await AttributesService.shared
-                .attribute(with: "color", from: "product", langCode: "en_US")
+                .attribute(with: "color", from: "product", langCode: langCode)
                 .listTitles
                 .compactMap { ProductColor(from: $0) }
             
@@ -41,8 +42,9 @@ final class FilterReceiver {
     
     func fetchStickers() async {
         do {
+            let langCode = Locale.current.identifier
             let stickers = try await AttributesService.shared
-                .attribute(with: "sticker", from: "product", langCode: "en_US")
+                .attribute(with: "sticker", from: "product", langCode: langCode)
                 .listTitles
                 .compactMap { Sticker(from: $0) }
             
@@ -56,14 +58,16 @@ final class FilterReceiver {
     
     func fetchCatalogConfig() async {
         do {
+            let langCode = Locale.current.identifier
+            
             async let min = CatalogService.shared
-                .products(langCode: "en_US", sortKey: "price", sortOrder: .asc)
+                .products(langCode: langCode, sortKey: "price", sortOrder: .asc)
                 .items
                 .compactMap(\.price)
                 .first
             
             async let max = CatalogService.shared
-                .products(langCode: "en_US", sortKey: "price", sortOrder: .desk)
+                .products(langCode: langCode, sortKey: "price", sortOrder: .desk)
                 .items
                 .compactMap(\.price)
                 .first
