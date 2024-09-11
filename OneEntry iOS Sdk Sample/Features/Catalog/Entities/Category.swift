@@ -16,7 +16,7 @@ struct Category: Identifiable, Equatable, Hashable {
 
 extension Category {
     init?(from page: OneEntryPage) {
-        let langCode = Locale.selected.identifier
+        let langCode = Locale.selected.localeCode
         
         guard let title = page.localizeInfos?[langCode]?.title else { return nil }
         

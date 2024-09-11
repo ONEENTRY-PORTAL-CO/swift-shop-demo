@@ -25,7 +25,7 @@ extension User {
     /// Преобразуем "некрасивые" данные OneEntry в более удобные формат
     /// - Parameter user: Модель данных OneEntry
     init(from user: OneEntry.User) throws {
-        let langCode = Locale.selected.identifier
+        let langCode = Locale.selected.localeCode
         
         let name = user
             .formData[dynamicMember: langCode]

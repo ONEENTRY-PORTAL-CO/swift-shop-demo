@@ -15,7 +15,7 @@ struct ContentBlock: Identifiable {
 
 extension ContentBlock {
     init?(from block: OneEntryBlock) {
-        let langCode = Locale.selected.identifier
+        let langCode = Locale.selected.localeCode
         let image = block.attributeValues?[langCode]
             .image?
             .imageValues?

@@ -151,12 +151,12 @@
 			};
 			buildConfigurationList = 75CA03A52B8F8F3E005B1C0C /* Build configuration list for PBXProject "OneEntry iOS Sdk Sample" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = en;
+			developmentRegion = "en-US";
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
-				de,
+				"de-DE",
+				"en-US",
 			);
 			mainGroup = 75CA03A12B8F8F3E005B1C0C;
 			packageReferences = (

@@ -37,6 +37,24 @@ struct SideBar: View {
                 appModel.sideBarActive = false
             }
             
+            Menu {
+                ForEach(Bundle.main.localizations, id: \.self) { id in
+                    Button(id) {
+                        Locale.change(.init(identifier: id))
+                    }
+                }
+            } label: {
+                HStack(spacing: 15) {
+                    Image(systemName: "translate")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 25, height: 25, alignment: .leading)
+                    
+                    Text(appModel.locale.identifier)
+                }
+                .tint(.primary)
+            }
+            
             Spacer()
         }
         .padding()

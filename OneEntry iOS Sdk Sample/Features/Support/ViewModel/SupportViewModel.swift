@@ -29,7 +29,7 @@ class SupportViewModel: ObservableObject {
     @Published var bodyError: String?
     
     var formMarker: String { "support" }
-    var langCode: String { Locale.selected.identifier }
+    var langCode: String { Locale.selected.localeCode }
     
     private var validators: [Published<String?>.Publisher] {
         [

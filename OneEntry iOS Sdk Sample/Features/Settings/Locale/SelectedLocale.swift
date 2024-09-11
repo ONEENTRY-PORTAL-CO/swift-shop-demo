@@ -20,3 +20,9 @@ extension Locale {
             .post(name: localeDidChangeNotification, object: locale)
     }
 }
+
+extension Locale {
+    var localeCode: String {
+        identifier.replacingOccurrences(of: "-", with: "_")
+    }
+}

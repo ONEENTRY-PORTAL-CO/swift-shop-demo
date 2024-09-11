@@ -24,7 +24,7 @@ final class HomeReceiver {
         
     private func fetchImages() async {
         do {
-            let langCode = Locale.selected.identifier
+            let langCode = Locale.selected.localeCode
             let page = try await PagesService
                 .shared
                 .page(with: "home_header", langCode: langCode)
@@ -74,7 +74,7 @@ final class HomeReceiver {
     
     private func fetchContent() async {
         do {
-            let langCode = Locale.selected.identifier
+            let langCode = Locale.selected.localeCode
             
             async let recent = PagesService.shared
                 .blocks(page: "home_recent", langCode: langCode)

@@ -58,6 +58,16 @@ final class FetchingViewModel: ObservableObject {
                 }
             }
             .store(in: &cancellable)
+        
+        NotificationCenter.default
+            .publisher(for: Locale.localeDidChangeNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                withAnimation {
+                    self?.status = .loading
+                }
+            }
+            .store(in: &cancellable)
     }
         
     func fetch() async {
