@@ -60,7 +60,7 @@ struct SideBar: View {
                             .scaledToFit()
                             .frame(width: 25, height: 25, alignment: .leading)
                         
-                        Text("\(locale.name) \(locale.image ?? "")")
+                        Text(verbatim: "\(locale.name) \(locale.image ?? "")")
                     }
                     .tint(.primary)
                 }
@@ -90,7 +90,7 @@ struct SideBar: View {
     }
     
     @ViewBuilder
-    private func SideBarItem(_ title: String, image: Image, action: @escaping () -> Void) -> some View {
+    private func SideBarItem(_ title: LocalizedStringKey, image: Image, action: @escaping () -> Void) -> some View {
         Button {
             action()
         } label: {

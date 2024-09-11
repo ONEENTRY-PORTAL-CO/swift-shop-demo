@@ -73,16 +73,6 @@
     "%@" : {
       "shouldTranslate" : false
     },
-    "%@ %@" : {
-      "localizations" : {
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
-          }
-        }
-      }
-    },
     "%lld" : {
       "shouldTranslate" : false
     },
@@ -208,6 +198,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passwort bestätigen"
+          }
+        }
+      }
+    },
+    "Contacts" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakte"
           }
         }
       }
@@ -543,6 +543,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meine Bestellungen"
+          }
+        }
+      }
+    },
+    "My Profile" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Profil"
           }
         }
       }
