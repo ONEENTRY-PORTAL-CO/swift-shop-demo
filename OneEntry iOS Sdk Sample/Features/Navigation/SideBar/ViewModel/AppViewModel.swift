@@ -45,7 +45,7 @@ extension AppViewModel.AppScreen: TabItem {
             case .settings:
                 SwiftUI.Label("Profile", systemImage: "person")
             case .orders:
-                SwiftUI.Label("Orders", systemImage: "list.bullet.clipboard")
+                SwiftUI.Label("My Orders", systemImage: "list.bullet.clipboard")
             case .support:
                 SwiftUI.Label("Support", systemImage: "person.2.badge.gearshape")
         }

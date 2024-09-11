@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct SideBar: View {
+    @State private var localeCode: String?
+    
     @EnvironmentObject var appModel: AppViewModel
     
     var body: some View {
@@ -40,7 +42,7 @@ struct SideBar: View {
             Menu {
                 ForEach(Bundle.main.localizations, id: \.self) { id in
                     Button(id) {
-                        Locale.change(.init(identifier: id))
+                        localeCode = id
                     }
                 }
             } label: {
@@ -58,7 +60,24 @@ struct SideBar: View {
             Spacer()
         }
         .padding()
-        .frame(maxWidth: 250, maxHeight: .infinity)        
+        .frame(maxWidth: 250, maxHeight: .infinity)
+        .alert(
+            "Are you sure you want to change the localization?",
+            isPresented: .init(
+                get: { localeCode != nil },
+                set: { _ in localeCode = nil }
+            )
+        ) {
+            Button("I want to change it! 🤟", role: .destructive) {
+                if let localeCode {
+                    Locale.change(.init(identifier: localeCode))
+                }
+            }
+            
+            Button("I'd better think about it 🤔", role: .cancel) { }
+        } message: {
+            Text("It may take some time.")
+        }
     }
     
     @ViewBuilder

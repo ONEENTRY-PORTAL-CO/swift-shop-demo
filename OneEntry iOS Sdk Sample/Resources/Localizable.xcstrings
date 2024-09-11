@@ -142,6 +142,16 @@
         }
       }
     },
+    "Are you sure you want to change the localization?" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bist du dir sicher, dass du die Lokalisierung ändern möchtest?"
+          }
+        }
+      }
+    },
     "Auth" : {
       "localizations" : {
         "de-DE" : {
@@ -313,15 +323,11 @@
       }
     },
     "Enter your OTP code here" : {
-
-    },
-    "Enter your OTP code-DE here" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de-DE" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geben Sie hier Ihren OTP-Code-DE ein"
+            "value" : "Gib hier deinen OTP-Code ein."
           }
         }
       }
@@ -418,20 +424,28 @@
         }
       }
     },
-    "Ide-DEntifier" : {
-      "extractionState" : "stale",
+    "I want to change it! 🤟" : {
       "localizations" : {
         "de-DE" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ide-DEntifikator"
+            "state" : "translated",
+            "value" : "Ich möchte es ändern! 🤟"
           }
         }
-      },
-      "shouldTranslate" : false
+      }
+    },
+    "I'd better think about it 🤔" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich sollte besser darüber nachdenken 🤔"
+          }
+        }
+      }
     },
     "Identifier" : {
-
+      "shouldTranslate" : false
     },
     "Incorrect email" : {
       "localizations" : {
@@ -483,6 +497,16 @@
         }
       }
     },
+    "It may take some time." : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das kann einige Zeit in Anspruch nehmen."
+          }
+        }
+      }
+    },
     "Low to High" : {
       "localizations" : {
         "de-DE" : {
@@ -503,8 +527,7 @@
         }
       }
     },
-    "My Orde-DErs" : {
-      "extractionState" : "stale",
+    "My Orders" : {
       "localizations" : {
         "de-DE" : {
           "stringUnit" : {
@@ -513,9 +536,6 @@
           }
         }
       }
-    },
-    "My Orders" : {
-
     },
     "No products were found 😢" : {
       "localizations" : {
@@ -559,20 +579,6 @@
         }
       },
       "shouldTranslate" : false
-    },
-    "Orde-DErs" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de-DE" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bestellungen"
-          }
-        }
-      }
-    },
-    "Orders" : {
-
     },
     "Password" : {
       "localizations" : {
@@ -804,19 +810,15 @@
         }
       }
     },
-    "Sign in or create account to quickly manage orde-DEr" : {
-      "extractionState" : "stale",
+    "Sign in or create account to quickly manage order" : {
       "localizations" : {
         "de-DE" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Melde-DEn Sie sich an ode-DEr erstellen Sie ein Konto, um Bestellungen schnell zu verwalten"
+            "value" : "Melde dich an oder erstelle ein Konto, um deine Bestellung schnell zu verwalten."
           }
         }
       }
-    },
-    "Sign in or create account to quickly manage order" : {
-
     },
     "Sign up" : {
       "localizations" : {
@@ -978,19 +980,15 @@
         }
       }
     },
-    "You haven’t had a chance to place an orde-DEr in our system yet. 📦" : {
-      "extractionState" : "stale",
+    "You haven’t had a chance to place an order in our system yet. 📦" : {
       "localizations" : {
         "de-DE" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sie hatten noch keine Gelegenheit, eine Bestellung in unserem System aufzugeben. 📦"
+            "value" : "Du hattest bisher noch keine Gelegenheit, eine Bestellung in unserem System aufzugeben. 📦"
           }
         }
       }
-    },
-    "You haven’t had a chance to place an order in our system yet. 📦" : {
-
     },
     "Your address (optional)" : {
       "localizations" : {
