@@ -15,10 +15,10 @@ struct AppNavigationView: View {
     @State private var filter: Filter? = nil
     
     @AppStorage("pinned-tab") var pinnedTab: AppViewModel.AppScreen = .settings
-        
+    
+    @StateObject private var appModel = AppViewModel()
     @StateObject private var orderModel = OrderViewModel()
     
-    @EnvironmentObject var appModel: AppViewModel
     @EnvironmentObject var fetchingModel: FetchingViewModel
     @EnvironmentObject var userModel: UserViewModel
     
@@ -58,6 +58,7 @@ struct AppNavigationView: View {
         }
         .environmentObject(appModel)
         .environmentObject(orderModel)
+        .environment(\.locales, fetchingModel.localesReceiver.result.value ?? [])
     }
     
     @ViewBuilder

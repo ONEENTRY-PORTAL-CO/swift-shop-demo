@@ -41,7 +41,7 @@ final class OrdersViewModel: ObservableObject {
 private extension OrdersViewModel {
     func executeOrdersReceiving() async {
         do {
-            let langCode = Locale.selected.localeCode
+            let langCode = Locale.selected.identifier
             let result = try await OrdersService.shared
                 .orders(
                     storage: "delivery",

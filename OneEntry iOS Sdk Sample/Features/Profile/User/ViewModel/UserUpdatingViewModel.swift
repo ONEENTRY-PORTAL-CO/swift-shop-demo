@@ -120,7 +120,7 @@ class UserUpdatingViewModel: PhoneViewModel {
         do {
             guard let phone else { throw UpdatingError.invalidPhone }
             
-            let langCode = Locale.selected.localeCode
+            let langCode = Locale.selected.identifier
             try await AuthService.shared.changeUser(form: "user", langCode: langCode) {
                 AuthDataContainer {
                     AuthData(marker: "login", value: email)

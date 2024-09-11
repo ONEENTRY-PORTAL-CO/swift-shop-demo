@@ -63,7 +63,7 @@ final class ProductViewModel: ObservableObject {
     
     private func fetchSimilar() async {
         do {
-            let langCode = Locale.selected.localeCode
+            let langCode = Locale.selected.identifier
             let similar = try await CatalogService.shared
                 .relatedProducts(product: product.id, langCode: langCode)
                 .items
@@ -83,7 +83,7 @@ final class ProductViewModel: ObservableObject {
     
     private func fetchRelated(blocks: [OneEntryBlock]) async {
         do {
-            let langCode = Locale.selected.localeCode
+            let langCode = Locale.selected.identifier
             let similar = blocks.first { $0.identifier.contains("related-products") }
             
             guard let similar else { throw FetchingError.relatedBlockNotFound }
@@ -128,7 +128,7 @@ final class ProductViewModel: ObservableObject {
         
         guard let sets else { throw FetchingError.setBlockNotFound }
         
-        let langCode = Locale.selected.localeCode
+        let langCode = Locale.selected.identifier
         let similar = try await BlocksService.shared
             .similarProducts(sets.identifier, langCode: langCode)
             .items

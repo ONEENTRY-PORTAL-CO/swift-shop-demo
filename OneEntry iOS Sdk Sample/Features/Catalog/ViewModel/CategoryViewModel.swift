@@ -121,7 +121,7 @@ final class CategoryViewModel: ObservableObject {
     }
     
     private func fetchResult() async throws -> OneEntryResult<OneEntryProduct> {
-        let langCode = Locale.selected.localeCode
+        let langCode = Locale.selected.identifier
         
         return if category == .all {
             try await CatalogService.shared

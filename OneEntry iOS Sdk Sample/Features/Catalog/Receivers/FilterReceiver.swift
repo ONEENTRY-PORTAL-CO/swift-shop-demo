@@ -26,7 +26,7 @@ final class FilterReceiver {
     
     func fetchColors() async {
         do {
-            let langCode = Locale.selected.localeCode
+            let langCode = Locale.selected.identifier
             let colors = try await AttributesService.shared
                 .attribute(with: "color", from: "product", langCode: langCode)
                 .listTitles
@@ -42,7 +42,7 @@ final class FilterReceiver {
     
     func fetchStickers() async {
         do {
-            let langCode = Locale.selected.localeCode
+            let langCode = Locale.selected.identifier
             let stickers = try await AttributesService.shared
                 .attribute(with: "sticker", from: "product", langCode: langCode)
                 .listTitles
@@ -58,7 +58,7 @@ final class FilterReceiver {
     
     func fetchCatalogConfig() async {
         do {
-            let langCode = Locale.selected.localeCode
+            let langCode = Locale.selected.identifier
             
             async let min = CatalogService.shared
                 .products(langCode: langCode, sortKey: "price", sortOrder: .asc)

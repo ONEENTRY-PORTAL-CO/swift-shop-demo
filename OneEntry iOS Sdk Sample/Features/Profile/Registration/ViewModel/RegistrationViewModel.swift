@@ -103,7 +103,7 @@ final class RegistrationViewModel: PhoneViewModel {
                 []
             }
             
-            let langCode = Locale.selected.localeCode
+            let langCode = Locale.selected.identifier
             try await AuthService.shared.signUp(marker: "email", form: "user", langCode: langCode) {
                 AuthDataContainer {
                     AuthData(marker: "login", value: email)
