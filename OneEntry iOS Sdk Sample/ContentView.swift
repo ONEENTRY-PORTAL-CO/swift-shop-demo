@@ -10,19 +10,24 @@ import FetchingResult
 
 struct ContentView: View {
     @StateObject var authModel = AuthViewModel()
+    @StateObject private var appModel = AppViewModel()
     
     var body: some View {
-        switch authModel.user {
-            case .authenticated(let user):
-                DataFetchingView(userModel: .init(user))
-                
-            case .unauthenticated:
-                AccountManagementView()
-                
-            case .loading:
-                ProgressView()
-                    .task(authModel.fetchUser)
+        ZStack {
+            switch authModel.user {
+                case .authenticated(let user):
+                    DataFetchingView(userModel: .init(user))
+                    
+                case .unauthenticated:
+                    AccountManagementView()
+                    
+                case .loading:
+                    ProgressView()
+                        .task(authModel.fetchUser)
+            }
         }
+        .environment(\.locale, appModel.locale)
+        .environmentObject(appModel)
     }
 }
 

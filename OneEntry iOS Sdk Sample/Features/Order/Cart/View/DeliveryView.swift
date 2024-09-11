@@ -42,7 +42,7 @@ struct DeliveryView: View {
             
             Spacer()
             
-            Text("$ 2")
+            Text(verbatim: "$ 2")
                 .bold()
                 .redacted(reason: .placeholder)
                 .matchedGeometryEffect(id: "delivery.price", in: namespace)

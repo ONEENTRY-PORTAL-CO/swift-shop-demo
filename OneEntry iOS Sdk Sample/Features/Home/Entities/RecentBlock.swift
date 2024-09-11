@@ -18,7 +18,7 @@ struct RecentBlock: Identifiable {
 
 extension RecentBlock {
     init?(from block: OneEntryBlock) {
-        let langCode = Locale.current.identifier
+        let langCode = Locale.selected.identifier
         
         let background = block
             .attributeValues?[langCode]

@@ -42,7 +42,7 @@ struct EmailAuthView: View {
         let emailMessage = authModel.emailMessage
         let passwordMessage = authModel.passwordMessage
         
-        UnderlinedTextField("Email", text: $authModel.email)
+        UnderlinedTextField("E-Mail", text: $authModel.email)
             .placeholder("oneentry@example.com")
             .failure(
                 emailMessage != nil,

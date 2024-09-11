@@ -66,7 +66,7 @@ struct UserView: View {
                     accent: surnameFailureMessage != nil ? .red : .orange
                 )
             
-            UnderlinedTextField("E-main", text: $userModel.email)
+            UnderlinedTextField("E-Mail", text: $userModel.email)
                 .placeholder("oneentry@cloud.com")
                 .failure(
                     userModel.emailChanged || emailFailureMessage != nil,

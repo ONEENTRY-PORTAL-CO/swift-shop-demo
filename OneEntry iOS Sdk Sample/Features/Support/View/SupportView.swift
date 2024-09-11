@@ -17,7 +17,7 @@ struct SupportView: View {
     var body: some View {
         Form {
             FormSection(
-                title: "E-mail",
+                title: "E-Mail",
                 error: supportModel.emailError?.localized
             ) {
                 TextField("oneentry@sample.com", text: $supportModel.email)

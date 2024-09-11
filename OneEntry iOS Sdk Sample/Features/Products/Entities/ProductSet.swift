@@ -48,7 +48,7 @@ extension ProductSet: ProductType {
     }
     
     init?(from product: OneEntryProduct, products: [AnyProduct]) {
-        let langCode = Locale.current.identifier
+        let langCode = Locale.selected.identifier
         
         let title = product
             .localizeInfos?[langCode]?

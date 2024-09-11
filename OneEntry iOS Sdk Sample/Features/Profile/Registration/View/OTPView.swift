@@ -64,7 +64,7 @@ struct OTPView: View {
                 
                 Text(String(character))
             } else {
-                Text(" ")
+                Text(verbatim: " ")
             }
         }
         .font(.title)

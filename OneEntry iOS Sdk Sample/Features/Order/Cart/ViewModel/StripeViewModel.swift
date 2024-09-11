@@ -66,7 +66,7 @@ final class StripeViewModel: ObservableObject {
         loading = true
         
         do {
-            let langCode = Locale.current.identifier
+            let langCode = Locale.selected.identifier
             let details = try await OrdersService.shared
                 .create(
                     storage: "delivery",

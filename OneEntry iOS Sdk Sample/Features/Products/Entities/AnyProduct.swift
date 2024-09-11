@@ -30,7 +30,7 @@ extension AnyProduct {
          */
         guard product.sku != "sh.dv" else { return nil }
         
-        let langCode = Locale.current.identifier
+        let langCode = Locale.selected.identifier
         
         let image = product
             .attributeValues?[langCode]

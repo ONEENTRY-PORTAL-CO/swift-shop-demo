@@ -37,7 +37,7 @@ extension Delivery {
     }
     
     init?(from product: OneEntryProduct) {
-        let langCode = Locale.current.identifier
+        let langCode = Locale.selected.identifier
         
         let title = product
             .localizeInfos?[langCode]?

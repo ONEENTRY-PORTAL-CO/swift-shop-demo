@@ -6,11 +6,21 @@
 //
 
 import SwiftUI
+import Combine
 
 @MainActor
 final class AppViewModel: ObservableObject {
     @Published var sideBarActive = false
     @Published var screen: AppScreen = .home
+    @Published var locale: Locale = .selected
+    
+    init() {
+        NotificationCenter.default
+            .publisher(for: Locale.localeDidChangeNotification)
+            .receive(on: RunLoop.main)
+            .compactMap { $0.object as? Locale }
+            .assign(to: &$locale)
+    }
 }
 
 extension AppViewModel {

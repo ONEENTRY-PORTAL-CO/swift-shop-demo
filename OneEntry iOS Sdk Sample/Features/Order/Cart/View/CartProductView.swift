@@ -57,7 +57,7 @@ extension CartView {
                         .font(.system(size: 18))
                         .tint(.primary)
                     
-                    Text("\(quantity)")
+                    Text(verbatim: "\(quantity)")
                         .font(.callout)
                         .fontWeight(.semibold)
                         .contentTransition(.numericText(value: Double(quantity)))
