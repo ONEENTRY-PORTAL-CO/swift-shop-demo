@@ -50,6 +50,7 @@ struct EmailAuthView: View {
                 description: emailMessage?.localized
             )
             .textContentType(.emailAddress)
+            .textInputAutocapitalization(.never)
             .keyboardType(.emailAddress)
             .animation(.easeInOut, value: emailMessage)
             .focused($focus, equals: .email)
@@ -63,6 +64,7 @@ struct EmailAuthView: View {
                 description: passwordMessage?.localized
             )
             .textContentType(.password)
+            .textInputAutocapitalization(.never)
             .animation(.easeInOut, value: passwordMessage)
             .focused($focus, equals: .password)
     }

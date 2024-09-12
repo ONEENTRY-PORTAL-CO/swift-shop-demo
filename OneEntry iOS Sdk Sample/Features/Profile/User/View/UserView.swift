@@ -56,6 +56,7 @@ struct UserView: View {
                     description: nameFailureMessage ?? warningDescription,
                     accent: nameFailureMessage != nil ? .red : .orange
                 )
+                .textContentType(.name)
             
             UnderlinedTextField("Surname", text: $userModel.surname)
                 .placeholder("Entry")
@@ -65,6 +66,7 @@ struct UserView: View {
                     description: surnameFailureMessage ?? warningDescription,
                     accent: surnameFailureMessage != nil ? .red : .orange
                 )
+                .textContentType(.familyName)
             
             UnderlinedTextField("E-Mail", text: $userModel.email)
                 .placeholder("oneentry@cloud.com")
@@ -74,6 +76,8 @@ struct UserView: View {
                     description: emailFailureMessage ?? warningDescription,
                     accent: emailFailureMessage != nil ? .red : .orange
                 )
+                .textInputAutocapitalization(.never)
+                .textContentType(.emailAddress)
             
             UnderlinedTextField("Phone", text: userModel.value)
                 .placeholder("00000000000")
@@ -83,6 +87,8 @@ struct UserView: View {
                     description: phoneFailureMessage ?? warningDescription,
                     accent: phoneFailureMessage != nil ? .red : .orange
                 )
+                .textInputAutocapitalization(.never)
+                .textContentType(.telephoneNumber)
             
             UnderlinedTextField("Address (optional)", text: $userModel.address)
                 .placeholder("New York")
@@ -92,6 +98,7 @@ struct UserView: View {
                     description: warningDescription,
                     accent: .orange
                 )
+                .textContentType(.fullStreetAddress)
         }
     }
 }

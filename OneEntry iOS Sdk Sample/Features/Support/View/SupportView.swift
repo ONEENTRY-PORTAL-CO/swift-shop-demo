@@ -22,6 +22,7 @@ struct SupportView: View {
             ) {
                 TextField("oneentry@sample.com", text: $supportModel.email)
                     .textContentType(.emailAddress)
+                    .textInputAutocapitalization(.never)
                     .submitLabel(.continue)
                     .focused($focus, equals: .email)
             }

@@ -80,6 +80,7 @@ struct CreatingAccountView: View {
                 )
                 .focused($focus, equals: .phone)
                 .textContentType(.telephoneNumber)
+                .textInputAutocapitalization(.never)
                 .keyboardType(.phonePad)
                 .submitLabel(.next)
                 .animation(.snappy, value: phoneMessage)
@@ -93,6 +94,7 @@ struct CreatingAccountView: View {
                 )
                 .focused($focus, equals: .email)
                 .textContentType(.emailAddress)
+                .textInputAutocapitalization(.never)
                 .keyboardType(.emailAddress)
                 .submitLabel(.next)
                 .animation(.snappy, value: emailFailureMessage)
@@ -113,6 +115,7 @@ struct CreatingAccountView: View {
                 )
                 .focused($focus, equals: .password)
                 .textContentType(.newPassword)
+                .textInputAutocapitalization(.never)
                 .submitLabel(.next)
                 .animation(.snappy, value: passwordFailureMessage)
             
@@ -126,6 +129,7 @@ struct CreatingAccountView: View {
                 )
                 .focused($focus, equals: .confirmation)
                 .textContentType(.newPassword)
+                .textInputAutocapitalization(.never)
                 .submitLabel(.next)
                 .animation(.snappy, value: confirmPasswordFailureMessage)
             
