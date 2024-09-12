@@ -222,6 +222,16 @@
         }
       }
     },
+    "CREATE AN ACCOUNT" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EIN KONTO ERSTELLEN"
+          }
+        }
+      }
+    },
     "Create password" : {
       "localizations" : {
         "de-DE" : {
@@ -393,6 +403,16 @@
         }
       }
     },
+    "GO TO PAY" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GEHE ZU BEZAHLEN"
+          }
+        }
+      }
+    },
     "Group" : {
       "localizations" : {
         "de-DE" : {
@@ -513,6 +533,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das kann einige Zeit in Anspruch nehmen."
+          }
+        }
+      }
+    },
+    "LOG OUT" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ABMELDEN"
+          }
+        }
+      }
+    },
+    "Login With Email" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einloggen mit E-Mail"
           }
         }
       }
@@ -770,6 +810,16 @@
         }
       }
     },
+    "SAVE" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SPEICHERN"
+          }
+        }
+      }
+    },
     "Save the address" : {
       "localizations" : {
         "de-DE" : {
@@ -830,6 +880,16 @@
         }
       }
     },
+    "SIGN IN" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ANMELDEN"
+          }
+        }
+      }
+    },
     "Sign in or create account to quickly manage order" : {
       "localizations" : {
         "de-DE" : {
@@ -846,6 +906,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registrieren"
+          }
+        }
+      }
+    },
+    "SIGN UP" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ANMELDEN"
           }
         }
       }
@@ -876,6 +946,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aufkleber"
+          }
+        }
+      }
+    },
+    "Submit" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgeben"
           }
         }
       }
@@ -976,6 +1056,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verifizierung"
+          }
+        }
+      }
+    },
+    "Verify now" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt verifizieren"
           }
         }
       }

@@ -38,9 +38,7 @@ final class FetchingViewModel: ObservableObject {
             localesReceiver.$result
                 .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher()
-        ]
-        
-        let initial = AnyPublisher(list[0].map { [$0] })                
+        ]             
         
         return list
             .combine()

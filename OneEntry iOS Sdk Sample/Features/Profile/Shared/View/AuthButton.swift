@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct AuthButton: View {
-    var title: String
+    var title: LocalizedStringKey
     var image: Image? = nil
     var action: () -> Void
     
@@ -18,7 +18,7 @@ struct AuthButton: View {
     private var filling: AnyShapeStyle = .init(Color.accent)
     private var loading = false
     
-    init(title: String, image: Image? = nil, action: @escaping () -> Void) {
+    init(title: LocalizedStringKey, image: Image? = nil, action: @escaping () -> Void) {
         self.title = title
         self.image = image
         self.action = action        

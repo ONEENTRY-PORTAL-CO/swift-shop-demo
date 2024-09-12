@@ -150,6 +150,7 @@ struct CartView: View {
             .opacity(isValid ? 1 : 0.4)
             .disabled(!isValid)
             .animation(.default, value: isValid)
+            .animation(.default, value: paymentModel.loading)
         }
         .padding()
         .background(.regularMaterial.opacity(condition ? 1 : 0))
