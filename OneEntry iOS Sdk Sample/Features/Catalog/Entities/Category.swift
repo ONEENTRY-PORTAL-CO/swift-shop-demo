@@ -28,7 +28,7 @@ extension Category {
 
 extension Category {
     static let all = Category(
-        title: "All",
+        title: .init(localized: "All"),
         url: "all"
     )
     

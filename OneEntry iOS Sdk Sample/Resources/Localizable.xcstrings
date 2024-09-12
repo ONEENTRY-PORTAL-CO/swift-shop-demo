@@ -112,6 +112,16 @@
         }
       }
     },
+    "All" : {
+      "localizations" : {
+        "de-DE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle"
+          }
+        }
+      }
+    },
     "Appeal to support" : {
       "localizations" : {
         "de-DE" : {

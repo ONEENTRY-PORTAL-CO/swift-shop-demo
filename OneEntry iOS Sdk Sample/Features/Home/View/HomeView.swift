@@ -106,7 +106,7 @@ struct HomeView: View {
         ScrollView(.horizontal) {
             HStack {
                 ForEach(content.categories) { category in
-                    Text(category.title)
+                    Text(category.title.localized)
                         .font(.subheadline)
                         .foregroundStyle(Color.gray)
                         .padding(8)
