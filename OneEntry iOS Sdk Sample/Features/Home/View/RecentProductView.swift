@@ -36,9 +36,8 @@ struct RecentProductView: View {
                 .padding()
         }
         .overlay(alignment: .topLeading) {
-            WebImage(url: block.sticker?.icon)
-                .resizable()
-                .scaledToFit()
+            AsyncImageView(url: block.sticker?.icon)
+                .placeholder(.shimmeringCircle)
                 .frame(width: 40, height: 40)
                 .padding()
         }

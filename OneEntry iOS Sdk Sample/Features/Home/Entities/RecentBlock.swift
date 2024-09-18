@@ -41,7 +41,8 @@ extension RecentBlock {
         let sticker = block
             .attributeValues?[langCode]
             .sticker?
-            .listValues
+            .listValues?
+            .first
         
         guard let background, let title, let content else { return nil }
                 

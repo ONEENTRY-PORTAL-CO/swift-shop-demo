@@ -57,7 +57,8 @@ extension AnyProduct {
         let color = product
             .attributeValues?[langCode]
             .color?
-            .listValues
+            .listValues?
+            .first
         
         let rate = product
             .attributeValues?[langCode]
@@ -69,7 +70,8 @@ extension AnyProduct {
         let sticker = product
             .attributeValues?[langCode]
             .sticker?
-            .listValues
+            .listValues?
+            .first
         
         self.id = product.id
         self.title = title
