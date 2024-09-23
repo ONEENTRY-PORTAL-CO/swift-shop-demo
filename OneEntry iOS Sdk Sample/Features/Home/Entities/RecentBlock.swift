@@ -22,7 +22,7 @@ extension RecentBlock {
         
         let background = block
             .attributeValues?[langCode]
-            .background?
+            .bg?
             .imageValues?
             .first?
             .downloadLink
@@ -33,14 +33,14 @@ extension RecentBlock {
         
         let content = block
             .attributeValues?[langCode]
-            .image?
+            .item_img?
             .imageValues?
             .first?
             .downloadLink
         
         let sticker = block
             .attributeValues?[langCode]
-            .sticker?
+            .stickers?
             .listValues?
             .first
         

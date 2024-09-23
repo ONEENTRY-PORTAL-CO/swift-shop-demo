@@ -16,13 +16,21 @@ struct ContentBlock: Identifiable {
 extension ContentBlock {
     init?(from block: OneEntryBlock) {
         let langCode = Locale.selected.identifier
+        
+        let link = block
+            .attributeValues?[langCode]
+            .item_img?
+            .imageValues?
+            .first?
+            .downloadLink
+                
         let image = block.attributeValues?[langCode]
-            .image?
+            .bg?
             .imageValues?
             .first?
             .downloadLink
         
-        guard let image else { return nil }
+        guard let image, link == nil else { return nil }
         
         self.id = block.id
         self.image = .init(string: image)

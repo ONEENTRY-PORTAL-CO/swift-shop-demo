@@ -25,25 +25,31 @@ final class HomeReceiver {
     private func fetchImages() async {
         do {
             let langCode = Locale.selected.identifier
-            let page = try await PagesService
+            let block = try await BlocksService
                 .shared
-                .page(with: "home_header", langCode: langCode)
+                .block("home_banner", langCode: langCode)
                         
-            let header = page
+            let lightBackground = block
                 .attributeValues?[langCode]
-                .header?
-                .imageValues
+                .banner?
+                .imageValues?
+                .first
             
-            let group = page
+            let darkBackground = block
+                .attributeValues?[langCode][dynamicMember: "banner-dark"]?
+                .imageValues?
+                .first
+            
+            let lightLogo = block
                 .attributeValues?[langCode]
                 .logo?
-                .imageValues
+                .imageValues?
+                .first
             
-            let darkBackground = header?.first { $0.filename.contains("dark") }
-            let lightBackground = header?.first { $0.filename.contains("light") }
-            
-            let darkLogo = group?.first { $0.filename.contains("dark") }
-            let lightLogo = group?.first { $0.filename.contains("light") }
+            let darkLogo = block
+                .attributeValues?[langCode][dynamicMember: "logo-dark"]?
+                .imageValues?
+                .first
             
             var result = ImagesResult()
             
@@ -76,16 +82,17 @@ final class HomeReceiver {
         do {
             let langCode = Locale.selected.identifier
             
-            async let recent = PagesService.shared
-                .blocks(page: "home_recent", langCode: langCode)
+            let recentBlock = try await PagesService.shared
+                .blocks(page: "home", langCode: langCode)
+            
+            async let recent = recentBlock
                 .compactMap { RecentBlock(from: $0) }
             
             async let categories = PagesService.shared
-                .children(for: "catalog", langCode: langCode)
+                .children(for: "category", langCode: langCode)
                 .compactMap { Category(from: $0) }
             
-            async let content = PagesService.shared
-                .blocks(page: "home_content", langCode: langCode)
+            async let content = recentBlock
                 .compactMap { ContentBlock(from: $0) }
             
             let result = try await ContentResult(
