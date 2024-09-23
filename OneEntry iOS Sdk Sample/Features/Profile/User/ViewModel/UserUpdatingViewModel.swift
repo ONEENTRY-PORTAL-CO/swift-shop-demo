@@ -15,7 +15,6 @@ import OneEntry
 @MainActor
 class UserUpdatingViewModel: PhoneViewModel {
     @Published var name = ""
-    @Published var surname = ""
     @Published var email = ""
     @Published var address = ""
     @Published var loading = false
@@ -42,7 +41,6 @@ class UserUpdatingViewModel: PhoneViewModel {
         super.init()
         
         self.name = user.name
-        self.surname = user.surname
         self.email = user.email
         self.unformattedPhone = user.phone
         self.address = user.address ?? ""
@@ -66,18 +64,6 @@ class UserUpdatingViewModel: PhoneViewModel {
             withAnimation {
                 self?.nameChanged = value != self?.user.name
                 self?.nameFailureMessage = message?.rawValue
-            }
-        }
-        .store(in: &cancellable)
-        
-        Publishers.CombineLatest(
-            $surname,
-            $surname.surnameValidatorPublisher
-        )
-        .sink { [weak self] value, message in
-            withAnimation {
-                self?.surnameChanged = value != self?.user.surname
-                self?.surnameFailureMessage = message?.rawValue
             }
         }
         .store(in: &cancellable)
@@ -130,7 +116,6 @@ class UserUpdatingViewModel: PhoneViewModel {
                     FormData(marker: "email", value: email)
                     FormData(marker: "phone", value: "\(phone)")
                     FormData(marker: "name", value: name)
-                    FormData(marker: "surname", value: surname)
                     
                     if !address.isEmpty {
                         FormData(marker: "address", value: address)

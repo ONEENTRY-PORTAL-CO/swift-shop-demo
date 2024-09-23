@@ -24,7 +24,6 @@ final class OrderSupportViewModel: SupportViewModel {
         super.init(
             email: user.email,
             name: user.name,
-            surname: user.surname,
             title: "Order Support for #\(order.id)"
         )
     }

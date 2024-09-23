@@ -101,7 +101,6 @@ class SupportViewModel: ObservableObject {
         self.init(
             email: user.email,
             name: user.name,
-            surname: user.surname,
             title: title,
             body: body
         )

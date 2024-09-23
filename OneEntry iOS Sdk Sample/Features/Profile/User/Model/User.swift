@@ -11,7 +11,6 @@ import OneEntry
 struct User: Identifiable, Hashable {
     var id: Int
     var name: String
-    var surname: String
     var email: String
     var phone: String
     var address: String?
@@ -28,38 +27,31 @@ extension User {
         let name = user
             .formData.first?
             .value
-            .name?
-            .stringValue
-        
-        let surname = user
-            .formData.first?
-            .value
-            .surname?
+            .name_reg?
             .stringValue
         
         let email = user
             .formData.first?
             .value
-            .email?
+            .email_notifications?
             .stringValue
         
         let phone = user
             .formData.first?
             .value
-            .phone?
+            .phone_reg?
             .stringValue
         
         let address = user
             .formData.first?
             .value
-            .address?
+            .address_reg?
             .stringValue
         
-        guard let name, let surname, let email, let phone else { throw UserError.decrypted }
+        guard let name, let email, let phone else { throw UserError.decrypted }
         
         self.id = user.id
         self.name = name
-        self.surname = surname
         self.email = email
         self.phone = phone
         self.address = address
@@ -70,7 +62,6 @@ extension User {
     static let preview = User(
         id: -1,
         name: "Archibbald",
-        surname: "Danilov",
         email: "danilov.archibbald@gmail.com",
         phone: "79111234567"
     )

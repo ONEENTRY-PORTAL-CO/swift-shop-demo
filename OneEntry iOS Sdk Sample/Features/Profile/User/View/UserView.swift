@@ -43,7 +43,6 @@ struct UserView: View {
     private func FormView() -> some View {
         let warningDescription = "You should save the data, otherwise it will be lost.".localized
         let nameFailureMessage = userModel.nameFailureMessage?.localized
-        let surnameFailureMessage = userModel.surnameFailureMessage?.localized
         let emailFailureMessage = userModel.emailFailureMessage?.localized
         let phoneFailureMessage = userModel.phoneFailureMessage?.localized
         
@@ -57,16 +56,6 @@ struct UserView: View {
                     accent: nameFailureMessage != nil ? .red : .orange
                 )
                 .textContentType(.name)
-            
-            UnderlinedTextField("Surname", text: $userModel.surname)
-                .placeholder("Entry")
-                .failure(
-                    userModel.surnameChanged || surnameFailureMessage != nil,
-                    title: surnameFailureMessage != nil ? "Invalid surname" : "Save the surname",
-                    description: surnameFailureMessage ?? warningDescription,
-                    accent: surnameFailureMessage != nil ? .red : .orange
-                )
-                .textContentType(.familyName)
             
             UnderlinedTextField("E-Mail", text: $userModel.email)
                 .placeholder("oneentry@cloud.com")

@@ -528,6 +528,7 @@
       }
     },
     "Invalid surname" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de-DE" : {
           "stringUnit" : {
@@ -875,6 +876,7 @@
       }
     },
     "Save the surname" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de-DE" : {
           "stringUnit" : {
@@ -985,6 +987,7 @@
       }
     },
     "Surname" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de-DE" : {
           "stringUnit" : {
