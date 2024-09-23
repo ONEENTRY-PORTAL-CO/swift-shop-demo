@@ -69,7 +69,6 @@ struct CreatingAccountView: View {
             let passwordFailureMessage = registrationModel.passwordFailureMessage
             let confirmPasswordFailureMessage = registrationModel.confirmationFailureMessage
             let nameFailureMessage = registrationModel.nameFailureMessage
-            let surnameFailureMessage = registrationModel.surnameFailureMessage
             
             UnderlinedTextField("Your phone", text: registrationModel.value)
                 .placeholder("+0 (000) 000-00-00")
@@ -133,7 +132,7 @@ struct CreatingAccountView: View {
                 .submitLabel(.next)
                 .animation(.snappy, value: confirmPasswordFailureMessage)
             
-            UnderlinedTextField("First name", text: $registrationModel.name)
+            UnderlinedTextField("Name", text: $registrationModel.name)
                 .placeholder("ONE")
                 .failure(
                     nameFailureMessage != nil,
@@ -144,25 +143,13 @@ struct CreatingAccountView: View {
                 .textContentType(.name)
                 .submitLabel(.next)
                 .animation(.snappy, value: nameFailureMessage)
-            
-            UnderlinedTextField("Surname", text: $registrationModel.surname)
-                .placeholder("ENTRY")
-                .failure(
-                    surnameFailureMessage != nil,
-                    title: "Problems with surname",
-                    description: surnameFailureMessage?.localized
-                )
-                .focused($focus, equals: .surname)
-                .textContentType(.familyName)
-                .submitLabel(.done)
-                .animation(.snappy, value: surnameFailureMessage)
         }
     }
 }
 
 extension CreatingAccountView {
     enum Focus {
-        case phone, email, address, password, confirmation, name, surname
+        case phone, email, address, password, confirmation, name
     }
 }
 
@@ -174,8 +161,7 @@ extension CreatingAccountView.Focus? {
             case .address: .password
             case .password: .confirmation
             case .confirmation: .name
-            case .name: .surname
-            case .surname: nil
+            case .name: nil
             default: nil
         }
     }

@@ -607,6 +607,9 @@
         }
       }
     },
+    "Name" : {
+
+    },
     "No products were found 😢" : {
       "localizations" : {
         "de-DE" : {
@@ -761,6 +764,7 @@
       }
     },
     "Problems with surname" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de-DE" : {
           "stringUnit" : {

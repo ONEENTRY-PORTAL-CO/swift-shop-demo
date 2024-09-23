@@ -114,7 +114,7 @@ final class VerificationViewModel: ObservableObject {
             
             let email = identifier
             
-            try await AuthService.shared.generateCode(email, event: "user-activation", with: "email")
+            try await AuthService.shared.generateCode(email, event: "reg", with: "email")
             
             Toast.shared.present(
                 title: "New code successfully sent",

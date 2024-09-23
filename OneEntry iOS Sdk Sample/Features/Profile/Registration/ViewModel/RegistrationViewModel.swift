@@ -18,7 +18,6 @@ final class RegistrationViewModel: PhoneViewModel {
     @Published var password = ""
     @Published var confirmation = ""
     @Published var name = ""
-    @Published var surname = ""
     @Published var address = ""
     
     @Published var navigate = false
@@ -32,7 +31,6 @@ final class RegistrationViewModel: PhoneViewModel {
     @Published private(set) var passwordFailureMessage: String? = nil
     @Published private(set) var confirmationFailureMessage: String? = nil
     @Published private(set) var nameFailureMessage: String? = nil
-    @Published private(set) var surnameFailureMessage: String? = nil
     
     @Published private(set) var isValid = false
     
@@ -78,12 +76,6 @@ final class RegistrationViewModel: PhoneViewModel {
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: &$nameFailureMessage)
-        
-        $surname
-            .surnameValidatorPublisher
-            .dropFirst()
-            .map(\.?.rawValue)
-            .assign(to: &$surnameFailureMessage)
     }
     
     func signUp() async {
@@ -104,20 +96,19 @@ final class RegistrationViewModel: PhoneViewModel {
             }
             
             let langCode = Locale.selected.identifier
-            try await AuthService.shared.signUp(marker: "email", form: "user", langCode: langCode) {
+            try await AuthService.shared.signUp(marker: "email", form: "reg", langCode: langCode) {
                 AuthDataContainer {
-                    AuthData(marker: "login", value: email)
-                    AuthData(marker: "password", value: password)
+                    AuthData(marker: "email_reg", value: email)
+                    AuthData(marker: "password_reg", value: password)
                 }
                 
                 FormDataContainer {
-                    FormData(marker: "email", value: email)
-                    FormData(marker: "phone", value: formatted)
-                    FormData(marker: "name", value: name)
-                    FormData(marker: "surname", value: surname)
+                    FormData(marker: "email_notifications", value: email)
+                    FormData(marker: "phone_reg", value: formatted)
+                    FormData(marker: "name_reg", value: name)
                     
                     if !address.isEmpty {
-                        FormData(marker: "address", value: address)
+                        FormData(marker: "address_reg", value: address)
                     }
                 }
                 
@@ -172,12 +163,9 @@ private extension RegistrationViewModel {
     }
     
     var contactsValidatorPublishers: AnyPublisher<Bool, Never> {
-        Publishers.CombineLatest(
-            $name.nameValidatorPublisher,
-            $surname.surnameValidatorPublisher
-        )
-        .map { $0 == nil && $1 == nil }
-        .eraseToAnyPublisher()
+        $name.nameValidatorPublisher
+            .map { $0 == nil }
+            .eraseToAnyPublisher()
     }
 }
 
