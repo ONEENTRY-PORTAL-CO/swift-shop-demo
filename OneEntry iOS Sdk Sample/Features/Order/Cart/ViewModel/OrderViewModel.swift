@@ -104,11 +104,11 @@ extension OrderViewModel {
              Let's use a filter, we will find it by SKU and convert it to a Swift model
              */
             let langCode = Locale.selected.identifier
-            let products = try await CatalogService.shared.products(page: "shared", langCode: langCode) {
+            let products = try await CatalogService.shared.products(page: "services", langCode: langCode) {
                 OneEntryFilter(
-                    attributeMarker: "sku",
+                    attributeMarker: "service_sku",
                     conditionMarker: .eq,
-                    conditionValue: "sh.dv"
+                    conditionValue: "DW10"
                 )
             }
             let product = products.items.first

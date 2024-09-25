@@ -45,14 +45,14 @@ extension Delivery {
         
         let image = product
             .attributeValues?[langCode]
-            .image?
+            .pic?
             .imageValues?
             .first?
             .downloadLink
         
         let currency = product
             .attributeValues?[langCode]
-            .currency?
+            .service_currency?
             .stringValue
         
         let price = product.price
