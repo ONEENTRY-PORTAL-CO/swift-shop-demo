@@ -34,7 +34,7 @@ extension AnyProduct {
         
         let image = product
             .attributeValues?[langCode]
-            .image?
+            .pic?
             .imageValues?.first?
             .downloadLink
         
@@ -77,7 +77,7 @@ extension AnyProduct {
         self.title = title
         self.description = description ?? ""
         self.price = price
-        self.rate = rate ?? 0
+        self.rate = rate ?? 5
         self.image = .init(string: image)
         self.status = .init(from: product)
         
