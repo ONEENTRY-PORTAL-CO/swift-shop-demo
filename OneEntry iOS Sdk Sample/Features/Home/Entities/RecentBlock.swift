@@ -11,6 +11,7 @@ import OneEntry
 struct RecentBlock: Identifiable {
     var id: Int
     var title: String
+    var template: BlockTemplate
     var background: URL?
     var content: URL?
     var sticker: Sticker?
@@ -18,6 +19,8 @@ struct RecentBlock: Identifiable {
 
 extension RecentBlock {
     init?(from block: OneEntryBlock) {
+        guard let template = BlockTemplate(from: block), case .vertical = template else { return nil }
+        
         let langCode = Locale.selected.identifier
         
         let background = block
@@ -50,6 +53,7 @@ extension RecentBlock {
         self.title = title
         self.background = .init(string: background)
         self.content = .init(string: content)
+        self.template = template
         
         if let sticker {
             self.sticker = .init(from: sticker)
@@ -61,6 +65,7 @@ extension RecentBlock {
     static let bestSeller = RecentBlock(
         id: 1,
         title: "BEST SELLER",
+        template: .horizontal(sticker: .bestSeller),
         background: URL(
             string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/1/image/Background.png"
         ),

@@ -17,6 +17,13 @@ struct BannerView: View {
             .placeholder(.shimmeringRectangle)
             .scaledToFit()
             .frame(maxWidth: .infinity)
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .overlay(alignment: .bottomLeading) {
+                Text(block.title)
+                    .font(.title)
+                    .padding()
+                    .foregroundStyle(.white)
+            }
     }
 }
 

@@ -83,17 +83,13 @@ struct HomeView: View {
         ScrollView(.horizontal) {
             HStack {
                 ForEach(content.recent) { block in
-                    RecentProductView(block: block)
-                        .transitionScrolling()
-                        .onTapGesture {
-                            appModel.screen = .catalog
-                            
-                            filter = .init(
-                                price: filter?.price,
-                                sticker: block.sticker,
-                                color: filter?.color
-                            )
-                        }
+                    Button {
+                        onBlockPressed(block.template)
+                    } label: {
+                        RecentProductView(block: block)
+                    }
+                    .buttonStyle(.plain)
+                    .transitionScrolling()
                 }
             }
             .padding(.horizontal)
@@ -129,9 +125,34 @@ struct HomeView: View {
     @ViewBuilder
     private func ContentBlocks() -> some View {
         ForEach(content.content) { block in
-            BannerView(block: block)
+            Button {
+                onBlockPressed(block.template)
+            } label: {
+                BannerView(block: block)
+            }
+            .buttonStyle(.plain)
         }
         .padding(.horizontal)
+    }
+}
+
+private extension HomeView {
+    func onBlockPressed(_ template: BlockTemplate) {
+        switch template {
+            case .youtube(let link):
+                guard let url = URL(string: link), UIApplication.shared.canOpenURL(url) else { return }
+                
+                UIApplication.shared.open(url)
+                
+            case .horizontal(let sticker), .vertical(let sticker):
+                appModel.screen = .catalog
+                
+                filter = .init(
+                    price: filter?.price,
+                    sticker: sticker,
+                    color: filter?.color
+                )
+        }
     }
 }
 
