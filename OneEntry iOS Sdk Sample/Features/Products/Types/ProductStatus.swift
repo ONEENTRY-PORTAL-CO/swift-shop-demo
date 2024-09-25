@@ -28,6 +28,6 @@ extension ProductStatus {
 
 // MARK: Previews
 extension ProductStatus {
-    static let available = ProductStatus(id: "available", title: "ADD TO CART")
-    static let unavailable = ProductStatus(id: "unavailable", title: "PRE-ORDER")        
+    static let available = ProductStatus(id: "in_stock", title: "In stock")
+    static let unavailable = ProductStatus(id: "out_of_stock", title: "Out of stock")
 }
