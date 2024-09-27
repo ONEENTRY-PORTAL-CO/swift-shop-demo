@@ -11,13 +11,26 @@ import SwiftyBeaver
 import HMToasts
 import OneEntry
 
+extension OneEntryList: @retroactive Hashable {
+    public static func == (lhs: OneEntry.OneEntryList, rhs: OneEntry.OneEntryList) -> Bool {
+        lhs.title == rhs.title && lhs.value == rhs.value
+    }
+    
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(title)
+        hasher.combine(value)
+    }
+}
+
 @MainActor
 class SupportViewModel: ObservableObject {
     @Published var email: String
     @Published var name: String
     @Published var surname: String
-    @Published var title: String
+    @Published var topic: OneEntryList?
     @Published var body: String
+    
+    @Published var topics: [OneEntryList]? = nil
     
     @Published var isValid = false
     @Published var loading = false
@@ -28,7 +41,7 @@ class SupportViewModel: ObservableObject {
     @Published var titleError: String?
     @Published var bodyError: String?
     
-    var formMarker: String { "support" }
+    var formMarker: String { "contact_us" }
     var langCode: String { Locale.selected.identifier }
     
     private var validators: [Published<String?>.Publisher] {
@@ -45,13 +58,11 @@ class SupportViewModel: ObservableObject {
         email: String = "",
         name: String = "",
         surname: String = "",
-        title: String = "",
         body: String = ""
     ) {
         self.email = email
         self.name = name
         self.surname = surname
-        self.title = title
         self.body = body
         
         validators
@@ -80,10 +91,13 @@ class SupportViewModel: ObservableObject {
             .map(\.?.rawValue)
             .assign(to: &$surnameError)
         
-        $title
-            .textValidatorPublisher
+        $topic
+            .map { topic in
+                guard topic != nil else { return "Topic is required" }
+                
+                return nil
+            }
             .dropFirst()
-            .map(\.?.rawValue)
             .assign(to: &$titleError)
         
         $body
@@ -101,7 +115,6 @@ class SupportViewModel: ObservableObject {
         self.init(
             email: user.email,
             name: user.name,
-            title: title,
             body: body
         )
     }
@@ -118,11 +131,14 @@ class SupportViewModel: ObservableObject {
                 with: formMarker,
                 locale: langCode
             ) {
-                FormData(marker: "title", value: title)
-                FormData(marker: "body", value: body)
-                FormData(marker: "email", value: email)
-                FormData(marker: "name", value: name)
-                FormData(marker: "surname", value: surname)
+                if let topic {
+                    FormData(type: \.list, marker: "topic", value: topic)
+                }
+                
+                FormData(type: \.text, marker: "text", value: [.init(html: body, plain: body)])
+                FormData(type: \.string, marker: "email", value: email)
+                FormData(type: \.string, marker: "first_nme", value: name)
+                FormData(type: \.string, marker: "surname", value: surname)
                 
                 for data in additional() {
                     data
@@ -154,7 +170,28 @@ class SupportViewModel: ObservableObject {
     }
     
     func reset() {
-        self.title = ""
+        self.topic = nil
         self.body = ""
+    }
+    
+    func fetchTopics() async {
+        do {
+            let attributes = try await AttributesService.shared.attribute(
+                with: "topic",
+                from: "contact_us",
+                langCode: langCode
+            )
+            
+            self.topics = attributes.listTitles
+            self.topic = attributes.listTitles.first
+        } catch {
+            SwiftyBeaver.error(error)
+            
+            Toast.shared.present(
+                title: "Failed to fetch topics",
+                symbol: "shield.lefthalf.filled.trianglebadge.exclamationmark",
+                tint: .red
+            )
+        }
     }
 }

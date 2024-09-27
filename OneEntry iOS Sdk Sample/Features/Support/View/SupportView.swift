@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import OneEntry
 
 struct SupportView: View {
     @StateObject var supportModel: SupportViewModel
@@ -15,67 +16,12 @@ struct SupportView: View {
     @Environment(\.dismiss) var dismiss
     
     var body: some View {
-        Form {
-            FormSection(
-                title: "E-Mail",
-                error: supportModel.emailError?.localized
-            ) {
-                TextField("oneentry@sample.com", text: $supportModel.email)
-                    .textContentType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .submitLabel(.continue)
-                    .focused($focus, equals: .email)
-            }
-            
-            FormSection(
-                title: "First name",
-                error: supportModel.nameError?.localized
-            ) {
-                TextField("One", text: $supportModel.name)
-                    .textContentType(.name)
-                    .submitLabel(.continue)
-                    .focused($focus, equals: .name)
-            }
-                
-            FormSection(
-                title: "Second name",
-                error: supportModel.surnameError?.localized
-            ) {
-                TextField("Entry", text: $supportModel.surname)
-                    .textContentType(.familyName)
-                    .submitLabel(.continue)
-                    .focused($focus, equals: .surname)
-            }
-            
-            FormSection(
-                title: "Title",
-                error: supportModel.titleError?.localized
-            ) {
-                TextField("Topic", text: $supportModel.title)
-                    .submitLabel(.continue)
-                    .focused($focus, equals: .title)
-            }
-            
-            FormSection(
-                title: "Text",
-                error: supportModel.bodyError?.localized
-            ) {
-                TextEditor(text: $supportModel.body)
-                    .focused($focus, equals: .body)
-                    .frame(minHeight: 100)
-            }
-            
-            Section {
-                AuthButton(title: "Submit", action: submit)
-                    .weight(.bold)
-                    .loadable(supportModel.loading)
-                    .disabled(!supportModel.isValid)
-                    .opacity(supportModel.isValid ? 1 : 0.5)
-                    .tint(Color.white)
-                    .listRowBackground(Color.clear)
-                    .frame(maxWidth: .infinity)
-                    .animation(.default, value: supportModel.isValid)
-                    .animation(.default, value: supportModel.loading)
+        ZStack {
+            if let topics = supportModel.topics {
+                FormView(topics)
+            } else {
+                ProgressView()
+                    .task(supportModel.fetchTopics)
             }
         }
         .navigationTitle("Support")
@@ -102,6 +48,76 @@ struct SupportView: View {
                     focus = nil
                 }
                 .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+    }
+    
+    @ViewBuilder
+    func FormView(_ topics: [OneEntryList]) -> some View {
+        Form {
+            FormSection(
+                title: "E-Mail",
+                error: supportModel.emailError?.localized
+            ) {
+                TextField("oneentry@sample.com", text: $supportModel.email)
+                    .textContentType(.emailAddress)
+                    .textInputAutocapitalization(.never)
+                    .submitLabel(.continue)
+                    .focused($focus, equals: .email)
+            }
+            
+            FormSection(
+                title: "First name",
+                error: supportModel.nameError?.localized
+            ) {
+                TextField("One", text: $supportModel.name)
+                    .textContentType(.name)
+                    .submitLabel(.continue)
+                    .focused($focus, equals: .name)
+            }
+            
+            FormSection(
+                title: "Second name",
+                error: supportModel.surnameError?.localized
+            ) {
+                TextField("Entry", text: $supportModel.surname)
+                    .textContentType(.familyName)
+                    .submitLabel(.continue)
+                    .focused($focus, equals: .surname)
+            }
+            
+            FormSection(
+                title: "Topic",
+                error: supportModel.titleError?.localized
+            ) {
+                Picker("Choose a topic", selection: $supportModel.topic) {
+                    ForEach(topics, id: \.title) { topic in
+                        Text(topic.title)
+                            .tag(topic as OneEntryList?)
+                    }
+                }
+            }
+            
+            FormSection(
+                title: "Text",
+                error: supportModel.bodyError?.localized
+            ) {
+                TextEditor(text: $supportModel.body)
+                    .focused($focus, equals: .body)
+                    .frame(minHeight: 100)
+            }
+            
+            Section {
+                AuthButton(title: "Submit", action: submit)
+                    .weight(.bold)
+                    .loadable(supportModel.loading)
+                    .disabled(!supportModel.isValid)
+                    .opacity(supportModel.isValid ? 1 : 0.5)
+                    .tint(Color.white)
+                    .listRowBackground(Color.clear)
+                    .frame(maxWidth: .infinity)
+                    .animation(.default, value: supportModel.isValid)
+                    .animation(.default, value: supportModel.loading)
             }
         }
     }
