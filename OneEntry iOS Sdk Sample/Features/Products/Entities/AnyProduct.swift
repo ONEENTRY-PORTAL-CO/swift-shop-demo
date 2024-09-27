@@ -69,7 +69,7 @@ extension AnyProduct {
         
         let sticker = product
             .attributeValues?[langCode]
-            .sticker?
+            .stickers?
             .listValues?
             .first
         

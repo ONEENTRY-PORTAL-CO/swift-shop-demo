@@ -107,18 +107,18 @@ class UserUpdatingViewModel: PhoneViewModel {
             guard let phone else { throw UpdatingError.invalidPhone }
             
             let langCode = Locale.selected.identifier
-            try await AuthService.shared.changeUser(form: "user", langCode: langCode) {
+            try await AuthService.shared.changeUser(form: "reg", langCode: langCode) {
                 AuthDataContainer {
-                    AuthData(marker: "login", value: email)
+                    AuthData(marker: "email_reg", value: email)
                 }
                 
                 FormDataContainer {
-                    FormData(marker: "email", value: email)
-                    FormData(marker: "phone", value: "\(phone)")
-                    FormData(marker: "name", value: name)
+                    FormData(marker: "email_notifications", value: email)
+                    FormData(marker: "phone_reg", value: "\(phone)")
+                    FormData(marker: "name_reg", value: name)
                     
                     if !address.isEmpty {
-                        FormData(marker: "address", value: address)
+                        FormData(marker: "address_reg", value: address)
                     }
                 }
             }

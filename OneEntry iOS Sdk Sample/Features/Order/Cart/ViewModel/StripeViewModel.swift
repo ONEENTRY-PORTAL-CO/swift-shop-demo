@@ -74,17 +74,17 @@ final class StripeViewModel: ObservableObject {
                     payment: "stripe",
                     langCode: langCode
                 ) {
-                        FormDataContainer {
-                            FormData(marker: "address", value: details.address)
-                            FormData(type: \.dateTime, marker: "date", value: .init(details.date))
-                        }
-                        
-                        ProductsContainer {
-                            for (product, quantity) in details.cart {
-                                OrderProduct(id: product.id, quantity: quantity)
-                            }
+                    FormDataContainer {
+                        FormData(marker: "address", value: details.address)
+                        FormData(type: \.dateTime, marker: "date", value: .init(details.date))
+                    }
+                    
+                    ProductsContainer {
+                        for (product, quantity) in details.cart {
+                            OrderProduct(id: product.id, quantity: quantity)
                         }
                     }
+                }
             
             await pay(order: details.id)
             
