@@ -44,6 +44,8 @@ final class StripeViewModel: ObservableObject {
                 feedbackType = .warning
                 
             case .failed(let error):
+                SwiftyBeaver.error(error)
+                
                 title = error.localizedDescription
                 symbol = "creditcard.trianglebadge.exclamationmark"
                 tint = .red
