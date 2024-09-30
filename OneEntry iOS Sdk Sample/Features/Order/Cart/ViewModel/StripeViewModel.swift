@@ -116,7 +116,7 @@ final class StripeViewModel: ObservableObject {
                 merchantCountryCode: "US"
             )
                         
-            STPAPIClient.shared.publishableKey = "pk_test_51PnfcKPKdJ9kv8TKGj6gDTEu0DIESE2mf28Tp0gzcDRfeccX7ni9CKgKqKS3WMPe3hxwMbsKLlnjTfNMGtl8gKzC00UVRirJku"
+            STPAPIClient.shared.publishableKey = "pk_test_51PU1hcPCH7Fa82Xy6ONJDBFS1uhYj4mboQ9zobxPHfPUJnmEUDNCA1N8WiInr8SaDo250xNnSWkR3tIenRsEkXFx00lwLxnCnY"
             
             paymentSheet = try .init(session: session, configuration: configuration)
             showPaymentSheet = true
