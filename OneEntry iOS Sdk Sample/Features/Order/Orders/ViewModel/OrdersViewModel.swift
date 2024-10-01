@@ -44,7 +44,7 @@ private extension OrdersViewModel {
             let langCode = Locale.selected.identifier
             let result = try await OrdersService.shared
                 .orders(
-                    storage: "delivery",
+                    storage: "order",
                     offset: offset,
                     limit: limit,
                     langCode: langCode

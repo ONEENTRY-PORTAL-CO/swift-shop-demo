@@ -23,23 +23,6 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "22DEA75A-7B28-43CA-B56B-013FD306781F"
-            shouldBeEnabled = "No"
-            condition = "status == nil || delivery == nil || address == nil"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "OneEntry iOS Sdk Sample/Features/Order/Orders/Model/Order.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "30"
-            endingLineNumber = "30"
-            landmarkName = "init?(from:)"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
             uuid = "20C14075-8CEF-40FC-B780-9880A28CB966"
             shouldBeEnabled = "No"
             ignoreCount = "0"

@@ -121,7 +121,7 @@ struct OrdersView: View {
                 Label("Appeal to support", systemImage: "person.badge.shield.checkmark")
             }
             
-            if case .awaitingPayment = order.status {
+            if case .created = order.status {
                 Button {
                     Task {
                         await paymentModel.pay(order: order.id)
