@@ -53,7 +53,7 @@ final class UserViewModel: UserUpdatingViewModel {
     func subscribe(to product: AnyProduct) async {
         do {            
             try await EventsService.shared.subscribe(
-                event: "product-receipt",
+                event: "catalog_event",
                 product: product.id
             )
             
