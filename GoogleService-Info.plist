@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyB-5OPdDJqBNONNCaBY8ONX0QRoAoMAVkM</string>
+	<string>AIzaSyDLra4bM9gGfRottjxaEDpoCGqUHRVqArk</string>
 	<key>GCM_SENDER_ID</key>
-	<string>241862981894</string>
+	<string>165661011282</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.oneentry.shop.swift</string>
 	<key>PROJECT_ID</key>
-	<string>oneentry-ios-sdk-sample</string>
+	<string>oneentry-shop</string>
 	<key>STORAGE_BUCKET</key>
-	<string>oneentry-ios-sdk-sample.appspot.com</string>
+	<string>oneentry-shop.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:241862981894:ios:19ea8e1b8d627da73c4687</string>
+	<string>1:165661011282:ios:6cc71064cb211580e55e8b</string>
 </dict>
 </plist>

@@ -13,6 +13,11 @@ import SDWebImageSVGCoder
 import FirebaseCore
 import FirebaseMessaging
 
+extension UNNotification: @unchecked @retroactive Sendable { }
+extension UNUserNotificationCenter: @unchecked @retroactive Sendable { }
+extension UNNotificationResponse: @unchecked @retroactive Sendable { }
+
+@MainActor
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
@@ -78,6 +83,20 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         SwiftyBeaver.info("Notification: \(userInfo)")
         
         return .newData
+    }
+    
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        return [.badge, .banner, .list, .sound]
+    }
+    
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse
+    ) async {
+        
     }
 }
 
