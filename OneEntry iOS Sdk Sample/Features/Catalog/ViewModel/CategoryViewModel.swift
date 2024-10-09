@@ -119,7 +119,7 @@ final class CategoryViewModel: ObservableObject {
             
             if let sticker = filter.sticker {
                 OneEntryFilter(
-                    attributeMarker: "sticker",
+                    attributeMarker: "stickers",
                     conditionMarker: .in,
                     conditionValue: sticker.value
                 )
