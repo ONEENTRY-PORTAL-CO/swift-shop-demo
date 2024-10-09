@@ -12,7 +12,7 @@ struct ContentView: View {
     @AppStorage("locale-identifier") var locale: String?
     
     @StateObject var authModel = AuthViewModel()
-    
+        
     var body: some View {
         ZStack {
             switch authModel.user {
@@ -27,13 +27,9 @@ struct ContentView: View {
                         .task(authModel.fetchUser)
             }
         }
-        .environment(\.locale, .init(identifier: locale ?? Locale.current.identifier))
+        .environment(\.locale, .init(identifier: locale ?? "en_US"))
         .onAppear {
-            Locale.selected = if let locale {
-                .init(identifier: locale)
-            } else {
-                .current
-            }
+            Locale.selected = .init(identifier: locale ?? "en_US")
         }
         .onReceive(
             NotificationCenter.default

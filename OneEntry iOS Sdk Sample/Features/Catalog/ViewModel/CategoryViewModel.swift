@@ -31,6 +31,13 @@ final class CategoryViewModel: ObservableObject {
     
     init(_ category: Category) {
         self.category = category
+        
+        NotificationCenter.default
+            .publisher(for: Locale.localeDidChangeNotification)
+            .sink { [weak self] _ in
+                self?.reset()
+            }
+            .store(in: &cancellable)
     }
         
     func fetch(replace: Bool = false) async {

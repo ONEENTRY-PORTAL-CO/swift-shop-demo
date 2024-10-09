@@ -155,8 +155,8 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
-				"de-DE",
 				"en-US",
+				"fr-FR",
 			);
 			mainGroup = 75CA03A12B8F8F3E005B1C0C;
 			packageReferences = (
