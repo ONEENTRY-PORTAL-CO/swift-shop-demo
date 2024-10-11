@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import OneEntry
 import SDWebImageSwiftUI
 import SwiftData
 import Shimmer
@@ -14,7 +15,7 @@ import Shimmer
 struct ProductView: View {
     typealias CartAction = (_ product: AnyProduct) -> Void
     
-    var product: any ProductType
+    @State var product: any ProductType
     var style: Style = .catalog
     var action: CartAction = { _ in }
     
@@ -23,15 +24,33 @@ struct ProductView: View {
     @Environment(\.colorScheme) var scheme
             
     enum Style {
-        case catalog, favorites, cart, order
+        case catalog, favorites
     }
     
     var body: some View {
         switch style {
             case .catalog:
                 CompactProduct()
-            case .favorites, .cart, .order:
+            case .favorites:
                 MediumProduct()
+                    .onReceive(
+                        NotificationCenter.default
+                            .publisher(for: UserViewModel.productDidChanged)
+                            .compactMap { $0.object as? (id: Int, price: Double?, status: ProductNotification.Product.Status) }
+                            .filter { $0.id == product.id }
+                    ) { object in
+                        if let price = object.price {
+                            product.price = price
+                            model?.price = price
+                        }
+                        
+                        if let title = object.status.info.title {
+                            let status = ProductStatus(id: object.status.identifier, title: title)
+                            
+                            product.status = status
+                            model?.status = status
+                        }
+                    }
         }
     }
     
@@ -67,6 +86,7 @@ struct ProductView: View {
                     )
                     .foregroundStyle(statusColor)
             }
+            .disabled(product.status != .available)
         }
         .padding()
         .aspectRatio(1/1.5, contentMode: .fit)
@@ -111,12 +131,13 @@ struct ProductView: View {
                     
                     Text("$ \(product.price, specifier: "%.0f")")
                         .fontWeight(.medium)
+                        .contentTransition(.numericText(value: product.price))
+                        .animation(.default, value: product.price)
                 }
                 
                 Spacer()
                 
                 VStack {
-                    
                     if style == .favorites {
                         Button(action: toggleFavorites) {
                             Image(systemName: "trash")
@@ -127,9 +148,11 @@ struct ProductView: View {
                     Spacer()
                     
                     Button {
-                        
+                        action(AnyProduct(product))
                     } label: {
-                        Image(systemName: "basket")
+                        Image(systemName: product.status == .available ? "basket" : "bell.badge")
+                            .contentTransition(.symbolEffect(.replace))
+                            .animation(.default, value: product.status)
                     }
                 }
             }
@@ -148,11 +171,15 @@ struct ProductView: View {
     private func toggleFavorites() {
         withAnimation {
             if isFavorite {
+                UserViewModel.unsubscribe(from: AnyProduct(product))
+                
                 if let model {
                     context.delete(model)
                     try? context.save()
                 }
             } else {
+                UserViewModel.subscribe(to: AnyProduct(product))
+                
                 let entity = Favorite(from: product)
                 context.insert(entity)
                 try? context.save()

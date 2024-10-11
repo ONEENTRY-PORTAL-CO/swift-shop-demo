@@ -10,7 +10,9 @@ import SwiftData
 
 struct Favorites: View {
     @Query var favorites: [Favorite]
+    
     @EnvironmentObject var appModel: AppViewModel
+    @EnvironmentObject var orderModel: OrderViewModel
     
     var body: some View {
         NavigationStack {
@@ -35,8 +37,10 @@ struct Favorites: View {
         if !favorites.isEmpty {
             ScrollView {
                 VStack {
-                    ForEach(favorites) { product in
-                        ProductView(product: product, style: .favorites)
+                    ForEach(favorites.sorted(by: { $0.id < $1.id })) { product in
+                        ProductView(product: product, style: .favorites) { product in
+                            orderModel.addProduct(product, notification: true)
+                        }
                         
                         Divider()
                     }

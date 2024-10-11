@@ -18,27 +18,33 @@ struct ProductSet: Identifiable {
 
 extension ProductSet: ProductType {
     var description: String {
-        parent.description
+        get { parent.description }
+        set { parent.description = newValue }
     }
     
     var rate: Double {
-        parent.rate
+        get { parent.rate }
+        set { parent.rate = newValue }
     }
     
     var image: URL? {
-        parent.image
+        get { parent.image }
+        set { parent.image = newValue }
     }
     
     var sticker: Sticker? {
-        parent.sticker
+        get { parent.sticker }
+        set { parent.sticker = newValue }
     }
     
     var color: ProductColor? {
-        parent.color
+        get { parent.color }
+        set { parent.color = newValue }
     }
     
     var status: ProductStatus {
-        parent.status
+        get { parent.status }
+        set { parent.status = newValue }
     }
     
     var oldPrice: Double {

@@ -85,6 +85,7 @@ struct DetailProduct: View {
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                .disabled(product.status != .available)
             }
         }
     }

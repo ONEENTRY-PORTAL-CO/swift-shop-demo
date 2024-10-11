@@ -33,6 +33,12 @@ final class Favorite {
 }
 
 extension Favorite: ProductType, @unchecked Sendable {
-    var description: String { body }
-    var color: ProductColor? { nil }
+    var description: String {
+        get { body }
+        set { body = newValue }
+    }
+    var color: ProductColor? {
+        get { nil }
+        set {  }
+    }
 }

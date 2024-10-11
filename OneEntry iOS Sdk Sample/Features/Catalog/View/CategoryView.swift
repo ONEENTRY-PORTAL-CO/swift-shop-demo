@@ -78,8 +78,6 @@ struct CategoryView: View {
                 ProductView(product: product) { product in
                     if product.status == .available {
                         orderModel.addProduct(product, notification: true)
-                    } else {
-                        UserViewModel.subscribe(to: product)
                     }
                 }
                 .onTapGesture {

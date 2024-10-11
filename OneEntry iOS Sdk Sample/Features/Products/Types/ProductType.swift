@@ -9,13 +9,13 @@ import Foundation
 import SwiftUI
 
 protocol ProductType: Identifiable, Hashable {
-    var id: Int { get }
-    var title: String { get }
-    var description: String { get }
-    var price: Double { get }
-    var rate: Double { get }
-    var image: URL? { get }
-    var status: ProductStatus { get }
-    var sticker: Sticker? { get }
-    var color: ProductColor? { get }
+    var id: Int { get set }
+    var title: String { get set }
+    var description: String { get set }
+    var price: Double { get set }
+    var rate: Double { get set }
+    var image: URL? { get set }
+    var status: ProductStatus { get set }
+    var sticker: Sticker? { get set }
+    var color: ProductColor? { get set }
 }
