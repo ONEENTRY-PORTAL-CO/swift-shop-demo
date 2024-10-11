@@ -104,18 +104,19 @@ struct FilterView: View {
     
     @ViewBuilder
     func ColorsGrid() -> some View {
-        let columns: [GridItem] = [ .init(.adaptive(minimum: 70)) ]
+        let columns: [GridItem] = [ .init(.adaptive(minimum: 80)) ]
         
         LazyVGrid(columns: columns, alignment: .leading) {
             ForEach(colors) { color in
                 let selected = filterModel.color == color
                 
                 ProductColorView(color: color, selected: selected)
-                .onTapGesture {
-                    withAnimation {
-                        filterModel.color = selected ? nil : color
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .onTapGesture {
+                        withAnimation {
+                            filterModel.color = selected ? nil : color
+                        }
                     }
-                }
             }
         }
     }

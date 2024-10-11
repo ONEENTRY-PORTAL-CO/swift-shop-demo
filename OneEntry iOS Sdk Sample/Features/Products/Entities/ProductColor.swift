@@ -32,5 +32,22 @@ extension ProductColor {
     static let blue = ProductColor(title: "Blue", value: "blue", color: .blue)
     static let purple = ProductColor(title: "Purple", value: "purple", color: .purple)
     static let yellow = ProductColor(title: "Yellow", value: "yellow", color: .yellow)
-    static let allCases: [ProductColor] = [.red, .yellow, .blue, .purple]
+    static let green = ProductColor(title: "Green", value: "green", color: .green)
+    static let brown = ProductColor(title: "Brown", value: "brown", color: .brown)
+    static let orange = ProductColor(title: "Orange", value: "orange", color: .orange)
+    static let gray = ProductColor(title: "Gray", value: "gray", color: .gray)
+    static let black = ProductColor(title: "Black", value: "black", color: .black)
+    static let white = ProductColor(title: "White", value: "white", color: .white)
+    static let allCases: [ProductColor] = [
+        .red,
+        .yellow,
+        .blue,
+        .purple,
+        .green,
+        .brown,
+        .orange,
+        .gray,
+        .black,
+        .white
+    ]
 }
