@@ -11,7 +11,7 @@ import FetchingResult
 
 struct DetailProduct: View {
     @StateObject var productModel: ProductViewModel
-    var action: ProductView.CartAction = { _ in }
+    var action: ProductViewStyle.Configuration.CartAction = { _ in }
     
     @State private var selection: AnyProduct? = nil
     @State private var detent: PresentationDetent = .medium
@@ -74,7 +74,7 @@ struct DetailProduct: View {
                 let statusColor: Color = condition ? .gray : .accent
                 
                 Button {
-                    action(.init(productModel.product))
+                    action(productModel.product)
                 } label: {
                     Text(status.title.localized)
                         .fontWeight(.bold)

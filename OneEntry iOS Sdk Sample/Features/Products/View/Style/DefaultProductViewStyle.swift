@@ -1,0 +1,94 @@
+//
+//  DefaultProductViewStyle.swift
+//  OneEntry iOS Sdk Sample
+//
+//  Created by Archibbald on 10/14/24.
+//
+
+import SwiftUI
+
+extension ProductViewStyle where Self == DefaultProductViewStyle {
+    static var `default`: Self { .init() }
+}
+
+struct DefaultProductViewStyle: ProductViewStyle {
+    func body(configuration: Configuration) -> some View {
+        DefaultProductView(configuration: configuration)
+    }
+}
+
+fileprivate struct DefaultProductView: View {
+    var configuration: ProductViewStyle.Configuration
+    
+    @Environment(\.colorScheme) var scheme
+    
+    var product: any ProductType {
+        configuration.product
+    }
+    
+    var SurfaceShapeStyle: some ShapeStyle {
+        Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6)
+    }
+    
+    var Shape: some Shape {
+        RoundedRectangle(cornerRadius: 20)
+    }
+    
+    var body: some View {
+        VStack {
+            AsyncImageView(url: product.image)
+                .placeholder(.shimmeringCircle)
+                .scaledToFit()
+            
+            Spacer()
+            
+            Text(product.title)
+            
+            Text("$ \(product.price, specifier: "%.0f")")
+                .fontWeight(.medium)
+            
+            let status = product.status
+            let condition = status == .unavailable
+            let statusColor: Color = condition ? .gray : .accent
+            
+            Button {
+                configuration.cartAction(product)
+            } label: {
+                Text(status.title.localized)
+                    .font(.footnote)
+                    .frame(maxWidth: .infinity)
+                    .padding(5)
+                    .clipShape(Capsule())
+                    .background(
+                        Capsule()
+                            .stroke(statusColor, style: .init(lineWidth: 1))
+                    )
+                    .foregroundStyle(statusColor)
+            }
+            .disabled(product.status != .available)
+        }
+        .padding()
+        .aspectRatio(1/1.5, contentMode: .fit)
+        .frame(maxHeight: 270)
+        .background(SurfaceShapeStyle)
+        .clipShape(Shape)
+        .overlay(alignment: .topTrailing) {
+            Button(action: configuration.favoriteAction) {
+                Image(systemName: configuration.isFavorite ? "heart.fill" : "heart")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(maxWidth: 20, maxHeight: 20)
+                    .padding()
+            }
+            .contentTransition(.symbolEffect(.replace))
+            .foregroundStyle(.accent)
+        }
+        .overlay(alignment: .topLeading) {
+            AsyncImageView(url: product.sticker?.icon)
+                .placeholder(.shimmeringCircle)
+                .scaledToFit()
+                .frame(maxWidth: 30, maxHeight: 30)
+                .padding()
+        }
+    }
+}

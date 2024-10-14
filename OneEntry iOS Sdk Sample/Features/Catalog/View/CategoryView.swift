@@ -72,7 +72,7 @@ struct CategoryView: View {
         .zIndex(display ? 2 : 1)
         .sheet(item: $selection) { product in
             DetailProduct(productModel: .init(product: product)) { product in
-                orderModel.addProduct(product, notification: true)
+                orderModel.addProduct(.init(product), notification: true)
             }
         }
     }
@@ -81,15 +81,16 @@ struct CategoryView: View {
     private func ProductsGrid() -> some View {
         LazyVGrid(columns: columns) {
             ForEach(categoryModel.products ?? []) { product in
-                ProductView(product: product) { product in
-                    if product.status == .available {
-                        orderModel.addProduct(product, notification: true)
+                ProductView(product)
+                    .onCartChange { _ in
+                        if product.status == .available {
+                            orderModel.addProduct(product, notification: true)
+                        }
                     }
-                }
-                .onTapGesture {
-                    selection = product
-                }
-                .disabled(!display)
+                    .onTapGesture {
+                        selection = product
+                    }
+                    .disabled(!display)
             }
             
             if categoryModel.hasMore {

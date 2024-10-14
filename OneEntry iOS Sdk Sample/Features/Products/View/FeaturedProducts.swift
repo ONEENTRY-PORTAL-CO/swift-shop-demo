@@ -29,7 +29,7 @@ struct FeaturedProducts: View {
                 LazyVStack {
                     LazyVGrid(columns: columns) {
                         ForEach(products) { product in
-                            ProductView(product: product)
+                            ProductView(product)
                                 .onTapGesture {
                                     self.selection = product
                                 }

@@ -38,9 +38,11 @@ struct Favorites: View {
             ScrollView {
                 VStack {
                     ForEach(favorites.sorted(by: { $0.id < $1.id })) { product in
-                        ProductView(product: product, style: .favorites) { product in
-                            orderModel.addProduct(product, notification: true)
-                        }
+                        ProductView(product)
+                            .onCartChange { _ in
+                                orderModel.addProduct(.init(product), notification: true)
+                            }
+                            .productStyle(.favorite)
                         
                         Divider()
                     }
