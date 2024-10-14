@@ -23,33 +23,47 @@ struct SetView: View {
     }
     
     var set: ProductSet? {
-        setVM.set
+        try? setVM.set?.get()
+    }
+    
+    var Shape: some Shape {
+        RoundedRectangle(cornerRadius: 20)
+    }
+    
+    var SurfaceColor: some ShapeStyle {
+        Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6)
     }
     
     var body: some View {
-        HStack(spacing: 15) {
-            if let set {
-                InfoView(set)
+        switch setVM.set {
+            case .success(let set):
+                HStack(spacing: 15) {
+                    InfoView(set)
+                    
+                    ProductsView(set)
+                        .padding(.vertical)
+                        .layoutPriority(1)
+                }
+                .padding()
+                .background(SurfaceColor)
+                .clipShape(Shape)
+                .frame(height: 170)
+                .onTapGesture {
+                    self.selection = .init(set)
+                }
                 
-                ProductsView(set)
-                    .padding(.vertical)
-                    .layoutPriority(1)
-            } else {
-                Color.clear
+            case nil:
+                Shape
+                    .fill(SurfaceColor)
+                    .frame(maxWidth: .infinity, idealHeight: 170)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .shimmering()
                     .task {
                         await setVM.fetch(for: product)
                     }
-            }
-        }
-        .padding()
-        .background(Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: 20))
-        .frame(height: 170)
-        .shimmering(active: set == nil)        
-        .onTapGesture {
-            guard let set else { return }
-            
-            self.selection = .init(set)
+                
+            case .failure(_):
+                EmptyView()
         }
     }
     

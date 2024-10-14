@@ -8,10 +8,11 @@
 import Foundation
 import SwiftyBeaver
 import OneEntry
+import SwiftUI
 
 @MainActor
 final class MultiplyViewModel: ObservableObject {
-    @Published var set: ProductSet? = nil
+    @Published var set: Result<ProductSet, Error>? = nil
     
     func fetch(for product: some ProductType) async {
         do {
@@ -26,12 +27,22 @@ final class MultiplyViewModel: ObservableObject {
             
             guard let decoded = ProductSet(from: set) else { throw MultipleError.setProductDecodedFailed }
             
-            self.set = decoded
+            withAnimation(.default) {
+                self.set = .success(decoded)
+            }
             
         } catch let error as MultipleError {
             SwiftyBeaver.debug("Set with parent id: \(product.id): " + error.localizedDescription)
+            
+            withAnimation(.default) {
+                self.set = .failure(error)
+            }
         } catch {
             SwiftyBeaver.error(error.localizedDescription)
+            
+            withAnimation(.default) {
+                self.set = .failure(error)
+            }
         }
     }
 }
