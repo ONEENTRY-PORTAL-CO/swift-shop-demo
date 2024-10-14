@@ -49,7 +49,7 @@ extension Order.Product {
         self.quantity = product.quantity
         
         if let link = product.previewImage?.first?.downloadLink {
-            self.image = .init(string: link)
+            self.image = link
         }
     }
 }

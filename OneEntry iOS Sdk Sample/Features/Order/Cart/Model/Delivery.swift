@@ -61,7 +61,7 @@ extension Delivery {
         
         self.id = product.id
         self.title = title
-        self.image = .init(string: image)
+        self.image = image
         self.price = price
         self.currency = currency
     }

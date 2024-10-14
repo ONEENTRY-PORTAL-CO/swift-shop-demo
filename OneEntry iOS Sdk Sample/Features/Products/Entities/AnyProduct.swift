@@ -78,7 +78,7 @@ extension AnyProduct {
         self.description = description ?? ""
         self.price = price
         self.rate = rate ?? 5
-        self.image = .init(string: image)
+        self.image = image
         self.status = .init(from: product)
         
         if let color {

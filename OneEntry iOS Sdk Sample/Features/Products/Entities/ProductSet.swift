@@ -12,78 +12,51 @@ struct ProductSet: Identifiable {
     var id: Int
     var title: String
     var price: Double
-    var parent: AnyProduct
-    var products: [AnyProduct]
+    var description: String
+    var rate: Double
+    var image: URL?
+    var sticker: Sticker?
+    var color: ProductColor?
+    var status: ProductStatus
+    var images: ImagesContainer
+    var sale: Double
+    
+    struct ImagesContainer: Hashable, Sendable {
+        var first: URL?
+        var second: URL?
+    }
 }
 
 extension ProductSet: ProductType {
-    var description: String {
-        get { parent.description }
-        set { parent.description = newValue }
-    }
-    
-    var rate: Double {
-        get { parent.rate }
-        set { parent.rate = newValue }
-    }
-    
-    var image: URL? {
-        get { parent.image }
-        set { parent.image = newValue }
-    }
-    
-    var sticker: Sticker? {
-        get { parent.sticker }
-        set { parent.sticker = newValue }
-    }
-    
-    var color: ProductColor? {
-        get { parent.color }
-        set { parent.color = newValue }
-    }
-    
-    var status: ProductStatus {
-        get { parent.status }
-        set { parent.status = newValue }
-    }
-    
-    var oldPrice: Double {
-        products
-            .map(\.price)
-            .reduce(0, +)
-    }
-    
-    init?(from product: OneEntryProduct, products: [AnyProduct]) {
+    init?(from product: OneEntryProduct) {
         let langCode = Locale.selected.identifier
-        
-        let title = product
-            .localizeInfos?[langCode]?
-            .title
-        
-        let price = product
-            .attributeValues?[langCode]
-            .price?
-            .doubleValue
-        
         let parent = AnyProduct(from: product)
         
-        guard let title, let price, let parent else { return nil }
-                        
-        self.id = product.id
-        self.title = title
-        self.price = price
-        self.products = products
-        self.parent = parent
+        let images = product.attributeValues?[langCode]
+            .more_pic?
+            .imageValues
+        
+        let sale = product.attributeValues?[langCode]
+            .sale?
+            .doubleValue
+        
+        guard let parent, let images, let sale, images.count >= 2 else { return nil }
+        
+        self = .init(
+            id: parent.id,
+            title: parent.title,
+            price: parent.price,
+            description: parent.description,
+            rate: parent.rate,
+            image: parent.image,
+            sticker: parent.sticker,
+            color: parent.color,
+            status: parent.status,
+            images: .init(
+                first: images[0].downloadLink,
+                second: images[1].downloadLink
+            ),
+            sale: sale
+        )
     }
-    
-    static let preview = ProductSet(
-        id: 15,
-        title: "Black Cat / Black Cat",
-        price: 10,
-        parent: .cat,
-        products: [
-            .cat,
-            .ninja
-        ]
-    )
 }

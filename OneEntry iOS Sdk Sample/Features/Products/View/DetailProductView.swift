@@ -144,21 +144,11 @@ struct DetailProduct: View {
     
     @ViewBuilder
     private func ProductSetView() -> some View {
-        FetchingResultView(productModel.set) { set in
-            Section {
-                SetView(set: set, selection: $selection)
-            } header: {
-                Text("This items are cheaper together")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        } loading: {
-            Section {
-                SetView()
-            } header: {
-                Text("This items are cheaper together")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .redacted(reason: .placeholder)
-            }
+        Section {
+            SetView(for: product, selection: $selection)
+        } header: {
+            Text("This items are cheaper together")
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }

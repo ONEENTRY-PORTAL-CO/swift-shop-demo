@@ -51,8 +51,8 @@ extension RecentBlock {
                 
         self.id = block.id
         self.title = title
-        self.background = .init(string: background)
-        self.content = .init(string: content)
+        self.background = background
+        self.content = content
         self.template = template
         
         if let sticker {

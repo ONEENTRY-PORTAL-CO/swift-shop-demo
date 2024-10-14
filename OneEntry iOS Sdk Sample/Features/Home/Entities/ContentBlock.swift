@@ -42,7 +42,7 @@ extension ContentBlock {
         guard let image, let title else { return nil }
         
         self.id = block.id
-        self.image = .init(string: image)
+        self.image = image
         self.title = title
         self.template = template
     }
