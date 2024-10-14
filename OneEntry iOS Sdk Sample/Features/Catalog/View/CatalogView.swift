@@ -8,6 +8,20 @@
 import SwiftUI
 import FetchingResult
 
+actor RefreshActionStorage {
+    typealias Action = @Sendable () async -> Void
+    
+    var actions: [Action] = []
+    
+    func addRefresh(action: @Sendable @escaping () async -> Void) {
+        actions.append(action)
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var refreshStorage = RefreshActionStorage()
+}
+
 struct CatalogView: View {
     var categories: [Category]
     var colors: [ProductColor]
@@ -23,6 +37,7 @@ struct CatalogView: View {
     private let filterModel: FilterViewModel
     
     @EnvironmentObject var orderModel: OrderViewModel
+    @Environment(\.refreshStorage) var refreshStorage
     
     init(
         categories: [Category],
@@ -68,6 +83,15 @@ struct CatalogView: View {
                 .zIndex(1 - progress)
         }
         .scrollIndicators(.hidden)
+        .refreshable {
+            let actions = await refreshStorage.actions
+            
+            await withTaskGroup(of: Void.self) { group in
+                for action in actions {
+                    group.addTask(operation: action)
+                }
+            }
+        }
         .searchable(text: $searchModel.text)
         .toolbar {
             ToolbarItemGroup(placement: .topBarLeading) {

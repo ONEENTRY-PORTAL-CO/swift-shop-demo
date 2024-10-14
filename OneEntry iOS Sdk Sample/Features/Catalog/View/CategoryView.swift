@@ -17,6 +17,7 @@ struct CategoryView: View {
     @State private var selection: AnyProduct? = nil
     
     @EnvironmentObject var orderModel: OrderViewModel
+    @Environment(\.refreshStorage) var refreshStorage
         
     private var display = true
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
@@ -45,6 +46,11 @@ struct CategoryView: View {
         .onAppear {
             categoryModel.sort = sort
             categoryModel.filter = filter
+        }
+        .task {
+            await refreshStorage.addRefresh { [weak categoryModel] in
+                await categoryModel?.fetch(replace: true)
+            }
         }
         .onChange(of: sort) { _, _ in
             categoryModel.sort = sort

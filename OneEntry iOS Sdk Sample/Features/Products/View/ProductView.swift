@@ -15,7 +15,7 @@ import Shimmer
 struct ProductView: View {
     typealias CartAction = (_ product: AnyProduct) -> Void
     
-    @State var product: any ProductType
+    var product: any ProductType
     var style: Style = .catalog
     var action: CartAction = { _ in }
     
@@ -40,14 +40,14 @@ struct ProductView: View {
                             .filter { $0.id == product.id }
                     ) { object in
                         if let price = object.price {
-                            product.price = price
+//                            product.price = price
                             model?.price = price
                         }
                         
                         if let title = object.status.info.title {
                             let status = ProductStatus(id: object.status.identifier, title: title)
                             
-                            product.status = status
+//                            product.status = status
                             model?.status = status
                         }
                     }
