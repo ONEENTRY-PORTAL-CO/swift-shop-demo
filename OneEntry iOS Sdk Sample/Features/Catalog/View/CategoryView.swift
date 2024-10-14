@@ -16,6 +16,7 @@ struct CategoryView: View {
     
     @State private var selection: AnyProduct? = nil
     
+    @EnvironmentObject var favoriteModel: FavoriteViewModel
     @EnvironmentObject var orderModel: OrderViewModel
     @Environment(\.refreshStorage) var refreshStorage
         
@@ -81,10 +82,20 @@ struct CategoryView: View {
     private func ProductsGrid() -> some View {
         LazyVGrid(columns: columns) {
             ForEach(categoryModel.products ?? []) { product in
+                let contains = favoriteModel.contains(product)
+                
                 ProductView(product)
+                    .favorite(contains)
                     .onCartChange { _ in
                         if product.status == .available {
                             orderModel.addProduct(product, notification: true)
+                        }
+                    }
+                    .onFavoriteChange {
+                        if contains {
+                            FavoriteViewModel.remove(favorite: product)
+                        } else {
+                            FavoriteViewModel.insert(favorite: product)
                         }
                     }
                     .onTapGesture {

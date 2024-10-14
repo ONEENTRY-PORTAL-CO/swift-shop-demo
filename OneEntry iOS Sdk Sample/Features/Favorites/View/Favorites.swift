@@ -9,10 +9,13 @@ import SwiftUI
 import SwiftData
 
 struct Favorites: View {
-    @Query var favorites: [Favorite]
-    
+    @EnvironmentObject var favoriteModel: FavoriteViewModel
     @EnvironmentObject var appModel: AppViewModel
     @EnvironmentObject var orderModel: OrderViewModel
+    
+    var favorites: [AnyProduct] {
+        Array(favoriteModel.favorites)
+    }
     
     var body: some View {
         NavigationStack {
@@ -38,9 +41,21 @@ struct Favorites: View {
             ScrollView {
                 VStack {
                     ForEach(favorites.sorted(by: { $0.id < $1.id })) { product in
+                        let contains = favoriteModel.contains(product)
+                        
                         ProductView(product)
+                            .favorite(contains)
                             .onCartChange { _ in
-                                orderModel.addProduct(.init(product), notification: true)
+                                if product.status == .available {
+                                    orderModel.addProduct(product, notification: true)
+                                }
+                            }
+                            .onFavoriteChange {
+                                if contains {
+                                    FavoriteViewModel.remove(favorite: product)
+                                } else {
+                                    FavoriteViewModel.insert(favorite: product)
+                                }
                             }
                             .productStyle(.favorite)
                         
@@ -58,5 +73,4 @@ struct Favorites: View {
 
 #Preview {
     Favorites()
-        .adjustModelContainer()
 }

@@ -18,6 +18,7 @@ struct AppNavigationView: View {
     
     @StateObject private var appModel = AppViewModel()
     @StateObject private var orderModel = OrderViewModel()
+    @StateObject private var favoriteModel = FavoriteViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
     @EnvironmentObject var userModel: UserViewModel
@@ -58,6 +59,7 @@ struct AppNavigationView: View {
         }
         .environmentObject(appModel)
         .environmentObject(orderModel)
+        .environmentObject(favoriteModel)
         .environment(\.locales, fetchingModel.localesReceiver.result.value ?? [])
     }
     

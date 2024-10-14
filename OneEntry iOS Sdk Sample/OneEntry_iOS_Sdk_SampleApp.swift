@@ -14,16 +14,6 @@ import HMToasts
 
 extension View {
     @ViewBuilder
-    func adjustModelContainer() -> some View {
-        self
-            .modelContainer(
-                for: [
-                    Favorite.self
-                ]
-            )
-    }
-    
-    @ViewBuilder
     func configureTips() -> some View {
         self
             .onAppear {
@@ -43,7 +33,6 @@ struct OneEntry_iOS_Sdk_SampleApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .adjustModelContainer()
                 .initializeToasts()
                 .configureTips()
         }

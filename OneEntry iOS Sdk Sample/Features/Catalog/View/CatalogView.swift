@@ -170,6 +170,5 @@ struct CatalogView: View {
             category: .constant(.all),
             filter: .constant(nil)
         )
-        .adjustModelContainer()
     }
 }
