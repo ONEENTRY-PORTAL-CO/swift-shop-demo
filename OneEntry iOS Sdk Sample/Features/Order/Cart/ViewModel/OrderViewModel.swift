@@ -23,6 +23,7 @@ final class OrderViewModel: ObservableObject {
     @Published private(set) var dateMessage: String?
     @Published private(set) var addressMessage: String?
     @Published private(set) var isValid: Bool = false
+    @Published private(set) var isChanged = false
     
     init() {
         $date
@@ -68,6 +69,65 @@ final class OrderViewModel: ObservableObject {
             cart: cart
         )
     }
+    
+    func fetch(replace: Bool = false) async {
+        do {
+            let langCode = Locale.selected.identifier
+            let user = try await AuthService.shared.user(state: User.State.self)
+            let cart = user.state.cart ?? []
+            
+            let products = await withTaskGroup(of: (AnyProduct, Int)?.self, returning: [AnyProduct : Int].self) { group in
+                for item in cart {
+                    group.addTask {
+                        let product = try? await CatalogService.shared.product(
+                            with: item.id,
+                            langCode: langCode
+                        )
+                        
+                        guard let product, let any = AnyProduct(from: product) else { return nil }
+                        
+                        return (any, item.quantity)
+                    }
+                }
+                
+                var result: [AnyProduct : Int] = [:]
+                for await item in group {
+                    if let item {
+                        result[item.0] = item.1
+                    }
+                }
+                
+                return result
+            }
+                                    
+            for (product, quantity) in products {
+                self.cart[product] = quantity
+            }
+        } catch {
+            SwiftyBeaver.error(error.localizedDescription)
+        }
+    }
+    
+    func save() async {
+        guard isChanged else { return }
+        
+        do {
+            let langCode = Locale.selected.identifier
+            let user = try await AuthService.shared.user(state: User.State.self)
+            let cart = cart.map { User.State.Cart(id: $0.key.id, quantity: $0.value) }
+            
+            try await AuthService.shared.changeUser(
+                form: "reg",
+                langCode: langCode,
+                type: User.State.self,
+                state: .init(favorites: user.state.favorites, cart: cart)
+            )
+            
+            isChanged = false
+        } catch {
+            SwiftyBeaver.error(error.localizedDescription)
+        }
+    }
 }
 
 extension OrderViewModel {
@@ -85,14 +145,20 @@ extension OrderViewModel {
         }
         
         cart[product] += 1
+        
+        isChanged = true
     }
     
     func removeProduct(_ product: AnyProduct) {
         cart[product] -= 1
+        
+        isChanged = true
     }
     
     func removeAll(_ product: AnyProduct) {
         cart[product] = 0
+        
+        isChanged = true
     }
     
     // MARK: - Delivery

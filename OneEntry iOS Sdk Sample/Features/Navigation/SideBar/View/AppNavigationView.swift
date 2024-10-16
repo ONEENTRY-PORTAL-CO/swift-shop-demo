@@ -34,17 +34,35 @@ struct AppNavigationView: View {
                 Catalog()
                     .tag(AppViewModel.AppScreen.catalog)
                     .onDisappear {
-                        Task.detached(operation: favoriteModel.save)
+                        Task.detached {
+                            async let favorite: () = favoriteModel.save()
+                            async let cart: () = orderModel.save()
+                            
+                            _ = await (favorite, cart)
+                        }
                     }
                 
                 Favorites()
                     .tag(AppViewModel.AppScreen.favorites)
                     .onDisappear {
-                        Task.detached(operation: favoriteModel.save)
+                        Task.detached {
+                            async let favorite: () = favoriteModel.save()
+                            async let cart: () = orderModel.save()
+                            
+                            _ = await (favorite, cart)
+                        }
                     }
                 
                 Cart()
                     .tag(AppViewModel.AppScreen.cart)
+                    .onDisappear {
+                        Task.detached {
+                            async let favorite: () = favoriteModel.save()
+                            async let cart: () = orderModel.save()
+                            
+                            _ = await (favorite, cart)
+                        }
+                    }
                 
                 UserView()
                     .tag(AppViewModel.AppScreen.settings)
@@ -70,7 +88,10 @@ struct AppNavigationView: View {
         .environmentObject(favoriteModel)
         .environment(\.locales, fetchingModel.localesReceiver.result.value ?? [])
         .task {
-            await favoriteModel.fetch()
+            async let favorite: () = favoriteModel.fetch()
+            async let cart: () = orderModel.fetch()
+            
+            _ = await (favorite, cart)
         }
         .onChange(of: phase) { oldValue, newValue in
             let fromActive = [.active, .inactive].contains(oldValue)
@@ -79,7 +100,10 @@ struct AppNavigationView: View {
             guard fromActive && toInactive else { return }
             
             Task.detached {
-                await favoriteModel.save()
+                async let favorite: () = favoriteModel.save()
+                async let cart: () = orderModel.save()
+                
+                _ = await (favorite, cart)
             }
         }
     }

@@ -20,7 +20,14 @@ struct User: Identifiable, Hashable {
 extension User {
     struct State: Codable, Sendable, Hashable {
         var favorites: [Int]? = nil
-        var cart: [Int]? = nil
+        var cart: [Cart]? = nil
+    }
+}
+
+extension User.State {
+    struct Cart: Codable, Sendable, Hashable {
+        var id: Int
+        var quantity: Int
     }
 }
 
