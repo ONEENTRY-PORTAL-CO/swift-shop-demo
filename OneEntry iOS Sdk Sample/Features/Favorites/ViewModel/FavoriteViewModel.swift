@@ -25,7 +25,6 @@ final class FavoriteViewModel: ObservableObject {
     
     @Published private var isChanged = false
     
-    private var cart: [Int]? = nil
     private var cancellable: Set<AnyCancellable> = []
     
     init() {
@@ -75,8 +74,6 @@ final class FavoriteViewModel: ObservableObject {
                 self.favorites.insert(mapped)
             }
             
-            self.cart = user.state.cart
-            
         } catch {
             SwiftyBeaver.error(error.localizedDescription)
         }
@@ -87,13 +84,14 @@ final class FavoriteViewModel: ObservableObject {
         
         do {
             let langCode = Locale.selected.identifier
+            let user = try await AuthService.shared.user(state: User.State.self)
             let ids = favorites.map(\.id)
             
             try await AuthService.shared.changeUser(
                 form: "reg",
                 langCode: langCode,
                 type: User.State.self,
-                state: .init(favorites: ids, cart: cart)
+                state: .init(favorites: ids, cart: user.state.cart)
             )
             
             isChanged = false

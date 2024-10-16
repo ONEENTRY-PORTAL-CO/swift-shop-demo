@@ -23,6 +23,8 @@ struct AppNavigationView: View {
     @EnvironmentObject var fetchingModel: FetchingViewModel
     @EnvironmentObject var userModel: UserViewModel
     
+    @Environment(\.scenePhase) var phase
+    
     var body: some View {
         TabView(selection: $appModel.screen) {
             Group {
@@ -68,6 +70,16 @@ struct AppNavigationView: View {
         .environmentObject(favoriteModel)
         .environment(\.locales, fetchingModel.localesReceiver.result.value ?? [])
         .task(favoriteModel.fetch)
+        .onChange(of: phase) { oldValue, newValue in
+            let fromActive = [.active, .inactive].contains(oldValue)
+            let toInactive = [.inactive, .background].contains(newValue)
+            
+            guard fromActive && toInactive else { return }
+            
+            Task.detached {
+                await favoriteModel.save()
+            }
+        }
     }
     
     @ViewBuilder
