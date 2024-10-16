@@ -45,7 +45,7 @@ final class FavoriteViewModel: ObservableObject {
             .store(in: &cancellable)
     }
             
-    func fetch() async {
+    func fetch(replace: Bool = false) async {
         do {
             let langCode = Locale.selected.identifier
             let user = try await AuthService.shared.user(state: User.State.self)
@@ -66,6 +66,10 @@ final class FavoriteViewModel: ObservableObject {
                 }
                 
                 return result
+            }
+            
+            if replace {
+                favorites.removeAll()
             }
             
             for product in products {

@@ -69,7 +69,9 @@ struct AppNavigationView: View {
         .environmentObject(orderModel)
         .environmentObject(favoriteModel)
         .environment(\.locales, fetchingModel.localesReceiver.result.value ?? [])
-        .task(favoriteModel.fetch)
+        .task {
+            await favoriteModel.fetch()
+        }
         .onChange(of: phase) { oldValue, newValue in
             let fromActive = [.active, .inactive].contains(oldValue)
             let toInactive = [.inactive, .background].contains(newValue)

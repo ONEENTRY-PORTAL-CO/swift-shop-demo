@@ -65,6 +65,9 @@ struct Favorites: View {
                 }
                 .padding()
             }
+            .refreshable {
+                await favoriteModel.fetch(replace: true)
+            }
         } else {
             Text("You don't have a favorite products 💔")
         }

@@ -14,7 +14,8 @@ struct ProductColor: Identifiable, Hashable, Sendable {
     var id: String { title }
     var title: String
     var value: String
-    var color: Color
+    var hex: String
+    var color: Color { .init(hex: hex) }
 }
 
 extension ProductColor {
@@ -25,29 +26,19 @@ extension ProductColor {
         
         self.title = list.title
         self.value = list.value
-        self.color = .init(hex: hex)
+        self.hex = hex
     }
     
-    static let red = ProductColor(title: "Red", value: "red", color: .red)
-    static let blue = ProductColor(title: "Blue", value: "blue", color: .blue)
-    static let purple = ProductColor(title: "Purple", value: "purple", color: .purple)
-    static let yellow = ProductColor(title: "Yellow", value: "yellow", color: .yellow)
-    static let green = ProductColor(title: "Green", value: "green", color: .green)
-    static let brown = ProductColor(title: "Brown", value: "brown", color: .brown)
-    static let orange = ProductColor(title: "Orange", value: "orange", color: .orange)
-    static let gray = ProductColor(title: "Gray", value: "gray", color: .gray)
-    static let black = ProductColor(title: "Black", value: "black", color: .black)
-    static let white = ProductColor(title: "White", value: "white", color: .white)
+    static let red = ProductColor(title: "Red", value: "red", hex: "#FF5267")
+    static let blue = ProductColor(title: "Blue", value: "blue", hex: "#4292FFFE")
+    static let purple = ProductColor(title: "Purple", value: "purple", hex: "#702DC6")
+    static let yellow = ProductColor(title: "Yellow", value: "yellow", hex: "#FFE100")
+    static let green = ProductColor(title: "Green", value: "green", hex: "#34FD48")
     static let allCases: [ProductColor] = [
         .red,
         .yellow,
         .blue,
         .purple,
         .green,
-        .brown,
-        .orange,
-        .gray,
-        .black,
-        .white
     ]
 }
