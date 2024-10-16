@@ -14,6 +14,29 @@ struct User: Identifiable, Hashable {
     var email: String
     var phone: String
     var address: String?
+    var state: State
+}
+
+extension User {
+    struct State: Codable, Sendable, Hashable {
+        var favorites: [Int]? = nil
+        var cart: [Int]? = nil
+    }
+}
+
+extension User.State {
+    /// Необходимо перегрузить, чтобы обновления избранного не приводило к очистке корзины и наоборот
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        if let favorites {
+            try container.encode(favorites, forKey: .favorites)
+        }
+        
+        if let cart {
+            try container.encode(cart, forKey: .cart)
+        }
+    }
 }
 
 extension User {
@@ -23,7 +46,7 @@ extension User {
     
     /// Преобразуем "некрасивые" данные OneEntry в более удобные формат
     /// - Parameter user: Модель данных OneEntry
-    init(from user: OneEntry.User) throws {
+    init(from user: OneEntry.User<State>) throws {
         let name = user
             .formData.first?
             .value
@@ -55,6 +78,7 @@ extension User {
         self.email = email
         self.phone = phone
         self.address = address
+        self.state = user.state
     }
 }
 
@@ -63,6 +87,7 @@ extension User {
         id: -1,
         name: "Archibbald",
         email: "danilov.archibbald@gmail.com",
-        phone: "79111234567"
+        phone: "79111234567",
+        state: .init()
     )
 }

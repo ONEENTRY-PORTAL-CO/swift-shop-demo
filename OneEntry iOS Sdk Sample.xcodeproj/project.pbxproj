@@ -32,6 +32,7 @@
 
 /* Begin PBXFileReference section */
 		75055A262CAEE99000DF188F /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		753519FF2CBFC3850027E275 /* OneEntry */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = OneEntry; path = "/Users/artur/Developer/Swift/OneEntry/Source code/OneEntry"; sourceTree = "<absolute>"; };
 		7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "OneEntry-iOS-Sdk-Sample-Info.plist"; sourceTree = SOURCE_ROOT; };
 		75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneEntry iOS Sdk Sample.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -74,6 +75,7 @@
 		75CA03A12B8F8F3E005B1C0C = {
 			isa = PBXGroup;
 			children = (
+				753519FF2CBFC3850027E275 /* OneEntry */,
 				75055A262CAEE99000DF188F /* GoogleService-Info.plist */,
 				7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */,
 				757B05A22C7240FB0007D754 /* OneEntry iOS Sdk Sample */,
@@ -169,7 +171,6 @@
 				756E7C552BC5B56500E11C4D /* XCRemoteSwiftPackageReference "HummelToasts" */,
 				7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
-				75212BC92C81C8BE005EED1A /* XCLocalSwiftPackageReference "../../Swift/OneEntry/Source code/OneEntry" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -423,13 +424,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCLocalSwiftPackageReference section */
-		75212BC92C81C8BE005EED1A /* XCLocalSwiftPackageReference "../../Swift/OneEntry/Source code/OneEntry" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../Swift/OneEntry/Source code/OneEntry";
-		};
-/* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
 		751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */ = {

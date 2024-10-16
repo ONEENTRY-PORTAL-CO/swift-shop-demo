@@ -31,9 +31,15 @@ struct AppNavigationView: View {
                 
                 Catalog()
                     .tag(AppViewModel.AppScreen.catalog)
+                    .onDisappear {
+                        Task.detached(operation: favoriteModel.save)
+                    }
                 
                 Favorites()
                     .tag(AppViewModel.AppScreen.favorites)
+                    .onDisappear {
+                        Task.detached(operation: favoriteModel.save)
+                    }
                 
                 Cart()
                     .tag(AppViewModel.AppScreen.cart)
@@ -61,6 +67,7 @@ struct AppNavigationView: View {
         .environmentObject(orderModel)
         .environmentObject(favoriteModel)
         .environment(\.locales, fetchingModel.localesReceiver.result.value ?? [])
+        .task(favoriteModel.fetch)
     }
     
     @ViewBuilder
@@ -101,7 +108,7 @@ struct AppNavigationView: View {
                     stickers: stickers,
                     category: $category,
                     filter: $filter
-                )
+                )                
             } failure: { error in
                 Text(error.localizedDescription)
             }

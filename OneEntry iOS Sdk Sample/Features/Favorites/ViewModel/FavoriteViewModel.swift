@@ -7,6 +7,9 @@
 
 import Foundation
 import Combine
+import SwiftyBeaver
+import HMToasts
+import OneEntry
 
 fileprivate extension Notification.Name {
     static let favoriteDidChange = Notification.Name("favoriteDidChange")
@@ -22,6 +25,7 @@ final class FavoriteViewModel: ObservableObject {
     
     @Published private var isChanged = false
     
+    private var cart: [Int]? = nil
     private var cancellable: Set<AnyCancellable> = []
     
     init() {
@@ -29,6 +33,8 @@ final class FavoriteViewModel: ObservableObject {
             .publisher(for: .favoriteDidChange)
             .compactMap { $0.object as? Action }
             .sink { [weak self] action in
+                self?.isChanged = true
+                
                 switch action {
                     case .insert(let product):
                         self?.favorites.insert(product)
@@ -41,13 +47,59 @@ final class FavoriteViewModel: ObservableObject {
     }
             
     func fetch() async {
-        // TODO: The logic of getting selected products
+        do {
+            let langCode = Locale.selected.identifier
+            let user = try await AuthService.shared.user(state: User.State.self)
+            let ids = user.state.favorites ?? []
+            
+            let products = await withTaskGroup(of: OneEntryProduct?.self, returning: [OneEntryProduct].self) { group in
+                for id in ids {
+                    group.addTask {
+                        return try? await CatalogService.shared.product(with: id, langCode: langCode)
+                    }
+                }
+                
+                var result: [OneEntryProduct] = []
+                for await product in group {
+                    if let product {
+                        result.append(product)
+                    }
+                }
+                
+                return result
+            }
+            
+            for product in products {
+                guard let mapped = AnyProduct(from: product) else { continue }
+                
+                self.favorites.insert(mapped)
+            }
+            
+            self.cart = user.state.cart
+            
+        } catch {
+            SwiftyBeaver.error(error.localizedDescription)
+        }
     }
     
-    func save() async {
-        // TODO: The logic of saving selected products
+    func save() async {                
+        guard isChanged else { return }
         
-        isChanged = false
+        do {
+            let langCode = Locale.selected.identifier
+            let ids = favorites.map(\.id)
+            
+            try await AuthService.shared.changeUser(
+                form: "reg",
+                langCode: langCode,
+                type: User.State.self,
+                state: .init(favorites: ids, cart: cart)
+            )
+            
+            isChanged = false
+        } catch {
+            SwiftyBeaver.error(error.localizedDescription)
+        }
     }
     
     func contains(_ product: any ProductType) -> Bool {
