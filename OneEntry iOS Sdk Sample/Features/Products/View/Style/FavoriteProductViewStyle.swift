@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import OneEntry
 
 extension ProductViewStyle where Self == FavoriteProductViewStyle {
     static var favorite: Self { .init() }
@@ -13,16 +14,16 @@ extension ProductViewStyle where Self == FavoriteProductViewStyle {
 
 struct FavoriteProductViewStyle: ProductViewStyle {
     func body(configuration: Configuration) -> some View {
-        FavoriteProductView(configuration: configuration)
+        FavoriteProductView(
+            product: .init(configuration.product),
+            configuration: configuration
+        )
     }
 }
 
 fileprivate struct FavoriteProductView: View {
+    @State var product: AnyProduct
     var configuration: ProductViewStyle.Configuration
-    
-    var product: any ProductType {
-        configuration.product
-    }
     
     var body: some View {
         HStack {
@@ -67,5 +68,22 @@ fileprivate struct FavoriteProductView: View {
             .padding(.vertical)
         }
         .aspectRatio(2.5/1, contentMode: .fit)
+        .onReceive(
+            NotificationCenter.default
+                .publisher(for: UserViewModel.productDidChanged)
+                .compactMap { $0.object as? (id: Int, price: Double?, status: ProductNotification.Product.Status) }
+                .filter { $0.id == product.id }
+        ) { notification in
+            let identifier = notification.status.identifier
+            let title = notification.status.info.title
+            
+            if let price = notification.price {
+                product.price = price
+            }
+            
+            if let title {
+                product.status = .init(id: identifier, title: title)
+            }
+        }
     }
 }
