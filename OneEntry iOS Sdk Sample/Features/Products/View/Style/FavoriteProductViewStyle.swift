@@ -33,6 +33,8 @@ fileprivate struct FavoriteProductView: View {
                 .padding()
                 .background(Color(uiColor: .systemGray6))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
+                .frame(maxWidth: 110)
+                .layoutPriority(2)
             
             Group {
                 VStack(alignment: .leading) {

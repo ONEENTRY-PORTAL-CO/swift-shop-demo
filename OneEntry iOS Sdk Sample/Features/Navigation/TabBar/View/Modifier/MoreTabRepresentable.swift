@@ -44,8 +44,8 @@ fileprivate struct MoreTabRepresentable: UIViewRepresentable {
         let view = UIView(frame: .zero)
         view.backgroundColor = .clear
         
-        DispatchQueue.main.async {
-            if let controller = view.tabBarController {
+        DispatchQueue.main.async { [weak view] in
+            if let controller = view?.tabBarController {
                 controller.moreNavigationController.navigationBar.isHidden = true
                 perform()
             }
