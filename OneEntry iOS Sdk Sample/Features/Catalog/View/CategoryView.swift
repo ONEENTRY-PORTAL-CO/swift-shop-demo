@@ -94,7 +94,9 @@ struct CategoryView: View {
                     }
                     .onFavoriteChange {
                         if contains {
-                            UserViewModel.unsubscribe(from: product)
+                            if orderModel.cart[product] == 0 {
+                                UserViewModel.unsubscribe(from: product)
+                            }                                                        
                             FavoriteViewModel.remove(favorite: product)
                         } else {
                             UserViewModel.subscribe(to: product)
