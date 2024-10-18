@@ -43,6 +43,31 @@ final class FavoriteViewModel: ObservableObject {
                 }
             }
             .store(in: &cancellable)
+        
+        NotificationCenter.default
+            .publisher(for: UserViewModel.productDidChanged)
+            .compactMap { $0.object as? (id: Int, price: Double?, status: ProductNotification.Product.Status) }
+            .sink { [weak self] notification in
+                guard let self else { return }
+                
+                let identifier = notification.status.identifier
+                let title = notification.status.info.title
+                let product = favorites.first(where: { $0.id == notification.id })
+                
+                guard var product else { return }
+                
+                if let price = notification.price {
+                    product.price = price
+                }
+                
+                if let title {
+                    product.status = .init(id: identifier, title: title)
+                }
+                
+                favorites.remove(product)
+                favorites.insert(product)
+            }
+            .store(in: &cancellable)
     }
             
     func fetch(replace: Bool = false) async {

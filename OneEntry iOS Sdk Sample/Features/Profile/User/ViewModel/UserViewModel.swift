@@ -80,24 +80,13 @@ final class UserViewModel: UserUpdatingViewModel {
         do {
             let service = EventsService.shared
             
-            async let status: () = service.subscribe(event: "catalog_event", product: id)
+            async let statusInStock: () = service.subscribe(event: "catalog_event", product: id)
+            async let statusOutOfStock: () = service.subscribe(event: "status_out_of_stock", product: id)
             async let price: () = service.subscribe(event: "product_price", product: id)
             
-            let _ = try await (status, price)
-            
-            Toast.shared.present(
-                title: "Success",
-                symbol: "bell.badge",
-                tint: .green
-            )
+            let _ = try await (statusInStock, statusOutOfStock, price)                        
         } catch {
             SwiftyBeaver.error("Failed to subscribe to the newsletter: \(error)")
-            
-            Toast.shared.present(
-                title: "Failed to subscribe",
-                symbol: "bell.badge.slash",
-                tint: .red
-            )
         }
     }
     
@@ -105,18 +94,13 @@ final class UserViewModel: UserUpdatingViewModel {
         do {
             let service = EventsService.shared
             
-            async let status: () = service.unsubscribe(event: "catalog_event", product: id)
+            async let statusInStock: () = service.unsubscribe(event: "catalog_event", product: id)
+            async let statusOutOfStock: () = service.unsubscribe(event: "status_out_of_stock", product: id)
             async let price: () = service.unsubscribe(event: "product_price", product: id)
             
-            let _ = try await (status, price)
+            let _ = try await (statusInStock, statusOutOfStock, price)
         } catch {
             SwiftyBeaver.error("Failed to unsubscribe to the newsletter: \(error)")
-            
-            Toast.shared.present(
-                title: "Failed to subscribe",
-                symbol: "bell.badge.slash",
-                tint: .red
-            )
         }
     }
 }

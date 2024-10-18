@@ -21,6 +21,16 @@ struct AnyProduct: ProductType, Sendable {
 }
 
 extension AnyProduct {
+    static func == (lhs: AnyProduct, rhs: AnyProduct) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+}
+
+extension AnyProduct {
     init?(from product: OneEntryProduct) {
         /*
          MARK: Just a heads up, the delivery might end up in our app’s product listing.

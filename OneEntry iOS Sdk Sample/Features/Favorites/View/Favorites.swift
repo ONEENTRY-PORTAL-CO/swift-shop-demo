@@ -47,13 +47,18 @@ struct Favorites: View {
                             .favorite(contains)
                             .onCartChange { _ in
                                 if product.status == .available {
+                                    UserViewModel.subscribe(to: product)
                                     orderModel.addProduct(product, notification: true)
                                 }
                             }
                             .onFavoriteChange {
                                 if contains {
+                                    if orderModel.cart[product] == 0 {
+                                        UserViewModel.unsubscribe(from: product)
+                                    }
                                     FavoriteViewModel.remove(favorite: product)
                                 } else {
+                                    UserViewModel.subscribe(to: product)
                                     FavoriteViewModel.insert(favorite: product)
                                 }
                             }

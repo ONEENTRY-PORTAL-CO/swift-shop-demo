@@ -8,7 +8,7 @@
 import Foundation
 import OneEntry
 
-struct ProductStatus: Identifiable, Codable, Hashable, Sendable {
+struct ProductStatus: Identifiable, Hashable, Sendable {
     var id: String
     var title: String
 }

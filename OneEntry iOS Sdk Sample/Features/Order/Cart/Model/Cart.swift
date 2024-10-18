@@ -10,7 +10,7 @@ import Foundation
 struct Cart: Hashable {
     typealias DictionaryType = [AnyProduct : Int]
     
-    private var products = DictionaryType()
+    var products = DictionaryType()
     
     init(_ products: DictionaryType = DictionaryType()) {
         self.products = products
@@ -56,9 +56,7 @@ extension Cart {
     var tupled: [(product: AnyProduct, quantity: Int)] {
         products.map { ($0, $1) }
     }
-}
-
-extension Cart {
+    
     subscript(_ product: AnyProduct) -> Int {
         get {
             products[product] ?? 0
@@ -71,5 +69,9 @@ extension Cart {
                 products.removeValue(forKey: product)
             }
         }
+    }
+    
+    mutating func removeAll() {
+        products.removeAll()
     }
 }

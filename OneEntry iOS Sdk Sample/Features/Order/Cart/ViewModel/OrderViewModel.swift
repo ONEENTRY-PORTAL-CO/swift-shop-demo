@@ -25,6 +25,8 @@ final class OrderViewModel: ObservableObject {
     @Published private(set) var isValid: Bool = false
     @Published private(set) var isChanged = false
     
+    private var cancellable: Set<AnyCancellable> = []
+    
     init() {
         $date
             .deliveryDateValidationPublisher
@@ -49,6 +51,38 @@ final class OrderViewModel: ObservableObject {
         )
         .map { $0 && $1 }
         .assign(to: &$isValid)
+        
+        NotificationCenter.default
+            .publisher(for: UserViewModel.productDidChanged)
+            .compactMap { $0.object as? (id: Int, price: Double?, status: ProductNotification.Product.Status) }
+            .sink { [weak self] notification in
+                guard let self else { return }
+                
+                let key = cart.products.keys.first(where: { $0.id == notification.id })
+                
+                guard var key else { return }
+                
+                let quantity = cart[key]
+                cart[key] = 0 // удаление старого продукта
+                
+                let identifier = notification.status.identifier
+                let title = notification.status.info.title
+                
+                if let price = notification.price {
+                    key.price = price
+                }
+                
+                if let title {
+                    let status = ProductStatus(id: identifier, title: title)
+                    
+                    if status == .available {
+                        cart[key] = quantity // если со статусом все в порядке, добавляем новый продукт
+                    }
+                }
+                
+                isChanged = true
+            }
+            .store(in: &cancellable)
         
         NotificationCenter.default
             .publisher(for: StripeViewModel.successPaymentNotification)
@@ -98,6 +132,10 @@ final class OrderViewModel: ObservableObject {
                 }
                 
                 return result
+            }
+            
+            if replace {
+                self.cart.removeAll()
             }
                                     
             for (product, quantity) in products {

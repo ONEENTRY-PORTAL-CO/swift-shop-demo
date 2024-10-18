@@ -52,7 +52,7 @@ fileprivate struct DefaultProductView: View {
             let statusColor: Color = condition ? .gray : .accent
             
             Button {
-                configuration.cartAction(product)
+                configuration.cartAction(.add)
             } label: {
                 Text(status.title.localized)
                     .font(.footnote)

@@ -10,8 +10,10 @@ import SDWebImageSwiftUI
 import FetchingResult
 
 struct DetailProduct: View {
+    typealias CartAction = (any ProductType) -> Void
+    
     @StateObject var productModel: ProductViewModel
-    var action: ProductViewStyle.Configuration.CartAction = { _ in }
+    var action: CartAction = { _ in }
     
     @State private var selection: AnyProduct? = nil
     @State private var detent: PresentationDetent = .medium

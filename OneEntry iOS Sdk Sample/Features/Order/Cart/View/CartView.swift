@@ -11,6 +11,7 @@ import Shimmer
 struct CartView: View {
     @EnvironmentObject var orderModel: OrderViewModel
     @EnvironmentObject var userModel: UserViewModel
+    @EnvironmentObject var favoriteModel: FavoriteViewModel
     
     @State private var contentPosition: CGFloat = .zero
     @State private var navigationPosition: CGFloat = .zero
@@ -41,6 +42,9 @@ struct CartView: View {
             }
         }
         .task(orderModel.fetchDeliveryDetails)
+        .refreshable {
+            await orderModel.fetch(replace: true)
+        }
         .paymentSheet(
             isPresented: $paymentModel.showPaymentSheet,
             paymentSheet: paymentModel.paymentSheet,
@@ -73,13 +77,20 @@ struct CartView: View {
     private func ProductsView() -> some View {
         VStack {
             ForEach(orderModel.cart.tupled, id: \.product.id) { product, quantity in
-                ProductView(product: product, quantity: quantity) {
-                    orderModel.removeProduct(product)
-                } plus: {
-                    orderModel.addProduct(product)
-                } trash: {
-                    orderModel.removeAll(product)
-                }
+                ProductView(product)
+                    .onCartChange { action in
+                        switch action {
+                            case .add: orderModel.addProduct(product)
+                            case .remove: orderModel.removeProduct(product)
+                            case .removeAll: orderModel.removeAll(product)
+                        }
+                    }
+                    .productStyle(.cart(quantity: quantity))
+                    .onDisappear {
+                        if !favoriteModel.contains(product) {
+                            UserViewModel.unsubscribe(from: product)
+                        }
+                    }
             }
             
             DeliveryView(delivery: orderModel.delivery)

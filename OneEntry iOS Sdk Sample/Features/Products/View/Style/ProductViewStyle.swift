@@ -20,7 +20,12 @@ extension View {
 }
 
 struct ProductViewStyleConfiguration {
-    typealias CartAction = (_ product: any ProductType) -> Void
+    typealias CartAction = (ActionType) -> Void
+    enum ActionType {
+        case add
+        case remove
+        case removeAll
+    }
     
     var product: any ProductType
     var isFavorite: Bool
