@@ -21,7 +21,7 @@ struct OrdersView: View {
     var body: some View {
         NavigationStack {
             List {
-                let grouped = grouping.apply(to: ordersModel.orders ?? [])
+                let grouped = grouping.apply(to: ordersModel.result ?? [])
                 
                 ForEach(Array(grouped.keys), id: \.self) { key in
                     let orders = grouped[key]
@@ -37,17 +37,17 @@ struct OrdersView: View {
                 
                 ForEach(0..<ordersModel.remains, id: \.self) { i in
                     OrderPlaceholder()
-                        .onAppear {
+                        .task {
                             guard i == 0 else { return }
                             
-                            ordersModel.fetch()
+                            await ordersModel.fetch()
                         }
                 }
             }
-            .animation(.default, value: ordersModel.orders)
-            .animation(.default, value: ordersModel.remains)
-            .onAppear(perform: ordersModel.fetch)
-            .refreshable(action: ordersModel.refresh)
+            .animation(.default, value: ordersModel.remains)            
+            .refreshable {
+                await ordersModel.fetch(replace: true)
+            }
             .paymentSheet(
                 isPresented: $paymentModel.showPaymentSheet,
                 paymentSheet: paymentModel.paymentSheet,
@@ -73,7 +73,7 @@ struct OrdersView: View {
                 }
             }
             .overlay {
-                if let orders = ordersModel.orders, orders.isEmpty {
+                if let orders = ordersModel.result, orders.isEmpty {
                     Text("You haven’t had a chance to place an order in our system yet. 📦")
                         .font(.title3)
                         .padding()

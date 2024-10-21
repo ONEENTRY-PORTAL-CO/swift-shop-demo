@@ -13,24 +13,18 @@ import SwiftUI
 import SwiftyBeaver
 
 @MainActor
-final class CategoryViewModel: ObservableObject {
+final class CategoryViewModel: PaginationObject<AnyProduct>, ObservableObject {
     let category: Category
     
     @Published var sort: Sort? = nil
     @Published var filter: Filter? = nil
     
-    @Published private(set) var total: Int?
-    
-    @Published private(set) var products: [AnyProduct]? = nil
-    @Published private(set) var quantity = 30
-    @Published private(set) var limit = 30
-    @Published private(set) var offset = 0
-    @Published private(set) var hasMore = true
-    
     private var cancellable: Set<AnyCancellable> = []
     
     init(_ category: Category) {
         self.category = category
+        
+        super.init()
         
         NotificationCenter.default
             .publisher(for: Locale.localeDidChangeNotification)
@@ -40,54 +34,11 @@ final class CategoryViewModel: ObservableObject {
             .store(in: &cancellable)
     }
         
-    func fetch(replace: Bool = false) async {
-        do {
-            if replace {
-                self.hasMore = true
-                self.offset = 0
-                self.total = nil
-            }
-                                
-            let result = try await fetchResult()
-            let products = result.items.compactMap { AnyProduct(from: $0) }
-            
-            withAnimation {
-                self.total = result.total
-                self.offset += limit
-                
-                if self.products == nil || replace {
-                    self.products = products
-                } else {
-                    self.products! += products
-                }
-                
-                self.quantity = max(0, result.total - offset)
-                self.hasMore = quantity > 0
-            }
-            
-            if !hasMore {
-                throw PaginationError.paginationEnd
-            }
-            
-        } catch {
-            if let error = error as? PaginationError, error == .paginationEnd {
-                SwiftyBeaver.info(error)
-            } else {
-                SwiftyBeaver.error(error)
-            }
-            
-            withAnimation {
-                products = products ?? []
-            }
-        }
-    }
-    
-    func reset() {
-        self.hasMore = true
-        self.offset = 0
-        self.total = nil
-        self.products = nil
-        self.quantity = 30
+    override func newPage() async throws -> (total: Int, items: [AnyProduct]) {
+        let result = try await fetchResult()
+        let products = result.items.compactMap { AnyProduct(from: $0) }
+        
+        return (result.total, products)
     }
     
     @ResultBuilder<OneEntryFilter>

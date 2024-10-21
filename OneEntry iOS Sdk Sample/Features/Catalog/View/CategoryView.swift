@@ -36,7 +36,7 @@ struct CategoryView: View {
     var body: some View {
         VStack {
             if display {
-                if categoryModel.products?.count != 0 {
+                if categoryModel.result?.count != 0 {
                     ProductsGrid()
                 } else {
                     Text("No products were found 😢")
@@ -81,7 +81,7 @@ struct CategoryView: View {
     @ViewBuilder
     private func ProductsGrid() -> some View {
         LazyVGrid(columns: columns) {
-            ForEach(categoryModel.products ?? []) { product in
+            ForEach(categoryModel.result ?? []) { product in
                 let contains = favoriteModel.contains(product)
                 
                 ProductView(product)
@@ -110,7 +110,7 @@ struct CategoryView: View {
             }
             
             if categoryModel.hasMore {
-                let quantity = categoryModel.quantity
+                let quantity = categoryModel.remains
                 
                 ForEach(0..<quantity, id: \.self) { i in
                     ProductPlaceholder()
