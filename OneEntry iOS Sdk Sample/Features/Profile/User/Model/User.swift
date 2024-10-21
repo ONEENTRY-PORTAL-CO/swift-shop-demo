@@ -60,12 +60,6 @@ extension User {
             .name_reg?
             .stringValue
         
-        let email = user
-            .formData.first?
-            .value
-            .email_notifications?
-            .stringValue
-        
         let phone = user
             .formData.first?
             .value
@@ -78,11 +72,11 @@ extension User {
             .address_reg?
             .stringValue
         
-        guard let name, let email, let phone else { throw UserError.decrypted }
+        guard let name, let phone else { throw UserError.decrypted }
         
         self.id = user.id
         self.name = name
-        self.email = email
+        self.email = user.identifier
         self.phone = phone
         self.address = address
         self.state = user.state
