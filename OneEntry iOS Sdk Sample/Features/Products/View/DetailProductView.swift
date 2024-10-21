@@ -29,9 +29,9 @@ struct DetailProduct: View {
             VStack(spacing: 25) {
                 ProductHeader()
                                 
-                ProductSetView()
+                SetView(for: product, selection: $selection)
                 
-                FeaturedProducts(products: productModel.related.value, selection: $selection)
+                FeaturedProducts(featuredModel: .init(product), selection: $selection)
             }
             .overlay(alignment: .topTrailing) {
                 XMarkButton(action: dismiss.callAsFunction)
@@ -76,7 +76,7 @@ struct DetailProduct: View {
                 let statusColor: Color = condition ? .gray : .accent
                 
                 Button {
-                    action(productModel.product)
+                    action(product)
                 } label: {
                     Text(status.title.localized)
                         .fontWeight(.bold)
@@ -142,17 +142,7 @@ struct DetailProduct: View {
                 ProductColorView()
             }
         }
-    }
-    
-    @ViewBuilder
-    private func ProductSetView() -> some View {
-        Section {
-            SetView(for: product, selection: $selection)
-        } header: {
-            Text("This items are cheaper together")
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
+    }        
 }
 
 #Preview {

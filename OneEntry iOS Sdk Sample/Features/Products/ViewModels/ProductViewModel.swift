@@ -17,8 +17,6 @@ final class ProductViewModel: ObservableObject {
     @Published var product: any ProductType
     
     @Published private(set) var similar: FetchingResult<Set<AnyProduct>> = .loading
-    @Published private(set) var set: FetchingResult<ProductSet> = .loading
-    @Published private(set) var related: FetchingResult<[AnyProduct]> = .loading
     
     private var cancellable: Set<AnyCancellable> = []
     
@@ -43,25 +41,6 @@ final class ProductViewModel: ObservableObject {
     
     func fetch() async {
         do {
-            let blocks = try await CatalogService.shared
-                .blocks(for: product.id)
-            
-            async let similar: () = fetchSimilar()
-            async let related: () = fetchRelated(blocks: blocks)
-            
-            _ = await (similar, set, related)
-        } catch {
-            SwiftyBeaver.error(error)
-            
-            withAnimation {
-                self.similar = .failure(error)
-                self.set = .failure(error)
-            }
-        }
-    }
-    
-    private func fetchSimilar() async {
-        do {
             let langCode = Locale.selected.identifier
             let similar = try await CatalogService.shared
                 .relatedProducts(product: product.id, langCode: langCode)
@@ -79,37 +58,11 @@ final class ProductViewModel: ObservableObject {
             }
         }
     }
-    
-    private func fetchRelated(blocks: [OneEntryBlock]) async {
-        do {
-            let langCode = Locale.selected.identifier
-            let similar = blocks.first { $0.identifier.contains("related-products") }
-            
-            guard let similar else { throw FetchingError.relatedBlockNotFound }
-            
-            let products = try await BlocksService
-                .shared
-                .products(similar.identifier, langCode: langCode)
-                .items
-                .compactMap { AnyProduct(from: $0) }
-            
-            withAnimation {
-                self.related = .success(products)
-            }
-        } catch {
-            SwiftyBeaver.error(error)
-            
-            withAnimation {
-                self.related = .failure(error)
-            }
-        }
-    }
 }
 
 extension ProductViewModel {
     enum FetchingError: String, LocalizedError {
         case coloredBlockNotFound = "Block, not found for grouping products by color"
-        case relatedBlockNotFound = "Related block not found"
         
         var errorDescription: String? { rawValue }
     }

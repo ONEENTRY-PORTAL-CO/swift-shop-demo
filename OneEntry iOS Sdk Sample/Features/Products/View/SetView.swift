@@ -37,30 +37,41 @@ struct SetView: View {
     var body: some View {
         switch setVM.set {
             case .success(let set):
-                HStack(spacing: 15) {
-                    InfoView(set)
-                    
-                    ProductsView(set)
-                        .padding(.vertical)
-                        .layoutPriority(1)
-                }
-                .padding()
-                .background(SurfaceColor)
-                .clipShape(Shape)
-                .frame(height: 170)
-                .onTapGesture {
-                    self.selection = .init(set)
+                Section {
+                    HStack(spacing: 15) {
+                        InfoView(set)
+                        
+                        ProductsView(set)
+                            .padding(.vertical)
+                            .layoutPriority(1)
+                    }
+                    .padding()
+                    .background(SurfaceColor)
+                    .clipShape(Shape)
+                    .frame(height: 170)
+                    .onTapGesture {
+                        self.selection = .init(set)
+                    }
+                } header: {
+                    Text("This items are cheaper together")
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 
             case nil:
-                Shape
-                    .fill(SurfaceColor)
-                    .frame(maxWidth: .infinity, idealHeight: 170)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .shimmering()
-                    .task {
-                        await setVM.fetch(for: product)
-                    }
+                Section {
+                    Shape
+                        .fill(SurfaceColor)
+                        .frame(maxWidth: .infinity, idealHeight: 170)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .task {
+                            await setVM.fetch(for: product)
+                        }
+                } header: {
+                    Text("This items are cheaper together")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .redacted(reason: .placeholder)
+                }
+                .shimmering()
                 
             case .failure(_):
                 EmptyView()

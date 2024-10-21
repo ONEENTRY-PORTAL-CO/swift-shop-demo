@@ -9,29 +9,29 @@ import SwiftUI
 import Shimmer
 
 struct FeaturedProducts: View {
-    var products: [AnyProduct]?
+    @StateObject var featuredModel: FeaturedProductsViewModel
     @Binding var selection: AnyProduct?
     
     let columns: [GridItem] = [.init(.adaptive(minimum: 150))]
     
     var body: some View {
-        if let products {
-            ProductsPreview(products)
-        } else {
-            LoadingPreview()
-        }
-    }
-    
-    @ViewBuilder
-    private func ProductsPreview(_ products: [AnyProduct]) -> some View {
-        if !products.isEmpty {
+        if featuredModel.result?.isEmpty != true {
             Section {
-                LazyVStack {
-                    LazyVGrid(columns: columns) {
-                        ForEach(products) { product in
-                            ProductView(product)
-                                .onTapGesture {
-                                    self.selection = product
+                LazyVGrid(columns: columns) {
+                    ForEach(featuredModel.result ?? []) { product in
+                        ProductView(product)
+                            .onTapGesture {
+                                self.selection = product
+                            }
+                    }
+                    
+                    if featuredModel.hasMore {
+                        ForEach(0...10, id: \.self) { i in
+                            ProductPlaceholder()
+                                .paginate {
+                                    guard i == 0 else { return }
+                                    
+                                    await featuredModel.fetch()
                                 }
                         }
                     }
@@ -42,31 +42,4 @@ struct FeaturedProducts: View {
             }
         }
     }
-    
-    @ViewBuilder
-    private func LoadingPreview() -> some View {
-        Section {
-            LazyVGrid(columns: columns) {
-                ForEach(0...10, id: \.self) { _ in
-                    ProductPlaceholder()
-                }
-            }
-        } header: {
-            HStack {
-                Text("Featured objects")
-                
-                Spacer()
-                
-                Text("More")
-                    .foregroundStyle(.accent)
-            }
-            .redacted(reason: .placeholder)
-        }
-        .shimmering()
-    }
-}
-
-#Preview {
-    FeaturedProducts(selection: .constant(nil))
-        .padding()
 }
