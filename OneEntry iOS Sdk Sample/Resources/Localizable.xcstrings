@@ -1,15 +1,21 @@
 {
-  "sourceLanguage" : "en-US",
+  "sourceLanguage" : "en-us",
   "strings" : {
     "" : {
-      "shouldTranslate" : false
+
     },
     "-" : {
-      "shouldTranslate" : false
+
     },
     "**Address:** %@" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Address:** %@"
+          }
+        },
+        "fr-FR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "**Adresse:** %@"
@@ -19,92 +25,140 @@
     },
     "**Amount:** $ %.0f" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Betrag:** $ %.0f"
+            "value" : "**Amount:** $ %.0f"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Montant :** $ %.0f"
           }
         }
       }
     },
     "**Delivery:** %@" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Lieferung:** %@"
+            "value" : "**Delivery:** %@"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Livraison:** %@"
           }
         }
       }
     },
     "**Quantity:** %lld" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Menge:** %lld"
+            "value" : "**Quantity:** %lld"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Quantité :** % lld"
           }
         }
       }
     },
     "**Status Of Payment**: " : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Zahlungsstatus**: "
+            "value" : "**Status Of Payment**: "
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Statut du paiement**: "
           }
         }
       }
     },
     "**Total Amount:** %@ %.0f" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Gesamtbetrag:** %@ %.0f"
+            "value" : "**Total Amount:** %@ %.0f"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Montant total :** %@ %.0f"
           }
         }
       }
     },
     "%.1f" : {
-      "shouldTranslate" : false
+
     },
     "%@" : {
-      "shouldTranslate" : false
+
     },
     "%lld" : {
-      "shouldTranslate" : false
+
     },
     "+" : {
-      "shouldTranslate" : false
+
     },
     "$ %.0f" : {
-      "shouldTranslate" : false
+
     },
     "Add products to cart" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fügen Sie Produkte zum Warenkorb hinzu"
+            "value" : "Add products to cart"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter des produits au panier"
           }
         }
       }
     },
     "Address (optional)" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adresse (optional)"
+            "value" : "Address (optional)"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse (optionnel)"
           }
         }
       }
     },
     "Address:" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address:"
+          }
+        },
+        "fr-FR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adresse:"
@@ -114,80 +168,128 @@
     },
     "All" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle"
+            "value" : "All"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous"
           }
         }
       }
     },
     "Appeal to support" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontaktieren Sie de-DEn Support"
+            "value" : "Appeal to support"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appel au soutien"
           }
         }
       }
     },
     "Apple Park Way Cupertino, CA 95014 United States" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Park Way, Cupertino, CA 95014, Vereinigte Staaten"
+            "value" : "Apple Park Way Cupertino, CA 95014 United States"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Park Way Cupertino, CA 95014 États-Unis"
           }
         }
       }
     },
     "APPLY" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ANWENDEN"
+            "value" : "APPLY"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APPLIQUER"
           }
         }
       }
     },
     "Are you sure you want to change the localization?" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bist du dir sicher, dass du die Lokalisierung ändern möchtest?"
+            "value" : "Are you sure you want to change the localization?"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etes-vous sûr de vouloir modifier la localisation ?"
           }
         }
       }
     },
     "Auth" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authentifizierung"
+            "value" : "Auth"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authentifier"
           }
         }
       }
     },
     "Cart" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Warenkorb"
+            "value" : "Cart"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panier"
           }
         }
       }
     },
     "Catalog" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Katalog"
+            "value" : "Catalog"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catalogue"
           }
         }
       }
@@ -197,335 +299,531 @@
     },
     "Color" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Farbe"
+            "value" : "Color"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couleur"
           }
         }
       }
     },
     "Confirm password" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwort bestätigen"
+            "value" : "Confirm password"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmez le mot de passe"
           }
         }
       }
     },
     "Contacts" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontakte"
+            "value" : "Contacts"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacts"
           }
         }
       }
     },
     "Copy ID" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ID kopieren"
+            "value" : "Copy ID"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier l'ID"
           }
         }
       }
     },
     "CREATE AN ACCOUNT" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EIN KONTO ERSTELLEN"
+            "value" : "CREATE AN ACCOUNT"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CRÉER UN COMPTE"
           }
         }
       }
     },
     "Create password" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwort erstellen"
+            "value" : "Create password"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer un mot de passe"
           }
         }
       }
     },
     "Creation date" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erstellungsdatum"
+            "value" : "Creation date"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date de création"
           }
         }
       }
     },
     "Date:" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Datum:"
+            "value" : "Date:"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date:"
           }
         }
       }
     },
     "Default: disable" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard: de-DEaktivieren"
+            "value" : "Default: disable"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par défaut : désactiver"
           }
         }
       }
     },
     "Delivery" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lieferung"
+            "value" : "Delivery"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livraison"
           }
         }
       }
     },
     "Did not receive the OTP?" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein OTP erhalten?"
+            "value" : "Did not receive the OTP?"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous n'avez pas reçu l'OTP ?"
           }
         }
       }
     },
     "Disable" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deaktivieren"
+            "value" : "Disable"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver"
           }
         }
       }
     },
     "Done" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fertig"
+            "value" : "Done"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fait"
           }
         }
       }
     },
     "E-Mail" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "E-Mail"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
           }
         }
       }
     },
     "Email Auth" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E-Mail-Authentifizierung"
+            "value" : "Email Auth"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authentification par e-mail"
           }
         }
       }
     },
     "Endless posibilities in one system" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unendliche Möglichkeiten in einem System"
+            "value" : "Endless posibilities in one system"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des possibilités infinies dans un seul système"
           }
         }
       }
     },
     "Enter your OTP code here" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gib hier deinen OTP-Code ein."
+            "value" : "Enter your OTP code here"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrez votre code OTP ici"
           }
         }
       }
     },
     "Entry" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eintrag"
+            "state" : "translated",
+            "value" : "Entry"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrée"
           }
         }
-      },
-      "shouldTranslate" : false
+      }
     },
     "Favorites" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Favoriten"
+            "value" : "Favorites"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoris"
           }
         }
       }
     },
     "Featured objects" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ausgewählte Objekte"
+            "value" : "Featured objects"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objets en vedette"
           }
         }
       }
     },
     "First name" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vorname"
+            "value" : "First name"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prénom"
           }
         }
       }
     },
     "Forgot Password?" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwort vergessen?"
+            "value" : "Forgot Password?"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe oublié?"
           }
         }
       }
     },
     "GO TO PAY" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "GEHE ZU BEZAHLEN"
+            "value" : "GO TO PAY"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ALLER PAYER"
           }
         }
       }
     },
     "Group" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gruppe"
+            "value" : "Group"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groupe"
           }
         }
       }
     },
     "Hello, world!" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hallo, Welt!"
+            "state" : "translated",
+            "value" : "Hello, world!"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonjour le monde!"
           }
         }
-      },
-      "shouldTranslate" : false
+      }
     },
     "High to Low" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoch bis Niedrig"
+            "value" : "High to Low"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du haut vers le bas"
           }
         }
       }
     },
     "Home" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Startseite"
+            "value" : "Home"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maison"
           }
         }
       }
     },
     "I want to change it! 🤟" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ich möchte es ändern! 🤟"
+            "value" : "I want to change it! 🤟"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je veux le changer ! 🤟"
           }
         }
       }
     },
     "I'd better think about it 🤔" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ich sollte besser darüber nachdenken 🤔"
+            "value" : "I'd better think about it 🤔"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je ferais mieux d'y réfléchir 🤔"
           }
         }
       }
     },
     "Identifier" : {
-      "shouldTranslate" : false
+
     },
     "Incorrect email" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ungültige E-Mail"
+            "value" : "Incorrect email"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email incorrect"
           }
         }
       }
     },
     "Invalid email" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ungültige E-Mail"
+            "value" : "Invalid email"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email invalide"
           }
         }
       }
     },
     "Invalid name" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ungültiger Name"
+            "value" : "Invalid name"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom invalide"
           }
         }
       }
     },
     "Invalid phone" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ungültige Telefonnummer"
+            "value" : "Invalid phone"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléphone invalide"
           }
         }
       }
@@ -533,50 +831,80 @@
     "Invalid surname" : {
       "extractionState" : "stale",
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ungültiger Nachname"
+            "value" : "Invalid surname"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom de famille invalide"
           }
         }
       }
     },
     "It may take some time." : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das kann einige Zeit in Anspruch nehmen."
+            "value" : "It may take some time."
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela peut prendre un certain temps."
           }
         }
       }
     },
     "LOG OUT" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ABMELDEN"
+            "value" : "LOG OUT"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DÉCONNECTER"
           }
         }
       }
     },
     "Login With Email" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einloggen mit E-Mail"
+            "value" : "Login With Email"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter avec e-mail"
           }
         }
       }
     },
     "Low to High" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niedrig bis Hoch"
+            "value" : "Low to High"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du plus bas au plus haut"
           }
         }
       }
@@ -584,30 +912,48 @@
     "More" : {
       "extractionState" : "stale",
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mehr"
+            "value" : "More"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
           }
         }
       }
     },
     "My Orders" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meine Bestellungen"
+            "value" : "My Orders"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes commandes"
           }
         }
       }
     },
     "My Profile" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mein Profil"
+            "value" : "My Profile"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon profil"
           }
         }
       }
@@ -617,153 +963,240 @@
     },
     "No products were found 😢" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine Produkte gefunde-DEn 😢"
+            "value" : "No products were found 😢"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun produit n'a été trouvé 😢"
           }
         }
       }
     },
     "№%lld" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nr. %lld"
+            "state" : "translated",
+            "value" : "№%lld"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N°%lld"
           }
         }
-      },
-      "shouldTranslate" : false
+      }
     },
     "One" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eins"
+            "state" : "translated",
+            "value" : "One"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un"
           }
         }
-      },
-      "shouldTranslate" : false
+      }
     },
     "oneentry@sample.com" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
+            "value" : "oneentry@sample.com"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "oneentry@sample.com"
           }
         }
-      },
-      "shouldTranslate" : false
+      }
     },
     "Password" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwort"
+            "value" : "Password"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe"
           }
         }
       }
     },
     "Password reseting" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwort zurücksetzen"
+            "value" : "Password reseting"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialisation du mot de passe"
           }
         }
       }
     },
     "Pay" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zahlen"
+            "value" : "Pay"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payer"
           }
         }
       }
     },
     "Phone" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telefon"
+            "value" : "Phone"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléphone"
           }
         }
       }
     },
     "Pinned tabs" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fixierte Registerkarten"
+            "value" : "Pinned tabs"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onglets épinglés"
           }
         }
       }
     },
     "Price" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preis"
+            "value" : "Price"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix"
           }
         }
       }
     },
     "Problems with e-mail" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Probleme mit de-DEr E-Mail"
+            "value" : "Problems with e-mail"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problèmes avec le courrier électronique"
           }
         }
       }
     },
     "Problems with name" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Probleme mit de-DEm Namen"
+            "value" : "Problems with name"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problèmes avec le nom"
           }
         }
       }
     },
     "Problems with password" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Probleme mit de-DEm Passwort"
+            "value" : "Problems with password"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problèmes avec le mot de passe"
           }
         }
       }
     },
     "Problems with password confirmation" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Probleme mit de-DEr Passwortbestätigung"
+            "value" : "Problems with password confirmation"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problèmes avec la confirmation du mot de passe"
           }
         }
       }
     },
     "Problems with phone number" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Probleme mit de-DEr Telefonnummer"
+            "value" : "Problems with phone number"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problèmes avec le numéro de téléphone"
           }
         }
       }
@@ -771,27 +1204,45 @@
     "Problems with surname" : {
       "extractionState" : "stale",
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Probleme mit de-DEm Nachnamen"
+            "value" : "Problems with surname"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problèmes avec le nom de famille"
           }
         }
       }
     },
     "Processing" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verarbeitung"
+            "value" : "Processing"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traitement"
           }
         }
       }
     },
     "Profile" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile"
+          }
+        },
+        "fr-FR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil"
@@ -801,80 +1252,128 @@
     },
     "RESEND" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ERNEUT SENDEN"
+            "value" : "RESEND"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RENVOYER"
           }
         }
       }
     },
     "Reset" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zurücksetzen"
+            "value" : "Reset"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialiser"
           }
         }
       }
     },
     "Reset Password" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwort zurücksetzen"
+            "value" : "Reset Password"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialiser le mot de passe"
           }
         }
       }
     },
     "SAVE" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SPEICHERN"
+            "value" : "SAVE"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SAUVEGARDER"
           }
         }
       }
     },
     "Save the address" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adresse speichern"
+            "value" : "Save the address"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer l'adresse"
           }
         }
       }
     },
     "Save the email" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E-Mail speichern"
+            "value" : "Save the email"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarder l'email"
           }
         }
       }
     },
     "Save the name" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name speichern"
+            "value" : "Save the name"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer le nom"
           }
         }
       }
     },
     "Save the phone" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telefon speichern"
+            "value" : "Save the phone"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauve le téléphone"
           }
         }
       }
@@ -882,110 +1381,176 @@
     "Save the surname" : {
       "extractionState" : "stale",
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nachname speichern"
+            "value" : "Save the surname"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarder le nom de famille"
           }
         }
       }
     },
     "Second name" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zweiter Name"
+            "value" : "Second name"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deuxième prénom"
           }
         }
       }
     },
     "SIGN IN" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ANMELDEN"
+            "value" : "SIGN IN"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SE CONNECTER"
           }
         }
       }
     },
     "Sign in or create account to quickly manage order" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Melde dich an oder erstelle ein Konto, um deine Bestellung schnell zu verwalten."
+            "value" : "Sign in or create account to quickly manage order"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous ou créez un compte pour gérer rapidement votre commande"
           }
         }
       }
     },
     "Sign up" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registrieren"
+            "value" : "Sign up"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S'inscrire"
           }
         }
       }
     },
     "SIGN UP" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ANMELDEN"
+            "value" : "SIGN UP"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S'INSCRIRE"
           }
         }
       }
     },
     "Sorting" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sortierung"
+            "value" : "Sorting"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tri"
           }
         }
       }
     },
     "Status" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Status"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statut"
           }
         }
       }
     },
     "Sticker" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aufkleber"
+            "value" : "Sticker"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autocollant"
           }
         }
       }
     },
     "Submit" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abgeben"
+            "value" : "Submit"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soumettre"
           }
         }
       }
     },
     "Support" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unterstützung"
+            "value" : "Support"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soutien"
           }
         }
       }
@@ -993,160 +1558,256 @@
     "Surname" : {
       "extractionState" : "stale",
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nachname"
+            "value" : "Surname"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom de famille"
           }
         }
       }
     },
     "Text" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte"
           }
         }
       }
     },
     "The context menu is triggered by a long press, you can select the tab you are interested in, thereby fixing it in place of the previous one" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Kontextmenü wird durch einen langen Druck ausgelöst. Sie können die Registerkarte auswählen, die Sie interessiert, und sie anstelle de-DEr vorherigen fixieren."
+            "value" : "The context menu is triggered by a long press, you can select the tab you are interested in, thereby fixing it in place of the previous one"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le menu contextuel est déclenché par un appui long, vous pouvez sélectionner l'onglet qui vous intéresse, le fixant ainsi à la place du précédent"
           }
         }
       }
     },
     "This items are cheaper together" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Artikel sind zusammen günstiger"
+            "value" : "This items are cheaper together"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces articles sont moins chers ensemble"
           }
         }
       }
     },
     "Time:" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uhrzeit:"
+            "value" : "Time:"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps:"
           }
         }
       }
     },
     "Title" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titel"
+            "value" : "Title"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titre"
           }
         }
       }
     },
     "Topic" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thema"
+            "value" : "Topic"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujet"
           }
         }
       }
     },
     "Total amount:" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gesamtbetrag:"
+            "value" : "Total amount:"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montant total:"
           }
         }
       }
     },
     "Verification" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifizierung"
+            "value" : "Verification"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification"
           }
         }
       }
     },
     "Verify now" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jetzt verifizieren"
+            "value" : "Verify now"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez maintenant"
           }
         }
       }
     },
     "View more" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mehr ansehen"
+            "value" : "View more"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir plus"
           }
         }
       }
     },
     "You don't have a favorite products 💔" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sie haben keine Lieblingsprodukte 💔"
+            "value" : "You don't have a favorite products 💔"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous n'avez pas de produits préférés 💔"
           }
         }
       }
     },
     "You haven’t had a chance to place an order in our system yet. 📦" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hattest bisher noch keine Gelegenheit, eine Bestellung in unserem System aufzugeben. 📦"
+            "value" : "You haven’t had a chance to place an order in our system yet. 📦"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous n’avez pas encore eu l’occasion de passer une commande dans notre système. 📦"
           }
         }
       }
     },
     "Your address (optional)" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihre Adresse (optional)"
+            "value" : "Your address (optional)"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre adresse (facultatif)"
           }
         }
       }
     },
     "Your e-mail" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihre E-Mail"
+            "value" : "Your e-mail"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre e-mail"
           }
         }
       }
     },
     "Your phone" : {
       "localizations" : {
-        "de-DE" : {
+        "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihr Telefon"
+            "value" : "Your phone"
+          }
+        },
+        "fr-FR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre téléphone"
           }
         }
       }
