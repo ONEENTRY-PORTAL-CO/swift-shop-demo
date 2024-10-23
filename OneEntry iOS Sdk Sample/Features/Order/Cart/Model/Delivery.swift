@@ -32,6 +32,7 @@ extension Delivery {
             description: "Delivery",
             status: .available,
             price: price,
+            currency: currency,
             rate: 5
         )
     }

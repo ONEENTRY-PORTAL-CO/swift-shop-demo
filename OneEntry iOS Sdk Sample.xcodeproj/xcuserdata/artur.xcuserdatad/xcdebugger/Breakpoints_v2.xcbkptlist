@@ -198,8 +198,8 @@
             filePath = "OneEntry iOS Sdk Sample/Features/Products/Entities/ProductSet.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "43"
-            endingLineNumber = "43"
+            startingLineNumber = "44"
+            endingLineNumber = "44"
             landmarkName = "init?(from:)"
             landmarkType = "7">
          </BreakpointContent>

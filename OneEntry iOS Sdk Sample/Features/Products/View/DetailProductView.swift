@@ -19,6 +19,7 @@ struct DetailProduct: View {
     @State private var detent: PresentationDetent = .medium
     
     @Environment(\.dismiss) var dismiss
+    @Environment(\.locale) var locale
     
     var product: any ProductType {
         productModel.product
@@ -112,9 +113,33 @@ struct DetailProduct: View {
             }
             .frame(maxWidth: .infinity, maxHeight: 20, alignment: .leading)
             
-            Text("$ \(product.price, specifier: "%.0f")")
-                .font(.title3)
-                .fontWeight(.medium)
+            HStack {
+                Text(
+                    product.price.formatted(
+                        .currency(
+                            code: product.currency
+                        )
+                        .locale(locale)
+                    )
+                )
+                
+                if let sale = product.sale {
+                    let old = product.price + sale
+                    
+                    Text(
+                        old.formatted(
+                            .currency(
+                                code: product.currency
+                            )
+                            .locale(locale)
+                        )
+                    )
+                    .strikethrough()
+                    .foregroundStyle(.gray)
+                }
+            }
+            .font(.title3)
+            .fontWeight(.medium)
             
             Variants()
         }

@@ -21,6 +21,7 @@ fileprivate struct DefaultProductView: View {
     var configuration: ProductViewStyle.Configuration
     
     @Environment(\.colorScheme) var scheme
+    @Environment(\.locale) var locale
     
     var product: any ProductType {
         configuration.product
@@ -44,8 +45,29 @@ fileprivate struct DefaultProductView: View {
             
             Text(product.title)
             
-            Text("$ \(product.price, specifier: "%.0f")")
+            HStack {
+                Text(
+                    product.price.formatted(
+                        .currency(code: product.currency)
+                        .locale(locale)
+                    )
+                )
                 .fontWeight(.medium)
+                
+                if let sale = product.sale {
+                    let old = product.price + sale
+                    
+                    Text(
+                        old.formatted(
+                            .currency(code: product.currency)
+                            .locale(locale)
+                        )
+                    )
+                    .fontWeight(.medium)
+                    .strikethrough()
+                    .foregroundStyle(.gray)
+                }
+            }
             
             let status = product.status
             let condition = status == .unavailable

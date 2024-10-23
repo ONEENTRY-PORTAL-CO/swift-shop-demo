@@ -12,6 +12,7 @@ struct ProductSet: Identifiable {
     var id: Int
     var title: String
     var price: Double
+    var currency: String
     var description: String
     var rate: Double
     var image: URL?
@@ -19,7 +20,7 @@ struct ProductSet: Identifiable {
     var color: ProductColor?
     var status: ProductStatus
     var images: ImagesContainer
-    var sale: Double
+    var sale: Double?
     
     struct ImagesContainer: Hashable, Sendable {
         var first: URL?
@@ -46,6 +47,7 @@ extension ProductSet: ProductType {
             id: parent.id,
             title: parent.title,
             price: parent.price,
+            currency: parent.currency,
             description: parent.description,
             rate: parent.rate,
             image: parent.image,

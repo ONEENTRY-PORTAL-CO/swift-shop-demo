@@ -89,10 +89,12 @@ struct SetView: View {
                     .fontWeight(.semibold)
                     .foregroundStyle(.accent)
                 
-                Text("$ \(set.price + set.sale, specifier: "%.0f")")
-                    .font(.footnote)
-                    .foregroundStyle(.gray)
-                    .strikethrough()
+                if let sale = set.sale {
+                    Text("$ \(set.price + sale, specifier: "%.0f")")
+                        .font(.footnote)
+                        .foregroundStyle(.gray)
+                        .strikethrough()
+                }
             }
             
             Button("APPLY") {
