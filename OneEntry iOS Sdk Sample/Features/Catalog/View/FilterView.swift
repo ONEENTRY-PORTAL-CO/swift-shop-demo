@@ -110,13 +110,13 @@ struct FilterView: View {
             ForEach(colors) { color in
                 let selected = filterModel.color == color
                 
-                ProductColorView(color: color, selected: selected)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .onTapGesture {
-                        withAnimation {
-                            filterModel.color = selected ? nil : color
-                        }
-                    }
+//                ProductColorView(color: color, selected: selected)
+//                    .frame(maxWidth: .infinity, alignment: .leading)
+//                    .onTapGesture {
+//                        withAnimation {
+//                            filterModel.color = selected ? nil : color
+//                        }
+//                    }
             }
         }
     }

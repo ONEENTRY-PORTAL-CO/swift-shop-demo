@@ -150,21 +150,20 @@ struct DetailProduct: View {
     private func Variants() -> some View {
         FetchingResultView(productModel.similar) { products in
             HStack {
-                ForEach(Array(products)) { product in
-                    if let color = product.color {
-                        ProductColorView(color: color)
-                            .onTapGesture {
-                                withAnimation {
-                                    productModel.product = product
-                                }
+                ForEach(Array(products).sorted(by: { $0.colors.count > $1.colors.count })) { product in
+                    ColorsContainerView(colors: product.colors)
+                        .foregroundStyle(.gray, .clear)
+                        .onTapGesture {
+                            withAnimation {
+                                productModel.product = product
                             }
-                    }
+                        }
                 }
             }
         } loading: {
             HStack {
-                ProductColorView()
-                ProductColorView()
+                ColorsContainerView.Placeholder()
+                ColorsContainerView.Placeholder()
             }
         }
     }        

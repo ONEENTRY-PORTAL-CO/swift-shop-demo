@@ -33,7 +33,8 @@ extension Delivery {
             status: .available,
             price: price,
             currency: currency,
-            rate: 5
+            rate: 5,
+            colors: []
         )
     }
     

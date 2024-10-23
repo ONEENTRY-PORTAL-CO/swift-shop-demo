@@ -19,5 +19,5 @@ protocol ProductType: Identifiable, Hashable {
     var image: URL? { get set }
     var status: ProductStatus { get set }
     var sticker: Sticker? { get set }
-    var color: ProductColor? { get set }
+    var colors: [ProductColor] { get set }
 }

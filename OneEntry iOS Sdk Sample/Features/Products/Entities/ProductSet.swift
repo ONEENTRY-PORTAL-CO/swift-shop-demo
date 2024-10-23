@@ -17,7 +17,7 @@ struct ProductSet: Identifiable {
     var rate: Double
     var image: URL?
     var sticker: Sticker?
-    var color: ProductColor?
+    var colors: [ProductColor]
     var status: ProductStatus
     var images: ImagesContainer
     var sale: Double?
@@ -52,7 +52,7 @@ extension ProductSet: ProductType {
             rate: parent.rate,
             image: parent.image,
             sticker: parent.sticker,
-            color: parent.color,
+            colors: parent.colors,
             status: parent.status,
             images: .init(
                 first: images[0].downloadLink,

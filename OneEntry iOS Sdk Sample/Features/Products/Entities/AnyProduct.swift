@@ -19,7 +19,7 @@ struct AnyProduct: ProductType, Sendable {
     var rate: Double
     var image: URL?
     var sticker: Sticker?
-    var color: ProductColor?
+    var colors: [ProductColor]
 }
 
 extension AnyProduct {
@@ -66,11 +66,10 @@ extension AnyProduct {
             .first?
             .plainValue
         
-        let color = product
+        let colors = product
             .attributeValues?[langCode]
             .color?
-            .listValues?
-            .first
+            .listValues
         
         let rate = product
             .attributeValues?[langCode]
@@ -104,11 +103,8 @@ extension AnyProduct {
         self.image = image
         self.status = .init(from: product)
         self.currency = currency
-        
-        if let color {
-            self.color = .init(from: color)
-        }
-        
+        self.colors = colors?.compactMap { .init(from: $0) } ?? []
+                
         if let sticker {
             self.sticker = .init(from: sticker)
         }
@@ -123,7 +119,7 @@ extension AnyProduct {
         self.rate = product.rate
         self.image = product.image
         self.sticker = product.sticker
-        self.color = product.color
+        self.colors = product.colors
         self.currency = product.currency
     }
 }
@@ -139,7 +135,7 @@ extension AnyProduct {
         rate: .random(in: 2...5),
         image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/17/image/cat.green.png"),
         sticker: .bestSeller,
-        color: .blue
+        colors: [.blue]
     )
     
     static let ninja = AnyProduct(
@@ -152,6 +148,6 @@ extension AnyProduct {
         rate: .random(in: 2...5),
         image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/13/image/ninja.black.png"),
         sticker: .bestSeller,
-        color: .purple
-    )        
+        colors: [.purple]
+    )
 }
