@@ -124,7 +124,7 @@ struct CatalogView: View {
                 stickers: stickers,
                 filter: $filter
             )
-            .presentationDetents([.height(500), .large])
+            .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
             .environmentObject(filterModel)
         }
