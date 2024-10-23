@@ -68,7 +68,7 @@ struct UserView: View {
                 .textInputAutocapitalization(.never)
                 .textContentType(.emailAddress)
             
-            UnderlinedTextField("Phone", text: userModel.value)
+            UnderlinedTextField("Phone", text: $userModel.formattedPhone)
                 .placeholder("00000000000")
                 .failure(
                     userModel.phoneChanged || phoneFailureMessage != nil,

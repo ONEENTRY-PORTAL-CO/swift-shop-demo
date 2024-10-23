@@ -47,7 +47,7 @@ final class RegistrationViewModel: PhoneViewModel {
         .map { $0 && $1 && $2 }
         .assign(to: &$isValid)
         
-        $phone
+        $formattedPhone
             .phoneValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
@@ -82,11 +82,6 @@ final class RegistrationViewModel: PhoneViewModel {
         loading = true
         
         do {
-            guard let phone else { throw RegistrationError.phoneNumberNotFound }
-            
-            // Форматирование номера телефона
-            let formatted = "+\(phone)"
-            
             // Получение FCM токена, для отправки на сервер и рассылки пушей
             let token = try? await Messaging.messaging().token()
             let phonePush: [String] = if let token {
@@ -104,7 +99,7 @@ final class RegistrationViewModel: PhoneViewModel {
                 
                 FormDataContainer {
                     FormData(marker: "email_notifications", value: email)
-                    FormData(marker: "phone_reg", value: formatted)
+                    FormData(marker: "phone_reg", value: unformattedPhone)
                     FormData(marker: "name_reg", value: name)
                     
                     if !address.isEmpty {
@@ -115,7 +110,7 @@ final class RegistrationViewModel: PhoneViewModel {
                 NotificationData(
                     email: email,
                     phonePush: phonePush,
-                    phoneSMS: formatted
+                    phoneSMS: unformattedPhone
                 )
             }
             
@@ -146,7 +141,7 @@ private extension RegistrationViewModel {
     // MARK: - Grouped publishers
     var connectionsValidatorPublishers: AnyPublisher<Bool, Never> {
         Publishers.CombineLatest(
-            $phone.phoneValidatorPublisher,
+            $formattedPhone.phoneValidatorPublisher,
             $email.emailValidatorPublisher
         )
         .map { $0 == nil && $1 == nil}

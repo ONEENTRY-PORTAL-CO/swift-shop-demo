@@ -42,7 +42,7 @@ class UserUpdatingViewModel: PhoneViewModel {
         
         self.name = user.name
         self.email = user.email
-        self.unformattedPhone = user.phone
+        self.formattedPhone = user.phone
         self.address = user.address ?? ""
         
         Publishers.CombineLatest4(
@@ -81,8 +81,8 @@ class UserUpdatingViewModel: PhoneViewModel {
         .store(in: &cancellable)
         
         Publishers.CombineLatest(
-            $phone,
-            $phone.phoneValidatorPublisher
+            $formattedPhone,
+            $formattedPhone.phoneValidatorPublisher
         )
         .sink { [weak self] value, message in
             withAnimation {
@@ -104,8 +104,6 @@ class UserUpdatingViewModel: PhoneViewModel {
         loading = true
         
         do {
-            guard let phone else { throw UpdatingError.invalidPhone }
-            
             let langCode = Locale.selected.identifier
             try await AuthService.shared.changeUser(form: "reg", langCode: langCode) {
                 AuthDataContainer {
@@ -116,7 +114,7 @@ class UserUpdatingViewModel: PhoneViewModel {
                 
                 FormDataContainer {
                     FormData(marker: "name_reg", value: name)
-                    FormData(marker: "phone_reg", value: "\(phone)")
+                    FormData(marker: "phone_reg", value: unformattedPhone)
                     FormData(marker: "address_reg", value: address)
                     
                     if emailChanged {

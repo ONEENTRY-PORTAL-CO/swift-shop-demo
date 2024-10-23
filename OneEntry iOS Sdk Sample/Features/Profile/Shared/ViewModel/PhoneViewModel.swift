@@ -11,37 +11,24 @@ import SwiftUI
 
 @MainActor
 class PhoneViewModel: ObservableObject {
-    @Published var unformattedPhone = ""
+    @Published var formattedPhone = ""
     
-    @Published private(set) var phone: Int?
-    @Published private(set) var formattedPhone = ""
-    
-    var value: Binding<String> {
-        Binding(
-            get: { self.formattedPhone },
-            set: { self.unformattedPhone = $0 }
-        )
+    var unformattedPhone: String {
+        formattedPhone.filter { !" ()-".contains($0) }
     }
     
-    private var phoneFormatPublisher: AnyPublisher<String, Never> {
-        $unformattedPhone
-            .debounce(for: 0.2, scheduler: RunLoop.main)
-            .removeDuplicates()
-            .eraseToAnyPublisher()
-    }
+    private var cancellable: Set<AnyCancellable> = []
     
     init(_ mask: String = "+X (XXX) XXX-XXXX") {
-        phoneFormatPublisher
-            .map { self.format(with: mask, phone: $0) }
-            .assign(to: &$formattedPhone)
-        
-        phoneFormatPublisher
-            .map { phone in
-                let components = phone.components(separatedBy: .decimalDigits.inverted)
+        $formattedPhone
+            .debounce(for: 0.2, scheduler: RunLoop.main)
+            .removeDuplicates()
+            .sink { [weak self] phone in
+                guard let self else { return }
                 
-                return Int(components.joined())
+                formattedPhone = format(with: mask, phone: phone)
             }
-            .assign(to: &$phone)
+            .store(in: &cancellable)
     }
     
     private func format(with mask: String, phone: String) -> String {

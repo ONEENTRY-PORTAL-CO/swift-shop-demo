@@ -138,6 +138,36 @@
             endingLineNumber = "42"
             landmarkName = "init(from:with:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "CEF99C3C-689A-4BC2-8AA0-4DD8A23EE8A4 - b2d33fc96b9a2a3a"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "HMNetworking.HttpResponse.init(from: __C.NSCachedURLResponse, with: HMNetworking.HttpRequest) -&gt; HMNetworking.HttpResponse"
+                  moduleName = "OneEntry iOS Sdk Sample.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Library/Developer/Xcode/DerivedData/OneEntry_iOS_Sdk_Sample-ggtraoytrxlzjceefrkzbcayajeq/SourcePackages/checkouts/HMNetworking/Sources/HMNetworking/Core/HttpResponse.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "42"
+                  endingLineNumber = "42">
+               </Location>
+               <Location
+                  uuid = "CEF99C3C-689A-4BC2-8AA0-4DD8A23EE8A4 - b2d33fc96b9a2a3a"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "HMNetworking.HttpResponse.init(from: __C.NSCachedURLResponse, with: HMNetworking.HttpRequest) -&gt; HMNetworking.HttpResponse"
+                  moduleName = "OneEntry iOS Sdk Sample.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Library/Developer/Xcode/DerivedData/OneEntry_iOS_Sdk_Sample-ggtraoytrxlzjceefrkzbcayajeq/SourcePackages/checkouts/HMNetworking/Sources/HMNetworking/Core/HttpResponse.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "42"
+                  endingLineNumber = "42">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy

@@ -70,7 +70,7 @@ struct CreatingAccountView: View {
             let confirmPasswordFailureMessage = registrationModel.confirmationFailureMessage
             let nameFailureMessage = registrationModel.nameFailureMessage
             
-            UnderlinedTextField("Your phone", text: registrationModel.value)
+            UnderlinedTextField("Your phone", text: $registrationModel.formattedPhone)
                 .placeholder("+0 (000) 000-00-00")
                 .failure(
                     phoneMessage != nil,
@@ -113,7 +113,7 @@ struct CreatingAccountView: View {
                     description: passwordFailureMessage?.localized
                 )
                 .focused($focus, equals: .password)
-                .textContentType(.newPassword)
+                .textContentType(.password)
                 .textInputAutocapitalization(.never)
                 .submitLabel(.next)
                 .animation(.snappy, value: passwordFailureMessage)
