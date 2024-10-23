@@ -109,19 +109,23 @@ class UserUpdatingViewModel: PhoneViewModel {
             let langCode = Locale.selected.identifier
             try await AuthService.shared.changeUser(form: "reg", langCode: langCode) {
                 AuthDataContainer {
-                    AuthData(marker: "email_reg", value: email)
+                    if emailChanged {
+                        AuthData(marker: "email_reg", value: email)
+                    }
                 }
                 
                 FormDataContainer {
-                    FormData(marker: "email_notifications", value: email)
-                    FormData(marker: "phone_reg", value: "\(phone)")
                     FormData(marker: "name_reg", value: name)
+                    FormData(marker: "phone_reg", value: "\(phone)")
+                    FormData(marker: "address_reg", value: address)
                     
-                    if !address.isEmpty {
-                        FormData(marker: "address_reg", value: address)
+                    if emailChanged {
+                        FormData(marker: "email_notifications", value: email)
                     }
                 }
             }
+            
+            reset()
         } catch {
             SwiftyBeaver.error(error)
             
@@ -133,6 +137,19 @@ class UserUpdatingViewModel: PhoneViewModel {
         }
         
         loading = false
+    }
+    
+    func reset() {
+        nameChanged = false
+        surnameChanged = false
+        emailChanged = false
+        phoneChanged = false
+        addressChanged = false
+        
+        user.name = name
+        user.email = email
+        user.address = address
+        user.phone = unformattedPhone
     }
 }
 
