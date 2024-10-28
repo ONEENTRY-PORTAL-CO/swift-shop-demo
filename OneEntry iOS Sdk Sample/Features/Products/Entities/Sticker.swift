@@ -21,7 +21,7 @@ extension Sticker {
         self.value = list.value
         
         if let link = list.extended?.imageValue?.downloadLink {
-            self.icon = .init(string: link)
+            self.icon = link
         }
     }
 }

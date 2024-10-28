@@ -30,7 +30,7 @@ struct FailureView: View {
                    let attribute = page.attributeValues?[locale.identifier].image,
                    let url = attribute.imageValues?.first?.downloadLink {
 
-                    WebImage(url: URL(string: url))
+                    WebImage(url: url)
                         .resizable()
                         .renderingMode(.template)
                         .scaledToFit()

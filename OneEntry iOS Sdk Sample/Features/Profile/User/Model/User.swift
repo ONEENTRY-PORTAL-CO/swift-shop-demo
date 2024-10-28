@@ -24,7 +24,7 @@ extension User {
     
     /// Преобразуем "некрасивые" данные OneEntry в более удобные формат
     /// - Parameter user: Модель данных OneEntry
-    init(from user: OneEntry.User) throws {
+    init(from user: OneEntry.EmptyStateUser) throws {
         let name = user
             .formData.first?
             .value

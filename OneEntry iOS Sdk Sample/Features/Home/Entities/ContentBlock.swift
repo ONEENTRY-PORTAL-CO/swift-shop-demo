@@ -25,7 +25,7 @@ extension ContentBlock {
         guard let image else { return nil }
         
         self.id = block.id
-        self.image = .init(string: image)
+        self.image = image
     }
 }
 

@@ -48,19 +48,19 @@ final class HomeReceiver {
             var result = ImagesResult()
             
             if let lightBackground {
-                result.header.light = .init(string: lightBackground.downloadLink)
+                result.header.light = lightBackground.downloadLink
             }
             
             if let darkBackground {
-                result.header.dark = .init(string: darkBackground.downloadLink)
+                result.header.dark = darkBackground.downloadLink
             }
             
             if let darkLogo {
-                result.logo.dark = .init(string: darkLogo.downloadLink)
+                result.logo.dark = darkLogo.downloadLink
             }
             
             if let lightLogo {
-                result.logo.light = .init(string: lightLogo.downloadLink)
+                result.logo.light = lightLogo.downloadLink
             }
             
             images = .success(result)
