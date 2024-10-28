@@ -55,6 +55,8 @@ struct CreatingAccountView: View {
         .navigationDestination(isPresented: $registrationModel.navigate) {
             VerificationView(
                 registrationModel.email,
+                login: registrationModel.email,
+                password: registrationModel.password,
                 lifetime: registrationModel.codeLifetime,
                 length: registrationModel.codeLength
             )

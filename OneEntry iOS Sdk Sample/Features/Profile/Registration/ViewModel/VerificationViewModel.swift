@@ -59,7 +59,7 @@ final class VerificationViewModel: ObservableObject {
             .store(in: &cancellable)
     }
     
-    func activate() async {
+    func activate(email: String, password: String) async {
         loading = true
         
         do {
@@ -73,17 +73,17 @@ final class VerificationViewModel: ObservableObject {
                 border = .init(.green)
             }
             
-            try await Task.sleep(for: .seconds(1))
+            try await AuthService.shared.auth("email") {
+                AuthData(marker: "email_reg", value: email)
+                AuthData(marker: "password_reg", value: password)
+            }
+            
+            let user = try await AuthService.shared.user(state: User.State.self)
+            let decrypted = try User(from: user)
             
             NotificationCenter.default.post(
-                name: VerificationViewModel.didFinishActivation,
-                object: nil
-            )
-            
-            Toast.shared.present(
-                title: "Success",
-                symbol: "checkmark",
-                tint: .green
+                name: EmailAuthViewModel.didFinishAuthorization,
+                object: decrypted
             )
             
         } catch {
@@ -139,6 +139,4 @@ extension VerificationViewModel {
         
         var errorDescription: String? { rawValue }
     }
-    
-    static let didFinishActivation = Notification.Name("didFinishActivation")
 }

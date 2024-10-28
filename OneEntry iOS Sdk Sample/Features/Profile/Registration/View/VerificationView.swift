@@ -10,7 +10,18 @@ import SwiftUI
 struct VerificationView: View {
     @ObservedObject var verificationModel: VerificationViewModel
     
-    init(_ identifier: String, lifetime: Int = 120, length: Int = 6) {
+    var login: String
+    var password: String
+    
+    init(
+        _ identifier: String,
+        login: String,
+        password: String,
+        lifetime: Int = 120,
+        length: Int = 6
+    ) {
+        self.login = login
+        self.password = password
         self.verificationModel = .init(identifier: identifier, lifetime: lifetime, length: length)
     }
     
@@ -51,7 +62,9 @@ struct VerificationView: View {
         .frame(maxHeight: .infinity)
         .safeAreaInset(edge: .bottom) {
             AuthButton(title: "Verify now") {
-                Task(operation: verificationModel.activate)
+                Task {
+                    await verificationModel.activate(email: login, password: password)
+                }
             }
             .weight(.bold)
             .loadable(verificationModel.loading)
@@ -63,5 +76,5 @@ struct VerificationView: View {
 }
 
 #Preview {
-    VerificationView("danilov985@icloud.com")
+    VerificationView("danilov985@icloud.com", login: "artikdanilov@gmail.com", password: "password")
 }

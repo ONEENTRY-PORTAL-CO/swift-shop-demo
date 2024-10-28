@@ -36,13 +36,7 @@ struct AccountManagementView: View {
                     case .signUp:
                         CreatingAccountView()
                 }
-            }
-            .onReceive(
-                NotificationCenter.default
-                    .publisher(for: VerificationViewModel.didFinishActivation)
-            ) { _ in
-                destination = nil
-            }
+            }            
         }
     }
     
