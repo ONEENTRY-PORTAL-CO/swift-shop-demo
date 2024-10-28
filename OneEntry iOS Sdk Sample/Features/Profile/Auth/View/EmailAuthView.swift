@@ -49,7 +49,7 @@ struct EmailAuthView: View {
                 title: "Incorrect email",
                 description: emailMessage?.localized
             )
-            .textContentType(.emailAddress)
+            .textContentType(.username)
             .textInputAutocapitalization(.never)
             .keyboardType(.emailAddress)
             .animation(.easeInOut, value: emailMessage)

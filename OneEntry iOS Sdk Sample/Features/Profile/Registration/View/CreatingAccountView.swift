@@ -94,17 +94,11 @@ struct CreatingAccountView: View {
                     description: emailFailureMessage?.localized
                 )
                 .focused($focus, equals: .email)
-                .textContentType(.emailAddress)
+                .textContentType(.username)
                 .textInputAutocapitalization(.never)
                 .keyboardType(.emailAddress)
                 .submitLabel(.next)
                 .animation(.snappy, value: emailFailureMessage)
-            
-            UnderlinedTextField("Your address (optional)", text: $registrationModel.address)
-                .placeholder("New York")
-                .focused($focus, equals: .address)
-                .textContentType(.fullStreetAddress)
-                .submitLabel(.next)
             
             UnderlinedTextField("Create password", text: $registrationModel.password)
                 .placeholder("password")
@@ -115,7 +109,7 @@ struct CreatingAccountView: View {
                     description: passwordFailureMessage?.localized
                 )
                 .focused($focus, equals: .password)
-                .textContentType(.password)
+                .textContentType(.newPassword)
                 .textInputAutocapitalization(.never)
                 .submitLabel(.next)
                 .animation(.snappy, value: passwordFailureMessage)
@@ -133,6 +127,12 @@ struct CreatingAccountView: View {
                 .textInputAutocapitalization(.never)
                 .submitLabel(.next)
                 .animation(.snappy, value: confirmPasswordFailureMessage)
+            
+            UnderlinedTextField("Your address (optional)", text: $registrationModel.address)
+                .placeholder("New York")
+                .focused($focus, equals: .address)
+                .textContentType(.fullStreetAddress)
+                .submitLabel(.next)
             
             UnderlinedTextField("Name", text: $registrationModel.name)
                 .placeholder("ONE")
@@ -160,9 +160,9 @@ extension CreatingAccountView.Focus? {
         self = switch self {
             case .phone: .email
             case .email: .address
-            case .address: .password
             case .password: .confirmation
-            case .confirmation: .name
+            case .confirmation: .address
+            case .address: .name
             case .name: nil
             default: nil
         }
