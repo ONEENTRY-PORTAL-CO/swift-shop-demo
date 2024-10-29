@@ -15,6 +15,7 @@ struct CartView: View {
     
     @State private var contentPosition: CGFloat = .zero
     @State private var navigationPosition: CGFloat = .zero
+    @State private var calendarPopover = false
     
     @FocusState private var active: Bool
     
@@ -110,7 +111,26 @@ struct CartView: View {
             .animation(.default, value: dateMessage)
             
             OrderInput(title: "Time:", icon: "clock") {
-                OrderDatePicker(displayedComponents: .hourAndMinute, selection: $orderModel.date)
+                Button {
+                    calendarPopover = true
+                } label: {
+                    let time = orderModel.time
+                    
+                    Text(time?.name ?? "Choose")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .foregroundStyle(time == nil ? .gray : .primary)
+                }
+                .buttonStyle(.plain)
+                .popover(isPresented: $calendarPopover) {
+                    TimePickerPopover()
+                        .onSelect {
+                            orderModel.time = $0
+                            calendarPopover = false
+                        }
+                        .padding()
+                        .presentationBackground(.clear)
+                        .presentationCompactAdaptation(.popover)
+                }
             }
             .message(dateMessage?.localized)
             .animation(.default, value: dateMessage)

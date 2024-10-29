@@ -9,14 +9,14 @@ import Foundation
 import OneEntry
 
 extension Delivery {
-    struct Date: Identifiable {
+    struct Time: Identifiable, Hashable {
         var id: String
         var name: String
         var status: Status
     }
 }
 
-extension Delivery.Date {
+extension Delivery.Time {
     init?(from item: OneEntryList) {
         let extended = item.extended?.stringValue
         
@@ -28,7 +28,7 @@ extension Delivery.Date {
     }
 }
 
-extension Delivery.Date {
+extension Delivery.Time {
     enum Status: String {
         case available = "Available"
         case unavailable = "Unavailable"

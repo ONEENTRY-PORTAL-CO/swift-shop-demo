@@ -16,6 +16,7 @@ import Combine
 final class OrderViewModel: ObservableObject {
     @Published var date: Date = .now
     @Published var address = ""
+    @Published var time: Delivery.Time? = nil
     
     @Published private(set) var cart = Cart()
     @Published private(set) var delivery: Delivery?
