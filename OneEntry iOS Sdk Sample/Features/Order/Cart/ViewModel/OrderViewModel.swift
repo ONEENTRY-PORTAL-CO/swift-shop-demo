@@ -42,13 +42,8 @@ final class OrderViewModel: ObservableObject {
             .assign(to: &$addressMessage)
         
         Publishers.CombineLatest(
-            $date.deliveryDateValidationPublisher,
-            $address.addressValidatorPublisher
-        )
-        .map { $0 == nil && $1 == nil }
-        .combineLatest(
-            $delivery
-                .map { $0 != nil }
+            deliveryDateValidatorPublisher,
+            deliveryAddressValidatorPublisher
         )
         .map { $0 && $1 }
         .assign(to: &$isValid)
@@ -57,31 +52,7 @@ final class OrderViewModel: ObservableObject {
             .publisher(for: UserViewModel.productDidChanged)
             .compactMap { $0.object as? (id: Int, price: Double?, status: ProductNotification.Product.Status) }
             .sink { [weak self] notification in
-                guard let self else { return }
-                
-                let key = cart.products.keys.first(where: { $0.id == notification.id })
-                
-                guard var key else { return }
-                
-                let quantity = cart[key]
-                cart[key] = 0 // удаление старого продукта
-                
-                let identifier = notification.status.identifier
-                let title = notification.status.info.title
-                
-                if let price = notification.price {
-                    key.price = price
-                }
-                
-                if let title {
-                    let status = ProductStatus(id: identifier, title: title)
-                    
-                    if status == .available {
-                        cart[key] = quantity // если со статусом все в порядке, добавляем новый продукт
-                    }
-                }
-                
-                isChanged = true
+                self?.receive(notification)
             }
             .store(in: &cancellable)
         
@@ -91,9 +62,10 @@ final class OrderViewModel: ObservableObject {
             .assign(to: &$cart)
     }
     
-    var order: PaymentOrder {
-        var cart = cart
+    var order: PaymentOrder? {
+        guard let time else { return nil }
         
+        var cart = cart
         if let delivery {
             cart[delivery.asProduct] = 1
         }
@@ -101,8 +73,35 @@ final class OrderViewModel: ObservableObject {
         return .init(
             date: date,
             address: address,
+            time: time,
             cart: cart
         )
+    }
+    
+    func receive(_ notification: (id: Int, price: Double?, status: ProductNotification.Product.Status)) {
+        let key = cart.products.keys.first(where: { $0.id == notification.id })
+        
+        guard var key else { return }
+        
+        let quantity = cart[key]
+        cart[key] = 0 // удаление старого продукта
+        
+        let identifier = notification.status.identifier
+        let title = notification.status.info.title
+        
+        if let price = notification.price {
+            key.price = price
+        }
+        
+        if let title {
+            let status = ProductStatus(id: identifier, title: title)
+            
+            if status == .available {
+                cart[key] = quantity // если со статусом все в порядке, добавляем новый продукт
+            }
+        }
+        
+        isChanged = true
     }
     
     func fetch(replace: Bool = false) async {
@@ -166,6 +165,23 @@ final class OrderViewModel: ObservableObject {
         } catch {
             SwiftyBeaver.error(error.localizedDescription)
         }
+    }
+}
+
+extension OrderViewModel {
+    var deliveryDateValidatorPublisher: AnyPublisher<Bool, Never> {
+        Publishers.CombineLatest($date, $time)
+            .map { $0 >= .now && $1 != nil}
+            .eraseToAnyPublisher()
+    }
+    
+    var deliveryAddressValidatorPublisher: AnyPublisher<Bool, Never> {
+        Publishers.CombineLatest(
+            $address.addressValidatorPublisher,
+            $delivery
+        )
+        .map { $0 == nil && $1 != nil }
+        .eraseToAnyPublisher()
     }
 }
 

@@ -79,6 +79,7 @@ final class StripeViewModel: ObservableObject {
                     FormDataContainer {
                         FormData(marker: "order_address", value: details.address)
                         FormData(type: \.date, marker: "date", value: .init(details.date))
+                        FormData(type: \.list, marker: "time2", value: [details.time.parent])
                     }
                     
                     ProductsContainer {

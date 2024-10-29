@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Shimmer
+import StripePaymentSheet
 
 struct CartView: View {
     @EnvironmentObject var orderModel: OrderViewModel
@@ -169,10 +170,11 @@ struct CartView: View {
             }
             .fontWeight(.medium)
             
-            // TODO: Анимация кнопки
             AuthButton(title: "GO TO PAY") {
+                guard let order = orderModel.order else { return }
+                
                 Task {
-                    await paymentModel.generateOrderAndPay(from: orderModel.order)
+                    await paymentModel.generateOrderAndPay(from: order)
                 }
             }
             .weight(.bold)

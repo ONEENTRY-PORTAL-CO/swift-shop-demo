@@ -13,6 +13,7 @@ extension Delivery {
         var id: String
         var name: String
         var status: Status
+        var parent: OneEntryList
     }
 }
 
@@ -25,6 +26,7 @@ extension Delivery.Time {
         self.id = item.value
         self.name = item.title
         self.status = status
+        self.parent = item
     }
 }
 

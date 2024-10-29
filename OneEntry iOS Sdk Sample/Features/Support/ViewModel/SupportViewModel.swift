@@ -132,7 +132,7 @@ class SupportViewModel: ObservableObject {
                 locale: langCode
             ) {
                 if let topic {
-                    FormData(type: \.list, marker: "topic", value: topic)
+                    FormData(type: \.list, marker: "topic", value: [topic])
                 }
                 
                 FormData(type: \.text, marker: "text", value: [.init(html: body, plain: body)])
