@@ -36,7 +36,7 @@ extension LocalizationObject {
             self.localizations = .init(uniqueKeysWithValues: localizations)
             
         } catch {
-            SwiftyBeaver.error(error.localizedDescription)
+            SwiftyBeaver.error(error)
             
             Toast.shared.present(
                 title: error.localizedDescription,

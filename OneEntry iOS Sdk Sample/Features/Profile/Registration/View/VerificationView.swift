@@ -13,6 +13,8 @@ struct VerificationView: View {
     var login: String
     var password: String
     
+    @Environment(\.localizations) var localizations
+    
     init(
         _ identifier: String,
         login: String,
@@ -34,22 +36,24 @@ struct VerificationView: View {
                 )
                 .border(verificationModel.border)                
             } header: {
-                Text("Enter your OTP code here")
+                OptionalText(localizations["enter_otp_code"]?.localized)
                     .font(.callout)
                     .foregroundStyle(.gray)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } footer: {
                 HStack {
-                    Text("Did not receive the OTP?")
+                    OptionalText(localizations["receive_otp_text"]?.localized)
                     
                     if verificationModel.showTimer {
                         Text(timerInterval: verificationModel.codeLifeInterval)
                     } else {
-                        Button("RESEND") {
+                        Button {
                             Task(operation: verificationModel.resend)
+                        } label: {
+                            OptionalText(localizations["resend_text"]?.localized)
+                                .bold()
+                                .foregroundStyle(.accent)
                         }
-                        .bold()
-                        .foregroundStyle(.accent)
                     }
                 }
                 .font(.callout)
@@ -57,7 +61,7 @@ struct VerificationView: View {
                 .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
-        .navigationTitle("Verification")
+        .navigationTitle(localizations["verification"] ?? "Verification")
         .navigationBarTitleDisplayMode(.inline)
         .frame(maxHeight: .infinity)
         .safeAreaInset(edge: .bottom) {

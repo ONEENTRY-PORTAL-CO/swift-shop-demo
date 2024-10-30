@@ -461,6 +461,7 @@
       }
     },
     "Did not receive the OTP?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -557,6 +558,7 @@
       }
     },
     "Enter your OTP code here" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -1262,6 +1264,7 @@
       }
     },
     "RESEND" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -1697,6 +1700,7 @@
       }
     },
     "Verification" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {

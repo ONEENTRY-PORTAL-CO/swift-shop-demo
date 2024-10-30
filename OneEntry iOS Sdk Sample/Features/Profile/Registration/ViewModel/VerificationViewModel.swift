@@ -13,12 +13,13 @@ import OneEntry
 import SwiftUI
 
 @MainActor
-final class VerificationViewModel: ObservableObject {
+final class VerificationViewModel: ObservableObject, LocalizationObject {
     let identifier: String
     let codeLifetime: Int
     let codeLength: Int
     
     @Published var code = ""
+    @Published var localizations: [String : String] = [:]
     
     @Published private(set) var border = AnyShapeStyle(.clear)
     @Published private(set) var loading = false
