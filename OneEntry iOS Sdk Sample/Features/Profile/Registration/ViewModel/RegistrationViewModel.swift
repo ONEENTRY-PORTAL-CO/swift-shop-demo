@@ -13,7 +13,8 @@ import Combine
 import FirebaseMessaging
 
 @MainActor
-final class RegistrationViewModel: PhoneViewModel {
+final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
+    
     @Published var email = ""
     @Published var password = ""
     @Published var confirmation = ""
@@ -21,8 +22,7 @@ final class RegistrationViewModel: PhoneViewModel {
     @Published var address = ""
     
     @Published var navigate = false
-    
-    @Published private(set) var localizations: [String : String] = [:]
+    @Published var localizations: [String : String] = [:]
     
     @Published private(set) var loading = false
     @Published private(set) var codeLength = 6
@@ -136,33 +136,6 @@ final class RegistrationViewModel: PhoneViewModel {
         }
         
         loading = false
-    }
-    
-    func fetchLocalizations() async {
-        do {
-            let langCode = Locale.selected.identifier
-            let attributes = try await AttributesService.shared.attributes(
-                from: "reg",
-                langCode: langCode
-            )
-            
-            let localizations: [(String, String)] = attributes.compactMap {
-                guard let title = $0.localizeInfos?.title else { return nil }
-                
-                return ($0.marker, title)
-            }
-            
-            self.localizations = .init(uniqueKeysWithValues: localizations)
-            
-        } catch {
-            SwiftyBeaver.error(error.localizedDescription)
-            
-            Toast.shared.present(
-                title: error.localizedDescription,
-                symbol: "exclamationmark.shield",
-                tint: .red
-            )
-        }
     }
 }
 

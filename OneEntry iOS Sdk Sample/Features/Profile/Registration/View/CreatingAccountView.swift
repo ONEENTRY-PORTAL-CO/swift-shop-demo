@@ -33,7 +33,9 @@ struct CreatingAccountView: View {
             }
         }
         .scrollIndicators(.hidden, axes: .vertical)
-        .task(registrationModel.fetchLocalizations)
+        .task {
+            await registrationModel.fetchLocalizations(from: "reg")
+        }
         .safeAreaInset(edge: .bottom) {
             AuthButton(title: "SIGN UP") {
                 Task(operation: registrationModel.signUp)
