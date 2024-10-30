@@ -20,6 +20,7 @@ struct DetailProduct: View {
     
     @Environment(\.dismiss) var dismiss
     @Environment(\.locale) var locale
+    @Environment(\.localizations) var localizations
     
     var product: any ProductType {
         productModel.product
@@ -79,7 +80,7 @@ struct DetailProduct: View {
                 Button {
                     action(product)
                 } label: {
-                    Text(status.title.localized)
+                    OptionalText(localizations[status.localizationIdentifier]?.localized)
                         .fontWeight(.bold)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)

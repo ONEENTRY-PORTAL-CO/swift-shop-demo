@@ -33,7 +33,7 @@ struct ContentView: View {
         .task {
             Locale.selected = .init(identifier: locale ?? "en_US")
             
-            await localeModel.fetchLocalizations(from: "system_content")
+            await localeModel.fetchLocalizations()
         }
         .onReceive(
             NotificationCenter.default

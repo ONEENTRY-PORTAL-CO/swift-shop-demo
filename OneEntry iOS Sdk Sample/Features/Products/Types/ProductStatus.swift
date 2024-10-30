@@ -11,6 +11,13 @@ import OneEntry
 struct ProductStatus: Identifiable, Hashable, Sendable {
     var id: String
     var title: String
+    var localizationIdentifier: String {
+        if self == .available {
+            "add_to_cart_button"
+        } else {
+            "out_of_stock_button"
+        }
+    }
 }
 
 // MARK: - Inits

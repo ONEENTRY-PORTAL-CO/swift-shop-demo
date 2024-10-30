@@ -22,6 +22,7 @@ fileprivate struct DefaultProductView: View {
     
     @Environment(\.colorScheme) var scheme
     @Environment(\.locale) var locale
+    @Environment(\.localizations) var localizations
     
     var product: any ProductType {
         configuration.product
@@ -76,7 +77,7 @@ fileprivate struct DefaultProductView: View {
             Button {
                 configuration.cartAction(.add)
             } label: {
-                Text(status.title.localized)
+                OptionalText(localizations[status.localizationIdentifier]?.localized)
                     .font(.footnote)
                     .frame(maxWidth: .infinity)
                     .padding(5)
