@@ -135,6 +135,7 @@
       }
     },
     "Address (optional)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -314,6 +315,7 @@
       }
     },
     "Confirm password" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -378,6 +380,7 @@
       }
     },
     "Create password" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -961,9 +964,6 @@
         }
       }
     },
-    "Name" : {
-
-    },
     "No products were found 😢" : {
       "localizations" : {
         "en-US" : {
@@ -979,6 +979,12 @@
           }
         }
       }
+    },
+    "No text" : {
+
+    },
+    "No Text" : {
+
     },
     "№%lld" : {
       "localizations" : {
@@ -1029,6 +1035,7 @@
       }
     },
     "Password" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -1077,6 +1084,7 @@
       }
     },
     "Phone" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -1769,6 +1777,7 @@
       }
     },
     "Your address (optional)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -1785,6 +1794,7 @@
       }
     },
     "Your e-mail" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -1801,6 +1811,7 @@
       }
     },
     "Your phone" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {

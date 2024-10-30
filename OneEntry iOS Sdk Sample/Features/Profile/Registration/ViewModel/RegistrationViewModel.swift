@@ -22,6 +22,8 @@ final class RegistrationViewModel: PhoneViewModel {
     
     @Published var navigate = false
     
+    @Published private(set) var localizations: [String : String] = [:]
+    
     @Published private(set) var loading = false
     @Published private(set) var codeLength = 6
     @Published private(set) var codeLifetime = 120
@@ -134,6 +136,33 @@ final class RegistrationViewModel: PhoneViewModel {
         }
         
         loading = false
+    }
+    
+    func fetchLocalizations() async {
+        do {
+            let langCode = Locale.selected.identifier
+            let attributes = try await AttributesService.shared.attributes(
+                from: "reg",
+                langCode: langCode
+            )
+            
+            let localizations: [(String, String)] = attributes.compactMap {
+                guard let title = $0.localizeInfos?.title else { return nil }
+                
+                return ($0.marker, title)
+            }
+            
+            self.localizations = .init(uniqueKeysWithValues: localizations)
+            
+        } catch {
+            SwiftyBeaver.error(error.localizedDescription)
+            
+            Toast.shared.present(
+                title: error.localizedDescription,
+                symbol: "exclamationmark.shield",
+                tint: .red
+            )
+        }
     }
 }
 
