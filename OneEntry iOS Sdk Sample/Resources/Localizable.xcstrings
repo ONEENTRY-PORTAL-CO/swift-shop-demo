@@ -363,6 +363,9 @@
         }
       }
     },
+    "Create a new appeal" : {
+
+    },
     "CREATE AN ACCOUNT" : {
       "localizations" : {
         "en-US" : {
@@ -1830,6 +1833,9 @@
           }
         }
       }
+    },
+    "Your request has been sent successfully ✅" : {
+
     }
   },
   "version" : "1.0"

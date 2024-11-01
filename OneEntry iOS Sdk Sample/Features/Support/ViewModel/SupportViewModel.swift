@@ -36,6 +36,7 @@ class SupportViewModel: ObservableObject {
     
     @Published var isValid = false
     @Published var loading = false
+    @Published var success = false
     
     @Published var emailError: String?
     @Published var nameError: String?
@@ -72,24 +73,20 @@ class SupportViewModel: ObservableObject {
             .map { array in
                 array.allSatisfy { $0 == nil }
             }
-            .dropFirst()
             .assign(to: &$isValid)
         
         $email
             .emailValidatorPublisher
-            .dropFirst()
             .map(\.?.rawValue)
             .assign(to: &$emailError)
         
         $name
             .nameValidatorPublisher
-            .dropFirst()
             .map(\.?.rawValue)
             .assign(to: &$nameError)
         
         $surname
             .surnameValidatorPublisher
-            .dropFirst()
             .map(\.?.rawValue)
             .assign(to: &$surnameError)
         
@@ -99,12 +96,10 @@ class SupportViewModel: ObservableObject {
                 
                 return nil
             }
-            .dropFirst()
             .assign(to: &$titleError)
         
         $body
             .textValidatorPublisher
-            .dropFirst()
             .map(\.?.rawValue)
             .assign(to: &$bodyError)
     }
@@ -146,18 +141,13 @@ class SupportViewModel: ObservableObject {
                 }
             }
             
-            reset()
-            
-            Toast.shared.present(
-                title: "Successfully submitted order support",
-                symbol: "person.badge.shield.checkmark",
-                tint: .green
-            )
-            
             feedback.notificationOccurred(.success)
-        } catch {
-            recaptcha = nil
             
+            withAnimation {
+                success = true
+            }
+            
+        } catch {
             SwiftyBeaver.error(error)
             
             Toast.shared.present(
@@ -169,12 +159,19 @@ class SupportViewModel: ObservableObject {
             feedback.notificationOccurred(.error)
         }
         
+        recaptcha = nil
         loading = false
     }
     
     func reset() {
-        self.topic = nil
         self.body = ""
+        self.isValid = false
+        self.emailError = nil
+        self.nameError = nil
+        self.surnameError = nil
+        self.titleError = nil
+        self.bodyError = nil
+        self.success = false
     }
     
     func fetchTopics() async {

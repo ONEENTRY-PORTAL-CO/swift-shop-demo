@@ -16,6 +16,7 @@
 		7536166A2C6CE19000B7DEBF /* StripeApplePay in Frameworks */ = {isa = PBXBuildFile; productRef = 753616692C6CE19000B7DEBF /* StripeApplePay */; };
 		7536166C2C6CE19000B7DEBF /* StripeCardScan in Frameworks */ = {isa = PBXBuildFile; productRef = 7536166B2C6CE19000B7DEBF /* StripeCardScan */; };
 		7536166E2C6CE19000B7DEBF /* StripePayments in Frameworks */ = {isa = PBXBuildFile; productRef = 7536166D2C6CE19000B7DEBF /* StripePayments */; };
+		7547491A2CD51D1100E19B1E /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 754749192CD51D1100E19B1E /* Lottie */; };
 		7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 7559BD5D2C6385750090622D /* FirebaseMessaging */; };
 		756455E72BBAF54400A960BA /* Shimmer in Frameworks */ = {isa = PBXBuildFile; productRef = 756455E62BBAF54400A960BA /* Shimmer */; };
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
@@ -54,6 +55,7 @@
 				75E55B702C454E35007524FD /* OneEntry in Frameworks */,
 				7536166C2C6CE19000B7DEBF /* StripeCardScan in Frameworks */,
 				7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */,
+				7547491A2CD51D1100E19B1E /* Lottie in Frameworks */,
 				75A524332C48273300B81EF3 /* OneEntry in Frameworks */,
 				756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */,
 				75BC38972BADD672006440B8 /* Sliders in Frameworks */,
@@ -131,6 +133,7 @@
 				75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */,
 				7504EC612C81C86B003EC4AA /* OneEntry */,
 				75212BCA2C81C8BE005EED1A /* OneEntry */,
+				754749192CD51D1100E19B1E /* Lottie */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
@@ -171,6 +174,7 @@
 				756E7C552BC5B56500E11C4D /* XCRemoteSwiftPackageReference "HummelToasts" */,
 				7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
+				754749182CD51D1100E19B1E /* XCRemoteSwiftPackageReference "lottie-spm" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -442,6 +446,14 @@
 				minimumVersion = 23.29.1;
 			};
 		};
+		754749182CD51D1100E19B1E /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.0;
+			};
+		};
 		7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
@@ -537,6 +549,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
 			productName = StripePayments;
+		};
+		754749192CD51D1100E19B1E /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 754749182CD51D1100E19B1E /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
 		};
 		7559BD5D2C6385750090622D /* FirebaseMessaging */ = {
 			isa = XCSwiftPackageProductDependency;

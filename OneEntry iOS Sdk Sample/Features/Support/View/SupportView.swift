@@ -17,48 +17,54 @@ struct SupportView: View {
     @Environment(\.dismiss) var dismiss
     
     var body: some View {
-        ZStack {
-            if let topics = supportModel.topics {
-                FormView(topics)
-            } else {
-                ProgressView()
-                    .task(supportModel.fetchTopics)
-            }
-        }
-        .navigationTitle("Support")
-        .toolbar(.hidden, for: .tabBar)
-        .onSubmit(of: .text) {
-            switch focus {
-                case .email:
-                    focus = .name
-                case .name:
-                    focus = .surname
-                case .surname:
-                    focus = .title
-                case .title:
-                    focus = .body
-                case .body:
-                    focus = nil
-                case nil:
-                    focus = nil
-            }
-        }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Button("Done") {
-                    focus = nil
+        if !supportModel.success {
+            ZStack {
+                if let topics = supportModel.topics {
+                    FormView(topics)
+                } else {
+                    ProgressView()
+                        .task(supportModel.fetchTopics)
                 }
-                .frame(maxWidth: .infinity, alignment: .trailing)
             }
-        }
-        .overlay(alignment: .bottom) {
-            if let recaptcha = supportModel.recaptcha {
-                ReCaptchaViewControllerRepresentable(recaptcha: recaptcha) { [weak supportModel] token in
-                    Task {
-                        await supportModel?.submit(token: token)
+            .navigationTitle("Support")
+            .toolbar(.hidden, for: .tabBar)
+            .onSubmit(of: .text) {
+                switch focus {
+                    case .email:
+                        focus = .name
+                    case .name:
+                        focus = .surname
+                    case .surname:
+                        focus = .title
+                    case .title:
+                        focus = .body
+                    case .body:
+                        focus = nil
+                    case nil:
+                        focus = nil
+                }
+            }
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Button("Done") {
+                        focus = nil
+                    }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+            }
+            .overlay(alignment: .bottom) {
+                if let recaptcha = supportModel.recaptcha {
+                    ReCaptchaViewControllerRepresentable(recaptcha: recaptcha) { [weak supportModel] token in
+                        Task {
+                            await supportModel?.submit(token: token)
+                            dismiss()
+                        }
                     }
                 }
-                .frame(maxWidth: .infinity, maxHeight: 400)
+            }
+        } else {
+            SuccessfullyRequestView {
+                supportModel.reset()
             }
         }
     }
@@ -124,11 +130,11 @@ struct SupportView: View {
                     .loadable(supportModel.loading)
                     .disabled(!supportModel.isValid)
                     .opacity(supportModel.isValid ? 1 : 0.5)
+                    .animation(.default, value: supportModel.isValid)
+                    .animation(.default, value: supportModel.loading)
                     .tint(Color.white)
                     .listRowBackground(Color.clear)
                     .frame(maxWidth: .infinity)
-                    .animation(.default, value: supportModel.isValid)
-                    .animation(.default, value: supportModel.loading)
             }
         }
     }
@@ -146,7 +152,7 @@ struct SupportView: View {
         } footer: {
             if let error {
                 Text(error)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(.orange)
             }
         }
     }

@@ -40,20 +40,7 @@ final class ReCAPTCHAViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        navigationItem.leftBarButtonItem = UIBarButtonItem(
-            barButtonSystemItem: .close,
-            target: self,
-            action: #selector(didSelectCloseButton)
-        )
-
+        
         webView.loadHTMLString(viewModel.html, baseURL: viewModel.url)
-    }
-}
-
-// MARK: - Target-Actions
-private extension ReCAPTCHAViewController {
-    @IBAction func didSelectCloseButton() {
-        dismiss(animated: true)
     }
 }
