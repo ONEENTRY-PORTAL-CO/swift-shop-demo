@@ -30,6 +30,8 @@ class SupportViewModel: ObservableObject {
     @Published var topic: OneEntryList?
     @Published var body: String
     
+    @Published var recaptcha: ReCaptcha?
+    
     @Published var topics: [OneEntryList]? = nil
     
     @Published var isValid = false
@@ -120,13 +122,12 @@ class SupportViewModel: ObservableObject {
     }
     
     func submit(
+        token: String,
         @ResultBuilder<FormData> additional: @MainActor () -> [FormData] = { [] }
     ) async {
         let feedback = UINotificationFeedbackGenerator()
         
-        loading = true
-        
-        do {
+        do {                        
             try await FormsService.shared.sendData(
                 with: formMarker,
                 locale: langCode
@@ -155,6 +156,8 @@ class SupportViewModel: ObservableObject {
             
             feedback.notificationOccurred(.success)
         } catch {
+            recaptcha = nil
+            
             SwiftyBeaver.error(error)
             
             Toast.shared.present(
@@ -193,5 +196,37 @@ class SupportViewModel: ObservableObject {
                 tint: .red
             )
         }
+    }
+    
+    func captchaExecute() async {
+        loading = true
+        
+        do {
+            let form = try await FormsService.shared.form(with: "contact_us", langCode: langCode)
+            let attribute = form.attributes.first { $0.marker == "spam" }
+            let key = attribute?.settings.captchaKey
+            let domain = attribute?.settings.captchaKeyDomain
+            
+            guard let key, let domain, let url = URL(string: domain) else { throw CaptchaError.captchaKeyOrDomainNotFound }
+            
+            recaptcha = .init(key: key, domain: url)
+            
+        } catch {
+            SwiftyBeaver.error(error)
+            
+            Toast.shared.present(
+                title: "Error",
+                symbol: error.localizedDescription,
+                tint: .red
+            )
+        }
+    }
+}
+
+extension SupportViewModel {
+    enum CaptchaError: String, LocalizedError {
+        case captchaKeyOrDomainNotFound = "Captcha key or domain not found"
+        
+        var errorDescription: String? { rawValue }
     }
 }

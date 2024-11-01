@@ -10,7 +10,7 @@ import OneEntry
 import SwiftyBeaver
 import SwiftUI
 import HMToasts
-import StripePaymentSheet
+@preconcurrency import StripePaymentSheet
 
 @MainActor
 final class StripeViewModel: ObservableObject {
@@ -106,7 +106,8 @@ final class StripeViewModel: ObservableObject {
     
     func pay(order id: Int) async {
         do {
-            let session = try await PaymentService.shared
+            async let account = PaymentService.shared.connected
+            async let session = PaymentService.shared
                 .createSession(order: id, type: .intent)
             
             var configuration = PaymentSheet.Configuration()
@@ -117,9 +118,10 @@ final class StripeViewModel: ObservableObject {
                 merchantCountryCode: "US"
             )
                         
-            STPAPIClient.shared.publishableKey = "pk_test_51PU1hcPCH7Fa82Xy6ONJDBFS1uhYj4mboQ9zobxPHfPUJnmEUDNCA1N8WiInr8SaDo250xNnSWkR3tIenRsEkXFx00lwLxnCnY"
+            StripeAPI.defaultPublishableKey = try await account.stripePublishableKey
+            STPAPIClient.shared.stripeAccount = try await account.stripeAccountId
             
-            paymentSheet = try .init(session: session, configuration: configuration)
+            paymentSheet = try await .init(session: session, configuration: configuration)
             showPaymentSheet = true
             
         } catch {

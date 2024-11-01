@@ -7,6 +7,7 @@
 
 import SwiftUI
 import OneEntry
+import HMToasts
 
 struct SupportView: View {
     @StateObject var supportModel: SupportViewModel
@@ -48,6 +49,16 @@ struct SupportView: View {
                     focus = nil
                 }
                 .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if let recaptcha = supportModel.recaptcha {
+                ReCaptchaViewControllerRepresentable(recaptcha: recaptcha) { [weak supportModel] token in
+                    Task {
+                        await supportModel?.submit(token: token)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: 400)
             }
         }
     }
@@ -143,11 +154,7 @@ struct SupportView: View {
 
 extension SupportView {
     func submit() {
-        Task {
-            await supportModel.submit()
-            
-            dismiss()
-        }
+        Task(operation: supportModel.captchaExecute)
     }
     
     enum FieldFocus {
