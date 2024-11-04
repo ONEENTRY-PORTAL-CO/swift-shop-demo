@@ -53,31 +53,7 @@ struct TabBarModifier<T: TabItem>: ViewModifier {
                 let prefix = allCases.prefix(5)
                 
                 ForEach(prefix) { tab in
-                    tab.label
-                        .labelStyle(.bar)
-                        .foregroundStyle(selection == tab ? Color.accent : Color(uiColor: #colorLiteral(red: 0.6642268896, green: 0.6642268896, blue: 0.6642268896, alpha: 1)))
-                        .frame(maxWidth: .infinity)
-                        .contextMenu {
-                            if allCases.count > 5 && tab == prefix.last {
-                                ForEach(allCases.dropFirst(5)) { contextTab in
-                                    Button {
-                                        selection = contextTab
-                                        pinned = contextTab
-                                    } label: {
-                                        contextTab.label
-                                    }
-                                }
-                            }
-                        }
-                        .background {
-                            if tab == prefix.last {
-                                Color.clear
-                                    .popoverTip(PinedTabTip())
-                            }
-                        }
-                        .onTapGesture {
-                            selection = tab
-                        }
+                    TabBarRow(tab: tab, prefix: Array(prefix))
                 }
             }
             .size { size in
@@ -92,6 +68,35 @@ struct TabBarModifier<T: TabItem>: ViewModifier {
             }
             .transition(.move(edge: .bottom))
         }
+    }
+    
+    @ViewBuilder
+    func TabBarRow(tab: T, prefix: [T]) -> some View {
+        TabBarLabel(tab: tab)
+            .labelStyle(.bar)
+            .foregroundStyle(selection == tab ? Color.accent : Color(uiColor: #colorLiteral(red: 0.6642268896, green: 0.6642268896, blue: 0.6642268896, alpha: 1)))
+            .frame(maxWidth: .infinity)
+            .contextMenu {
+                if allCases.count > 5 && tab == prefix.last {
+                    ForEach(allCases.dropFirst(5)) { contextTab in
+                        Button {
+                            selection = contextTab
+                            pinned = contextTab
+                        } label: {
+                            TabBarLabel(tab: contextTab)
+                        }
+                    }
+                }
+            }
+            .background {
+                if tab == prefix.last {
+                    Color.clear
+                        .popoverTip(PinedTabTip())
+                }
+            }
+            .onTapGesture {
+                selection = tab
+            }
     }
 }
 

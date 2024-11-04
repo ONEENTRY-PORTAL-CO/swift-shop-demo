@@ -332,6 +332,7 @@
       }
     },
     "Contacts" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -954,6 +955,7 @@
       }
     },
     "My Profile" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {

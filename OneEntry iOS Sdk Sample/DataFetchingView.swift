@@ -17,6 +17,7 @@ struct DataFetchingView: View {
                 AppNavigationView()
                     .environmentObject(fetchingModel)
                     .environmentObject(userModel)
+                    .environment(\.menuLabels, fetchingModel.menuReceiver.labels.value ?? [:])
                 
             case .failure(let error):
                 FailureView(error: error)

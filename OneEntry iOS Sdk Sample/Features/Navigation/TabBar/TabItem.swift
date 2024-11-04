@@ -7,9 +7,9 @@
 
 import SwiftUI
 
-protocol TabItem: CaseIterable, Hashable, Identifiable {
+protocol TabItem: CaseIterable, Hashable, Identifiable, RawRepresentable {
     associatedtype Label: View
     
     @ViewBuilder
-    var label: Label { get }
+    var defaultLabel: Label { get }
 }

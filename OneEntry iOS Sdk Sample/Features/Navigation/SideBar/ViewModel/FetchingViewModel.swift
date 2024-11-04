@@ -18,6 +18,7 @@ final class FetchingViewModel: ObservableObject {
     let homeReceiver = HomeReceiver()
     let filterReceiver = FilterReceiver()
     let localesReceiver = LocalesReceiver()
+    let menuReceiver = MenuReceiver()
     
     private var cancellable: Set<AnyCancellable> = []
     
@@ -37,8 +38,12 @@ final class FetchingViewModel: ObservableObject {
             
             localesReceiver.$result
                 .map(\.status.ignoringUnsuccessful)
+                .eraseToAnyPublisher(),
+            
+            menuReceiver.$labels
+                .map(\.status.ignoringUnsuccessful)
                 .eraseToAnyPublisher()
-        ]             
+        ]
         
         return list
             .combine()
@@ -71,7 +76,8 @@ final class FetchingViewModel: ObservableObject {
         async let home: () = homeReceiver.fetch()
         async let filter: () = filterReceiver.fetch()
         async let locales: () = localesReceiver.fetch()
+        async let menu: () = menuReceiver.fetch()
         
-        _ = await (home, filter, locales)
+        _ = await (home, filter, locales, menu)
     }
 }
