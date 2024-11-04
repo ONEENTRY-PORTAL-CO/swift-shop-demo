@@ -76,13 +76,37 @@ final class UserViewModel: UserUpdatingViewModel {
         loading = false
     }
     
+    func delete() async {
+        NotificationCenter.default.post(
+            name: UserViewModel.didLogoutNotification,
+            object: nil
+        )
+        
+        do {
+            let langCode = Locale.selected.identifier
+            
+            try await FormsService.shared.sendData(with: "remove_user", locale: langCode) {
+                FormData(marker: "email", value: user.email)
+            }
+        } catch {
+            SwiftyBeaver.error(error)
+            
+            Toast.shared.present(
+                title: error.localizedDescription,
+                symbol: "person.slash",
+                tint: .red
+            )
+        }
+    }
+    
     func subscribe(id: Int) async {
         do {
+            let langCode = Locale.selected.identifier
             let service = EventsService.shared
             
-            async let statusInStock: () = service.subscribe(event: "catalog_event", product: id)
-            async let statusOutOfStock: () = service.subscribe(event: "status_out_of_stock", product: id)
-            async let price: () = service.subscribe(event: "product_price", product: id)
+            async let statusInStock: () = service.subscribe(event: "catalog_event", product: id, locale: langCode)
+            async let statusOutOfStock: () = service.subscribe(event: "status_out_of_stock", product: id, locale: langCode)
+            async let price: () = service.subscribe(event: "product_price", product: id, locale: langCode)
             
             let _ = try await (statusInStock, statusOutOfStock, price)                        
         } catch {
@@ -92,11 +116,12 @@ final class UserViewModel: UserUpdatingViewModel {
     
     func unsubscribe(id: Int) async {
         do {
+            let langCode = Locale.selected.identifier
             let service = EventsService.shared
             
-            async let statusInStock: () = service.unsubscribe(event: "catalog_event", product: id)
-            async let statusOutOfStock: () = service.unsubscribe(event: "status_out_of_stock", product: id)
-            async let price: () = service.unsubscribe(event: "product_price", product: id)
+            async let statusInStock: () = service.unsubscribe(event: "catalog_event", product: id, locale: langCode)
+            async let statusOutOfStock: () = service.unsubscribe(event: "status_out_of_stock", product: id, locale: langCode)
+            async let price: () = service.unsubscribe(event: "product_price", product: id, locale: langCode)
             
             let _ = try await (statusInStock, statusOutOfStock, price)
         } catch {

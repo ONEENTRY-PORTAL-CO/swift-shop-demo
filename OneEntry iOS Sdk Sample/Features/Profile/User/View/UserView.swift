@@ -10,6 +10,32 @@ import SwiftUI
 struct UserView: View {
     @EnvironmentObject var userModel: UserViewModel
     
+    @State var presented = false
+    
+    @Environment(\.localizations) var localizations
+    
+    // MARK: - Localizations and Texts
+    var deletionSubmit: LocalizedStringKey {
+        let `default` = "Are you sure you want to delete your account?"
+        let string = localizations["account_deletion_submit"] ?? `default`
+        
+        return string.localized
+    }
+    
+    var deletionSubmitMessage: LocalizedStringKey {
+        let `default` = "The account is deleted manually and takes up to 7 business days"
+        let string = localizations["account_deletion_submit_message"] ?? `default`
+        
+        return string.localized
+    }
+    
+    var deletionSubmitButton: LocalizedStringKey {
+        let `default` = "Yes, I want to delete the account! 😢"
+        let string = localizations["account_deletion_submit_button"] ?? `default`
+        
+        return string.localized
+    }
+    
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 30) {
@@ -21,22 +47,39 @@ struct UserView: View {
         }
         .navigationTitle("Profile")
         .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom) {
-            AuthButton(title: userModel.shouldSave ? "SAVE" : "LOG OUT") {
-                let shouldSave = userModel.shouldSave
-                let save = userModel.save
-                let logout = userModel.logout
-                
-                Task(operation: shouldSave ? save : logout)
-            }
-            .weight(.bold)
-            .loadable(userModel.loading)
-            .foregroundColor(.white)
-            .padding()
-            .animation(.snappy, value: userModel.loading)
-            .animation(.snappy, value: userModel.shouldSave)
+        .alert(isPresented: $presented) {
+            Alert(
+                title: Text(deletionSubmit),
+                message: Text(deletionSubmitMessage),
+                primaryButton: .destructive(Text(deletionSubmitButton)) { Task(operation: userModel.delete) },
+                secondaryButton: .cancel()
+            )
         }
-        .tabBarInsets()
+        .safeAreaInset(edge: .bottom) {
+            VStack {
+                AuthButton(title: "REMOVE ACCOUNT") {
+                    presented.toggle()
+                }
+                .weight(.light)
+                .fill(.red)
+                .foregroundStyle(.red)
+                
+                AuthButton(title: userModel.shouldSave ? "SAVE" : "LOG OUT") {
+                    let shouldSave = userModel.shouldSave
+                    let save = userModel.save
+                    let logout = userModel.logout
+                    
+                    Task(operation: shouldSave ? save : logout)
+                }
+                .weight(.bold)
+                .loadable(userModel.loading)
+                .foregroundColor(.white)
+                .animation(.snappy, value: userModel.loading)
+                .animation(.snappy, value: userModel.shouldSave)
+            }
+            .padding()
+        }
+        .tabBarInsets()        
     }
     
     @ViewBuilder

@@ -1266,6 +1266,9 @@
         }
       }
     },
+    "REMOVE ACCOUNT" : {
+
+    },
     "RESEND" : {
       "extractionState" : "stale",
       "localizations" : {
