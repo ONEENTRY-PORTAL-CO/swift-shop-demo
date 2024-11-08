@@ -32,6 +32,7 @@ struct CreatingAccountView: View {
                 focus.nextValue()
             }
         }
+        .tabBarVisible(false)
         .scrollIndicators(.hidden, axes: .vertical)
         .task {
             await registrationModel.fetchLocalizations(from: "reg")

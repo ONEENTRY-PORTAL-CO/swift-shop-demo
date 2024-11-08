@@ -10,13 +10,13 @@ import Shimmer
 import StripePaymentSheet
 
 struct OrdersView: View {
+    var user: User
+    
     @State var grouping: Grouping = .none
     @State var destination: Destination? = nil
     
     @StateObject var ordersModel = OrdersViewModel()
     @StateObject var paymentModel = StripeViewModel()
-    
-    @EnvironmentObject var userModel: UserViewModel
     
     var body: some View {
         NavigationStack {
@@ -85,7 +85,7 @@ struct OrdersView: View {
                         DetailOrderView(order: order)
                             .tabBarVisible(false)
                     case .support(let order):
-                        SupportView(supportModel: OrderSupportViewModel(order, user: userModel.user))
+                        SupportView(supportModel: OrderSupportViewModel(order, user: user))
                             .tabBarVisible(false)
                 }
             }
@@ -173,6 +173,5 @@ extension OrdersView {
 }
 
 #Preview {
-    OrdersView()
-        .environmentObject(UserViewModel(.preview))
+    OrdersView(user: .preview)
 }

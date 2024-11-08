@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct UserView: View {
-    @EnvironmentObject var userModel: UserViewModel
+    @StateObject var userModel: UserViewModel
     
     @State var presented = false
     
@@ -137,7 +137,7 @@ struct UserView: View {
 
 #Preview {
     NavigationStack {
-        UserView()
+        UserView(userModel: .init(.preview))
             .environmentObject(UserViewModel(.preview))
     }
 }

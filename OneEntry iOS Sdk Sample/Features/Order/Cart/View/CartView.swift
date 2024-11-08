@@ -10,8 +10,9 @@ import Shimmer
 import StripePaymentSheet
 
 struct CartView: View {
+    var user: User
+    
     @EnvironmentObject var orderModel: OrderViewModel
-    @EnvironmentObject var userModel: UserViewModel
     @EnvironmentObject var favoriteModel: FavoriteViewModel
     
     @State private var contentPosition: CGFloat = .zero
@@ -71,7 +72,7 @@ struct CartView: View {
         }
         .tabBarInsets()
         .onAppear {
-            orderModel.address = userModel.address
+            orderModel.address = user.address ?? ""
         }
     }
     
@@ -194,7 +195,7 @@ struct CartView: View {
 #Preview {
     @Previewable @ObservedObject var orderModel = OrderViewModel()
     
-    CartView()
+    CartView(user: .preview)
         .environmentObject(orderModel)
         .environmentObject(AppViewModel())
         .onAppear {

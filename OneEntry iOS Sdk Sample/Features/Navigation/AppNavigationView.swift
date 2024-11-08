@@ -21,7 +21,6 @@ struct AppNavigationView: View {
     @StateObject private var favoriteModel = FavoriteViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
-    @EnvironmentObject var userModel: UserViewModel
     
     @Environment(\.scenePhase) var phase
     
@@ -42,7 +41,7 @@ struct AppNavigationView: View {
                         }
                     }
                 
-                Favorites()
+                FavoritesScreen()
                     .tag(AppViewModel.AppScreen.favorites)
                     .onDisappear {
                         Task.detached {
@@ -53,7 +52,7 @@ struct AppNavigationView: View {
                         }
                     }
                 
-                Cart()
+                CartScreen()
                     .tag(AppViewModel.AppScreen.cart)
                     .onDisappear {
                         Task.detached {
@@ -64,15 +63,15 @@ struct AppNavigationView: View {
                         }
                     }
                 
-                UserView()
+                UserScreen()
                     .tag(AppViewModel.AppScreen.settings)
                     .hideMoreTab()
                 
-                OrdersView()
+                OrdersScreen()
                     .tag(AppViewModel.AppScreen.orders)
                     .hideMoreTab()
                 
-                SupportView(supportModel: .init(with: userModel.user))
+                SupportScreen()
                     .tag(AppViewModel.AppScreen.support)
                     .tabBarInsets()
                     .hideMoreTab()
@@ -151,14 +150,6 @@ struct AppNavigationView: View {
                 Text(error.localizedDescription)
             }
             .navigationContent(title: "Catalog")
-        }
-    }
-    
-    @ViewBuilder
-    private func Cart() -> some View {
-        NavigationStack {
-            CartView()
-                .navigationContent(title: "Placing an Order")
         }
     }
 }

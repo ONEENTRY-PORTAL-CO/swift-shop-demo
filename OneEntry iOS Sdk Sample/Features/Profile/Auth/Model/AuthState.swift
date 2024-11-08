@@ -12,3 +12,12 @@ enum AuthState {
     case unauthenticated
     case loading
 }
+
+extension AuthState {
+    var isAuthorized: Bool {
+        switch self {
+            case .authenticated: return true
+            default: return false
+        }
+    }
+}

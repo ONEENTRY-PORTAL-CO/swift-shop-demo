@@ -17,15 +17,13 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             switch authModel.user {
-                case .authenticated(let user):
-                    DataFetchingView(userModel: .init(user))
-                    
-                case .unauthenticated:
-                    AccountManagementView()
-                    
                 case .loading:
                     ProgressView()
                         .task(authModel.fetchUser)
+                    
+                default:
+                    DataFetchingView()
+                        .environmentObject(authModel)
             }
         }
         .environment(\.locale, .init(identifier: locale ?? "en_US"))

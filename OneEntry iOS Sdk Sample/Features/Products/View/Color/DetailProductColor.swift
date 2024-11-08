@@ -39,7 +39,7 @@ extension DetailProduct {
                     if colors.count == 1 {
                         Text(colors[0].title)
                     } else if !colors.isEmpty {
-                        Text("Multi")
+                        Text("Set")
                     }
                 }
                 .font(.footnote)
