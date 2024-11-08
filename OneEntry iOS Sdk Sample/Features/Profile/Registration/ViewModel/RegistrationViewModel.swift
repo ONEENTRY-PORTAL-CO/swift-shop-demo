@@ -14,7 +14,6 @@ import FirebaseMessaging
 
 @MainActor
 final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
-    
     @Published var email = ""
     @Published var password = ""
     @Published var confirmation = ""
@@ -92,6 +91,8 @@ final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
                 []
             }
             
+            let phone = unformattedPhone.isEmpty ? "+00000000000" : unformattedPhone
+            
             let langCode = Locale.selected.identifier
             try await AuthService.shared.signUp(marker: "email", form: "reg", langCode: langCode) {
                 AuthDataContainer {
@@ -101,8 +102,11 @@ final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
                 
                 FormDataContainer {
                     FormData(marker: "email_notifications", value: email)
-                    FormData(marker: "phone_reg", value: unformattedPhone)
                     FormData(marker: "name_reg", value: name)
+                    
+                    if !unformattedPhone.isEmpty {
+                        FormData(marker: "phone_reg", value: phone)
+                    }
                     
                     if !address.isEmpty {
                         FormData(marker: "address_reg", value: address)
@@ -112,7 +116,7 @@ final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
                 NotificationData(
                     email: email,
                     phonePush: phonePush,
-                    phoneSMS: unformattedPhone
+                    phoneSMS: phone
                 )
             }
             

@@ -114,8 +114,11 @@ class UserUpdatingViewModel: PhoneViewModel {
                 
                 FormDataContainer {
                     FormData(marker: "name_reg", value: name)
-                    FormData(marker: "phone_reg", value: unformattedPhone)
                     FormData(marker: "address_reg", value: address)
+                    
+                    if !unformattedPhone.isEmpty && phoneChanged {
+                        FormData(marker: "phone_reg", value: unformattedPhone)
+                    }
                     
                     if emailChanged {
                         FormData(marker: "email_notifications", value: email)

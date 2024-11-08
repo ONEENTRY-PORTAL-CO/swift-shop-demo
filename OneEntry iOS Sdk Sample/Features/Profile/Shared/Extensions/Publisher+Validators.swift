@@ -29,6 +29,7 @@ extension Published<String>.Publisher {
             .removeDuplicates()
             .compactMap { $0 }
             .map { phone -> ValidatorMessage? in
+                guard !phone.isEmpty else { return nil } // We assume the absence of a phone number
                 guard phone.isValidPhone else { return .phoneFormat }
                 
                 return nil

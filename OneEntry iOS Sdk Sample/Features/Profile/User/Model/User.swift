@@ -64,7 +64,7 @@ extension User {
             .formData.first?
             .value
             .phone_reg?
-            .stringValue
+            .stringValue ?? ""
         
         let address = user
             .formData.first?
@@ -72,12 +72,12 @@ extension User {
             .address_reg?
             .stringValue
         
-        guard let name, let phone else { throw UserError.decrypted }
+        guard let name else { throw UserError.decrypted }
         
         self.id = user.id
         self.name = name
         self.email = user.identifier
-        self.phone = phone
+        self.phone = phone == "+00000000000" ? "" : phone
         self.address = address
         self.state = user.state
     }

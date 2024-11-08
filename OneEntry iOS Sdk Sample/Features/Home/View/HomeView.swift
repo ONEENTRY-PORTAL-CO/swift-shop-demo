@@ -19,11 +19,12 @@ struct HomeView: View {
     @EnvironmentObject var appModel: AppViewModel
     
     @Environment(\.colorScheme) var scheme
+    @Environment(\.menuLabels) var labels
             
     var body: some View {
         ScrollView {
             HeaderView(
-                title: "Catalog",
+                title: (labels["home"]?.title ?? "Catalog").localized,
                 description: "Endless posibilities in one system",
                 image: scheme == .dark ? header.header.dark : header.header.light,
                 opacity: $opacity
