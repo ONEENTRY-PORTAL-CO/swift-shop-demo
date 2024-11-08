@@ -149,8 +149,10 @@ struct DetailProduct: View {
     
     @ViewBuilder
     private func Variants() -> some View {
+        let columns: [GridItem] = .init(repeating: .init(.flexible(), alignment: .leading), count: 3)
+        
         FetchingResultView(productModel.similar) { products in
-            HStack {
+            LazyVGrid(columns: columns, alignment: .leading) {
                 ForEach(Array(products).sorted(by: { $0.colors.count > $1.colors.count })) { product in
                     ColorsContainerView(colors: product.colors)
                         .foregroundStyle(.gray, .clear)
