@@ -35,7 +35,7 @@
 		75055A262CAEE99000DF188F /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		753519FF2CBFC3850027E275 /* OneEntry */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = OneEntry; path = "/Users/artur/Developer/Swift/OneEntry/Source code/OneEntry"; sourceTree = "<absolute>"; };
 		7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "OneEntry-iOS-Sdk-Sample-Info.plist"; sourceTree = SOURCE_ROOT; };
-		75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneEntry iOS Sdk Sample.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		75CA03AA2B8F8F3E005B1C0C /* DEMO.SwiftShop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DEMO.SwiftShop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -88,7 +88,7 @@
 		75CA03AB2B8F8F3E005B1C0C /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */,
+				75CA03AA2B8F8F3E005B1C0C /* DEMO.SwiftShop.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -96,9 +96,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		75CA03A92B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample */ = {
+		75CA03A92B8F8F3E005B1C0C /* DEMO.SwiftShop */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 75CA03B82B8F8F3F005B1C0C /* Build configuration list for PBXNativeTarget "OneEntry iOS Sdk Sample" */;
+			buildConfigurationList = 75CA03B82B8F8F3F005B1C0C /* Build configuration list for PBXNativeTarget "DEMO.SwiftShop" */;
 			buildPhases = (
 				75CA03A62B8F8F3E005B1C0C /* Sources */,
 				75CA03A72B8F8F3E005B1C0C /* Frameworks */,
@@ -111,7 +111,7 @@
 			fileSystemSynchronizedGroups = (
 				757B05A22C7240FB0007D754 /* OneEntry iOS Sdk Sample */,
 			);
-			name = "OneEntry iOS Sdk Sample";
+			name = DEMO.SwiftShop;
 			packageProductDependencies = (
 				75CA03C62B9069C8005B1C0C /* SwiftyBeaver */,
 				7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */,
@@ -136,7 +136,7 @@
 				754749192CD51D1100E19B1E /* Lottie */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
-			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample.app */;
+			productReference = 75CA03AA2B8F8F3E005B1C0C /* DEMO.SwiftShop.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -154,7 +154,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 75CA03A52B8F8F3E005B1C0C /* Build configuration list for PBXProject "OneEntry iOS Sdk Sample" */;
+			buildConfigurationList = 75CA03A52B8F8F3E005B1C0C /* Build configuration list for PBXProject "DEMO.SwiftShop" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = "en-US";
 			hasScannedForEncodings = 0;
@@ -180,7 +180,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				75CA03A92B8F8F3E005B1C0C /* OneEntry iOS Sdk Sample */,
+				75CA03A92B8F8F3E005B1C0C /* DEMO.SwiftShop */,
 			);
 		};
 /* End PBXProject section */
@@ -341,7 +341,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "OneEntry-iOS-Sdk-Sample-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Swift Shop";
+				INFOPLIST_KEY_CFBundleDisplayName = DEMO.SwiftShop;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.shopping";
 				INFOPLIST_KEY_NSCameraUsageDescription = "To scan a payment card";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -380,7 +380,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "OneEntry-iOS-Sdk-Sample-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Swift Shop";
+				INFOPLIST_KEY_CFBundleDisplayName = DEMO.SwiftShop;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.shopping";
 				INFOPLIST_KEY_NSCameraUsageDescription = "To scan a payment card";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -409,7 +409,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		75CA03A52B8F8F3E005B1C0C /* Build configuration list for PBXProject "OneEntry iOS Sdk Sample" */ = {
+		75CA03A52B8F8F3E005B1C0C /* Build configuration list for PBXProject "DEMO.SwiftShop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				75CA03B62B8F8F3F005B1C0C /* Debug */,
@@ -418,7 +418,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		75CA03B82B8F8F3F005B1C0C /* Build configuration list for PBXNativeTarget "OneEntry iOS Sdk Sample" */ = {
+		75CA03B82B8F8F3F005B1C0C /* Build configuration list for PBXNativeTarget "DEMO.SwiftShop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				75CA03B92B8F8F3F005B1C0C /* Debug */,

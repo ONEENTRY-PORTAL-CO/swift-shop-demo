@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "75CA03A92B8F8F3E005B1C0C"
-               BuildableName = "OneEntry iOS Sdk Sample.app"
-               BlueprintName = "OneEntry iOS Sdk Sample"
-               ReferencedContainer = "container:OneEntry iOS Sdk Sample.xcodeproj">
+               BuildableName = "DEMO.SwiftShop.app"
+               BlueprintName = "DEMO.SwiftShop"
+               ReferencedContainer = "container:DEMO.SwiftShop.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,9 +45,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "75CA03A92B8F8F3E005B1C0C"
-            BuildableName = "OneEntry iOS Sdk Sample.app"
-            BlueprintName = "OneEntry iOS Sdk Sample"
-            ReferencedContainer = "container:OneEntry iOS Sdk Sample.xcodeproj">
+            BuildableName = "DEMO.SwiftShop.app"
+            BlueprintName = "DEMO.SwiftShop"
+            ReferencedContainer = "container:DEMO.SwiftShop.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -62,9 +62,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "75CA03A92B8F8F3E005B1C0C"
-            BuildableName = "OneEntry iOS Sdk Sample.app"
-            BlueprintName = "OneEntry iOS Sdk Sample"
-            ReferencedContainer = "container:OneEntry iOS Sdk Sample.xcodeproj">
+            BuildableName = "DEMO.SwiftShop.app"
+            BlueprintName = "DEMO.SwiftShop"
+            ReferencedContainer = "container:DEMO.SwiftShop.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
