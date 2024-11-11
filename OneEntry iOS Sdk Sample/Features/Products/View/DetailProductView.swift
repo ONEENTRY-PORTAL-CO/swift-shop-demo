@@ -21,6 +21,7 @@ struct DetailProduct: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.locale) var locale
     @Environment(\.localizations) var localizations
+    @Environment(\.colorScheme) var scheme
     
     var product: any ProductType {
         productModel.product
@@ -75,21 +76,24 @@ struct DetailProduct: View {
             } footer: {
                 let status = product.status
                 let condition = status == .unavailable
-                let statusColor: Color = condition ? .gray : .accent
+                let unavailableColor = Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6)
+                let statusColor: Color = condition ? unavailableColor : .accent
+                let primaryColor: Color = condition ? .primary : .white
                 
                 Button {
                     action(product)
                 } label: {
                     OptionalText(localizations[status.localizationIdentifier]?.localized)
                         .fontWeight(.bold)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(primaryColor)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(statusColor)
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .disabled(product.status != .available)
+                .background(statusColor)
+                .clipShape(Capsule())
             }
         }
     }

@@ -61,17 +61,12 @@ struct FilterView: View {
             .padding()
         }
         .safeAreaInset(edge: .bottom) {
-            Button("APPLY") {
+            AuthButton(title: "APPLY") {
                 filterModel.apply()
                 dismiss()
             }
-            .font(.title2)
-            .fontWeight(.bold)
-            .tint(.white)
-            .frame(maxWidth: .infinity)
-            .padding()
-            .background(.accent)
-            .clipShape(Capsule())
+            .weight(.bold)
+            .foregroundStyle(.white)
             .padding()
         }
         .onReceive(
