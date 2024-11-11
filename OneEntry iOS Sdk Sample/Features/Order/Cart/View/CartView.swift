@@ -10,18 +10,24 @@ import Shimmer
 import StripePaymentSheet
 
 struct CartView: View {
-    var user: User
+    var address = ""
     
     @EnvironmentObject var orderModel: OrderViewModel
     @EnvironmentObject var favoriteModel: FavoriteViewModel
+    @EnvironmentObject var authModel: AuthViewModel
     
-    @State private var contentPosition: CGFloat = .zero
-    @State private var navigationPosition: CGFloat = .zero
-    @State private var calendarPopover = false
+    @State var contentPosition: CGFloat = .zero
+    @State var navigationPosition: CGFloat = .zero
+    @State var calendarPopover = false
+    @State var authentication = false
     
-    @FocusState private var active: Bool
+    @FocusState var active: Bool
     
-    @StateObject private var paymentModel = StripeViewModel()
+    @StateObject var paymentModel = StripeViewModel()
+    
+    var isAuthorized: Bool {
+        authModel.user.isAuthorized
+    }
     
     var body: some View {
         ScrollView {
@@ -72,7 +78,20 @@ struct CartView: View {
         }
         .tabBarInsets()
         .onAppear {
-            orderModel.address = user.address ?? ""
+            orderModel.address = address
+        }
+        .sheet(
+            isPresented: .init(
+                get: { !isAuthorized && authentication },
+                set: { authentication = $0 }
+            )
+        ) {
+            NavigationStack {
+                AccountManagementView()
+                    .dismiss()
+            }
+            .tabBarVisible(false)
+            .presentationCompactAdaptation(.fullScreenCover)
         }
     }
     
@@ -171,8 +190,10 @@ struct CartView: View {
             }
             .fontWeight(.medium)
             
-            AuthButton(title: "GO TO PAY") {
-                guard let order = orderModel.order else { return }
+            AuthButton(title: isAuthorized ? "GO TO PAY" : "SIGN IN/UP") {
+                authentication = !isAuthorized
+                
+                guard let order = orderModel.order, isAuthorized else { return }
                 
                 Task {
                     await paymentModel.generateOrderAndPay(from: order)
@@ -195,7 +216,7 @@ struct CartView: View {
 #Preview {
     @Previewable @ObservedObject var orderModel = OrderViewModel()
     
-    CartView(user: .preview)
+    CartView()
         .environmentObject(orderModel)
         .environmentObject(AppViewModel())
         .onAppear {

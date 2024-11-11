@@ -41,7 +41,7 @@ struct AppNavigationView: View {
                         }
                     }
                 
-                FavoritesScreen()
+                Favorites()
                     .tag(AppViewModel.AppScreen.favorites)
                     .onDisappear {
                         Task.detached {

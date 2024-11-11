@@ -10,15 +10,18 @@ import SwiftUI
 struct CartScreen: View {
     @EnvironmentObject var authModel: AuthViewModel
     
+    var address: String {
+        if case .authenticated(let user) = authModel.user {
+            return user.address ?? ""
+        }
+        
+        return ""
+    }
+    
     var body: some View {
-        switch authModel.user {
-            case .authenticated(let user):
-                NavigationStack {
-                    CartView(user: user)
-                        .navigationContent(title: "Placing an Order")
-                }
-            default:
-                AccountManagementView()
+        NavigationStack {
+            CartView(address: address)
+                .navigationContent(title: "Placing an Order")
         }
     }
 }

@@ -248,6 +248,7 @@
       }
     },
     "Auth" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-US" : {
           "stringUnit" : {
@@ -1467,6 +1468,9 @@
           }
         }
       }
+    },
+    "SIGN IN/UP" : {
+
     },
     "Sign up" : {
       "localizations" : {
