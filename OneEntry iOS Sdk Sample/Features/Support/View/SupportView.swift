@@ -14,8 +14,6 @@ struct SupportView: View {
     
     @FocusState var focus: FieldFocus?
     
-    @Environment(\.dismiss) var dismiss
-    
     var body: some View {
         if !supportModel.success {
             ZStack {
@@ -55,7 +53,6 @@ struct SupportView: View {
                     ReCaptchaViewControllerRepresentable(recaptcha: recaptcha) { [weak supportModel] token in
                         Task {
                             await supportModel?.submit(token: token)
-                            dismiss()
                         }
                     }
                 }

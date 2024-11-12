@@ -47,15 +47,12 @@ struct AccountManagementView: View {
             switch destination {
                 case .email:
                     EmailAuthView()
+                        .tabBarVisible(_dismissVisible)
                 case .signUp:
                     CreatingAccountView()
+                        .tabBarVisible(_dismissVisible)
             }
-        }
-        .onReceive(
-            NotificationCenter.default.publisher(for: EmailAuthViewModel.didFinishAuthorization)
-        ) { _ in
-            destination = nil
-        }
+        }        
     }
     
     @ViewBuilder

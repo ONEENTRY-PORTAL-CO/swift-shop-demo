@@ -79,7 +79,8 @@ struct UserView: View {
             }
             .padding()
         }
-        .tabBarInsets()        
+        .tabBarInsets()
+        .tabBarVisible(true)
     }
     
     @ViewBuilder

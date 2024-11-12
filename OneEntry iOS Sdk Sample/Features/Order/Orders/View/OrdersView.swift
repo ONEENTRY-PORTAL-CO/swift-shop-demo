@@ -44,7 +44,8 @@ struct OrdersView: View {
                         }
                 }
             }
-            .animation(.default, value: ordersModel.remains)            
+            .navigationContent(title: "My Orders")
+            .animation(.default, value: ordersModel.remains)
             .refreshable {
                 await ordersModel.fetch(replace: true)
             }

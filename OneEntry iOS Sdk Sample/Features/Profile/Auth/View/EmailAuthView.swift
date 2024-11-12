@@ -34,8 +34,7 @@ struct EmailAuthView: View {
         }
         .onSubmit(of: .text) {
             focus.next()
-        }
-        .tabBarVisible(false)
+        }X
     }
     
     @ViewBuilder

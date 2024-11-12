@@ -80,6 +80,7 @@ struct CartView: View {
         .onAppear {
             orderModel.address = address
         }
+        .tabBarVisible(true)
         .sheet(
             isPresented: .init(
                 get: { !isAuthorized && authentication },
@@ -90,7 +91,6 @@ struct CartView: View {
                 AccountManagementView()
                     .dismiss()
             }
-            .tabBarVisible(false)
             .presentationCompactAdaptation(.fullScreenCover)
         }
     }

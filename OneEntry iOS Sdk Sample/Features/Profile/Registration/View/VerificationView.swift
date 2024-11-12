@@ -61,6 +61,7 @@ struct VerificationView: View {
                 .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
+        .tabBarVisible(false)
         .navigationTitle(localizations["verification"] ?? "Verification")
         .navigationBarTitleDisplayMode(.inline)
         .frame(maxHeight: .infinity)
