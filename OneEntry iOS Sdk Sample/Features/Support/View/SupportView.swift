@@ -14,6 +14,8 @@ struct SupportView: View {
     
     @FocusState var focus: FieldFocus?
     
+    @Environment(\.tabBarSize.height) var height
+    
     var body: some View {
         if !supportModel.success {
             ZStack {
@@ -57,10 +59,12 @@ struct SupportView: View {
                     }
                 }
             }
+            .padding(.bottom, height)
         } else {
             SuccessfullyRequestView {
                 supportModel.reset()
             }
+            .padding(.bottom, height)
         }
     }
     

@@ -47,10 +47,8 @@ struct AccountManagementView: View {
             switch destination {
                 case .email:
                     EmailAuthView()
-                        .tabBarVisible(_dismissVisible)
                 case .signUp:
                     CreatingAccountView()
-                        .tabBarVisible(_dismissVisible)
             }
         }        
     }

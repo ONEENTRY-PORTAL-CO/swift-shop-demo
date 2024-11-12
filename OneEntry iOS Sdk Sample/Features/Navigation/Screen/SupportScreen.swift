@@ -20,7 +20,6 @@ struct SupportScreen: View {
                         SupportView(supportModel: .init())
                 }
             }
-            .tabBarVisible(false)
             .navigationContent(title: "Support")
         }
     }

@@ -18,6 +18,10 @@ extension View {
             .onAppear {
                 NotificationCenter.default
                     .post(name: .tabBarVisibilityChanged, object: isVisible)
-            }            
+            }
+            .onDisappear {
+                NotificationCenter.default
+                    .post(name: .tabBarVisibilityChanged, object: !isVisible)
+            }
     }
 }

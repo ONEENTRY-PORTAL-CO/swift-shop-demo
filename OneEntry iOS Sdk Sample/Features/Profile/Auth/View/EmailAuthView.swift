@@ -34,7 +34,7 @@ struct EmailAuthView: View {
         }
         .onSubmit(of: .text) {
             focus.next()
-        }X
+        }
     }
     
     @ViewBuilder

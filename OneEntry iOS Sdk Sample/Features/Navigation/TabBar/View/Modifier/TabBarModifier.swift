@@ -38,6 +38,8 @@ struct TabBarModifier<T: TabItem>: ViewModifier {
             .onReceive(
                 NotificationCenter.default
                     .publisher(for: .tabBarVisibilityChanged)
+                    .debounce(for: 0.1, scheduler: RunLoop.main)
+                    .removeDuplicates()
                     .compactMap { $0.object as? Bool }
             ) { visible in
                 withAnimation {

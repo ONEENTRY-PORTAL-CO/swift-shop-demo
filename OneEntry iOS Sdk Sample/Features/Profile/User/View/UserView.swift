@@ -80,7 +80,6 @@ struct UserView: View {
             .padding()
         }
         .tabBarInsets()
-        .tabBarVisible(true)
     }
     
     @ViewBuilder

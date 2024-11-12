@@ -13,8 +13,8 @@ import Combine
 
 @MainActor
 final class EmailAuthViewModel: ObservableObject {
-    @Published var email = ""
-    @Published var password = ""
+    @Published var email = "danilov985@icloud.com"
+    @Published var password = "password"
     
     @Published private(set) var loading = false
     @Published private(set) var isValid = false
