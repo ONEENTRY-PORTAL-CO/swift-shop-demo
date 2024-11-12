@@ -53,9 +53,8 @@ struct OrdersView: View {
                 paymentSheet: paymentModel.paymentSheet,
                 onCompletion: paymentModel.processPaymentResult(_:)
             )
-            .navigationTitle("My Orders")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .topBarLeading) {
                     Menu("", systemImage: "ellipsis.circle") {
                         Picker("Group", systemImage: "rectangle.3.group", selection: $grouping) {
                             Text("Disable")

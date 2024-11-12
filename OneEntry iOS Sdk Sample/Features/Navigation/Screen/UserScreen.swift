@@ -11,11 +11,13 @@ struct UserScreen: View {
     @EnvironmentObject var authModel: AuthViewModel
     
     var body: some View {
-        switch authModel.user {
-            case .authenticated(let user):
-                UserView(userModel: .init(user))
-            default:
-                AccountManagementView()
+        NavigationStack {
+            switch authModel.user {
+                case .authenticated(let user):
+                    UserView(userModel: .init(user))
+                default:
+                    AccountManagementView()
+            }
         }
     }
 }

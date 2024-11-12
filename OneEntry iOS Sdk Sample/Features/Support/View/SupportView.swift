@@ -26,8 +26,6 @@ struct SupportView: View {
                         .task(supportModel.fetchTopics)
                 }
             }
-            .navigationTitle("Support")
-            .toolbar(.hidden, for: .tabBar)
             .onSubmit(of: .text) {
                 switch focus {
                     case .email:

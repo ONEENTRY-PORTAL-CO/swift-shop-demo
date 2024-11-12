@@ -11,11 +11,17 @@ struct SupportScreen: View {
     @EnvironmentObject var authModel: AuthViewModel
     
     var body: some View {
-        switch authModel.user {
-            case .authenticated(let user):
-                SupportView(supportModel: .init(with: user))
-            default:
-                AccountManagementView()                    
+        NavigationStack {
+            Group {
+                switch authModel.user {
+                    case .authenticated(let user):
+                        SupportView(supportModel: .init(with: user))
+                    default:
+                        SupportView(supportModel: .init())
+                }
+            }
+            .tabBarVisible(false)
+            .navigationContent(title: "Support")
         }
     }
 }

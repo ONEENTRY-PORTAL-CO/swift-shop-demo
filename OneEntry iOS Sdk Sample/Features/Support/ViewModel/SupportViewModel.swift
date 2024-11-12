@@ -204,7 +204,7 @@ class SupportViewModel: ObservableObject {
             let key = attribute?.settings.captchaKey
             let domain = attribute?.settings.captchaKeyDomain
             
-            guard let key, let domain, let url = URL(string: domain) else { throw CaptchaError.captchaKeyOrDomainNotFound }
+            guard let key, let domain, let url = URL(string: "https://" + domain) else { throw CaptchaError.captchaKeyOrDomainNotFound }
             
             recaptcha = .init(key: key, domain: url)
             

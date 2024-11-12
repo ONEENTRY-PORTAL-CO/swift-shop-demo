@@ -50,7 +50,12 @@ struct AccountManagementView: View {
                 case .signUp:
                     CreatingAccountView()
             }
-        }  
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: EmailAuthViewModel.didFinishAuthorization)
+        ) { _ in
+            destination = nil
+        }
     }
     
     @ViewBuilder

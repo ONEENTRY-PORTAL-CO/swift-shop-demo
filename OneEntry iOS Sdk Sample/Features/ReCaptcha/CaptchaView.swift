@@ -13,7 +13,7 @@ struct ReCaptchaViewControllerRepresentable: UIViewControllerRepresentable {
     
     func makeUIViewController(context: Context) -> ReCAPTCHAViewController {
         let controller = ReCAPTCHAViewController(
-            siteKey: "6Lc8mQwqAAAAAASbSC4ANjN7Rsq-xC63iMX8HWG9",
+            siteKey: recaptcha.key,
             url: recaptcha.domain
         )
         controller.view.backgroundColor = .clear

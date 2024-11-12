@@ -11,11 +11,14 @@ struct OrdersScreen: View {
     @EnvironmentObject var authModel: AuthViewModel
     
     var body: some View {
-        switch authModel.user {
-            case .authenticated(let user):
-                OrdersView(user: user)
-            default:
-                AccountManagementView()
+        NavigationStack {
+            switch authModel.user {
+                case .authenticated(let user):
+                    OrdersView(user: user)
+                        .navigationContent(title: "My Orders")
+                default:
+                    AccountManagementView()
+            }
         }
     }
 }

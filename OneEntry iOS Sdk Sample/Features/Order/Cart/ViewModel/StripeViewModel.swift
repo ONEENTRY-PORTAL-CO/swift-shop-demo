@@ -112,11 +112,7 @@ final class StripeViewModel: ObservableObject {
             
             var configuration = PaymentSheet.Configuration()
             configuration.merchantDisplayName = "OneEntry"
-            configuration.primaryButtonColor = .accent
-            configuration.applePay = .init(
-                merchantId: "merchant.oneentry.shop.swift",
-                merchantCountryCode: "US"
-            )
+            configuration.primaryButtonColor = .accent            
                         
             StripeAPI.defaultPublishableKey = try await account.stripePublishableKey
             STPAPIClient.shared.stripeAccount = try await account.stripeAccountId
