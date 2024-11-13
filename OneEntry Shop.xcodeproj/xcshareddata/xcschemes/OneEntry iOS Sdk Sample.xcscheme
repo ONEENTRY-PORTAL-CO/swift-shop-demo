@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "75CA03A92B8F8F3E005B1C0C"
-               BuildableName = "SwiftShop.app"
-               BlueprintName = "SwiftShop"
-               ReferencedContainer = "container:SwiftShop.xcodeproj">
+               BuildableName = "OneEntry Shop.app"
+               BlueprintName = "OneEntry Shop"
+               ReferencedContainer = "container:OneEntry Shop.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,9 +45,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "75CA03A92B8F8F3E005B1C0C"
-            BuildableName = "SwiftShop.app"
-            BlueprintName = "SwiftShop"
-            ReferencedContainer = "container:SwiftShop.xcodeproj">
+            BuildableName = "OneEntry Shop.app"
+            BlueprintName = "OneEntry Shop"
+            ReferencedContainer = "container:OneEntry Shop.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -62,9 +62,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "75CA03A92B8F8F3E005B1C0C"
-            BuildableName = "SwiftShop.app"
-            BlueprintName = "SwiftShop"
-            ReferencedContainer = "container:SwiftShop.xcodeproj">
+            BuildableName = "OneEntry Shop.app"
+            BlueprintName = "OneEntry Shop"
+            ReferencedContainer = "container:OneEntry Shop.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
