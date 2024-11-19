@@ -13,15 +13,15 @@ import Combine
 import FirebaseMessaging
 
 @MainActor
-final class RegistrationViewModel: PhoneViewModel {
+final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
     @Published var email = ""
     @Published var password = ""
     @Published var confirmation = ""
     @Published var name = ""
-    @Published var surname = ""
     @Published var address = ""
     
     @Published var navigate = false
+    @Published var localizations: [String : String] = [:]
     
     @Published private(set) var loading = false
     @Published private(set) var codeLength = 6
@@ -32,7 +32,6 @@ final class RegistrationViewModel: PhoneViewModel {
     @Published private(set) var passwordFailureMessage: String? = nil
     @Published private(set) var confirmationFailureMessage: String? = nil
     @Published private(set) var nameFailureMessage: String? = nil
-    @Published private(set) var surnameFailureMessage: String? = nil
     
     @Published private(set) var isValid = false
     
@@ -49,7 +48,7 @@ final class RegistrationViewModel: PhoneViewModel {
         .map { $0 && $1 && $2 }
         .assign(to: &$isValid)
         
-        $phone
+        $formattedPhone
             .phoneValidatorPublisher
             .dropFirst()
             .map(\.?.rawValue)
@@ -78,23 +77,12 @@ final class RegistrationViewModel: PhoneViewModel {
             .dropFirst()
             .map(\.?.rawValue)
             .assign(to: &$nameFailureMessage)
-        
-        $surname
-            .surnameValidatorPublisher
-            .dropFirst()
-            .map(\.?.rawValue)
-            .assign(to: &$surnameFailureMessage)
     }
     
     func signUp() async {
         loading = true
         
         do {
-            guard let phone else { throw RegistrationError.phoneNumberNotFound }
-            
-            // Форматирование номера телефона
-            let formatted = "+\(phone)"
-            
             // Получение FCM токена, для отправки на сервер и рассылки пушей
             let token = try? await Messaging.messaging().token()
             let phonePush: [String] = if let token {
@@ -103,28 +91,32 @@ final class RegistrationViewModel: PhoneViewModel {
                 []
             }
             
+            let phone = unformattedPhone.isEmpty ? "+00000000000" : unformattedPhone
+            
             let langCode = Locale.selected.identifier
-            try await AuthService.shared.signUp(marker: "email", form: "user", langCode: langCode) {
+            try await AuthService.shared.signUp(marker: "email", form: "reg", langCode: langCode) {
                 AuthDataContainer {
-                    AuthData(marker: "login", value: email)
-                    AuthData(marker: "password", value: password)
+                    AuthData(marker: "email_reg", value: email)
+                    AuthData(marker: "password_reg", value: password)
                 }
                 
                 FormDataContainer {
-                    FormData(marker: "email", value: email)
-                    FormData(marker: "phone", value: formatted)
-                    FormData(marker: "name", value: name)
-                    FormData(marker: "surname", value: surname)
+                    FormData(marker: "email_notifications", value: email)
+                    FormData(marker: "name_reg", value: name)
+                    
+                    if !unformattedPhone.isEmpty {
+                        FormData(marker: "phone_reg", value: phone)
+                    }
                     
                     if !address.isEmpty {
-                        FormData(marker: "address", value: address)
+                        FormData(marker: "address_reg", value: address)
                     }
                 }
                 
                 NotificationData(
                     email: email,
                     phonePush: phonePush,
-                    phoneSMS: formatted
+                    phoneSMS: phone
                 )
             }
             
@@ -155,7 +147,7 @@ private extension RegistrationViewModel {
     // MARK: - Grouped publishers
     var connectionsValidatorPublishers: AnyPublisher<Bool, Never> {
         Publishers.CombineLatest(
-            $phone.phoneValidatorPublisher,
+            $formattedPhone.phoneValidatorPublisher,
             $email.emailValidatorPublisher
         )
         .map { $0 == nil && $1 == nil}
@@ -172,12 +164,9 @@ private extension RegistrationViewModel {
     }
     
     var contactsValidatorPublishers: AnyPublisher<Bool, Never> {
-        Publishers.CombineLatest(
-            $name.nameValidatorPublisher,
-            $surname.surnameValidatorPublisher
-        )
-        .map { $0 == nil && $1 == nil }
-        .eraseToAnyPublisher()
+        $name.nameValidatorPublisher
+            .map { $0 == nil }
+            .eraseToAnyPublisher()
     }
 }
 

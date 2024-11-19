@@ -32,7 +32,7 @@ final class AuthViewModel: ObservableObject {
                 
                 return .authenticated(user)
             }
-            .sink { [weak self] user in
+            .sink { [weak self] user in                                
                 withAnimation {
                     self?.user = user
                 }
@@ -46,7 +46,7 @@ final class AuthViewModel: ObservableObject {
         self.user = .loading
         
         do {
-            let user = try await AuthService.shared.user
+            let user = try await AuthService.shared.user(state: User.State.self)
                                     
             self.user = try .authenticated(.init(from: user))
         } catch {

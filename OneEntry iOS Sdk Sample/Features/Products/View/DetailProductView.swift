@@ -10,13 +10,18 @@ import SDWebImageSwiftUI
 import FetchingResult
 
 struct DetailProduct: View {
+    typealias CartAction = (any ProductType) -> Void
+    
     @StateObject var productModel: ProductViewModel
-    var action: ProductView.CartAction = { _ in }
+    var action: CartAction = { _ in }
     
     @State private var selection: AnyProduct? = nil
     @State private var detent: PresentationDetent = .medium
     
     @Environment(\.dismiss) var dismiss
+    @Environment(\.locale) var locale
+    @Environment(\.localizations) var localizations
+    @Environment(\.colorScheme) var scheme
     
     var product: any ProductType {
         productModel.product
@@ -27,9 +32,9 @@ struct DetailProduct: View {
             VStack(spacing: 25) {
                 ProductHeader()
                                 
-                ProductSetView()
+                SetView(for: product, selection: $selection)
                 
-                FeaturedProducts(products: productModel.related.value, selection: $selection)
+                FeaturedProducts(featuredModel: .init(product), selection: $selection)
             }
             .overlay(alignment: .topTrailing) {
                 XMarkButton(action: dismiss.callAsFunction)
@@ -71,20 +76,24 @@ struct DetailProduct: View {
             } footer: {
                 let status = product.status
                 let condition = status == .unavailable
-                let statusColor: Color = condition ? .gray : .accent
+                let unavailableColor = Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6)
+                let statusColor: Color = condition ? unavailableColor : .accent
+                let primaryColor: Color = condition ? .primary : .white
                 
                 Button {
-                    action(.init(productModel.product))
+                    action(product)
                 } label: {
-                    Text(status.title.localized)
+                    OptionalText(localizations[status.localizationIdentifier]?.localized)
                         .fontWeight(.bold)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(primaryColor)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(statusColor)
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                .disabled(product.status != .available)
+                .background(statusColor)
+                .clipShape(Capsule())
             }
         }
     }
@@ -109,9 +118,33 @@ struct DetailProduct: View {
             }
             .frame(maxWidth: .infinity, maxHeight: 20, alignment: .leading)
             
-            Text("$ \(product.price, specifier: "%.0f")")
-                .font(.title3)
-                .fontWeight(.medium)
+            HStack {
+                Text(
+                    product.price.formatted(
+                        .currency(
+                            code: product.currency
+                        )
+                        .locale(locale)
+                    )
+                )
+                
+                if let sale = product.sale {
+                    let old = product.price + sale
+                    
+                    Text(
+                        old.formatted(
+                            .currency(
+                                code: product.currency
+                            )
+                            .locale(locale)
+                        )
+                    )
+                    .strikethrough()
+                    .foregroundStyle(.gray)
+                }
+            }
+            .font(.title3)
+            .fontWeight(.medium)
             
             Variants()
         }
@@ -120,46 +153,27 @@ struct DetailProduct: View {
     
     @ViewBuilder
     private func Variants() -> some View {
+        let columns: [GridItem] = .init(repeating: .init(.flexible(), alignment: .leading), count: 3)
+        
         FetchingResultView(productModel.similar) { products in
-            HStack {
-                ForEach(Array(products)) { product in
-                    if let color = product.color {
-                        ProductColorView(color: color)
-                            .onTapGesture {
-                                withAnimation {
-                                    productModel.product = product
-                                }
+            LazyVGrid(columns: columns, alignment: .leading) {
+                ForEach(Array(products).sorted(by: { $0.colors.count > $1.colors.count })) { product in
+                    ColorsContainerView(colors: product.colors)
+                        .foregroundStyle(.gray, .clear)
+                        .onTapGesture {
+                            withAnimation {
+                                productModel.product = product
                             }
-                    }
+                        }
                 }
             }
         } loading: {
             HStack {
-                ProductColorView()
-                ProductColorView()
+                ColorsContainerView.Placeholder()
+                ColorsContainerView.Placeholder()
             }
         }
-    }
-    
-    @ViewBuilder
-    private func ProductSetView() -> some View {
-        FetchingResultView(productModel.set) { set in
-            Section {
-                SetView(set: set, selection: $selection)
-            } header: {
-                Text("This items are cheaper together")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        } loading: {
-            Section {
-                SetView()
-            } header: {
-                Text("This items are cheaper together")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .redacted(reason: .placeholder)
-            }
-        }
-    }
+    }        
 }
 
 #Preview {

@@ -8,42 +8,49 @@
 import SwiftUI
 
 struct AccountManagementView: View {
-    @State private var destination: Destination? = nil
+    @State var destination: Destination? = nil
+    
+    var _dismissVisible = false
+    
+    @Environment(\.dismiss) var dismiss
     
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 35) {
-                Image("logo.small")
+        VStack(spacing: 35) {
+            Image("logo.small")
+                .resizable()
+                .scaledToFit()
+                .frame(idealWidth: 200, idealHeight: 200)
+                .fixedSize()
+            
+            Text("Sign in or create account to quickly manage order")
+                .font(.title3)
+                .foregroundStyle(.gray)
+            
+            ButtonsView()
+                .frame(maxHeight: .infinity)
+        }
+        .overlay(alignment: .topTrailing) {
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark.circle.fill")
                     .resizable()
                     .scaledToFit()
-                    .frame(idealWidth: 200, idealHeight: 200)
-                    .fixedSize()
-                
-                Text("Sign in or create account to quickly manage order")
-                    .font(.title3)
-                    .foregroundStyle(.gray)
-                
-                ButtonsView()
-                    .frame(maxHeight: .infinity)
+                    .frame(width: 30, height: 30)
+                    .foregroundStyle(Color(.secondaryLabel), Color(.tertiarySystemFill))
             }
-            .padding()
-            .navigationTitle("Auth")
-            .toolbar(.hidden)
-            .navigationDestination(item: $destination) { destination in
-                switch destination {
-                    case .email:
-                        EmailAuthView()
-                    case .signUp:
-                        CreatingAccountView()
-                }
-            }
-            .onReceive(
-                NotificationCenter.default
-                    .publisher(for: VerificationViewModel.didFinishActivation)
-            ) { _ in
-                destination = nil
-            }
+            .opacity(_dismissVisible ? 1 : 0)
         }
+        .padding()
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(item: $destination) { destination in
+            switch destination {
+                case .email:
+                    EmailAuthView()
+                case .signUp:
+                    CreatingAccountView()
+            }
+        }        
     }
     
     @ViewBuilder
@@ -65,6 +72,15 @@ struct AccountManagementView: View {
 }
 
 extension AccountManagementView {
+    func dismiss(_ visible: Bool = true) -> Self {
+        var view = self
+        view._dismissVisible = visible
+        
+        return view
+    }
+}
+
+extension AccountManagementView {
     enum Destination: Hashable {
         case email, signUp
     }
@@ -73,5 +89,6 @@ extension AccountManagementView {
 #Preview {
     NavigationStack {
         AccountManagementView()
+            .dismiss()
     }
 }

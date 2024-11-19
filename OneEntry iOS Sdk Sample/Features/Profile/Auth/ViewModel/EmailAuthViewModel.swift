@@ -46,11 +46,11 @@ final class EmailAuthViewModel: ObservableObject {
         
         do {
             try await AuthService.shared.auth("email") {
-                AuthData(marker: "login", value: email)
-                AuthData(marker: "password", value: password)
+                AuthData(marker: "email_reg", value: email)
+                AuthData(marker: "password_reg", value: password)
             }
             
-            let user = try await AuthService.shared.user
+            let user = try await AuthService.shared.user(state: User.State.self)
             let decrypted = try User(from: user)
             
             Toast.shared.present(

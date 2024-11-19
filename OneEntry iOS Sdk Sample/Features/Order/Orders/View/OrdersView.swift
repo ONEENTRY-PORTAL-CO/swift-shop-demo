@@ -10,18 +10,18 @@ import Shimmer
 import StripePaymentSheet
 
 struct OrdersView: View {
+    var user: User
+    
     @State var grouping: Grouping = .none
     @State var destination: Destination? = nil
     
     @StateObject var ordersModel = OrdersViewModel()
     @StateObject var paymentModel = StripeViewModel()
     
-    @EnvironmentObject var userModel: UserViewModel
-    
     var body: some View {
         NavigationStack {
             List {
-                let grouped = grouping.apply(to: ordersModel.orders ?? [])
+                let grouped = grouping.apply(to: ordersModel.result ?? [])
                 
                 ForEach(Array(grouped.keys), id: \.self) { key in
                     let orders = grouped[key]
@@ -37,25 +37,25 @@ struct OrdersView: View {
                 
                 ForEach(0..<ordersModel.remains, id: \.self) { i in
                     OrderPlaceholder()
-                        .onAppear {
+                        .task {
                             guard i == 0 else { return }
                             
-                            ordersModel.fetch()
+                            await ordersModel.fetch()
                         }
                 }
             }
-            .animation(.default, value: ordersModel.orders)
+            .navigationContent(title: "My Orders")
             .animation(.default, value: ordersModel.remains)
-            .onAppear(perform: ordersModel.fetch)
-            .refreshable(action: ordersModel.refresh)
+            .refreshable {
+                await ordersModel.fetch(replace: true)
+            }
             .paymentSheet(
                 isPresented: $paymentModel.showPaymentSheet,
                 paymentSheet: paymentModel.paymentSheet,
                 onCompletion: paymentModel.processPaymentResult(_:)
             )
-            .navigationTitle("My Orders")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .topBarLeading) {
                     Menu("", systemImage: "ellipsis.circle") {
                         Picker("Group", systemImage: "rectangle.3.group", selection: $grouping) {
                             Text("Disable")
@@ -73,7 +73,7 @@ struct OrdersView: View {
                 }
             }
             .overlay {
-                if let orders = ordersModel.orders, orders.isEmpty {
+                if let orders = ordersModel.result, orders.isEmpty {
                     Text("You haven’t had a chance to place an order in our system yet. 📦")
                         .font(.title3)
                         .padding()
@@ -83,10 +83,8 @@ struct OrdersView: View {
                 switch destination {
                     case .details(let order):
                         DetailOrderView(order: order)
-                            .tabBarVisible(false)
                     case .support(let order):
-                        SupportView(supportModel: OrderSupportViewModel(order, user: userModel.user))
-                            .tabBarVisible(false)
+                        SupportView(supportModel: OrderSupportViewModel(order, user: user))
                 }
             }
             .tabBarInsets()
@@ -121,7 +119,7 @@ struct OrdersView: View {
                 Label("Appeal to support", systemImage: "person.badge.shield.checkmark")
             }
             
-            if case .awaitingPayment = order.status {
+            if case .created = order.status {
                 Button {
                     Task {
                         await paymentModel.pay(order: order.id)
@@ -173,6 +171,5 @@ extension OrdersView {
 }
 
 #Preview {
-    OrdersView()
-        .environmentObject(UserViewModel(.preview))
+    OrdersView(user: .preview)
 }

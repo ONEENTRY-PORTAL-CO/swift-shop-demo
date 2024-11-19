@@ -14,10 +14,22 @@ struct AnyProduct: ProductType, Sendable {
     var description: String
     var status: ProductStatus
     var price: Double
+    var currency: String
+    var sale: Double?
     var rate: Double
     var image: URL?
     var sticker: Sticker?
-    var color: ProductColor?
+    var colors: [ProductColor]
+}
+
+extension AnyProduct {
+    static func == (lhs: AnyProduct, rhs: AnyProduct) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
 }
 
 extension AnyProduct {
@@ -34,7 +46,7 @@ extension AnyProduct {
         
         let image = product
             .attributeValues?[langCode]
-            .image?
+            .pic?
             .imageValues?.first?
             .downloadLink
         
@@ -54,22 +66,31 @@ extension AnyProduct {
             .first?
             .plainValue
         
-        let color = product
+        let colors = product
             .attributeValues?[langCode]
             .color?
-            .listValues?
-            .first
+            .listValues
         
         let rate = product
             .attributeValues?[langCode]
             .rate?
             .doubleValue
         
-        guard let title, let price, let image else { return nil }
+        let sale = product
+            .attributeValues?[langCode]
+            .sale?
+            .doubleValue
+        
+        let currency = product
+            .attributeValues?[langCode]
+            .currency?
+            .stringValue
+        
+        guard let title, let price, let image, let currency else { return nil }
         
         let sticker = product
             .attributeValues?[langCode]
-            .sticker?
+            .stickers?
             .listValues?
             .first
         
@@ -77,14 +98,13 @@ extension AnyProduct {
         self.title = title
         self.description = description ?? ""
         self.price = price
-        self.rate = rate ?? 0
+        self.sale = sale
+        self.rate = rate ?? 5
         self.image = image
         self.status = .init(from: product)
-        
-        if let color {
-            self.color = .init(from: color)
-        }
-        
+        self.currency = currency
+        self.colors = colors?.compactMap { .init(from: $0) } ?? []
+                
         if let sticker {
             self.sticker = .init(from: sticker)
         }
@@ -99,7 +119,8 @@ extension AnyProduct {
         self.rate = product.rate
         self.image = product.image
         self.sticker = product.sticker
-        self.color = product.color
+        self.colors = product.colors
+        self.currency = product.currency
     }
 }
 
@@ -110,10 +131,11 @@ extension AnyProduct {
         description: "The developers' and CMS users' vast, unique experience became the basis of HeadlessCMS OneEntry. We know what the users want, so we took into account the needs of business owners, users and developers to create our product. All the tools we've developed are aimed to improve the processes of project management.",
         status: .available,
         price: 10.0,
+        currency: "USD",
         rate: .random(in: 2...5),
         image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/17/image/cat.green.png"),
         sticker: .bestSeller,
-        color: .blue
+        colors: [.blue]
     )
     
     static let ninja = AnyProduct(
@@ -122,9 +144,10 @@ extension AnyProduct {
         description: "The developers' and CMS users' vast, unique experience became the basis of HeadlessCMS OneEntry. We know what the users want, so we took into account the needs of business owners, users and developers to create our product. All the tools we've developed are aimed to improve the processes of project management.",
         status: .unavailable,
         price: 20.0,
+        currency: "USD",
         rate: .random(in: 2...5),
         image: URL(string: "https://sdk-sample.oneentry.cloud/cloud-static/files/project/page/13/image/ninja.black.png"),
         sticker: .bestSeller,
-        color: .purple
-    )        
+        colors: [.purple]
+    )
 }

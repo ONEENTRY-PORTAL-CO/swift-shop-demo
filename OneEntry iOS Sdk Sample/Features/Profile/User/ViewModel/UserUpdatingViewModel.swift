@@ -15,7 +15,6 @@ import OneEntry
 @MainActor
 class UserUpdatingViewModel: PhoneViewModel {
     @Published var name = ""
-    @Published var surname = ""
     @Published var email = ""
     @Published var address = ""
     @Published var loading = false
@@ -42,9 +41,8 @@ class UserUpdatingViewModel: PhoneViewModel {
         super.init()
         
         self.name = user.name
-        self.surname = user.surname
         self.email = user.email
-        self.unformattedPhone = user.phone
+        self.formattedPhone = user.phone
         self.address = user.address ?? ""
         
         Publishers.CombineLatest4(
@@ -71,18 +69,6 @@ class UserUpdatingViewModel: PhoneViewModel {
         .store(in: &cancellable)
         
         Publishers.CombineLatest(
-            $surname,
-            $surname.surnameValidatorPublisher
-        )
-        .sink { [weak self] value, message in
-            withAnimation {
-                self?.surnameChanged = value != self?.user.surname
-                self?.surnameFailureMessage = message?.rawValue
-            }
-        }
-        .store(in: &cancellable)
-        
-        Publishers.CombineLatest(
             $email,
             $email.emailValidatorPublisher
         )
@@ -95,8 +81,8 @@ class UserUpdatingViewModel: PhoneViewModel {
         .store(in: &cancellable)
         
         Publishers.CombineLatest(
-            $phone,
-            $phone.phoneValidatorPublisher
+            $formattedPhone,
+            $formattedPhone.phoneValidatorPublisher
         )
         .sink { [weak self] value, message in
             withAnimation {
@@ -118,25 +104,29 @@ class UserUpdatingViewModel: PhoneViewModel {
         loading = true
         
         do {
-            guard let phone else { throw UpdatingError.invalidPhone }
-            
             let langCode = Locale.selected.identifier
-            try await AuthService.shared.changeUser(form: "user", langCode: langCode) {
+            try await AuthService.shared.changeUser(form: "reg", langCode: langCode) {
                 AuthDataContainer {
-                    AuthData(marker: "login", value: email)
+                    if emailChanged {
+                        AuthData(marker: "email_reg", value: email)
+                    }
                 }
                 
                 FormDataContainer {
-                    FormData(marker: "email", value: email)
-                    FormData(marker: "phone", value: "\(phone)")
-                    FormData(marker: "name", value: name)
-                    FormData(marker: "surname", value: surname)
+                    FormData(marker: "name_reg", value: name)
+                    FormData(marker: "address_reg", value: address)
                     
-                    if !address.isEmpty {
-                        FormData(marker: "address", value: address)
+                    if !unformattedPhone.isEmpty && phoneChanged {
+                        FormData(marker: "phone_reg", value: unformattedPhone)
+                    }
+                    
+                    if emailChanged {
+                        FormData(marker: "email_notifications", value: email)
                     }
                 }
             }
+            
+            reset()
         } catch {
             SwiftyBeaver.error(error)
             
@@ -148,6 +138,19 @@ class UserUpdatingViewModel: PhoneViewModel {
         }
         
         loading = false
+    }
+    
+    func reset() {
+        nameChanged = false
+        surnameChanged = false
+        emailChanged = false
+        phoneChanged = false
+        addressChanged = false
+        
+        user.name = name
+        user.email = email
+        user.address = address
+        user.phone = unformattedPhone
     }
 }
 

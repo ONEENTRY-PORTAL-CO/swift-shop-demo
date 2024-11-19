@@ -38,6 +38,8 @@ extension PlatformImage.Orientation {
 
 struct AsyncImageView: View {
     var url: URL?
+    
+    @State var image: PlatformImage?
                     
     @StateObject private var manager = ImageManager()
     
@@ -50,7 +52,7 @@ struct AsyncImageView: View {
     
     var body: some View {
         ZStack {
-            if let image = manager.image {
+            if let image {
                 configure(image: image)
                     .resizable()
                     .renderingMode(render)
@@ -59,15 +61,20 @@ struct AsyncImageView: View {
             }
         }
         .scaledToFit()
-        .animation(.default, value: manager.image)
         .onAppear {
             manager.load(url: url)
             manager.setOnFailure { error in
                 SwiftyBeaver.error("Fail to load image: \(error)")
             }
         }
-        .onChange(of: url) { _, _ in
-            manager.load(url: url)
+        .onChange(of: url) { _, newState in
+            manager.cancel()
+            manager.load(url: newState)
+        }
+        .onChange(of: manager.image) { _, newState in
+            withAnimation {
+                image = newState
+            }
         }
         .onDisappear {
             manager.cancel()

@@ -18,9 +18,11 @@ struct AppNavigationView: View {
     
     @StateObject private var appModel = AppViewModel()
     @StateObject private var orderModel = OrderViewModel()
+    @StateObject private var favoriteModel = FavoriteViewModel()
     
     @EnvironmentObject var fetchingModel: FetchingViewModel
-    @EnvironmentObject var userModel: UserViewModel
+    
+    @Environment(\.scenePhase) var phase
     
     var body: some View {
         TabView(selection: $appModel.screen) {
@@ -30,22 +32,46 @@ struct AppNavigationView: View {
                 
                 Catalog()
                     .tag(AppViewModel.AppScreen.catalog)
+                    .onDisappear {
+                        Task.detached {
+                            async let favorite: () = favoriteModel.save()
+                            async let cart: () = orderModel.save()
+                            
+                            _ = await (favorite, cart)
+                        }
+                    }
                 
                 Favorites()
                     .tag(AppViewModel.AppScreen.favorites)
+                    .onDisappear {
+                        Task.detached {
+                            async let favorite: () = favoriteModel.save()
+                            async let cart: () = orderModel.save()
+                            
+                            _ = await (favorite, cart)
+                        }
+                    }
                 
-                Cart()
+                CartScreen()
                     .tag(AppViewModel.AppScreen.cart)
+                    .onDisappear {
+                        Task.detached {
+                            async let favorite: () = favoriteModel.save()
+                            async let cart: () = orderModel.save()
+                            
+                            _ = await (favorite, cart)
+                        }
+                    }
                 
-                UserView()
+                UserScreen()
                     .tag(AppViewModel.AppScreen.settings)
                     .hideMoreTab()
                 
-                OrdersView()
+                OrdersScreen()
                     .tag(AppViewModel.AppScreen.orders)
                     .hideMoreTab()
                 
-                SupportView(supportModel: .init(with: userModel.user))
+                SupportScreen()
                     .tag(AppViewModel.AppScreen.support)
                     .tabBarInsets()
                     .hideMoreTab()
@@ -58,7 +84,27 @@ struct AppNavigationView: View {
         }
         .environmentObject(appModel)
         .environmentObject(orderModel)
+        .environmentObject(favoriteModel)
         .environment(\.locales, fetchingModel.localesReceiver.result.value ?? [])
+        .task {
+            async let favorite: () = favoriteModel.fetch()
+            async let cart: () = orderModel.fetch()
+            
+            _ = await (favorite, cart)
+        }
+        .onChange(of: phase) { oldValue, newValue in
+            let fromActive = [.active, .inactive].contains(oldValue)
+            let toInactive = [.inactive, .background].contains(newValue)
+            
+            guard fromActive && toInactive else { return }
+            
+            Task.detached {
+                async let favorite: () = favoriteModel.save()
+                async let cart: () = orderModel.save()
+                
+                _ = await (favorite, cart)
+            }
+        }
     }
     
     @ViewBuilder
@@ -99,19 +145,11 @@ struct AppNavigationView: View {
                     stickers: stickers,
                     category: $category,
                     filter: $filter
-                )
+                )                
             } failure: { error in
                 Text(error.localizedDescription)
             }
             .navigationContent(title: "Catalog")
-        }
-    }
-    
-    @ViewBuilder
-    private func Cart() -> some View {
-        NavigationStack {
-            CartView()
-                .navigationContent(title: "Placing an Order")
         }
     }
 }

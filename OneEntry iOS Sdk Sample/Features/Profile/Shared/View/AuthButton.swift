@@ -28,6 +28,7 @@ struct AuthButton: View {
         ZStack {
             if loading {
                 ProgressView()
+                    .padding(18)
             } else {
                 Button(action: action) {
                     HStack(spacing: 24) {
@@ -41,11 +42,11 @@ struct AuthButton: View {
                             .font(.title3)
                             .fontWeight(.semibold)
                     }
+                    .frame(maxWidth: loading ? nil : .infinity)
+                    .padding(18)
                 }
             }
         }
-        .frame(maxWidth: loading ? nil : .infinity)
-        .padding(18)
         .background {
             let shape = RoundedRectangle(cornerRadius: 30)
             

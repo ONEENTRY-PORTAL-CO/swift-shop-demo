@@ -22,25 +22,21 @@ extension Published<Date>.Publisher {
     }
 }
 
-extension Published<Int?>.Publisher {
+extension Published<String>.Publisher {
     var phoneValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         self
             .debounce(for: 0.4, scheduler: RunLoop.main)
             .removeDuplicates()
             .compactMap { $0 }
             .map { phone -> ValidatorMessage? in
-                let phone = "\(phone)"
-                
-                guard (10...15).contains(phone.count) else { return .phoneQuantity }
+                guard !phone.isEmpty else { return nil } // We assume the absence of a phone number
                 guard phone.isValidPhone else { return .phoneFormat }
                 
                 return nil
             }
             .eraseToAnyPublisher()
     }
-}
-
-extension Published<String>.Publisher {
+    
     var addressValidatorPublisher: AnyPublisher<ValidatorMessage?, Never> {
         self
             .debounce(for: 0.4, scheduler: RunLoop.main)

@@ -6,15 +6,70 @@
 //
 
 import SwiftUI
+import OneEntry
+import HMToasts
 
 struct SupportView: View {
     @StateObject var supportModel: SupportViewModel
     
     @FocusState var focus: FieldFocus?
     
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.tabBarSize.height) var height
     
     var body: some View {
+        if !supportModel.success {
+            ZStack {
+                if let topics = supportModel.topics {
+                    FormView(topics)
+                } else {
+                    ProgressView()
+                        .task(supportModel.fetchTopics)
+                }
+            }
+            .onSubmit(of: .text) {
+                switch focus {
+                    case .email:
+                        focus = .name
+                    case .name:
+                        focus = .surname
+                    case .surname:
+                        focus = .title
+                    case .title:
+                        focus = .body
+                    case .body:
+                        focus = nil
+                    case nil:
+                        focus = nil
+                }
+            }
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Button("Done") {
+                        focus = nil
+                    }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+            }
+            .overlay(alignment: .bottom) {
+                if let recaptcha = supportModel.recaptcha {
+                    ReCaptchaViewControllerRepresentable(recaptcha: recaptcha) { [weak supportModel] token in
+                        Task {
+                            await supportModel?.submit(token: token)
+                        }
+                    }
+                }
+            }
+            .padding(.bottom, height)
+        } else {
+            SuccessfullyRequestView {
+                supportModel.reset()
+            }
+            .padding(.bottom, height)
+        }
+    }
+    
+    @ViewBuilder
+    func FormView(_ topics: [OneEntryList]) -> some View {
         Form {
             FormSection(
                 title: "E-Mail",
@@ -36,7 +91,7 @@ struct SupportView: View {
                     .submitLabel(.continue)
                     .focused($focus, equals: .name)
             }
-                
+            
             FormSection(
                 title: "Second name",
                 error: supportModel.surnameError?.localized
@@ -48,12 +103,15 @@ struct SupportView: View {
             }
             
             FormSection(
-                title: "Title",
+                title: "Topic",
                 error: supportModel.titleError?.localized
             ) {
-                TextField("Topic", text: $supportModel.title)
-                    .submitLabel(.continue)
-                    .focused($focus, equals: .title)
+                Picker("Choose a topic", selection: $supportModel.topic) {
+                    ForEach(topics, id: \.title) { topic in
+                        Text(topic.title)
+                            .tag(topic as OneEntryList?)
+                    }
+                }
             }
             
             FormSection(
@@ -71,37 +129,11 @@ struct SupportView: View {
                     .loadable(supportModel.loading)
                     .disabled(!supportModel.isValid)
                     .opacity(supportModel.isValid ? 1 : 0.5)
+                    .animation(.default, value: supportModel.isValid)
+                    .animation(.default, value: supportModel.loading)
                     .tint(Color.white)
                     .listRowBackground(Color.clear)
                     .frame(maxWidth: .infinity)
-                    .animation(.default, value: supportModel.isValid)
-                    .animation(.default, value: supportModel.loading)
-            }
-        }
-        .navigationTitle("Support")
-        .toolbar(.hidden, for: .tabBar)
-        .onSubmit(of: .text) {
-            switch focus {
-                case .email:
-                    focus = .name
-                case .name:
-                    focus = .surname
-                case .surname:
-                    focus = .title
-                case .title:
-                    focus = .body
-                case .body:
-                    focus = nil
-                case nil:
-                    focus = nil
-            }
-        }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Button("Done") {
-                    focus = nil
-                }
-                .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
     }
@@ -119,7 +151,7 @@ struct SupportView: View {
         } footer: {
             if let error {
                 Text(error)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(.orange)
             }
         }
     }
@@ -127,11 +159,7 @@ struct SupportView: View {
 
 extension SupportView {
     func submit() {
-        Task {
-            await supportModel.submit()
-            
-            dismiss()
-        }
+        Task(operation: supportModel.captchaExecute)
     }
     
     enum FieldFocus {

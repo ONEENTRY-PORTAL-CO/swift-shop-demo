@@ -23,19 +23,7 @@ final class OrderSupportViewModel: SupportViewModel {
         
         super.init(
             email: user.email,
-            name: user.name,
-            surname: user.surname,
-            title: "Order Support for #\(order.id)"
+            name: user.name
         )
-    }
-    
-    override func submit(additional: @MainActor () -> [FormData] = { [] }) async {
-        await super.submit() {
-            FormData(type: \.integer, marker: "order-id", value: "\(order.id)")
-            
-            for data in additional() {
-                data
-            }
-        }
     }
 }

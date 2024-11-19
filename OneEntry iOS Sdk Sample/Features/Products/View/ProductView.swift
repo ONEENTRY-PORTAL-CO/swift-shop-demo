@@ -7,166 +7,63 @@
 //
 
 import SwiftUI
+import OneEntry
 import SDWebImageSwiftUI
 import SwiftData
 import Shimmer
 
 struct ProductView: View {
-    typealias CartAction = (_ product: AnyProduct) -> Void
+    typealias CartAction = ProductViewStyle.Configuration.CartAction
     
     var product: any ProductType
-    var style: Style = .catalog
-    var action: CartAction = { _ in }
     
-    @Query var favorites: [Favorite]
-    @Environment(\.modelContext) var context
-    @Environment(\.colorScheme) var scheme
-            
-    enum Style {
-        case catalog, favorites, cart, order
+    private var _isFavorite = false
+    private var _favoriteAction: () -> Void = { }
+    private var _cartAction: CartAction = { _ in }
+    
+    init(_ product: any ProductType) {
+        self.product = product
     }
+    
+    @Environment(\.productStyle) var style
     
     var body: some View {
-        switch style {
-            case .catalog:
-                CompactProduct()
-            case .favorites, .cart, .order:
-                MediumProduct()
-        }
+        AnyView(
+            style.body(
+                configuration: .init(
+                    product: product,
+                    isFavorite: _isFavorite,
+                    favoriteAction: _favoriteAction,
+                    cartAction: _cartAction
+                )
+            )
+        )
+    }
+}
+
+extension ProductView {
+    func favorite(_ isFavorite: Bool) -> Self {
+        var view = self
+        view._isFavorite = isFavorite
+        
+        return view
     }
     
-    @ViewBuilder
-    func CompactProduct() -> some View {
-        VStack {
-            AsyncImageView(url: product.image)
-                .placeholder(.shimmeringCircle)
-                .scaledToFit()
-            
-            Spacer()
-            
-            Text(product.title)
-            
-            Text("$ \(product.price, specifier: "%.0f")")
-                .fontWeight(.medium)
-            
-            let status = product.status
-            let condition = status == .unavailable
-            let statusColor: Color = condition ? .gray : .accent
-            
-            Button {
-                action(.init(product))
-            } label: {
-                Text(status.title.localized)
-                    .font(.footnote)
-                    .frame(maxWidth: .infinity)
-                    .padding(5)
-                    .clipShape(Capsule())
-                    .background(
-                        Capsule()
-                            .stroke(statusColor, style: .init(lineWidth: 1))
-                    )
-                    .foregroundStyle(statusColor)
-            }
-        }
-        .padding()
-        .aspectRatio(1/1.5, contentMode: .fit)
-        .frame(maxHeight: 270)
-        .background(Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: 20))
-        .overlay(alignment: .topTrailing) {
-            Button(action: toggleFavorites) {
-                Image(systemName: isFavorite ? "heart.fill" : "heart")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(maxWidth: 20, maxHeight: 20)
-                    .padding()
-            }
-            .contentTransition(.symbolEffect(.replace))
-            .foregroundStyle(.accent)
-        }
-        .overlay(alignment: .topLeading) {
-            AsyncImageView(url: product.sticker?.icon)
-                .placeholder(.shimmeringCircle)
-                .scaledToFit()
-                .frame(maxWidth: 30, maxHeight: 30)
-                .padding()
-        }
+    func onFavoriteChange(perform action: @escaping () -> Void) -> Self {
+        var view = self
+        view._favoriteAction = action
+        
+        return view
     }
     
-    @ViewBuilder
-    private func MediumProduct() -> some View {
-        HStack {
-            AsyncImageView(url: product.image)
-                .placeholder(.shimmeringCircle)
-                .scaledToFit()
-                .padding()
-                .background(Color(uiColor: .systemGray6))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-            
-            Group {
-                VStack(alignment: .leading) {
-                    Text(product.title)
-                    
-                    Spacer()
-                    
-                    Text("$ \(product.price, specifier: "%.0f")")
-                        .fontWeight(.medium)
-                }
-                
-                Spacer()
-                
-                VStack {
-                    
-                    if style == .favorites {
-                        Button(action: toggleFavorites) {
-                            Image(systemName: "trash")
-                        }
-                        .tint(.primary)
-                    }
-                    
-                    Spacer()
-                    
-                    Button {
-                        
-                    } label: {
-                        Image(systemName: "basket")
-                    }
-                }
-            }
-            .padding(.vertical)
-        }
-        .aspectRatio(2.5/1, contentMode: .fit)
-    }
-    
-    // MARK: - Favorites controll
-    private var model: Favorite? {
-        favorites.first(where: { $0.id == product.id })
-    }
-    
-    private var isFavorite: Bool { model != nil }
-    
-    private func toggleFavorites() {
-        withAnimation {
-            if isFavorite {
-                if let model {
-                    context.delete(model)
-                    try? context.save()
-                }
-            } else {
-                let entity = Favorite(from: product)
-                context.insert(entity)
-                try? context.save()
-            }
-        }
+    func onCartChange(perform action: @escaping CartAction) -> Self {
+        var view = self
+        view._cartAction = action
+        
+        return view
     }
 }
 
 #Preview("Catalog product", traits: .sizeThatFitsLayout) {
-    ProductView(product: AnyProduct.cat)
-        .adjustModelContainer()
-}
-
-#Preview("Favorite product", traits: .sizeThatFitsLayout) {
-    ProductView(product: AnyProduct.cat, style: .favorites)
-        .adjustModelContainer()
+    ProductView(AnyProduct.cat)
 }

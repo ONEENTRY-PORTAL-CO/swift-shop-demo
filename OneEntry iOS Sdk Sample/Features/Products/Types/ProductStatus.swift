@@ -8,9 +8,16 @@
 import Foundation
 import OneEntry
 
-struct ProductStatus: Identifiable, Codable, Hashable, Sendable {
+struct ProductStatus: Identifiable, Hashable, Sendable {
     var id: String
     var title: String
+    var localizationIdentifier: String {
+        if self == .available {
+            "add_to_cart_button"
+        } else {
+            "out_of_stock_button"
+        }
+    }
 }
 
 // MARK: - Inits
@@ -28,6 +35,6 @@ extension ProductStatus {
 
 // MARK: Previews
 extension ProductStatus {
-    static let available = ProductStatus(id: "available", title: "ADD TO CART")
-    static let unavailable = ProductStatus(id: "unavailable", title: "PRE-ORDER")        
+    static let available = ProductStatus(id: "in_stock", title: "In stock")
+    static let unavailable = ProductStatus(id: "out_of_stock", title: "Out of stock")
 }

@@ -15,15 +15,21 @@ final class AppViewModel: ObservableObject {
 }
 
 extension AppViewModel {
-    enum AppScreen: Int {
-        case home, catalog, favorites, cart, settings, orders, support
+    enum AppScreen: String {
+        case home
+        case catalog = "shop"
+        case favorites = "favorites"
+        case cart
+        case settings = "profile"
+        case orders
+        case support = "contact_us"
     }
 }
 
 extension AppViewModel.AppScreen: TabItem {
     var id: Self { self }
     
-    var label: some View {
+    var defaultLabel: some View {
         switch self {
             case .home:
                 SwiftUI.Label("Home", systemImage: "house")

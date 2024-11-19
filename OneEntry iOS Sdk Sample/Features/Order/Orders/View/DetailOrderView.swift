@@ -63,7 +63,7 @@ struct DetailOrderView: View {
                     await paymentModel.pay(order: order.id)
                 }
             }
-            .disabled(order.status != .awaitingPayment)
+            .disabled(order.status != .created)
             .foregroundStyle(order.status.color)
         }
         

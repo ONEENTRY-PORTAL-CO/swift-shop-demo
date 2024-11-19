@@ -7,17 +7,27 @@
 
 import SwiftUI
 import Shimmer
+import StripePaymentSheet
 
 struct CartView: View {
+    var address = ""
+    
     @EnvironmentObject var orderModel: OrderViewModel
-    @EnvironmentObject var userModel: UserViewModel
+    @EnvironmentObject var favoriteModel: FavoriteViewModel
+    @EnvironmentObject var authModel: AuthViewModel
     
-    @State private var contentPosition: CGFloat = .zero
-    @State private var navigationPosition: CGFloat = .zero
+    @State var contentPosition: CGFloat = .zero
+    @State var navigationPosition: CGFloat = .zero
+    @State var calendarPopover = false
+    @State var authentication = false
     
-    @FocusState private var active: Bool
+    @FocusState var active: Bool
     
-    @StateObject private var paymentModel = StripeViewModel()
+    @StateObject var paymentModel = StripeViewModel()
+    
+    var isAuthorized: Bool {
+        authModel.user.isAuthorized
+    }
     
     var body: some View {
         ScrollView {
@@ -41,6 +51,9 @@ struct CartView: View {
             }
         }
         .task(orderModel.fetchDeliveryDetails)
+        .refreshable {
+            await orderModel.fetch(replace: true)
+        }
         .paymentSheet(
             isPresented: $paymentModel.showPaymentSheet,
             paymentSheet: paymentModel.paymentSheet,
@@ -65,7 +78,19 @@ struct CartView: View {
         }
         .tabBarInsets()
         .onAppear {
-            orderModel.address = userModel.address
+            orderModel.address = address
+        }
+        .sheet(
+            isPresented: .init(
+                get: { !isAuthorized && authentication },
+                set: { authentication = $0 }
+            )
+        ) {
+            NavigationStack {
+                AccountManagementView()
+                    .dismiss()
+            }
+            .presentationCompactAdaptation(.fullScreenCover)
         }
     }
     
@@ -73,13 +98,20 @@ struct CartView: View {
     private func ProductsView() -> some View {
         VStack {
             ForEach(orderModel.cart.tupled, id: \.product.id) { product, quantity in
-                ProductView(product: product, quantity: quantity) {
-                    orderModel.removeProduct(product)
-                } plus: {
-                    orderModel.addProduct(product)
-                } trash: {
-                    orderModel.removeAll(product)
-                }
+                ProductView(product)
+                    .onCartChange { action in
+                        switch action {
+                            case .add: orderModel.addProduct(product)
+                            case .remove: orderModel.removeProduct(product)
+                            case .removeAll: orderModel.removeAll(product)
+                        }
+                    }
+                    .productStyle(.cart(quantity: quantity))
+                    .onDisappear {
+                        if !favoriteModel.contains(product) {
+                            UserViewModel.unsubscribe(from: product)
+                        }
+                    }
             }
             
             DeliveryView(delivery: orderModel.delivery)
@@ -99,7 +131,26 @@ struct CartView: View {
             .animation(.default, value: dateMessage)
             
             OrderInput(title: "Time:", icon: "clock") {
-                OrderDatePicker(displayedComponents: .hourAndMinute, selection: $orderModel.date)
+                Button {
+                    calendarPopover = true
+                } label: {
+                    let time = orderModel.time
+                    
+                    Text(time?.name ?? "Choose")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .foregroundStyle(time == nil ? .gray : .primary)
+                }
+                .buttonStyle(.plain)
+                .popover(isPresented: $calendarPopover) {
+                    TimePickerPopover()
+                        .onSelect {
+                            orderModel.time = $0
+                            calendarPopover = false
+                        }
+                        .padding()
+                        .presentationBackground(.clear)
+                        .presentationCompactAdaptation(.popover)
+                }
             }
             .message(dateMessage?.localized)
             .animation(.default, value: dateMessage)
@@ -138,10 +189,13 @@ struct CartView: View {
             }
             .fontWeight(.medium)
             
-            // TODO: Анимация кнопки
-            AuthButton(title: "GO TO PAY") {
+            AuthButton(title: isAuthorized ? "GO TO PAY" : "SIGN IN/UP") {
+                authentication = !isAuthorized
+                
+                guard let order = orderModel.order, isAuthorized else { return }
+                
                 Task {
-                    await paymentModel.generateOrderAndPay(from: orderModel.order)
+                    await paymentModel.generateOrderAndPay(from: order)
                 }
             }
             .weight(.bold)

@@ -10,6 +10,14 @@ import Foundation
 extension Locale {
     nonisolated(unsafe)
     static var selected: Locale = .current
+    static var allCases: [Locale] {
+        Bundle.main.localizations
+            .map {
+                let identifier = $0.replacingOccurrences(of: "-", with: "_")
+                
+                return .init(identifier: identifier)
+            }
+    }
     
     static let localeDidChangeNotification = Notification.Name("LocaleDidChangeNotification")
     

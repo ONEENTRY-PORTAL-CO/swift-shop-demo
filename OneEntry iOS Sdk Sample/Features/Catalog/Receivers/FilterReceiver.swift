@@ -44,7 +44,7 @@ final class FilterReceiver {
         do {
             let langCode = Locale.selected.identifier
             let stickers = try await AttributesService.shared
-                .attribute(with: "sticker", from: "product", langCode: langCode)
+                .attribute(with: "stickers", from: "product", langCode: langCode)
                 .listTitles
                 .compactMap { Sticker(from: $0) }
             

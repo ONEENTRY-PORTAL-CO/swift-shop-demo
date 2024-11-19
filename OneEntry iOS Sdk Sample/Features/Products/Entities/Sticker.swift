@@ -8,11 +8,25 @@
 import Foundation
 import OneEntry
 
-struct Sticker: Codable, Hashable, Identifiable, Sendable {
+struct Sticker: Codable, Identifiable, Sendable {
     var id: UUID = .init()
     var title: String
     var value: String
     var icon: URL?
+}
+
+extension Sticker: Hashable {
+    static func == (lhs: Sticker, rhs: Sticker) -> Bool {
+        lhs.title == rhs.title &&
+        lhs.value == rhs.value &&
+        lhs.icon == rhs.icon
+    }
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(title)
+        hasher.combine(value)
+        hasher.combine(icon)
+    }
 }
 
 extension Sticker {

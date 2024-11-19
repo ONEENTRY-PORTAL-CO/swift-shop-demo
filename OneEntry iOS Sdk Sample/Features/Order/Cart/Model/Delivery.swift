@@ -32,7 +32,9 @@ extension Delivery {
             description: "Delivery",
             status: .available,
             price: price,
-            rate: 5
+            currency: currency,
+            rate: 5,
+            colors: []
         )
     }
     
@@ -45,14 +47,14 @@ extension Delivery {
         
         let image = product
             .attributeValues?[langCode]
-            .image?
+            .pic?
             .imageValues?
             .first?
             .downloadLink
         
         let currency = product
             .attributeValues?[langCode]
-            .currency?
+            .service_currency?
             .stringValue
         
         let price = product.price

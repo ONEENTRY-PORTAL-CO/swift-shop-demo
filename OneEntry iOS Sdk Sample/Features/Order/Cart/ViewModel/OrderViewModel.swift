@@ -16,6 +16,7 @@ import Combine
 final class OrderViewModel: ObservableObject {
     @Published var date: Date = .now
     @Published var address = ""
+    @Published var time: Delivery.Time? = nil
     
     @Published private(set) var cart = Cart()
     @Published private(set) var delivery: Delivery?
@@ -23,6 +24,9 @@ final class OrderViewModel: ObservableObject {
     @Published private(set) var dateMessage: String?
     @Published private(set) var addressMessage: String?
     @Published private(set) var isValid: Bool = false
+    @Published private(set) var isChanged = false
+    
+    private var cancellable: Set<AnyCancellable> = []
     
     init() {
         $date
@@ -38,16 +42,19 @@ final class OrderViewModel: ObservableObject {
             .assign(to: &$addressMessage)
         
         Publishers.CombineLatest(
-            $date.deliveryDateValidationPublisher,
-            $address.addressValidatorPublisher
-        )
-        .map { $0 == nil && $1 == nil }
-        .combineLatest(
-            $delivery
-                .map { $0 != nil }
+            deliveryDateValidatorPublisher,
+            deliveryAddressValidatorPublisher
         )
         .map { $0 && $1 }
         .assign(to: &$isValid)
+        
+        NotificationCenter.default
+            .publisher(for: UserViewModel.productDidChanged)
+            .compactMap { $0.object as? (id: Int, price: Double?, status: ProductNotification.Product.Status) }
+            .sink { [weak self] notification in
+                self?.receive(notification)
+            }
+            .store(in: &cancellable)
         
         NotificationCenter.default
             .publisher(for: StripeViewModel.successPaymentNotification)
@@ -55,9 +62,10 @@ final class OrderViewModel: ObservableObject {
             .assign(to: &$cart)
     }
     
-    var order: PaymentOrder {
-        var cart = cart
+    var order: PaymentOrder? {
+        guard let time else { return nil }
         
+        var cart = cart
         if let delivery {
             cart[delivery.asProduct] = 1
         }
@@ -65,8 +73,115 @@ final class OrderViewModel: ObservableObject {
         return .init(
             date: date,
             address: address,
+            time: time,
             cart: cart
         )
+    }
+    
+    func receive(_ notification: (id: Int, price: Double?, status: ProductNotification.Product.Status)) {
+        let key = cart.products.keys.first(where: { $0.id == notification.id })
+        
+        guard var key else { return }
+        
+        let quantity = cart[key]
+        cart[key] = 0 // удаление старого продукта
+        
+        let identifier = notification.status.identifier
+        let title = notification.status.info.title
+        
+        if let price = notification.price {
+            key.price = price
+        }
+        
+        if let title {
+            let status = ProductStatus(id: identifier, title: title)
+            
+            if status == .available {
+                cart[key] = quantity // если со статусом все в порядке, добавляем новый продукт
+            }
+        }
+        
+        isChanged = true
+    }
+    
+    func fetch(replace: Bool = false) async {
+        do {
+            let langCode = Locale.selected.identifier
+            let user = try await AuthService.shared.user(state: User.State.self)
+            let cart = user.state.cart ?? []
+            
+            let products = await withTaskGroup(of: (AnyProduct, Int)?.self, returning: [AnyProduct : Int].self) { group in
+                for item in cart {
+                    group.addTask {
+                        let product = try? await CatalogService.shared.product(
+                            with: item.id,
+                            langCode: langCode
+                        )
+                        
+                        guard let product, let any = AnyProduct(from: product) else { return nil }
+                        
+                        return (any, item.quantity)
+                    }
+                }
+                
+                var result: [AnyProduct : Int] = [:]
+                for await item in group {
+                    if let item {
+                        result[item.0] = item.1
+                    }
+                }
+                
+                return result
+            }
+            
+            if replace {
+                self.cart.removeAll()
+            }
+                                    
+            for (product, quantity) in products {
+                self.cart[product] = quantity
+            }
+        } catch {
+            SwiftyBeaver.error(error.localizedDescription)
+        }
+    }
+    
+    func save() async {
+        guard isChanged else { return }
+        
+        do {
+            let langCode = Locale.selected.identifier
+            let user = try await AuthService.shared.user(state: User.State.self)
+            let cart = cart.map { User.State.Cart(id: $0.key.id, quantity: $0.value) }
+            
+            try await AuthService.shared.changeUser(
+                form: "reg",
+                langCode: langCode,
+                type: User.State.self,
+                state: .init(favorites: user.state.favorites, cart: cart)
+            )
+            
+            isChanged = false
+        } catch {
+            SwiftyBeaver.error(error.localizedDescription)
+        }
+    }
+}
+
+extension OrderViewModel {
+    var deliveryDateValidatorPublisher: AnyPublisher<Bool, Never> {
+        Publishers.CombineLatest($date, $time)
+            .map { $0 >= .now && $1 != nil}
+            .eraseToAnyPublisher()
+    }
+    
+    var deliveryAddressValidatorPublisher: AnyPublisher<Bool, Never> {
+        Publishers.CombineLatest(
+            $address.addressValidatorPublisher,
+            $delivery
+        )
+        .map { $0 == nil && $1 != nil }
+        .eraseToAnyPublisher()
     }
 }
 
@@ -85,14 +200,20 @@ extension OrderViewModel {
         }
         
         cart[product] += 1
+        
+        isChanged = true
     }
     
     func removeProduct(_ product: AnyProduct) {
         cart[product] -= 1
+        
+        isChanged = true
     }
     
     func removeAll(_ product: AnyProduct) {
         cart[product] = 0
+        
+        isChanged = true
     }
     
     // MARK: - Delivery
@@ -104,11 +225,11 @@ extension OrderViewModel {
              Let's use a filter, we will find it by SKU and convert it to a Swift model
              */
             let langCode = Locale.selected.identifier
-            let products = try await CatalogService.shared.products(page: "shared", langCode: langCode) {
+            let products = try await CatalogService.shared.products(page: "services", langCode: langCode) {
                 OneEntryFilter(
-                    attributeMarker: "sku",
+                    attributeMarker: "service_sku",
                     conditionMarker: .eq,
-                    conditionValue: "sh.dv"
+                    conditionValue: "DW10"
                 )
             }
             let product = products.items.first

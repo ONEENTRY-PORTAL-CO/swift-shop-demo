@@ -19,11 +19,12 @@ struct HomeView: View {
     @EnvironmentObject var appModel: AppViewModel
     
     @Environment(\.colorScheme) var scheme
+    @Environment(\.menuLabels) var labels
             
     var body: some View {
         ScrollView {
             HeaderView(
-                title: "Catalog",
+                title: (labels["home"]?.title ?? "Catalog").localized,
                 description: "Endless posibilities in one system",
                 image: scheme == .dark ? header.header.dark : header.header.light,
                 opacity: $opacity
@@ -83,17 +84,13 @@ struct HomeView: View {
         ScrollView(.horizontal) {
             HStack {
                 ForEach(content.recent) { block in
-                    RecentProductView(block: block)
-                        .transitionScrolling()
-                        .onTapGesture {
-                            appModel.screen = .catalog
-                            
-                            filter = .init(
-                                price: filter?.price,
-                                sticker: block.sticker,
-                                color: filter?.color
-                            )
-                        }
+                    Button {
+                        onBlockPressed(block.template)
+                    } label: {
+                        RecentProductView(block: block)
+                    }
+                    .buttonStyle(.plain)
+                    .transitionScrolling()
                 }
             }
             .padding(.horizontal)
@@ -129,9 +126,34 @@ struct HomeView: View {
     @ViewBuilder
     private func ContentBlocks() -> some View {
         ForEach(content.content) { block in
-            BannerView(block: block)
+            Button {
+                onBlockPressed(block.template)
+            } label: {
+                BannerView(block: block)
+            }
+            .buttonStyle(.plain)
         }
         .padding(.horizontal)
+    }
+}
+
+private extension HomeView {
+    func onBlockPressed(_ template: BlockTemplate) {
+        switch template {
+            case .youtube(let link):
+                guard let url = URL(string: link), UIApplication.shared.canOpenURL(url) else { return }
+                
+                UIApplication.shared.open(url)
+                
+            case .horizontal(let sticker), .vertical(let sticker):
+                appModel.screen = .catalog
+                
+                filter = .init(
+                    price: filter?.price,
+                    sticker: sticker,
+                    color: filter?.color
+                )
+        }
     }
 }
 

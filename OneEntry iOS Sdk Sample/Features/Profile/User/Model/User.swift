@@ -11,10 +11,39 @@ import OneEntry
 struct User: Identifiable, Hashable {
     var id: Int
     var name: String
-    var surname: String
     var email: String
     var phone: String
     var address: String?
+    var state: State
+}
+
+extension User {
+    struct State: Codable, Sendable, Hashable {
+        var favorites: [Int]? = nil
+        var cart: [Cart]? = nil
+    }
+}
+
+extension User.State {
+    struct Cart: Codable, Sendable, Hashable {
+        var id: Int
+        var quantity: Int
+    }
+}
+
+extension User.State {
+    /// Необходимо перегрузить, чтобы обновления избранного не приводило к очистке корзины и наоборот
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        
+        if let favorites {
+            try container.encode(favorites, forKey: .favorites)
+        }
+        
+        if let cart {
+            try container.encode(cart, forKey: .cart)
+        }
+    }
 }
 
 extension User {
@@ -24,45 +53,33 @@ extension User {
     
     /// Преобразуем "некрасивые" данные OneEntry в более удобные формат
     /// - Parameter user: Модель данных OneEntry
-    init(from user: OneEntry.EmptyStateUser) throws {
+    init(from user: OneEntry.User<State>) throws {
         let name = user
             .formData.first?
             .value
-            .name?
-            .stringValue
-        
-        let surname = user
-            .formData.first?
-            .value
-            .surname?
-            .stringValue
-        
-        let email = user
-            .formData.first?
-            .value
-            .email?
+            .name_reg?
             .stringValue
         
         let phone = user
             .formData.first?
             .value
-            .phone?
-            .stringValue
+            .phone_reg?
+            .stringValue ?? ""
         
         let address = user
             .formData.first?
             .value
-            .address?
+            .address_reg?
             .stringValue
         
-        guard let name, let surname, let email, let phone else { throw UserError.decrypted }
+        guard let name else { throw UserError.decrypted }
         
         self.id = user.id
         self.name = name
-        self.surname = surname
-        self.email = email
-        self.phone = phone
+        self.email = user.identifier
+        self.phone = phone == "+00000000000" ? "" : phone
         self.address = address
+        self.state = user.state
     }
 }
 
@@ -70,8 +87,8 @@ extension User {
     static let preview = User(
         id: -1,
         name: "Archibbald",
-        surname: "Danilov",
         email: "danilov.archibbald@gmail.com",
-        phone: "79111234567"
+        phone: "79111234567",
+        state: .init()
     )
 }

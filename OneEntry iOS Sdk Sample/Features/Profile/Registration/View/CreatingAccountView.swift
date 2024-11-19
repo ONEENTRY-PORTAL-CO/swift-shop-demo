@@ -13,6 +13,8 @@ struct CreatingAccountView: View {
     
     @FocusState private var focus: Focus?
     
+    var localizations: [String : String] { registrationModel.localizations }
+    
     var body: some View {
         ScrollView {
             VStack {
@@ -29,6 +31,10 @@ struct CreatingAccountView: View {
             .onSubmit(of: .text) {
                 focus.nextValue()
             }
+        }
+        .scrollIndicators(.hidden, axes: .vertical)
+        .task {
+            await registrationModel.fetchLocalizations(from: "reg")
         }
         .safeAreaInset(edge: .bottom) {
             AuthButton(title: "SIGN UP") {
@@ -55,6 +61,8 @@ struct CreatingAccountView: View {
         .navigationDestination(isPresented: $registrationModel.navigate) {
             VerificationView(
                 registrationModel.email,
+                login: registrationModel.email,
+                password: registrationModel.password,
                 lifetime: registrationModel.codeLifetime,
                 length: registrationModel.codeLength
             )
@@ -69,9 +77,8 @@ struct CreatingAccountView: View {
             let passwordFailureMessage = registrationModel.passwordFailureMessage
             let confirmPasswordFailureMessage = registrationModel.confirmationFailureMessage
             let nameFailureMessage = registrationModel.nameFailureMessage
-            let surnameFailureMessage = registrationModel.surnameFailureMessage
             
-            UnderlinedTextField("Your phone", text: registrationModel.value)
+            UnderlinedTextField(localizations["phone_reg"], text: $registrationModel.formattedPhone)
                 .placeholder("+0 (000) 000-00-00")
                 .failure(
                     phoneMessage != nil,
@@ -85,7 +92,7 @@ struct CreatingAccountView: View {
                 .submitLabel(.next)
                 .animation(.snappy, value: phoneMessage)
             
-            UnderlinedTextField("Your e-mail", text: $registrationModel.email)
+            UnderlinedTextField(localizations["email_reg"], text: $registrationModel.email)
                 .placeholder("oneentry@sample.com")
                 .failure(
                     emailFailureMessage != nil,
@@ -93,19 +100,13 @@ struct CreatingAccountView: View {
                     description: emailFailureMessage?.localized
                 )
                 .focused($focus, equals: .email)
-                .textContentType(.emailAddress)
+                .textContentType(.username)
                 .textInputAutocapitalization(.never)
                 .keyboardType(.emailAddress)
                 .submitLabel(.next)
                 .animation(.snappy, value: emailFailureMessage)
             
-            UnderlinedTextField("Your address (optional)", text: $registrationModel.address)
-                .placeholder("New York")
-                .focused($focus, equals: .address)
-                .textContentType(.fullStreetAddress)
-                .submitLabel(.next)
-            
-            UnderlinedTextField("Create password", text: $registrationModel.password)
+            UnderlinedTextField(localizations["password_reg"], text: $registrationModel.password)
                 .placeholder("password")
                 .secure()
                 .failure(
@@ -133,7 +134,13 @@ struct CreatingAccountView: View {
                 .submitLabel(.next)
                 .animation(.snappy, value: confirmPasswordFailureMessage)
             
-            UnderlinedTextField("First name", text: $registrationModel.name)
+            UnderlinedTextField(localizations["address_reg"], text: $registrationModel.address)
+                .placeholder("New York")
+                .focused($focus, equals: .address)
+                .textContentType(.fullStreetAddress)
+                .submitLabel(.next)
+            
+            UnderlinedTextField(localizations["name_reg"], text: $registrationModel.name)
                 .placeholder("ONE")
                 .failure(
                     nameFailureMessage != nil,
@@ -144,25 +151,13 @@ struct CreatingAccountView: View {
                 .textContentType(.name)
                 .submitLabel(.next)
                 .animation(.snappy, value: nameFailureMessage)
-            
-            UnderlinedTextField("Surname", text: $registrationModel.surname)
-                .placeholder("ENTRY")
-                .failure(
-                    surnameFailureMessage != nil,
-                    title: "Problems with surname",
-                    description: surnameFailureMessage?.localized
-                )
-                .focused($focus, equals: .surname)
-                .textContentType(.familyName)
-                .submitLabel(.done)
-                .animation(.snappy, value: surnameFailureMessage)
         }
     }
 }
 
 extension CreatingAccountView {
     enum Focus {
-        case phone, email, address, password, confirmation, name, surname
+        case phone, email, address, password, confirmation, name
     }
 }
 
@@ -171,11 +166,10 @@ extension CreatingAccountView.Focus? {
         self = switch self {
             case .phone: .email
             case .email: .address
-            case .address: .password
             case .password: .confirmation
-            case .confirmation: .name
-            case .name: .surname
-            case .surname: nil
+            case .confirmation: .address
+            case .address: .name
+            case .name: nil
             default: nil
         }
     }

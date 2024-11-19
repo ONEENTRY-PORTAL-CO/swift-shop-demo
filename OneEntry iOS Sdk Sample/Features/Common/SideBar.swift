@@ -20,27 +20,14 @@ struct SideBar: View {
             Image("logo.large")
                 .resizable()
                 .scaledToFit()
-                .frame(maxHeight: 200, alignment: .top)
+                .frame(maxHeight: 100, alignment: .top)
             
-            SideBarItem("My Profile", image: Image(systemName: "person.circle")) {
-                appModel.screen = .settings
-                appModel.sideBarActive = false
-            }
-            
-            SideBarItem("My Orders", image: Image(systemName: "list.bullet.rectangle")) {
-                appModel.screen = .orders
-                appModel.sideBarActive = false
-            }
-            
-            SideBarItem("Favorites", image: Image(systemName: "heart")) {
-                appModel.screen = .favorites
-                appModel.sideBarActive = false
-            }
-            
-            SideBarItem("Contacts", image: Image(systemName: "phone.bubble.left")) {
-                appModel.screen = .support
-                appModel.sideBarActive = false
-            }
+            ForEach(AppViewModel.AppScreen.allCases) { tab in
+                SideBarItem(tab) {
+                    appModel.screen = tab
+                    appModel.sideBarActive = false
+                }
+            }                      
             
             Menu {
                 ForEach(locales) { locale in
@@ -90,18 +77,12 @@ struct SideBar: View {
     }
     
     @ViewBuilder
-    private func SideBarItem(_ title: LocalizedStringKey, image: Image, action: @escaping () -> Void) -> some View {
+    private func SideBarItem(_ tab: some TabItem, action: @escaping () -> Void) -> some View {
         Button {
             action()
         } label: {
-            HStack(spacing: 15) {
-                image
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 25, height: 25, alignment: .leading)
-                
-                Text(title)
-            }
+            TabBarLabel(tab: tab)
+                .labelStyle(.side)
         }
         .tint(.primary)
     }

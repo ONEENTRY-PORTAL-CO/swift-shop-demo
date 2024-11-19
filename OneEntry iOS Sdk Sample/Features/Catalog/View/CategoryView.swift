@@ -16,7 +16,9 @@ struct CategoryView: View {
     
     @State private var selection: AnyProduct? = nil
     
+    @EnvironmentObject var favoriteModel: FavoriteViewModel
     @EnvironmentObject var orderModel: OrderViewModel
+    @Environment(\.refreshStorage) var refreshStorage
         
     private var display = true
     private let columns: [GridItem] = .init(repeating: .init(.flexible()), count: 2)
@@ -34,7 +36,7 @@ struct CategoryView: View {
     var body: some View {
         VStack {
             if display {
-                if categoryModel.products?.count != 0 {
+                if categoryModel.result?.count != 0 {
                     ProductsGrid()
                 } else {
                     Text("No products were found 😢")
@@ -45,6 +47,11 @@ struct CategoryView: View {
         .onAppear {
             categoryModel.sort = sort
             categoryModel.filter = filter
+        }
+        .task {
+            await refreshStorage.addRefresh { [weak categoryModel] in
+                await categoryModel?.fetch(replace: true)
+            }
         }
         .onChange(of: sort) { _, _ in
             categoryModel.sort = sort
@@ -66,7 +73,7 @@ struct CategoryView: View {
         .zIndex(display ? 2 : 1)
         .sheet(item: $selection) { product in
             DetailProduct(productModel: .init(product: product)) { product in
-                orderModel.addProduct(product, notification: true)
+                orderModel.addProduct(.init(product), notification: true)
             }
         }
     }
@@ -74,22 +81,36 @@ struct CategoryView: View {
     @ViewBuilder
     private func ProductsGrid() -> some View {
         LazyVGrid(columns: columns) {
-            ForEach(categoryModel.products ?? []) { product in
-                ProductView(product: product) { product in
-                    if product.status == .available {
-                        orderModel.addProduct(product, notification: true)
-                    } else {
-                        UserViewModel.subscribe(to: product)
+            ForEach(categoryModel.result ?? []) { product in
+                let contains = favoriteModel.contains(product)
+                
+                ProductView(product)
+                    .favorite(contains)
+                    .onCartChange { _ in
+                        if product.status == .available {
+                            UserViewModel.subscribe(to: product)
+                            orderModel.addProduct(product, notification: true)
+                        }
                     }
-                }
-                .onTapGesture {
-                    selection = product
-                }
-                .disabled(!display)
+                    .onFavoriteChange {
+                        if contains {
+                            if orderModel.cart[product] == 0 {
+                                UserViewModel.unsubscribe(from: product)
+                            }                                                        
+                            FavoriteViewModel.remove(favorite: product)
+                        } else {
+                            UserViewModel.subscribe(to: product)
+                            FavoriteViewModel.insert(favorite: product)
+                        }
+                    }
+                    .onTapGesture {
+                        selection = product
+                    }
+                    .disabled(!display)
             }
             
             if categoryModel.hasMore {
-                let quantity = categoryModel.quantity
+                let quantity = categoryModel.remains
                 
                 ForEach(0..<quantity, id: \.self) { i in
                     ProductPlaceholder()

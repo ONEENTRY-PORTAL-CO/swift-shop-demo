@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct UnderlinedTextField: View {
-    var title: LocalizedStringKey
+    var title: String?
     @Binding var text: String
     
     @State private var height: CGFloat = .zero
@@ -25,7 +25,7 @@ struct UnderlinedTextField: View {
     private var failureAccent: AnyShapeStyle = .init(.red)
     private var tip: UnderlinedTextFieldTip = .init(title: "")
     
-    init(_ title: LocalizedStringKey, text: Binding<String>) {
+    init(_ title: String?, text: Binding<String>) {
         self.title = title
         self._text = text
     }
@@ -36,7 +36,7 @@ struct UnderlinedTextField: View {
     
     var body: some View {
         VStack {
-            Text(title)
+            OptionalText(title?.localized)
                 .font(.subheadline)
                 .foregroundStyle(failure ? failureAccent : .init(.gray))
                 .frame(maxWidth: .infinity, alignment: .leading)

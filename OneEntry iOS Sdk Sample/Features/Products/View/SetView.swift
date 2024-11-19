@@ -10,35 +10,71 @@ import SDWebImageSwiftUI
 import Shimmer
 
 struct SetView: View {
-    var set: ProductSet? = nil
+    var product: any ProductType
     @Binding var selection: AnyProduct?
+    
+    @StateObject var setVM = MultiplyViewModel()
     
     @Environment(\.colorScheme) var scheme
     
-    init(set: ProductSet? = nil, selection: Binding<AnyProduct?> = .constant(nil)) {
-        self.set = set
+    init(for product: any ProductType, selection: Binding<AnyProduct?> = .constant(nil)) {
+        self.product = product
         self._selection = selection
     }
     
+    var set: ProductSet? {
+        try? setVM.set?.get()
+    }
+    
+    var Shape: some Shape {
+        RoundedRectangle(cornerRadius: 20)
+    }
+    
+    var SurfaceColor: some ShapeStyle {
+        Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6)
+    }
+    
     var body: some View {
-        HStack(spacing: 15) {
-            if let set {
-                InfoView(set)
+        switch setVM.set {
+            case .success(let set):
+                Section {
+                    HStack(spacing: 15) {
+                        InfoView(set)
+                        
+                        ProductsView(set)
+                            .padding(.vertical)
+                            .layoutPriority(1)
+                    }
+                    .padding()
+                    .background(SurfaceColor)
+                    .clipShape(Shape)
+                    .frame(height: 170)
+                    .onTapGesture {
+                        self.selection = .init(set)
+                    }
+                } header: {
+                    Text("This items are cheaper together")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
                 
-                ProductsView(set)
-                    .padding(.vertical)
-                    .layoutPriority(1)
-            } else {
-                Color.clear
-            }
-        }
-        .padding()
-        .background(Color(uiColor: scheme == .dark ? .systemGray5 : .systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: 20))
-        .frame(height: 170)
-        .shimmering(active: set == nil)        
-        .onTapGesture {
-            self.selection = set?.parent
+            case nil:
+                Section {
+                    Shape
+                        .fill(SurfaceColor)
+                        .frame(maxWidth: .infinity, idealHeight: 170)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .task {
+                            await setVM.fetch(for: product)
+                        }
+                } header: {
+                    Text("This items are cheaper together")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .redacted(reason: .placeholder)
+                }
+                .shimmering()
+                
+            case .failure(_):
+                EmptyView()
         }
     }
     
@@ -53,10 +89,12 @@ struct SetView: View {
                     .fontWeight(.semibold)
                     .foregroundStyle(.accent)
                 
-                Text("$ \(set.oldPrice, specifier: "%.0f")")
-                    .font(.footnote)
-                    .foregroundStyle(.gray)
-                    .strikethrough()
+                if let sale = set.sale {
+                    Text("$ \(set.price + sale, specifier: "%.0f")")
+                        .font(.footnote)
+                        .foregroundStyle(.gray)
+                        .strikethrough()
+                }
             }
             
             Button("APPLY") {
@@ -76,42 +114,30 @@ struct SetView: View {
     @ViewBuilder
     func ProductsView(_ set: ProductSet) -> some View {
         HStack {
-            let products = set.products.prefix(2)
+            SimilarProduct(set.images.first)
             
-            ForEach(products) { product in
-                SimilarProduct(product)
-                
-                if product != products.last {
-                    Image(systemName: "plus")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 15)
-                        .font(.body.bold())
-                }
-            }
+            Image(systemName: "plus")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 15)
+                .font(.body.bold())
+            
+            SimilarProduct(set.images.second)
         }
     }
     
     @ViewBuilder
-    func SimilarProduct(_ product: AnyProduct) -> some View {
-        WebImage(url: product.image)
+    func SimilarProduct(_ image: URL?) -> some View {
+        WebImage(url: image)
             .resizable()
             .scaledToFit()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(scheme == .dark ? AnyShapeStyle(.background) : AnyShapeStyle(.white))
             .clipShape(RoundedRectangle(cornerRadius: 10))
-            .onTapGesture {
-                self.selection = product
-            }
     }
 }
 
 #Preview("Black Cat / Black Cat", traits: .sizeThatFitsLayout) {
-    SetView(set: .preview)
-        .padding()
-}
-
-#Preview("Fetching", traits: .sizeThatFitsLayout) {
-    SetView()
+    SetView(for: AnyProduct.cat)
         .padding()
 }

@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct DataFetchingView: View {
-    @StateObject var userModel: UserViewModel
     @StateObject var fetchingModel = FetchingViewModel()
     
     var body: some View {
@@ -16,7 +15,7 @@ struct DataFetchingView: View {
             case .success:
                 AppNavigationView()
                     .environmentObject(fetchingModel)
-                    .environmentObject(userModel)
+                    .environment(\.menuLabels, fetchingModel.menuReceiver.labels.value ?? [:])
                 
             case .failure(let error):
                 FailureView(error: error)
@@ -29,5 +28,5 @@ struct DataFetchingView: View {
 }
 
 #Preview {
-    DataFetchingView(userModel: .init(.preview))
+    DataFetchingView()
 }

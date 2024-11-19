@@ -10,7 +10,7 @@ import OneEntry
 import SwiftyBeaver
 import SwiftUI
 import HMToasts
-import StripePaymentSheet
+@preconcurrency import StripePaymentSheet
 
 @MainActor
 final class StripeViewModel: ObservableObject {
@@ -44,6 +44,8 @@ final class StripeViewModel: ObservableObject {
                 feedbackType = .warning
                 
             case .failed(let error):
+                SwiftyBeaver.error(error)
+                
                 title = error.localizedDescription
                 symbol = "creditcard.trianglebadge.exclamationmark"
                 tint = .red
@@ -69,22 +71,23 @@ final class StripeViewModel: ObservableObject {
             let langCode = Locale.selected.identifier
             let details = try await OrdersService.shared
                 .create(
-                    storage: "delivery",
-                    form: "delivery",
+                    storage: "order",
+                    form: "order",
                     payment: "stripe",
                     langCode: langCode
                 ) {
-                        FormDataContainer {
-                            FormData(marker: "address", value: details.address)
-                            FormData(type: \.dateTime, marker: "date", value: .init(details.date))
-                        }
-                        
-                        ProductsContainer {
-                            for (product, quantity) in details.cart {
-                                OrderProduct(id: product.id, quantity: quantity)
-                            }
+                    FormDataContainer {
+                        FormData(marker: "order_address", value: details.address)
+                        FormData(type: \.date, marker: "date", value: .init(details.date))
+                        FormData(type: \.list, marker: "time2", value: [details.time.parent])
+                    }
+                    
+                    ProductsContainer {
+                        for (product, quantity) in details.cart {
+                            OrderProduct(id: product.id, quantity: quantity)
                         }
                     }
+                }
             
             await pay(order: details.id)
             
@@ -103,20 +106,18 @@ final class StripeViewModel: ObservableObject {
     
     func pay(order id: Int) async {
         do {
-            let session = try await PaymentService.shared
+            async let account = PaymentService.shared.connected
+            async let session = PaymentService.shared
                 .createSession(order: id, type: .intent)
             
             var configuration = PaymentSheet.Configuration()
             configuration.merchantDisplayName = "OneEntry"
-            configuration.primaryButtonColor = .accent
-            configuration.applePay = .init(
-                merchantId: "merchant.oneentry.shop.swift",
-                merchantCountryCode: "US"
-            )
+            configuration.primaryButtonColor = .accent            
                         
-            STPAPIClient.shared.publishableKey = "pk_test_51PnfcKPKdJ9kv8TKGj6gDTEu0DIESE2mf28Tp0gzcDRfeccX7ni9CKgKqKS3WMPe3hxwMbsKLlnjTfNMGtl8gKzC00UVRirJku"
+            StripeAPI.defaultPublishableKey = try await account.stripePublishableKey
+            STPAPIClient.shared.stripeAccount = try await account.stripeAccountId
             
-            paymentSheet = try .init(session: session, configuration: configuration)
+            paymentSheet = try await .init(session: session, configuration: configuration)
             showPaymentSheet = true
             
         } catch {

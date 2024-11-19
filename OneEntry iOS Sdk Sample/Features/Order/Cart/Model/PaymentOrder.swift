@@ -10,5 +10,6 @@ import Foundation
 struct PaymentOrder {
     var date: Date
     var address: String
+    var time: Delivery.Time
     var cart: Cart
 }

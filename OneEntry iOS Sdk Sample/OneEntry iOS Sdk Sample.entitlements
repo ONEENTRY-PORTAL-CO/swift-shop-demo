@@ -4,9 +4,10 @@
 <dict>
 	<key>aps-environment</key>
 	<string>development</string>
-	<key>com.apple.developer.in-app-payments</key>
+	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>merchant.oneentry.shop.swift</string>
+		<string>webcredentials:oneentry-next-shop.vercel.app</string>
+		<string>applinks:oneentry-next-shop.vercel.app</string>
 	</array>
 </dict>
 </plist>

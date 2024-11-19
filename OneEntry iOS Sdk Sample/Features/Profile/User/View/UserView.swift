@@ -8,7 +8,33 @@
 import SwiftUI
 
 struct UserView: View {
-    @EnvironmentObject var userModel: UserViewModel
+    @StateObject var userModel: UserViewModel
+    
+    @State var presented = false
+    
+    @Environment(\.localizations) var localizations
+    
+    // MARK: - Localizations and Texts
+    var deletionSubmit: LocalizedStringKey {
+        let `default` = "Are you sure you want to delete your account?"
+        let string = localizations["account_deletion_submit"] ?? `default`
+        
+        return string.localized
+    }
+    
+    var deletionSubmitMessage: LocalizedStringKey {
+        let `default` = "The account is deleted manually and takes up to 7 business days"
+        let string = localizations["account_deletion_submit_message"] ?? `default`
+        
+        return string.localized
+    }
+    
+    var deletionSubmitButton: LocalizedStringKey {
+        let `default` = "Yes, I want to delete the account! 😢"
+        let string = localizations["account_deletion_submit_button"] ?? `default`
+        
+        return string.localized
+    }
     
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -21,20 +47,37 @@ struct UserView: View {
         }
         .navigationTitle("Profile")
         .navigationBarTitleDisplayMode(.inline)
+        .alert(isPresented: $presented) {
+            Alert(
+                title: Text(deletionSubmit),
+                message: Text(deletionSubmitMessage),
+                primaryButton: .destructive(Text(deletionSubmitButton)) { Task(operation: userModel.delete) },
+                secondaryButton: .cancel()
+            )
+        }
         .safeAreaInset(edge: .bottom) {
-            AuthButton(title: userModel.shouldSave ? "SAVE" : "LOG OUT") {
-                let shouldSave = userModel.shouldSave
-                let save = userModel.save
-                let logout = userModel.logout
+            VStack {
+                AuthButton(title: "REMOVE ACCOUNT") {
+                    presented.toggle()
+                }
+                .weight(.light)
+                .fill(.red)
+                .foregroundStyle(.red)
                 
-                Task(operation: shouldSave ? save : logout)
+                AuthButton(title: userModel.shouldSave ? "SAVE" : "LOG OUT") {
+                    let shouldSave = userModel.shouldSave
+                    let save = userModel.save
+                    let logout = userModel.logout
+                    
+                    Task(operation: shouldSave ? save : logout)
+                }
+                .weight(.bold)
+                .loadable(userModel.loading)
+                .foregroundColor(.white)
+                .animation(.snappy, value: userModel.loading)
+                .animation(.snappy, value: userModel.shouldSave)
             }
-            .weight(.bold)
-            .loadable(userModel.loading)
-            .foregroundColor(.white)
             .padding()
-            .animation(.snappy, value: userModel.loading)
-            .animation(.snappy, value: userModel.shouldSave)
         }
         .tabBarInsets()
     }
@@ -43,7 +86,6 @@ struct UserView: View {
     private func FormView() -> some View {
         let warningDescription = "You should save the data, otherwise it will be lost.".localized
         let nameFailureMessage = userModel.nameFailureMessage?.localized
-        let surnameFailureMessage = userModel.surnameFailureMessage?.localized
         let emailFailureMessage = userModel.emailFailureMessage?.localized
         let phoneFailureMessage = userModel.phoneFailureMessage?.localized
         
@@ -58,16 +100,6 @@ struct UserView: View {
                 )
                 .textContentType(.name)
             
-            UnderlinedTextField("Surname", text: $userModel.surname)
-                .placeholder("Entry")
-                .failure(
-                    userModel.surnameChanged || surnameFailureMessage != nil,
-                    title: surnameFailureMessage != nil ? "Invalid surname" : "Save the surname",
-                    description: surnameFailureMessage ?? warningDescription,
-                    accent: surnameFailureMessage != nil ? .red : .orange
-                )
-                .textContentType(.familyName)
-            
             UnderlinedTextField("E-Mail", text: $userModel.email)
                 .placeholder("oneentry@cloud.com")
                 .failure(
@@ -79,7 +111,7 @@ struct UserView: View {
                 .textInputAutocapitalization(.never)
                 .textContentType(.emailAddress)
             
-            UnderlinedTextField("Phone", text: userModel.value)
+            UnderlinedTextField("Phone", text: $userModel.formattedPhone)
                 .placeholder("00000000000")
                 .failure(
                     userModel.phoneChanged || phoneFailureMessage != nil,
@@ -105,7 +137,7 @@ struct UserView: View {
 
 #Preview {
     NavigationStack {
-        UserView()
+        UserView(userModel: .init(.preview))
             .environmentObject(UserViewModel(.preview))
     }
 }

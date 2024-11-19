@@ -17,6 +17,7 @@ struct TabBarLabelStyle: LabelStyle {
             configuration.icon
                 .font(.title3)
                 .fontWeight(.medium)
+                .frame(width: 25, height: 25)
             
             configuration.title
                 .font(.caption2)

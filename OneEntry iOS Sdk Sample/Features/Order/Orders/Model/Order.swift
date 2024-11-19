@@ -24,7 +24,7 @@ extension Order {
     init?(from order: OneEntry.Order) {
         let status = Status(rawValue: order.statusIdentifier)
         let delivery = order.formData.date?.dateValue?.date
-        let address = order.formData.address?.stringValue
+        let address = order.formData.order_address?.stringValue
         let total = Double(order.totalSum)
         
         guard let status, let delivery, let address, let total else { return nil }
@@ -65,45 +65,34 @@ extension Order {
     }
     
     enum Status: String, Hashable {
-        case processing
+        case created
         case paid
-        case inDelivery = "in-delivery"
-        case delivered
-        case cancelled
-        case failurePayment = "failure-payment"
-        case awaitingPayment = "awaiting-payment"
+        case expired
+        case canceled
         
         var title: String {
             switch self {
-                case .processing:
-                    "In Processing"
+                case .created:
+                    "Created"
                 case .paid:
                     "Paid"
-                case .inDelivery:
-                    "In Delivery"
-                case .delivered:
-                    "Delivered"
-                case .cancelled:
-                    "Cancelled"
-                case .failurePayment:
-                    "Failure Payment"
-                case .awaitingPayment:
-                    "Awaiting Payment"
+                case .expired:
+                    "Expired"
+                case .canceled:
+                    "Canceled"
             }
         }
         
         var color: Color {
             switch self {
+                case .created:
+                        .primary
                 case .paid:
                         .green
-                case .inDelivery:
-                        .primary
-                case .awaitingPayment:
-                        .accent
-                case .delivered, .processing:
-                        .gray
-                case .cancelled, .failurePayment:
+                case .expired:
                         .red
+                case .canceled:
+                        .orange
             }
         }
     }

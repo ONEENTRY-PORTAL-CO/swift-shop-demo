@@ -10,7 +10,20 @@ import SwiftUI
 struct VerificationView: View {
     @ObservedObject var verificationModel: VerificationViewModel
     
-    init(_ identifier: String, lifetime: Int = 120, length: Int = 6) {
+    var login: String
+    var password: String
+    
+    @Environment(\.localizations) var localizations
+    
+    init(
+        _ identifier: String,
+        login: String,
+        password: String,
+        lifetime: Int = 120,
+        length: Int = 6
+    ) {
+        self.login = login
+        self.password = password
         self.verificationModel = .init(identifier: identifier, lifetime: lifetime, length: length)
     }
     
@@ -23,22 +36,24 @@ struct VerificationView: View {
                 )
                 .border(verificationModel.border)                
             } header: {
-                Text("Enter your OTP code here")
+                OptionalText(localizations["enter_otp_code"]?.localized)
                     .font(.callout)
                     .foregroundStyle(.gray)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } footer: {
                 HStack {
-                    Text("Did not receive the OTP?")
+                    OptionalText(localizations["receive_otp_text"]?.localized)
                     
                     if verificationModel.showTimer {
                         Text(timerInterval: verificationModel.codeLifeInterval)
                     } else {
-                        Button("RESEND") {
+                        Button {
                             Task(operation: verificationModel.resend)
+                        } label: {
+                            OptionalText(localizations["resend_text"]?.localized)
+                                .bold()
+                                .foregroundStyle(.accent)
                         }
-                        .bold()
-                        .foregroundStyle(.accent)
                     }
                 }
                 .font(.callout)
@@ -46,12 +61,14 @@ struct VerificationView: View {
                 .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
-        .navigationTitle("Verification")
+        .navigationTitle(localizations["verification"] ?? "Verification")
         .navigationBarTitleDisplayMode(.inline)
         .frame(maxHeight: .infinity)
         .safeAreaInset(edge: .bottom) {
             AuthButton(title: "Verify now") {
-                Task(operation: verificationModel.activate)
+                Task {
+                    await verificationModel.activate(email: login, password: password)
+                }
             }
             .weight(.bold)
             .loadable(verificationModel.loading)
@@ -63,5 +80,5 @@ struct VerificationView: View {
 }
 
 #Preview {
-    VerificationView("danilov985@icloud.com")
+    VerificationView("danilov985@icloud.com", login: "artikdanilov@gmail.com", password: "password")
 }

@@ -13,6 +13,11 @@ import SDWebImageSVGCoder
 import FirebaseCore
 import FirebaseMessaging
 
+extension UNNotification: @unchecked @retroactive Sendable { }
+extension UNUserNotificationCenter: @unchecked @retroactive Sendable { }
+extension UNNotificationResponse: @unchecked @retroactive Sendable { }
+
+@MainActor
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
@@ -30,8 +35,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         log.addDestination(file)
         
         // MARK: - OneEntry initialization
-        let domain = "https://sdk-sample.oneentry.cloud"
-        let credential = OneEntryTokenCredential(token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaU9TIiwic2VyaWFsTnVtYmVyIjoyLCJpYXQiOjE3MTQ1ODY4NTcsImV4cCI6MTc0NjEyMjg1MH0.-ZyBkGNyWtMrGHlUQ_vbdU5AccO9bLISc7o42BrcPQw")
+        let domain = "https://react-native-course.oneentry.cloud"
+        let appToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaU9TX2FwcCIsInNlcmlhbE51bWJlciI6NCwiaWF0IjoxNzI3MDc1NzgwLCJleHAiOjE3NTg2MTE3NjV9.9LHtGiGmPbvoiMDWRS9pMTCs9cxKUPkCFj4xYILSwXA"
+        let credential = OneEntryTokenCredential(token: appToken)
         
         OneEntryCore.initializeApp(domain, credentials: credential)
         
@@ -77,6 +83,20 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         SwiftyBeaver.info("Notification: \(userInfo)")
         
         return .newData
+    }
+    
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        return [.badge, .banner, .list, .sound]
+    }
+    
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse
+    ) async {
+        
     }
 }
 
