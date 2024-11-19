@@ -22,6 +22,7 @@
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
 		756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */ = {isa = PBXBuildFile; productRef = 756E7C562BC5B56500E11C4D /* HMToasts */; };
 		7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */ = {isa = PBXBuildFile; productRef = 7588CE172BA0740400DC7CAC /* FetchingResult */; };
+		7592BF1F2CED0BC8007CB5AF /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 7592BF1E2CED0BC8007CB5AF /* OneEntry */; };
 		75A524302C48266800B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A5242F2C48266800B81EF3 /* OneEntry */; };
 		75A524332C48273300B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A524322C48273300B81EF3 /* OneEntry */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
@@ -33,7 +34,6 @@
 
 /* Begin PBXFileReference section */
 		75055A262CAEE99000DF188F /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		753519FF2CBFC3850027E275 /* OneEntry */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = OneEntry; path = "/Users/artur/Developer/Swift/OneEntry/Source code/OneEntry"; sourceTree = "<absolute>"; };
 		7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "OneEntry-iOS-Sdk-Sample-Info.plist"; sourceTree = SOURCE_ROOT; };
 		75CA03AA2B8F8F3E005B1C0C /* OneEntry Shop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneEntry Shop.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -65,6 +65,7 @@
 				75A524302C48266800B81EF3 /* OneEntry in Frameworks */,
 				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
 				7504EC622C81C86B003EC4AA /* OneEntry in Frameworks */,
+				7592BF1F2CED0BC8007CB5AF /* OneEntry in Frameworks */,
 				756455E72BBAF54400A960BA /* Shimmer in Frameworks */,
 				75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */,
 				751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */,
@@ -77,7 +78,6 @@
 		75CA03A12B8F8F3E005B1C0C = {
 			isa = PBXGroup;
 			children = (
-				753519FF2CBFC3850027E275 /* OneEntry */,
 				75055A262CAEE99000DF188F /* GoogleService-Info.plist */,
 				7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */,
 				757B05A22C7240FB0007D754 /* OneEntry iOS Sdk Sample */,
@@ -134,6 +134,7 @@
 				7504EC612C81C86B003EC4AA /* OneEntry */,
 				75212BCA2C81C8BE005EED1A /* OneEntry */,
 				754749192CD51D1100E19B1E /* Lottie */,
+				7592BF1E2CED0BC8007CB5AF /* OneEntry */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry Shop.app */;
@@ -175,6 +176,7 @@
 				7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
 				754749182CD51D1100E19B1E /* XCRemoteSwiftPackageReference "lottie-spm" */,
+				7592BF1D2CED0BC8007CB5AF /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -494,6 +496,14 @@
 				minimumVersion = 1.0.0;
 			};
 		};
+		7592BF1D2CED0BC8007CB5AF /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/OneEntry/oneentry-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.2.3;
+			};
+		};
 		75BC38952BADD672006440B8 /* XCRemoteSwiftPackageReference "sliders" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/timdubbins/sliders";
@@ -579,6 +589,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */;
 			productName = FetchingResult;
+		};
+		7592BF1E2CED0BC8007CB5AF /* OneEntry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7592BF1D2CED0BC8007CB5AF /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntry;
 		};
 		75A5242F2C48266800B81EF3 /* OneEntry */ = {
 			isa = XCSwiftPackageProductDependency;
