@@ -1,9 +1,5 @@
 {
-<<<<<<<< HEAD:OneEntry iOS Sdk Sample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
-  "originHash" : "eba2908f73cbc39c92731fa49153d84d93e3a10d05e8cef66900ff4184622305",
-========
-  "originHash" : "bf50aa25461956e9c2c22160e3c56973f7dfd0c770c7ca5bcb1a68b1cf4fb807",
->>>>>>>> project-migration:OneEntry Shop.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+  "originHash" : "b30c148c099398cfdc83a8cc9a5070dcfd7c760bddd62684676e3842359f57a5",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -15,18 +11,6 @@
       }
     },
     {
-<<<<<<<< HEAD:OneEntry iOS Sdk Sample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
-      "identity" : "alamofire",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Alamofire/Alamofire.git",
-      "state" : {
-        "revision" : "e16d3481f5ed35f0472cb93350085853d754913f",
-        "version" : "5.10.1"
-      }
-    },
-    {
-========
->>>>>>>> project-migration:OneEntry Shop.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
       "identity" : "app-check",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/google/app-check.git",
@@ -195,24 +179,6 @@
       "state" : {
         "revision" : "8013da119a4bb350c91550631e0f8bdc0d8c951c",
         "version" : "1.0.2"
-      }
-    },
-    {
-      "identity" : "socket.io-client-swift",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/socketio/socket.io-client-swift",
-      "state" : {
-        "revision" : "42da871d9369f290d6ec4930636c40672143905b",
-        "version" : "16.1.1"
-      }
-    },
-    {
-      "identity" : "starscream",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/daltoniam/Starscream",
-      "state" : {
-        "revision" : "c6bfd1af48efcc9a9ad203665db12375ba6b145a",
-        "version" : "4.0.8"
       }
     },
     {
