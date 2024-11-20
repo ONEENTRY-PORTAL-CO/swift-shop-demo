@@ -54,9 +54,9 @@ All pseudo-modules can be found in the `Features` folder.
 ```
 
 Each module implements the MVVM architectural pattern:
-•	Model — entities and data.
-•	View — user interface built with SwiftUI.
-•	ViewModel — business logic related to the view.
+- Model — entities and data.
+- View — user interface built with SwiftUI.
+- ViewModel — business logic related to the view.
 
 Some modules may also include a Receivers folder, which contains data loaders used on the initial loading screen (e.g., for initializing data or preparing content).
 
