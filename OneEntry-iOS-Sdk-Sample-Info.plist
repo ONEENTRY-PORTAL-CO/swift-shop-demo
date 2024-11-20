@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>ONEENTRY_API_KEY</key>
+	<string>$(ONEENTRY_API_KEY)</string>
+	<key>ONEENTRY_DOMAIN</key>
+	<string>$(ONEENTRY_DOMAIN)</string>
+	<key>RECAPTCHA_KEY</key>
+	<string>$(RECAPTCHA_KEY)</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

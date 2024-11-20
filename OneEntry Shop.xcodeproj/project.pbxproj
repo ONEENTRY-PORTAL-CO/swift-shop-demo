@@ -25,6 +25,7 @@
 		7592BF1F2CED0BC8007CB5AF /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 7592BF1E2CED0BC8007CB5AF /* OneEntry */; };
 		75A524302C48266800B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A5242F2C48266800B81EF3 /* OneEntry */; };
 		75A524332C48273300B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A524322C48273300B81EF3 /* OneEntry */; };
+		75B3BF3D2CEE41E70088A9B5 /* Configuration.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 75B3BF3C2CEE41E70088A9B5 /* Configuration.xcconfig */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */ = {isa = PBXBuildFile; productRef = 75CA03C62B9069C8005B1C0C /* SwiftyBeaver */; };
 		75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = 75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */; };
@@ -35,6 +36,7 @@
 /* Begin PBXFileReference section */
 		75055A262CAEE99000DF188F /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "OneEntry-iOS-Sdk-Sample-Info.plist"; sourceTree = SOURCE_ROOT; };
+		75B3BF3C2CEE41E70088A9B5 /* Configuration.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration.xcconfig; sourceTree = "<group>"; };
 		75CA03AA2B8F8F3E005B1C0C /* OneEntry Shop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OneEntry Shop.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -78,6 +80,7 @@
 		75CA03A12B8F8F3E005B1C0C = {
 			isa = PBXGroup;
 			children = (
+				75B3BF3C2CEE41E70088A9B5 /* Configuration.xcconfig */,
 				75055A262CAEE99000DF188F /* GoogleService-Info.plist */,
 				7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */,
 				757B05A22C7240FB0007D754 /* OneEntry Shop */,
@@ -193,6 +196,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				75055A272CAEE99000DF188F /* GoogleService-Info.plist in Resources */,
+				75B3BF3D2CEE41E70088A9B5 /* Configuration.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -332,6 +336,7 @@
 		};
 		75CA03B92B8F8F3F005B1C0C /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 75B3BF3C2CEE41E70088A9B5 /* Configuration.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -371,6 +376,7 @@
 		};
 		75CA03BA2B8F8F3F005B1C0C /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 75B3BF3C2CEE41E70088A9B5 /* Configuration.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
