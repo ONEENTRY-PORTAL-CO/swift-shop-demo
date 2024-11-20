@@ -39,7 +39,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		757B05A22C7240FB0007D754 /* OneEntry iOS Sdk Sample */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "OneEntry iOS Sdk Sample"; sourceTree = "<group>"; };
+		757B05A22C7240FB0007D754 /* OneEntry Shop */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "OneEntry Shop"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -80,7 +80,7 @@
 			children = (
 				75055A262CAEE99000DF188F /* GoogleService-Info.plist */,
 				7559BD602C6396900090622D /* OneEntry-iOS-Sdk-Sample-Info.plist */,
-				757B05A22C7240FB0007D754 /* OneEntry iOS Sdk Sample */,
+				757B05A22C7240FB0007D754 /* OneEntry Shop */,
 				75CA03AB2B8F8F3E005B1C0C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -109,7 +109,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				757B05A22C7240FB0007D754 /* OneEntry iOS Sdk Sample */,
+				757B05A22C7240FB0007D754 /* OneEntry Shop */,
 			);
 			name = "OneEntry Shop";
 			packageProductDependencies = (
@@ -335,10 +335,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "OneEntry iOS Sdk Sample/OneEntry iOS Sdk Sample.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "OneEntry Shop/OneEntry Shop.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"OneEntry iOS Sdk Sample/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"OneEntry Shop/Preview Content\"";
 				DEVELOPMENT_TEAM = Q56448M5KU;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -374,10 +374,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "OneEntry iOS Sdk Sample/OneEntry iOS Sdk Sample.entitlements";
+				CODE_SIGN_ENTITLEMENTS = "OneEntry Shop/OneEntry Shop.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"OneEntry iOS Sdk Sample/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"OneEntry Shop/Preview Content\"";
 				DEVELOPMENT_TEAM = Q56448M5KU;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;

@@ -50,6 +50,23 @@
             ReferencedContainer = "container:OneEntry Shop.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <EnvironmentVariables>
+         <EnvironmentVariable
+            key = "ONEENTRY_DOMAIN"
+            value = "https://react-native-course.oneentry.cloud"
+            isEnabled = "YES">
+         </EnvironmentVariable>
+         <EnvironmentVariable
+            key = "ONEENTRY_API_KEY"
+            value = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaU9TX2FwcCIsInNlcmlhbE51bWJlciI6NCwiaWF0IjoxNzI3MDc1NzgwLCJleHAiOjE3NTg2MTE3NjV9.9LHtGiGmPbvoiMDWRS9pMTCs9cxKUPkCFj4xYILSwXA"
+            isEnabled = "YES">
+         </EnvironmentVariable>
+         <EnvironmentVariable
+            key = "RECAPTCHA_KEY"
+            value = "6Lc8mQwqAAAAAASbSC4ANjN7Rsq-xC63iMX8HWG9"
+            isEnabled = "YES">
+         </EnvironmentVariable>
+      </EnvironmentVariables>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"

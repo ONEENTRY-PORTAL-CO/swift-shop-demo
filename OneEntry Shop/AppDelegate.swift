@@ -35,8 +35,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         log.addDestination(file)
         
         // MARK: - OneEntry initialization
-        let domain = "https://react-native-course.oneentry.cloud"
-        let appToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaU9TX2FwcCIsInNlcmlhbE51bWJlciI6NCwiaWF0IjoxNzI3MDc1NzgwLCJleHAiOjE3NTg2MTE3NjV9.9LHtGiGmPbvoiMDWRS9pMTCs9cxKUPkCFj4xYILSwXA"
+        let domain = AppConfig.OneEntry.domain
+        let appToken = AppConfig.OneEntry.key
         let credential = OneEntryTokenCredential(token: appToken)
         
         OneEntryCore.initializeApp(domain, credentials: credential)
