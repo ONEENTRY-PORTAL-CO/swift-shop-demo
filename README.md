@@ -70,3 +70,35 @@ Some modules may also include a Receivers folder, which contains data loaders us
 │   │   └── Modifiers  # View modifiers (SwiftUI.ViewModifier)
 │   └── ViewModel      # ViewModel with display logic (Foundation.ObservableObject)
 ```
+
+## Project Setup and Launch Instructions
+
+To ensure the application works correctly, the following prerequisites are required:
+1. A configured OneEntry CMS for managing app content:
+   - A linked Stripe account for processing payments.
+2.	A Firebase account with FCM service configured.
+3.	Google Recaptcha for verifying feedback forms against bots.
+
+### Connecting Firebase and OneEntry CMS
+
+After setting up the admin panel and Firebase, these services need to be integrated into the project.
+Refer to the [Firebase setup guide](https://firebase.google.com/docs/ios/setup) for instructions on integrating Firebase.
+
+To configure OneEntry CMS and Google Recaptcha, follow these steps to set up the project:
+
+#### Create `Configuration.xcconfig`
+
+![screen_xcconfig](./assets/screen_xcconfig.png)
+
+Contents of `Configuration.xcconfig`:
+
+```
+ONEENTRY_DOMAIN = // Domain name of the OneEntry project
+ONEENTRY_API_KEY = // API key for the project
+
+RECAPTCHA_KEY = // API key for Google Recaptcha
+```
+
+#### Add Configuration.xcconfig to the Build
+
+![screen_configurations](./assets/screen_configurations.png)
