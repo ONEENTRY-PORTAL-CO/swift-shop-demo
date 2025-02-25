@@ -9,7 +9,10 @@ import Foundation
 import Combine
 import SwiftyBeaver
 import HMToasts
-import OneEntry
+
+@preconcurrency import OneEntryShared
+import OneEntryEvents
+import OneEntryAuth
 
 fileprivate extension Notification.Name {
     static let favoriteDidChange = Notification.Name("favoriteDidChange")
@@ -46,7 +49,7 @@ final class FavoriteViewModel: ObservableObject {
         
         NotificationCenter.default
             .publisher(for: UserViewModel.productDidChanged)
-            .compactMap { $0.object as? (id: Int, price: Double?, status: ProductNotification.Product.Status) }
+            .compactMap { $0.object as? (id: Int, price: Double?, status: SocketEvent.ProductStatus) }
             .sink { [weak self] notification in
                 guard let self else { return }
                 
@@ -73,17 +76,17 @@ final class FavoriteViewModel: ObservableObject {
     func fetch(replace: Bool = false) async {
         do {
             let langCode = Locale.selected.identifier
-            let user = try await AuthService.shared.user(state: User.State.self)
-            let ids = user.state.favorites ?? []
+            let user = try await UserService.shared.me(langCode: "en_US")
+            let ids = try user.state(type: User.State.self).favorites ?? []
             
-            let products = await withTaskGroup(of: OneEntryProduct?.self, returning: [OneEntryProduct].self) { group in
+            let products = await withTaskGroup(of: Product?.self, returning: [Product].self) { group in
                 for id in ids {
                     group.addTask {
-                        return try? await CatalogService.shared.product(with: id, langCode: langCode)
+                        return try? await CatalogService.shared.product(id: Int32(id), langCode: langCode)
                     }
                 }
                 
-                var result: [OneEntryProduct] = []
+                var result: [Product] = []
                 for await product in group {
                     if let product {
                         result.append(product)
@@ -113,15 +116,16 @@ final class FavoriteViewModel: ObservableObject {
         
         do {
             let langCode = Locale.selected.identifier
-            let user = try await AuthService.shared.user(state: User.State.self)
+            let user = try await UserService.shared.me(langCode: "en_US")
+            let state = try user.state(type: User.State.self)
             let ids = favorites.map(\.id)
             
-            try await AuthService.shared.changeUser(
-                form: "reg",
-                langCode: langCode,
-                type: User.State.self,
-                state: .init(favorites: ids, cart: user.state.cart)
-            )
+            try await UserService.shared.update(
+                formIdentifier: "reg",
+                langCode: langCode
+            ) {
+                State(User.State(favorites: ids, cart: state.cart))
+            }
             
             isChanged = false
         } catch {
