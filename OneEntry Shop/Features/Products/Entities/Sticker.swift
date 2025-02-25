@@ -6,7 +6,8 @@
 //
 
 import Foundation
-import OneEntry
+
+import OneEntryShared
 
 struct Sticker: Codable, Identifiable, Sendable {
     var id: UUID = .init()
@@ -30,12 +31,14 @@ extension Sticker: Hashable {
 }
 
 extension Sticker {
-    init?(from list: OneEntryList) {
-        self.title = list.title        
+    init?(from list: ListRow) {
+        self.title = list.title
         self.value = list.value
         
-        if let link = list.extended?.imageValue?.downloadLink {
-            self.icon = link
+        let link = try? list.extended?.valueAsImages().first?.downloadLink
+        
+        if let link {
+            self.icon = URL(string: link)
         }
     }
 }

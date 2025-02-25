@@ -8,7 +8,10 @@
 import Foundation
 import FetchingResult
 import SwiftyBeaver
-import OneEntry
+
+@preconcurrency import OneEntryShared
+import OneEntryCatalog
+import OneEntryAttributesSets
 
 @MainActor
 final class FilterReceiver {
@@ -27,9 +30,12 @@ final class FilterReceiver {
     func fetchColors() async {
         do {
             let langCode = Locale.selected.identifier
-            let colors = try await AttributesService.shared
-                .attribute(with: "color", from: "product", langCode: langCode)
-                .listTitles
+            let attribute = try await AttributesSetsService.shared
+                .attribute(setMarker: "product", attributeMarker: "color", langCode: langCode)
+            
+            guard case .list(let list) = attribute else { return }
+            
+            let colors = list.listTitles
                 .compactMap { ProductColor(from: $0) }
             
             self.colors = .success(colors)
@@ -43,9 +49,12 @@ final class FilterReceiver {
     func fetchStickers() async {
         do {
             let langCode = Locale.selected.identifier
-            let stickers = try await AttributesService.shared
-                .attribute(with: "stickers", from: "product", langCode: langCode)
-                .listTitles
+            let attribute = try await AttributesSetsService.shared
+                .attribute(setMarker: "product", attributeMarker: "stickers", langCode: langCode)
+            
+            guard case .list(let list) = attribute else { return }
+            
+            let stickers = list.listTitles
                 .compactMap { Sticker(from: $0) }
             
             self.stickers = .success(stickers)
@@ -61,20 +70,20 @@ final class FilterReceiver {
             let langCode = Locale.selected.identifier
             
             async let min = CatalogService.shared
-                .products(langCode: langCode, sortKey: "price", sortOrder: .asc)
-                .items
+                .all(sortKey: "price", sortOrder: .asc, langCode: langCode)
+                .items()
                 .compactMap(\.price)
                 .first
             
             async let max = CatalogService.shared
-                .products(langCode: langCode, sortKey: "price", sortOrder: .desk)
-                .items
+                .all(sortKey: "price", sortOrder: .desc, langCode: langCode)
+                .items()
                 .compactMap(\.price)
                 .first
             
             guard
-                let min = try await min,
-                let max = try await max
+                let min = try await min?.doubleValue,
+                let max = try await max?.doubleValue
             else {
                 throw FetchingError.minOrMaxPriceNotFound
             }

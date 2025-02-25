@@ -206,7 +206,7 @@ class SupportViewModel: ObservableObject {
             
             guard let key, let domain, let url = URL(string: "https://" + domain) else { throw CaptchaError.captchaKeyOrDomainNotFound }
             
-            recaptcha = .init(key: AppConfig.ReCaptcha.key, domain: url)
+            recaptcha = .init(key: key, domain: url)
             
         } catch {
             SwiftyBeaver.error(error)

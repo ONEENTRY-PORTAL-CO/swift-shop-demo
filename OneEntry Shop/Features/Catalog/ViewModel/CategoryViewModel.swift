@@ -7,10 +7,13 @@
 
 import Foundation
 import FetchingResult
-import OneEntry
 import Combine
 import SwiftUI
 import SwiftyBeaver
+
+@preconcurrency import OneEntryShared
+import OneEntryCore
+import OneEntryCatalog
 
 @MainActor
 final class CategoryViewModel: PaginationObject<AnyProduct>, ObservableObject {
@@ -36,71 +39,80 @@ final class CategoryViewModel: PaginationObject<AnyProduct>, ObservableObject {
         
     override func newPage() async throws -> (total: Int, items: [AnyProduct]) {
         let result = try await fetchResult()
-        let products = result.items.compactMap { AnyProduct(from: $0) }
+        let products = result.items().compactMap { AnyProduct(from: $0) }
         
-        return (result.total, products)
+        return (Int(result.total), products)
     }
     
-    @ResultBuilder<OneEntryFilter>
-    private func filters() -> [OneEntryFilter] {
+    @DSLBuilder<ConditionBlock>
+    private func filters() -> [ConditionBlock] {
         if let filter {
             if let min = filter.price?.min {
-                OneEntryFilter(
+                ConditionBlock(
                     attributeMarker: "price",
-                    conditionMarker: .mth,
-                    conditionValue: min
+                    conditionMarker: .greaterThen,
+                    conditionValue: .init(double: min)
                 )
             }
             
             if let max = filter.price?.max {
-                OneEntryFilter(
+                ConditionBlock(
                     attributeMarker: "price",
-                    conditionMarker: .lth,
-                    conditionValue: max
+                    conditionMarker: .lessThen,
+                    conditionValue: .init(double: max)
                 )
             }
             
             if let color = filter.color {
-                OneEntryFilter(
+                ConditionBlock(
                     attributeMarker: "color",
                     conditionMarker: .in,
-                    conditionValue: color.value
+                    conditionValue: .init(string: color.value)
                 )
             }
             
             if let sticker = filter.sticker {
-                OneEntryFilter(
+                ConditionBlock(
                     attributeMarker: "stickers",
                     conditionMarker: .in,
-                    conditionValue: sticker.value
+                    conditionValue: .init(string: sticker.value)
                 )
             }
         }
     }
     
-    private func fetchResult() async throws -> OneEntryResult<OneEntryProduct> {
+    private func fetchResult() async throws -> Result<Product> {
         let langCode = Locale.selected.identifier
+        let filters = filters()
         
         return if category == .all {
             try await CatalogService.shared
-                .products(
+                .all(
                     offset: offset,
                     limit: limit,
-                    langCode: langCode,
                     sortKey: sort?.key,
-                    sortOrder: sort?.direction,
-                    filters: filters
+                    sortOrder: sort?.direction ?? .desc,
+                    langCode: langCode,
+                    filter: {
+                        for filter in filters {
+                            filter
+                        }
+                    }
                 )
         } else {
             try await CatalogService.shared
-                .products(
-                    page: category.url,
+                .byPage(
+                    url: category.url,
                     offset: offset,
                     limit: limit,
-                    langCode: langCode,
                     sortKey: sort?.key,
-                    sortOrder: sort?.direction,
-                    filters: filters
+                    sortOrder: sort?.direction ?? .desc,
+                    langCode: langCode,
+                    filter: {
+                        for filter in filters {
+                            filter
+                        }
+                    }
                 )
         }
     }

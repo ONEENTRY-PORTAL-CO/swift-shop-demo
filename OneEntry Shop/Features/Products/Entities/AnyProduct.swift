@@ -6,7 +6,8 @@
 //
 
 import Foundation
-import OneEntry
+
+import OneEntryShared
 
 struct AnyProduct: ProductType, Sendable {
     var id: Int
@@ -33,7 +34,7 @@ extension AnyProduct {
 }
 
 extension AnyProduct {
-    init?(from product: OneEntryProduct) {
+    init?(from product: Product) {
         /*
          MARK: Just a heads up, the delivery might end up in our app’s product listing.
 
@@ -44,63 +45,55 @@ extension AnyProduct {
         
         let langCode = Locale.selected.identifier
         
-        let image = product
-            .attributeValues?[langCode]
-            .pic?
-            .imageValues?.first?
+        let image = try? product
+            .attributeValues[langCode]?["pic"]?
+            .valueAsImages().first?
             .downloadLink
         
         let title = product
-            .localizeInfos?[langCode]?
+            .localizeInfos[langCode]?
             .title
         
-        let price = product
-            .attributeValues?[langCode]
-            .price?
-            .doubleValue
+        let price = try? product
+            .attributeValues[langCode]?["price"]?
+            .valueAsDouble()
         
-        let description = product
-            .attributeValues?[langCode]
-            .description?
-            .textValues?
+        let description = try? product
+            .attributeValues[langCode]?["description"]?
+            .valueAsText()
             .first?
             .plainValue
         
-        let colors = product
-            .attributeValues?[langCode]
-            .color?
-            .listValues
+        let colors = try? product
+            .attributeValues[langCode]?["color"]?
+            .valueAsList()
         
-        let rate = product
-            .attributeValues?[langCode]
-            .rate?
-            .doubleValue
+        let rate = try? product
+            .attributeValues[langCode]?["rate"]?
+            .valueAsDouble()
         
-        let sale = product
-            .attributeValues?[langCode]
-            .sale?
-            .doubleValue
+        let sale = try? product
+            .attributeValues[langCode]?["sale"]?
+            .valueAsDouble()
         
-        let currency = product
-            .attributeValues?[langCode]
-            .currency?
-            .stringValue
+        let currency = try? product
+            .attributeValues[langCode]?["currency"]?
+            .valueAsString()
         
         guard let title, let price, let image, let currency else { return nil }
         
-        let sticker = product
-            .attributeValues?[langCode]
-            .stickers?
-            .listValues?
+        let sticker = try? product
+            .attributeValues[langCode]?["stickers"]?
+            .valueAsList()
             .first
         
-        self.id = product.id
+        self.id = Int(product.id)
         self.title = title
         self.description = description ?? ""
         self.price = price
         self.sale = sale
         self.rate = rate ?? 5
-        self.image = image
+        self.image = URL(string: image)
         self.status = .init(from: product)
         self.currency = currency
         self.colors = colors?.compactMap { .init(from: $0) } ?? []

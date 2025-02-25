@@ -50,7 +50,7 @@ struct SupportView: View {
                     .frame(maxWidth: .infinity, alignment: .trailing)
                 }
             }
-            .overlay(alignment: .bottom) {
+            .overlay {
                 if let recaptcha = supportModel.recaptcha {
                     ReCaptchaViewControllerRepresentable(recaptcha: recaptcha) { [weak supportModel] token in
                         Task {

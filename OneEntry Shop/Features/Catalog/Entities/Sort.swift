@@ -6,14 +6,15 @@
 //
 
 import Foundation
-import OneEntry
+
+@preconcurrency import OneEntryShared
 
 struct Sort: Hashable, Sendable {
     var key: String
-    var direction: SortDirection
+    var direction: OneEntryShared.SortOrder
 }
 
 extension Sort {
     static let priceASC = Sort(key: "price", direction: .asc)
-    static let priceDESC = Sort(key: "price", direction: .desk)
+    static let priceDESC = Sort(key: "price", direction: .desc)
 }

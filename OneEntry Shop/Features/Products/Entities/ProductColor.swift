@@ -8,7 +8,8 @@
 
 import Foundation
 import SwiftUI
-import OneEntry
+
+import OneEntryShared
 
 struct ProductColor: Identifiable, Hashable, Sendable {
     var id: String { title }
@@ -19,8 +20,8 @@ struct ProductColor: Identifiable, Hashable, Sendable {
 }
 
 extension ProductColor {
-    init?(from list: OneEntryList) {
-        let hex = list.extended?.stringValue
+    init?(from list: ListRow) {
+        let hex = try? list.extended?.valueAsString()
         
         guard let hex else { return nil }
         

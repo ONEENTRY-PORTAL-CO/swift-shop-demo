@@ -8,9 +8,11 @@
 import Foundation
 import FetchingResult
 import SwiftyBeaver
-import OneEntry
 import Combine
 import SwiftUI
+
+@preconcurrency import OneEntryShared
+import OneEntryCatalog
 
 @MainActor
 final class SearchViewModel: ObservableObject {
@@ -49,9 +51,8 @@ final class SearchViewModel: ObservableObject {
     private func search(_ text: String) async {
         do {
             let langCode = Locale.selected.identifier
-            let result = try await CatalogService
-                .shared
-                .quickSearch(text, langCode: langCode)
+            let result = try await CatalogService.shared
+                .quickSearch(name: text, url: nil, langCode: langCode)
             
             let products = try await processSearching(result)
             
@@ -68,19 +69,20 @@ final class SearchViewModel: ObservableObject {
         }
     }
     
-    nonisolated private func processSearching(_ results: [OneEntrySearchProduct]) async throws -> [AnyProduct] {
+    nonisolated private func processSearching(_ results: [SearchProduct]) async throws -> [AnyProduct] {
         let langCode = Locale.selected.identifier
         
         let products: [AnyProduct] = await withTaskGroup(of: AnyProduct?.self) { group in
             for result in results {
+                let id = result.id
+                
                 group.addTask {
-                    let product = try? await CatalogService
-                        .shared
-                        .product(with: result.id, langCode: langCode)
+                    let product = try? await CatalogService.shared
+                        .product(id: id, langCode: langCode)
                     
                     guard let product else { return nil }
                     
-                    return .init(from: product)
+                    return nil
                 }
             }
             

@@ -6,7 +6,8 @@
 //
 
 import Foundation
-import OneEntry
+
+import OneEntryShared
 
 struct ProductStatus: Identifiable, Hashable, Sendable {
     var id: String
@@ -22,10 +23,10 @@ struct ProductStatus: Identifiable, Hashable, Sendable {
 
 // MARK: - Inits
 extension ProductStatus {
-    init(from product: OneEntryProduct) {
+    init(from product: Product) {
         let langCode = Locale.selected.identifier
         let identifier = product.statusIdentifier
-        let title = product.statusLocalizeInfos?[langCode]?.title
+        let title = product.statusLocalizeInfos[langCode]?.title
         
         guard let identifier, let title else { self = .unavailable; return }
         
