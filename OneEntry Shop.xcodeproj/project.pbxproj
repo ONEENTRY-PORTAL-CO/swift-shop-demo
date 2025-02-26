@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		7504EC622C81C86B003EC4AA /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 7504EC612C81C86B003EC4AA /* OneEntry */; };
 		75055A272CAEE99000DF188F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 75055A262CAEE99000DF188F /* GoogleService-Info.plist */; };
-		75088A092C270AEA003C6A17 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75088A082C270AEA003C6A17 /* OneEntry */; };
 		751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 751E98A32B984D230061A088 /* SDWebImageSVGCoder */; };
 		753616682C6CE19000B7DEBF /* Stripe in Frameworks */ = {isa = PBXBuildFile; productRef = 753616672C6CE19000B7DEBF /* Stripe */; };
 		7536166A2C6CE19000B7DEBF /* StripeApplePay in Frameworks */ = {isa = PBXBuildFile; productRef = 753616692C6CE19000B7DEBF /* StripeApplePay */; };
@@ -31,7 +30,6 @@
 		756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */ = {isa = PBXBuildFile; productRef = 756E7C562BC5B56500E11C4D /* HMToasts */; };
 		7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */ = {isa = PBXBuildFile; productRef = 7588CE172BA0740400DC7CAC /* FetchingResult */; };
 		75A524302C48266800B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A5242F2C48266800B81EF3 /* OneEntry */; };
-		75A524332C48273300B81EF3 /* OneEntry in Frameworks */ = {isa = PBXBuildFile; productRef = 75A524322C48273300B81EF3 /* OneEntry */; };
 		75B3BF3D2CEE41E70088A9B5 /* Configuration.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 75B3BF3C2CEE41E70088A9B5 /* Configuration.xcconfig */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */ = {isa = PBXBuildFile; productRef = 75CA03C62B9069C8005B1C0C /* SwiftyBeaver */; };
@@ -64,7 +62,6 @@
 				754AA9DC2D6DBEDE008C1760 /* OneEntryCore in Frameworks */,
 				7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */,
 				7547491A2CD51D1100E19B1E /* Lottie in Frameworks */,
-				75A524332C48273300B81EF3 /* OneEntry in Frameworks */,
 				754AA9E42D6DBEDE008C1760 /* OneEntryStorage in Frameworks */,
 				754AA9E02D6DBEDE008C1760 /* OneEntryOrders in Frameworks */,
 				754AA9E22D6DBEDE008C1760 /* OneEntryPages in Frameworks */,
@@ -72,7 +69,6 @@
 				754AA9D62D6DBEDE008C1760 /* OneEntryAttributesSets in Frameworks */,
 				75BC38972BADD672006440B8 /* Sliders in Frameworks */,
 				753616682C6CE19000B7DEBF /* Stripe in Frameworks */,
-				75088A092C270AEA003C6A17 /* OneEntry in Frameworks */,
 				7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */,
 				75A524302C48266800B81EF3 /* OneEntry in Frameworks */,
 				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
@@ -143,9 +139,7 @@
 				75BC38962BADD672006440B8 /* Sliders */,
 				756455E62BBAF54400A960BA /* Shimmer */,
 				756E7C562BC5B56500E11C4D /* HMToasts */,
-				75088A082C270AEA003C6A17 /* OneEntry */,
 				75A5242F2C48266800B81EF3 /* OneEntry */,
-				75A524322C48273300B81EF3 /* OneEntry */,
 				7559BD5D2C6385750090622D /* FirebaseMessaging */,
 				753616672C6CE19000B7DEBF /* Stripe */,
 				753616692C6CE19000B7DEBF /* StripeApplePay */,
@@ -549,10 +543,6 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = OneEntry;
 		};
-		75088A082C270AEA003C6A17 /* OneEntry */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = OneEntry;
-		};
 		751E98A32B984D230061A088 /* SDWebImageSVGCoder */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */;
@@ -645,10 +635,6 @@
 			productName = FetchingResult;
 		};
 		75A5242F2C48266800B81EF3 /* OneEntry */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = OneEntry;
-		};
-		75A524322C48273300B81EF3 /* OneEntry */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = OneEntry;
 		};

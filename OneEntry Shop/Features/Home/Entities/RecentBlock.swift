@@ -6,7 +6,8 @@
 //
 
 import Foundation
-import OneEntry
+
+import OneEntryShared
 
 struct RecentBlock: Identifiable {
     var id: Int
@@ -18,41 +19,38 @@ struct RecentBlock: Identifiable {
 }
 
 extension RecentBlock {
-    init?(from block: OneEntryBlock) {
+    init?(from block: Block) {
         guard let template = BlockTemplate(from: block), case .vertical = template else { return nil }
         
         let langCode = Locale.selected.identifier
         
-        let background = block
-            .attributeValues?[langCode]
-            .bg?
-            .imageValues?
+        let background = try? block
+            .attributeValues[langCode]?["bg"]?
+            .valueAsImages()
             .first?
             .downloadLink
         
         let title = block
-            .localizeInfos?[langCode]?
+            .localizeInfos[langCode]?
             .title
         
-        let content = block
-            .attributeValues?[langCode]
-            .item_img?
-            .imageValues?
+        let content = try? block
+            .attributeValues[langCode]?["item_img"]?
+            .valueAsImages()
             .first?
             .downloadLink
         
-        let sticker = block
-            .attributeValues?[langCode]
-            .stickers?
-            .listValues?
+        let sticker = try? block
+            .attributeValues[langCode]?["stickers"]?
+            .valueAsList()
             .first
         
         guard let background, let title, let content else { return nil }
                 
-        self.id = block.id
+        self.id = Int(block.id)
         self.title = title
-        self.background = background
-        self.content = content
+        self.background = URL(string: background)
+        self.content = URL(string: content)
         self.template = template
         
         if let sticker {

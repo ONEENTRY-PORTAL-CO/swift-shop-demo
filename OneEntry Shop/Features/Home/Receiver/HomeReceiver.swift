@@ -7,8 +7,9 @@
 
 import Foundation
 import SwiftyBeaver
-import OneEntry
 import FetchingResult
+
+@preconcurrency import OneEntryShared
 
 @MainActor
 final class HomeReceiver {
@@ -25,48 +26,45 @@ final class HomeReceiver {
     private func fetchImages() async {
         do {
             let langCode = Locale.selected.identifier
-            let block = try await BlocksService
-                .shared
-                .block("home_banner", langCode: langCode)
+            let block = try await BlockService.shared
+                .byMarker(marker: "home_banner", langCode: langCode)
                         
-            let lightBackground = block
-                .attributeValues?[langCode]
-                .banner?
-                .imageValues?
+            let lightBackground = try? block
+                .attributeValues[langCode]?["banner"]?
+                .valueAsImages()
                 .first
             
-            let darkBackground = block
-                .attributeValues?[langCode][dynamicMember: "banner-dark"]?
-                .imageValues?
+            let darkBackground = try? block
+                .attributeValues[langCode]?["banner-dark"]?
+                .valueAsImages()
                 .first
             
-            let lightLogo = block
-                .attributeValues?[langCode]
-                .logo?
-                .imageValues?
+            let lightLogo = try? block
+                .attributeValues[langCode]?["logo"]?
+                .valueAsImages()
                 .first
             
-            let darkLogo = block
-                .attributeValues?[langCode][dynamicMember: "logo-dark"]?
-                .imageValues?
+            let darkLogo = try? block
+                .attributeValues[langCode]?["logo-dark"]?
+                .valueAsImages()
                 .first
             
             var result = ImagesResult()
             
             if let lightBackground {
-                result.header.light = lightBackground.downloadLink
+                result.header.light = URL(string: lightBackground.downloadLink)
             }
             
             if let darkBackground {
-                result.header.dark = darkBackground.downloadLink
+                result.header.dark = URL(string: darkBackground.downloadLink)
             }
             
             if let darkLogo {
-                result.logo.dark = darkLogo.downloadLink
+                result.logo.dark = URL(string: darkLogo.downloadLink)
             }
             
             if let lightLogo {
-                result.logo.light = lightLogo.downloadLink
+                result.logo.light = URL(string: lightLogo.downloadLink)
             }
             
             images = .success(result)
@@ -83,16 +81,16 @@ final class HomeReceiver {
             let langCode = Locale.selected.identifier
             
             let recentBlock = try await PagesService.shared
-                .blocks(page: "home", langCode: langCode)
+                .blocks(url: "home", langCode: langCode)
             
-            async let recent = recentBlock
+            let recent = recentBlock
                 .compactMap { RecentBlock(from: $0) }
             
             async let categories = PagesService.shared
-                .children(for: "category", langCode: langCode)
+                .children(url: "category", langCode: langCode)
                 .compactMap { Category(from: $0) }
             
-            async let content = recentBlock
+            let content = recentBlock
                 .compactMap { ContentBlock(from: $0) }
             
             let result = try await ContentResult(

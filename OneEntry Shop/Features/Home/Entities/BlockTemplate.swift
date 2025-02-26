@@ -6,26 +6,25 @@
 //
 
 import Foundation
-import OneEntry
+
+import OneEntryShared
 
 enum BlockTemplate {
     case youtube(link: String)
     case horizontal(sticker: Sticker?)
     case vertical(sticker: Sticker?)
     
-    init?(from block: OneEntryBlock) {
+    init?(from block: Block) {
         guard let template = block.templateIdentifier else { return nil }
         
         let langCode = Locale.selected.identifier
-        let link = block
-            .attributeValues?[langCode]
-            .link?
-            .stringValue
+        let link = try? block
+            .attributeValues[langCode]?["link"]?
+            .valueAsString()
         
-        let stickerAttribute = block
-            .attributeValues?[langCode]
-            .stickers?
-            .listValues?
+        let stickerAttribute = try? block
+            .attributeValues[langCode]?["stickers"]?
+            .valueAsList()
             .first
         
         let sticker: Sticker? = stickerAttribute == nil ? nil : .init(from: stickerAttribute!)        

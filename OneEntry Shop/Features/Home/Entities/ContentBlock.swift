@@ -6,7 +6,8 @@
 //
 
 import Foundation
-import OneEntry
+
+import OneEntryShared
 
 struct ContentBlock: Identifiable {
     var id: Int
@@ -16,7 +17,7 @@ struct ContentBlock: Identifiable {
 }
 
 extension ContentBlock {
-    init?(from block: OneEntryBlock) {
+    init?(from block: Block) {
         guard let template = BlockTemplate(from: block) else { return nil }
         
         if case .vertical = template {
@@ -28,21 +29,19 @@ extension ContentBlock {
         let title: String? = if case .youtube(_) = template {
             ""
         } else {
-            block.attributeValues?[langCode]
-                .title?
-                .stringValue
+            try? block.attributeValues[langCode]?["title"]?
+                .valueAsString()
         }
                 
-        let image = block.attributeValues?[langCode]
-            .bg?
-            .imageValues?
+        let image = try? block.attributeValues[langCode]?["bg"]?
+            .valueAsImages()
             .first?
             .downloadLink
         
         guard let image, let title else { return nil }
         
-        self.id = block.id
-        self.image = image
+        self.id = Int(block.id)
+        self.image = URL(string: image)
         self.title = title
         self.template = template
     }

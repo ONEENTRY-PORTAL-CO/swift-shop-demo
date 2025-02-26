@@ -6,7 +6,8 @@
 //
 
 import Foundation
-import OneEntry
+
+import OneEntryShared
 
 struct Category: Identifiable, Equatable, Hashable {
     var id: String = UUID().uuidString
@@ -15,10 +16,10 @@ struct Category: Identifiable, Equatable, Hashable {
 }
 
 extension Category {
-    init?(from page: OneEntryPage) {
+    init?(from page: Page) {
         let langCode = Locale.selected.identifier
         
-        guard let title = page.localizeInfos?[langCode]?.title else { return nil }
+        guard let title = page.localizeInfos[langCode]?.title else { return nil }
         
         self.id = page.pageUrl
         self.url = page.pageUrl
