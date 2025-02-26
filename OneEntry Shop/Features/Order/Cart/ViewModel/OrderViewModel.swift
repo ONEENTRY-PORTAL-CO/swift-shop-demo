@@ -8,9 +8,12 @@
 import Foundation
 import SwiftyBeaver
 import HMToasts
-import OneEntry
 import UIKit
 import Combine
+
+@preconcurrency import OneEntryShared
+import OneEntryAuth
+import OneEntryCatalog
 
 @MainActor
 final class OrderViewModel: ObservableObject {
@@ -50,7 +53,7 @@ final class OrderViewModel: ObservableObject {
         
         NotificationCenter.default
             .publisher(for: UserViewModel.productDidChanged)
-            .compactMap { $0.object as? (id: Int, price: Double?, status: ProductNotification.Product.Status) }
+            .compactMap { $0.object as? (id: Int, price: Double?, status: SocketEvent.ProductStatus) }
             .sink { [weak self] notification in
                 self?.receive(notification)
             }
@@ -78,7 +81,7 @@ final class OrderViewModel: ObservableObject {
         )
     }
     
-    func receive(_ notification: (id: Int, price: Double?, status: ProductNotification.Product.Status)) {
+    func receive(_ notification: (id: Int, price: Double?, status: SocketEvent.ProductStatus)) {
         let key = cart.products.keys.first(where: { $0.id == notification.id })
         
         guard var key else { return }
@@ -107,14 +110,15 @@ final class OrderViewModel: ObservableObject {
     func fetch(replace: Bool = false) async {
         do {
             let langCode = Locale.selected.identifier
-            let user = try await AuthService.shared.user(state: User.State.self)
-            let cart = user.state.cart ?? []
+            let user = try await UserService.shared.me(langCode: langCode)
+            let state = try user.state(type: User.State.self)
+            let cart = state.cart ?? []
             
             let products = await withTaskGroup(of: (AnyProduct, Int)?.self, returning: [AnyProduct : Int].self) { group in
                 for item in cart {
                     group.addTask {
                         let product = try? await CatalogService.shared.product(
-                            with: item.id,
+                            id: Int32(item.id),
                             langCode: langCode
                         )
                         
@@ -151,16 +155,18 @@ final class OrderViewModel: ObservableObject {
         
         do {
             let langCode = Locale.selected.identifier
-            let user = try await AuthService.shared.user(state: User.State.self)
+            let user = try await UserService.shared.me(langCode: langCode)
+            let state = try user.state(type: User.State.self)
             let cart = cart.map { User.State.Cart(id: $0.key.id, quantity: $0.value) }
             
-            try await AuthService.shared.changeUser(
-                form: "reg",
+            try await UserService.shared.update(
+                formIdentifier: "reg",
                 langCode: langCode,
-                type: User.State.self,
-                state: .init(favorites: user.state.favorites, cart: cart)
+                perform: {
+                    State(User.State(favorites: state.favorites, cart: cart))
+                }
             )
-            
+                                    
             isChanged = false
         } catch {
             SwiftyBeaver.error(error.localizedDescription)
@@ -225,14 +231,20 @@ extension OrderViewModel {
              Let's use a filter, we will find it by SKU and convert it to a Swift model
              */
             let langCode = Locale.selected.identifier
-            let products = try await CatalogService.shared.products(page: "services", langCode: langCode) {
-                OneEntryFilter(
-                    attributeMarker: "service_sku",
-                    conditionMarker: .eq,
-                    conditionValue: "DW10"
+            let products = try await CatalogService.shared
+                .byPage(
+                    url: "services",
+                    langCode: langCode,
+                    filter: {
+                        ConditionBlock(
+                            attributeMarker: "service_sku",
+                            conditionMarker: .equals,
+                            conditionValue: AttributeValue(string: "DW10")
+                        )
+                    }
                 )
-            }
-            let product = products.items.first
+                        
+            let product = products.items().first
             
             guard let product, let delivery = Delivery(from: product) else { throw OrderError.deliveryDetailsError }
             

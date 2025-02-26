@@ -7,8 +7,9 @@
 
 import Foundation
 import StripePaymentSheet
-import OneEntry
 import SwiftyBeaver
+
+import OneEntryShared
 
 @MainActor
 extension PaymentSheet {

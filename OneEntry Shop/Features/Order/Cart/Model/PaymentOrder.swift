@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct PaymentOrder {
+struct PaymentOrder: Sendable {
     var date: Date
     var address: String
     var time: Delivery.Time

@@ -6,11 +6,17 @@
 //
 
 import Foundation
-import OneEntry
 import SwiftyBeaver
 import SwiftUI
 import HMToasts
+
+@preconcurrency import OneEntryShared
 @preconcurrency import StripePaymentSheet
+
+import OneEntryOrders
+import OneEntryForm
+import OneEntryAuth
+import OneEntryAttribute
 
 @MainActor
 final class StripeViewModel: ObservableObject {
@@ -69,27 +75,31 @@ final class StripeViewModel: ObservableObject {
         
         do {
             let langCode = Locale.selected.identifier
+            
             let details = try await OrdersService.shared
                 .create(
-                    storage: "order",
-                    form: "order",
-                    payment: "stripe",
-                    langCode: langCode
-                ) {
-                    FormDataContainer {
-                        FormData(marker: "order_address", value: details.address)
-                        FormData(type: \.date, marker: "date", value: .init(details.date))
-                        FormData(type: \.list, marker: "time2", value: [details.time.parent])
-                    }
-                    
-                    ProductsContainer {
-                        for (product, quantity) in details.cart {
-                            OrderProduct(id: product.id, quantity: quantity)
+                    marker: "order",
+                    formIdentifier: "order",
+                    paymentAccountIdentifier: "stripe",
+                    langCode: langCode,
+                    perform: {
+                        FormDataContainer {
+                            Locale("en_US") {
+                                FormData(marker: "order_address", attribute: .init(string: details.address))
+                                FormData(marker: "date", attribute: .init(date: details.date))
+                                FormData(marker: "time2", attribute: .init(row: details.time.parent))
+                            }
+                        }
+                        
+                        ProductsContainer {
+                            for (product, quantity) in details.cart {
+                                OrderProduct(id: Int32(product.id), quantity: Int32(quantity))
+                            }
                         }
                     }
-                }
+                )
             
-            await pay(order: details.id)
+            await pay(order: Int(details.id))
             
         } catch {
             SwiftyBeaver.error("Failed to generate Stripe intent: \(error)")
@@ -106,9 +116,9 @@ final class StripeViewModel: ObservableObject {
     
     func pay(order id: Int) async {
         do {
-            async let account = PaymentService.shared.connected
-            async let session = PaymentService.shared
-                .createSession(order: id, type: .intent)
+            async let account = PaymentsService.shared.connected()
+            async let session = PaymentsService.shared
+                .purchase(orderId: Int32(id), type: .intent, automaticTaxEnabled: false)
             
             var configuration = PaymentSheet.Configuration()
             configuration.merchantDisplayName = "OneEntry"

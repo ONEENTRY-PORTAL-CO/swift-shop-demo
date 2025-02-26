@@ -6,20 +6,21 @@
 //
 
 import Foundation
-import OneEntry
+
+@preconcurrency import OneEntryShared
 
 extension Delivery {
-    struct Time: Identifiable, Hashable {
+    struct Time: Identifiable, Hashable, Sendable {
         var id: String
         var name: String
         var status: Status
-        var parent: OneEntryList
+        var parent: ListRow
     }
 }
 
 extension Delivery.Time {
-    init?(from item: OneEntryList) {
-        let extended = item.extended?.stringValue
+    init?(from item: ListRow) {
+        let extended = try? item.extended?.valueAsString()
         
         guard let extended, let status = Status(rawValue: extended) else { return nil }
         

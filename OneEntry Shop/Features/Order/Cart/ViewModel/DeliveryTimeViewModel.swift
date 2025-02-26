@@ -6,9 +6,11 @@
 //
 
 import Foundation
-import OneEntry
 import SwiftyBeaver
 import HMToasts
+
+import OneEntryShared
+import OneEntryAttributesSets
 
 @MainActor
 final class DeliveryTimeViewModel: ObservableObject {
@@ -17,10 +19,12 @@ final class DeliveryTimeViewModel: ObservableObject {
     func fetch() async {
         do {
             let langCode = Locale.selected.identifier
-            let attribute = try await AttributesService.shared
-                .attribute(with: "time2", from: "order", langCode: langCode)
+            let attribute = try await AttributesSetsService.shared
+                .attribute(setMarker: "order", attributeMarker: "time2", langCode: langCode)
             
-            times = attribute.listTitles.compactMap { .init(from: $0) }
+            guard case .list(let list) = attribute else { throw NSError(domain: "Unknown attribute type", code: 500) }
+            
+            times = list.listTitles.compactMap { .init(from: $0) }
         } catch {
             SwiftyBeaver.error(error)
             

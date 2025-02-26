@@ -6,7 +6,8 @@
 //
 
 import Foundation
-import OneEntry
+
+import OneEntryShared
 
 struct Delivery: Identifiable, Hashable {
     var id: Int
@@ -38,33 +39,31 @@ extension Delivery {
         )
     }
     
-    init?(from product: OneEntryProduct) {
+    init?(from product: Product) {
         let langCode = Locale.selected.identifier
         
         let title = product
-            .localizeInfos?[langCode]?
+            .localizeInfos[langCode]?
             .title
         
-        let image = product
-            .attributeValues?[langCode]
-            .pic?
-            .imageValues?
+        let image = try? product
+            .attributeValues[langCode]?["pic"]?
+            .valueAsImages()
             .first?
             .downloadLink
         
-        let currency = product
-            .attributeValues?[langCode]
-            .service_currency?
-            .stringValue
+        let currency = try? product
+            .attributeValues[langCode]?["service_currency"]?
+            .valueAsString()
         
         let price = product.price
         
         guard let title, let image, let price, let currency else { return nil }
         
-        self.id = product.id
+        self.id = Int(product.id)
         self.title = title
-        self.image = image
-        self.price = price
+        self.image = URL(string: image)
+        self.price = price.doubleValue
         self.currency = currency
     }
 }
