@@ -11,6 +11,10 @@ import HMToasts
 import Combine
 import FirebaseMessaging
 
+@preconcurrency import OneEntryShared
+import OneEntryAuth
+import OneEntryForm
+
 @MainActor
 final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
     @Published var email = ""
@@ -93,22 +97,24 @@ final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
             let phone = unformattedPhone.isEmpty ? "+00000000000" : unformattedPhone
             
             let langCode = Locale.selected.identifier
-            try await AuthService.shared.signUp(marker: "email", form: "reg", langCode: langCode) {
+            try await AuthProviderService.shared.signUp(marker: "email", formIdentifier: "reg", langCode: langCode) {
                 AuthDataContainer {
                     AuthData(marker: "email_reg", value: email)
                     AuthData(marker: "password_reg", value: password)
                 }
                 
                 FormDataContainer {
-                    FormData(marker: "email_notifications", value: email)
-                    FormData(marker: "name_reg", value: name)
-                    
-                    if !unformattedPhone.isEmpty {
-                        FormData(marker: "phone_reg", value: phone)
-                    }
-                    
-                    if !address.isEmpty {
-                        FormData(marker: "address_reg", value: address)
+                    Locale(langCode) {
+                        FormData(marker: "email_notifications", attribute: AttributeValue(string: email))
+                        FormData(marker: "name_reg", attribute: AttributeValue(string: name))
+                        
+                        if !unformattedPhone.isEmpty {
+                            FormData(marker: "phone_reg", attribute: AttributeValue(string: phone))
+                        }
+                        
+                        if !address.isEmpty {
+                            FormData(marker: "address_reg", attribute: AttributeValue(string: address))
+                        }
                     }
                 }
                 
@@ -119,11 +125,12 @@ final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
                 )
             }
             
-            let provider = try? await AuthService.shared.provider(with: "email", langCode: langCode)
+            let provider = try? await AuthProviderService.shared
+                .userAuthProvider(marker: "email", langCode: langCode)
             
             if let config = provider?.config {
-                codeLifetime = config.systemCodeTlsSec
-                codeLength = config.systemCodeLength
+                codeLifetime = Int(config.systemCodeTlsSec)
+                codeLength = Int(config.systemCodeLength)
             }
             
             navigate = true

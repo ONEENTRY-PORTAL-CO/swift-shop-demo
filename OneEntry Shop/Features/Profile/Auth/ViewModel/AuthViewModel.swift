@@ -11,6 +11,9 @@ import SwiftyBeaver
 import FetchingResult
 import SwiftUI
 
+@preconcurrency import OneEntryShared
+import OneEntryAuth
+
 @MainActor
 final class AuthViewModel: ObservableObject {
     @Published private(set) var user: AuthState = .loading
@@ -45,7 +48,8 @@ final class AuthViewModel: ObservableObject {
         self.user = .loading
         
         do {
-            let user = try await AuthService.shared.user(state: User.State.self)
+            let langCode = Locale.selected.identifier
+            let user = try await UserService.shared.me(langCode: langCode)
                                     
             self.user = try .authenticated(.init(from: user))
         } catch {

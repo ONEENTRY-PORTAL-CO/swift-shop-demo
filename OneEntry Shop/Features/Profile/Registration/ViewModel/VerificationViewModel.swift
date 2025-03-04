@@ -11,6 +11,10 @@ import Combine
 import HMToasts
 import SwiftUI
 
+@preconcurrency import OneEntryShared
+import OneEntryAuth
+import OneEntryForm
+
 @MainActor
 final class VerificationViewModel: ObservableObject, LocalizationObject {
     let identifier: String
@@ -63,22 +67,24 @@ final class VerificationViewModel: ObservableObject, LocalizationObject {
         loading = true
         
         do {
-            let success = try await AuthService.shared.activate(user: identifier, code: code, with: "email")
+            let langCode = Locale.selected.identifier
             
-            if !success {
-                throw VerificationError.activationFailed
-            }
-            
+            try await AuthProviderService.shared.activate(
+                marker: "email",
+                userIdentifier: identifier,
+                code: code
+            )
+                                    
             withAnimation {
                 border = .init(.green)
             }
             
-            try await AuthService.shared.auth("email") {
+            try await AuthProviderService.shared.auth(marker: "email") {
                 AuthData(marker: "email_reg", value: email)
                 AuthData(marker: "password_reg", value: password)
             }
             
-            let user = try await AuthService.shared.user(state: User.State.self)
+            let user = try await UserService.shared.me(langCode: langCode)
             let decrypted = try User(from: user)
             
             NotificationCenter.default.post(
@@ -114,7 +120,7 @@ final class VerificationViewModel: ObservableObject, LocalizationObject {
             
             let email = identifier
             
-            try await AuthService.shared.generateCode(email, event: "reg", with: "email")
+            try await AuthProviderService.shared.generateCode(marker: email, userIdentifier: "reg", eventIdentifier: "email")
             
             Toast.shared.present(
                 title: "New code successfully sent",

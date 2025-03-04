@@ -7,6 +7,9 @@
 
 import Foundation
 
+import OneEntryShared
+import OneEntryAuth
+
 struct User: Identifiable, Hashable {
     var id: Int
     var name: String
@@ -52,33 +55,33 @@ extension User {
     
     /// Преобразуем "некрасивые" данные OneEntry в более удобные формат
     /// - Parameter user: Модель данных OneEntry
-    init(from user: OneEntry.User<State>) throws {
-        let name = user
+    init(from user: OneEntryShared.User) throws {
+        let name = try user
             .formData.first?
             .value
-            .name_reg?
-            .stringValue
+            .first { $0.marker == "name_reg" }?
+            .valueAsString()
         
-        let phone = user
+        let phone = try user
             .formData.first?
             .value
-            .phone_reg?
-            .stringValue ?? ""
+            .first { $0.marker == "phone_reg" }?
+            .valueAsString() ?? ""
         
-        let address = user
+        let address = try user
             .formData.first?
             .value
-            .address_reg?
-            .stringValue
+            .first { $0.marker == "address_reg" }?
+            .valueAsString()
         
         guard let name else { throw UserError.decrypted }
         
-        self.id = user.id
+        self.id = Int(user.id)
         self.name = name
         self.email = user.identifier
         self.phone = phone == "+00000000000" ? "" : phone
         self.address = address
-        self.state = user.state
+        self.state = try user.state()
     }
 }
 

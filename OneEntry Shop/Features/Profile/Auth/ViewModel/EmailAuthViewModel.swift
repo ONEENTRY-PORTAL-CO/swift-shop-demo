@@ -10,6 +10,9 @@ import HMToasts
 import SwiftyBeaver
 import Combine
 
+@preconcurrency import OneEntryShared
+import OneEntryAuth
+
 @MainActor
 final class EmailAuthViewModel: ObservableObject {
     @Published var email = ""
@@ -44,12 +47,13 @@ final class EmailAuthViewModel: ObservableObject {
         loading = true
         
         do {
-            try await AuthService.shared.auth("email") {
+            let langCode = Locale.selected.identifier
+            try await AuthProviderService.shared.auth(marker: "email") {
                 AuthData(marker: "email_reg", value: email)
                 AuthData(marker: "password_reg", value: password)
             }
             
-            let user = try await AuthService.shared.user(state: User.State.self)
+            let user = try await UserService.shared.me(langCode: langCode)
             let decrypted = try User(from: user)
             
             Toast.shared.present(
