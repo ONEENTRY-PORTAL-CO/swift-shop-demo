@@ -9,7 +9,6 @@ import Foundation
 import SwiftyBeaver
 import Combine
 import HMToasts
-import OneEntry
 import SwiftUI
 
 @MainActor

@@ -7,23 +7,25 @@
 
 import Foundation
 import SwiftyBeaver
-import OneEntry
 import HMToasts
+
+@preconcurrency import OneEntryShared
+import OneEntryOrders
 
 @MainActor
 final class OrdersViewModel: PaginationObject<Order>, ObservableObject {
     override func newPage() async throws -> (total: Int, items: [Order]) {
         let langCode = Locale.selected.identifier
         let result = try await OrdersService.shared
-            .orders(
-                storage: "order",
-                offset: offset,
-                limit: limit,
+            .all(
+                marker: "order",
+                offset: Int32(offset),
+                limit: Int32(limit),
                 langCode: langCode
             )
         
-        let orders = result.items.compactMap { Order(from: $0) }
+        let orders = result.items().compactMap { Order(from: $0) }
         
-        return (result.total, orders)
+        return (Int(result.total), orders)
     }
 }

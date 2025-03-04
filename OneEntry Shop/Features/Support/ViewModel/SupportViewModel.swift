@@ -9,7 +9,6 @@ import Foundation
 import SwiftUI
 import SwiftyBeaver
 import HMToasts
-import OneEntry
 
 extension OneEntryList: @retroactive Hashable {
     public static func == (lhs: OneEntry.OneEntryList, rhs: OneEntry.OneEntryList) -> Bool {

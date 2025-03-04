@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import OneEntry
 
 struct User: Identifiable, Hashable {
     var id: Int

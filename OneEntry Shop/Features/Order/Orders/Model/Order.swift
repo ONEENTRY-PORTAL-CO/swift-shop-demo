@@ -7,13 +7,14 @@
 
 import Foundation
 import SwiftUI
-import OneEntry
+
+import OneEntryShared
 
 struct Order: Identifiable, Hashable {
     var id: Int
     var status: Status
     var products: [Product]
-    var delivery: Date
+    var delivery: Foundation.Date
     var address: String
     var currency: String
     var total: Double
@@ -21,15 +22,21 @@ struct Order: Identifiable, Hashable {
 }
 
 extension Order {
-    init?(from order: OneEntry.Order) {
+    init?(from order: OneEntryShared.Order) {
         let status = Status(rawValue: order.statusIdentifier)
-        let delivery = order.formData.date?.dateValue?.date
-        let address = order.formData.order_address?.stringValue
+        let delivery = try? order.formData
+            .first { $0.marker == "date" }?
+            .valueAsFoundationDate()
+        
+        let address = try? order.formData
+            .first { $0.marker == "order_address" }?
+            .valueAsString()
+            
         let total = Double(order.totalSum)
         
         guard let status, let delivery, let address, let total else { return nil }
         
-        self.id = order.id
+        self.id = Int(order.id)
         self.status = status
         self.products = order.products.map { .init(from: $0) }
         self.delivery = delivery
@@ -41,15 +48,15 @@ extension Order {
 }
 
 extension Order.Product {
-    init(from product: OneEntry.Order.Product) {
-        self.id = product.id
+    init(from product: OneEntryShared.Order.Product) {
+        self.id = Int(product.id)
         self.title = product.title
         self.price = product.price
         self.sku = product.sku
-        self.quantity = product.quantity
+        self.quantity = Int(product.quantity)
         
         if let link = product.previewImage?.first?.downloadLink {
-            self.image = link
+            self.image = URL(string: link)
         }
     }
 }

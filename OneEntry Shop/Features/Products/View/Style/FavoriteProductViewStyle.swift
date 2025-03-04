@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import OneEntry
 
 extension ProductViewStyle where Self == FavoriteProductViewStyle {
     static var favorite: Self { .init() }

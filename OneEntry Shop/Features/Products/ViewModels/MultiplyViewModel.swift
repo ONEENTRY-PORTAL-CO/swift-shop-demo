@@ -7,23 +7,25 @@
 
 import Foundation
 import SwiftyBeaver
-import OneEntry
 import SwiftUI
+
+@preconcurrency import OneEntryShared
+import OneEntryCatalog
 
 @MainActor
 final class MultiplyViewModel: ObservableObject {
-    @Published var set: Result<ProductSet, Error>? = nil
+    @Published var set: Swift.Result<ProductSet, Error>? = nil
     
     func fetch(for product: some ProductType) async {
         do {
             let langCode = Locale.selected.identifier
-            let blocks = try await CatalogService.shared.blocks(for: product.id)
+            let blocks = try await CatalogService.shared.blocks(id: Int32(product.id))
             let multiply = blocks.first { $0.templateIdentifier == "together" }
             
             guard let multiply else { throw MultipleError.multiplyBlockNotFound }
-            guard let id = multiply.customSettings.condition.ids?.first else { throw MultipleError.setProductIdentifierNotFound }
+            guard let id = multiply.customSettings?.condition.ids?.first else { throw MultipleError.setProductIdentifierNotFound }
             
-            let set = try await CatalogService.shared.product(with: id, langCode: langCode)
+            let set = try await CatalogService.shared.product(id: id.int32Value, langCode: langCode)
             
             guard let decoded = ProductSet(from: set) else { throw MultipleError.setProductDecodedFailed }
             

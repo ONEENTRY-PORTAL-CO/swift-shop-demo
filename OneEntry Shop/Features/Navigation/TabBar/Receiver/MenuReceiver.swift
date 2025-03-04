@@ -9,7 +9,6 @@ import Foundation
 import FetchingResult
 import SwiftyBeaver
 import Combine
-import OneEntry
 
 @MainActor
 final class MenuReceiver {

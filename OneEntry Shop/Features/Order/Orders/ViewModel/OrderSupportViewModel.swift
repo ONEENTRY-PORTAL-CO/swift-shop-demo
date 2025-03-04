@@ -7,7 +7,6 @@
 
 import Foundation
 import SwiftyBeaver
-import OneEntry
 import HMToasts
 import SwiftUI
 import Combine

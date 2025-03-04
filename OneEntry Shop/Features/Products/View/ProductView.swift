@@ -7,7 +7,6 @@
 //
 
 import SwiftUI
-import OneEntry
 import SDWebImageSwiftUI
 import SwiftData
 import Shimmer

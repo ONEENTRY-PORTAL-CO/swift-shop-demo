@@ -8,7 +8,6 @@
 
 import SwiftUI
 import SDWebImageSwiftUI
-import OneEntry
 
 struct RecentProductView: View {
     var block: RecentBlock

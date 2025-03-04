@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import OneEntry
 import SwiftyBeaver
 import SDWebImage
 import SDWebImageSVGCoder

@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import OneEntry
 
 extension ProductViewStyle where Self == CartProductViewStyle {
     static func cart(quantity: Int) -> Self { .init(quantity: quantity) }

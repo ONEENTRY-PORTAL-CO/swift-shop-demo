@@ -7,7 +7,9 @@
 
 import Foundation
 import SwiftyBeaver
-import OneEntry
+
+@preconcurrency import OneEntryShared
+import OneEntryCatalog
 
 @MainActor
 final class FeaturedProductsViewModel: PaginationObject<AnyProduct>, ObservableObject {
@@ -19,21 +21,22 @@ final class FeaturedProductsViewModel: PaginationObject<AnyProduct>, ObservableO
     
     override func newPage() async throws -> (total: Int, items: [AnyProduct]) {
         let langCode = Locale.selected.identifier
-        let blocks = try await CatalogService.shared.blocks(for: parent.id)
+        let blocks = try await CatalogService.shared.blocks(id: Int32(parent.id))
         let featuredBlock = blocks.first(where: { $0.templateIdentifier == "similiar" })
         
         guard let featuredBlock else { throw FetchingError.featuredBlockNotFound }
         
-        let result = try await BlocksService.shared.similarProducts(
-            featuredBlock.identifier,
-            offset: offset,
-            limit: limit,
-            langCode: langCode
-        )
+        let result = try await CatalogService.shared
+            .similarByBlock(
+                marker: featuredBlock.identifier,
+                offset: Int32(offset),
+                limit: Int32(limit),
+                langCode: langCode
+            )
+                    
+        let products = result.items().compactMap { AnyProduct(from: $0) }
         
-        let products = result.items.compactMap { AnyProduct(from: $0) }
-        
-        return (result.total, products)
+        return (Int(result.total), products)
     }
 }
 

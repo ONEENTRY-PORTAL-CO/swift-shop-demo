@@ -6,7 +6,8 @@
 //
 
 import Foundation
-import OneEntry
+
+import OneEntryShared
 
 struct ProductSet: Identifiable {
     var id: Int
@@ -29,17 +30,15 @@ struct ProductSet: Identifiable {
 }
 
 extension ProductSet: ProductType {
-    init?(from product: OneEntryProduct) {
+    init?(from product: Product) {
         let langCode = Locale.selected.identifier
         let parent = AnyProduct(from: product)
         
-        let images = product.attributeValues?[langCode]
-            .more_pic?
-            .imageValues
+        let images = try? product.attributeValues[langCode]?["more_pic"]?
+            .valueAsImages()
         
-        let sale = product.attributeValues?[langCode]
-            .sale?
-            .doubleValue
+        let sale = try? product.attributeValues[langCode]?["sale"]?
+            .valueAsDouble()
         
         guard let parent, let images, let sale, images.count >= 2 else { return nil }
         
@@ -55,8 +54,8 @@ extension ProductSet: ProductType {
             colors: parent.colors,
             status: parent.status,
             images: .init(
-                first: images[0].downloadLink,
-                second: images[1].downloadLink
+                first: URL(string: images[0].downloadLink),
+                second: URL(string: images[1].downloadLink)
             ),
             sale: sale
         )

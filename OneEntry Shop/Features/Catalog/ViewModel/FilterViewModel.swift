@@ -8,7 +8,6 @@
 import Foundation
 import SwiftyBeaver
 import Combine
-import OneEntry
 import FetchingResult
 import SwiftUI
 

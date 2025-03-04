@@ -10,7 +10,6 @@ import Combine
 import SwiftUI
 import SwiftyBeaver
 import HMToasts
-import OneEntry
 
 @MainActor
 class UserUpdatingViewModel: PhoneViewModel {

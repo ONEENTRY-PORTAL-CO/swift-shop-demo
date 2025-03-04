@@ -8,9 +8,11 @@
 import Foundation
 import FetchingResult
 import SwiftyBeaver
-import OneEntry
 import SwiftUI
 import Combine
+
+@preconcurrency import OneEntryShared
+import OneEntryCatalog
 
 @MainActor
 final class ProductViewModel: ObservableObject {
@@ -43,8 +45,17 @@ final class ProductViewModel: ObservableObject {
         do {
             let langCode = Locale.selected.identifier
             let similar = try await CatalogService.shared
-                .relatedProducts(product: product.id, langCode: langCode)
-                .items
+                .related(
+                    id: Int32(product.id),
+                    offset: 0,
+                    limit: 30,
+                    templateMarker: nil,
+                    statusMarker: nil,
+                    sortKey: nil,
+                    sortOrder: .desc,
+                    langCode: langCode
+                )
+                .items()
                 .compactMap { AnyProduct(from: $0) }
             
             withAnimation {

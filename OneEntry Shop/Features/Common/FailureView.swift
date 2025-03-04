@@ -8,7 +8,8 @@
 
 import SwiftUI
 import SDWebImageSwiftUI
-import OneEntry
+
+//import OneEntryShared
 
 struct FailureView: View {
     let error: any Error
@@ -25,17 +26,17 @@ struct FailureView: View {
                     .fontWeight(.semibold)
                     .multilineTextAlignment(.center)
                 
-                if let error = error as? OneEntryError,
-                   let page = error.pageData,
-                   let attribute = page.attributeValues?[locale.identifier].image,
-                   let url = attribute.imageValues?.first?.downloadLink {
-
-                    WebImage(url: url)
-                        .resizable()
-                        .renderingMode(.template)
-                        .scaledToFit()
-                        .frame(maxWidth: 200)
-                }
+//                if let error = error as? OneEntryException,
+//                   let page = error.pageData,
+//                   let attribute = page.attributeValues?[locale.identifier].image,
+//                   let url = attribute.imageValues?.first?.downloadLink {
+//
+//                    WebImage(url: url)
+//                        .resizable()
+//                        .renderingMode(.template)
+//                        .scaledToFit()
+//                        .frame(maxWidth: 200)
+//                }
             }
             .padding()
             .clipShape(RoundedRectangle(cornerRadius: 25.0))

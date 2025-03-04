@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import OneEntry
 import TipKit
 import SwiftyBeaver
 import SDWebImageSVGCoder

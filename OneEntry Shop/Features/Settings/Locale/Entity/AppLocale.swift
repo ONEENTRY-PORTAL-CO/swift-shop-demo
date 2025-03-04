@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import OneEntry
 import SwiftUI
 
 extension EnvironmentValues {

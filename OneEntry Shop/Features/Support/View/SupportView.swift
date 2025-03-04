@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import OneEntry
 import HMToasts
 
 struct SupportView: View {
