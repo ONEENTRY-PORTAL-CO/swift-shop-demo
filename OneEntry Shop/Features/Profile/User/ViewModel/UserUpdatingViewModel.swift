@@ -11,6 +11,10 @@ import SwiftUI
 import SwiftyBeaver
 import HMToasts
 
+@preconcurrency import OneEntryShared
+import OneEntryAuth
+import OneEntryForm
+
 @MainActor
 class UserUpdatingViewModel: PhoneViewModel {
     @Published var name = ""
@@ -104,7 +108,7 @@ class UserUpdatingViewModel: PhoneViewModel {
         
         do {
             let langCode = Locale.selected.identifier
-            try await AuthService.shared.changeUser(form: "reg", langCode: langCode) {
+            try await UserService.shared.update(formIdentifier: "reg", langCode: langCode) {
                 AuthDataContainer {
                     if emailChanged {
                         AuthData(marker: "email_reg", value: email)
@@ -112,15 +116,17 @@ class UserUpdatingViewModel: PhoneViewModel {
                 }
                 
                 FormDataContainer {
-                    FormData(marker: "name_reg", value: name)
-                    FormData(marker: "address_reg", value: address)
-                    
-                    if !unformattedPhone.isEmpty && phoneChanged {
-                        FormData(marker: "phone_reg", value: unformattedPhone)
-                    }
-                    
-                    if emailChanged {
-                        FormData(marker: "email_notifications", value: email)
+                    Locale(langCode) {
+                        FormData(marker: "name_reg", attribute: AttributeValue(string: name))
+                        FormData(marker: "address_reg", attribute: AttributeValue(string: address))
+                        
+                        if !unformattedPhone.isEmpty && phoneChanged {
+                            FormData(marker: "phone_reg", attribute: AttributeValue(string: unformattedPhone))
+                        }
+                        
+                        if emailChanged {
+                            FormData(marker: "email_notifications", attribute: AttributeValue(string: email))
+                        }
                     }
                 }
             }

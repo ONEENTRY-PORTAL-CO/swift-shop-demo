@@ -10,14 +10,19 @@ import SwiftyBeaver
 import HMToasts
 import FirebaseMessaging
 
+@preconcurrency import OneEntryShared
+import OneEntryAuth
+import OneEntryEvents
+import OneEntryForm
+
 @MainActor
 final class UserViewModel: UserUpdatingViewModel {
-    let socketTask: Task<Void, Never>
+    let socketTask: Task<Void, Error>
     
     override init(_ user: User) {
-        socketTask = .detached {
-            for await notification in EventsService.shared.notifications {
-                let price = notification.product.attributes.price?.doubleValue
+        socketTask = Task {
+            for try await notification in EventsService.shared.notifications {
+                let price = try? notification.product.attributes["price"]?.valueAsDouble()
                 let status = notification.product.status
                 let id = notification.product.id
                 let object = (id, price, status)
@@ -56,7 +61,7 @@ final class UserViewModel: UserUpdatingViewModel {
         loading = true
         
         do {
-            try await AuthService.shared.logout()
+            try await AuthProviderService.shared.logout()
         } catch {
             SwiftyBeaver.error(error)
             
@@ -83,9 +88,11 @@ final class UserViewModel: UserUpdatingViewModel {
         
         do {
             let langCode = Locale.selected.identifier
-            
-            try await FormsService.shared.sendData(with: "remove_user", locale: langCode) {
-                FormData(marker: "email", value: user.email)
+                                                            
+            try await FormsService.shared.sendData(formIdentifier: "remove_user") {
+                Locale(langCode) {
+                    FormData(marker: "email", attribute: AttributeValue(string: user.email))
+                }
             }
         } catch {
             SwiftyBeaver.error(error)
@@ -103,9 +110,9 @@ final class UserViewModel: UserUpdatingViewModel {
             let langCode = Locale.selected.identifier
             let service = EventsService.shared
             
-            async let statusInStock: () = service.subscribe(event: "catalog_event", product: id, locale: langCode)
-            async let statusOutOfStock: () = service.subscribe(event: "status_out_of_stock", product: id, locale: langCode)
-            async let price: () = service.subscribe(event: "product_price", product: id, locale: langCode)
+            async let statusInStock: () = service.subscribeToProduct(id: Int32(id), marker: "catalog_event", langCode: langCode)
+            async let statusOutOfStock: () = service.subscribeToProduct(id: Int32(id), marker: "status_out_of_stock", langCode: langCode)
+            async let price: () = service.subscribeToProduct(id: Int32(id), marker: "product_price", langCode: langCode)
             
             let _ = try await (statusInStock, statusOutOfStock, price)                        
         } catch {
@@ -118,9 +125,9 @@ final class UserViewModel: UserUpdatingViewModel {
             let langCode = Locale.selected.identifier
             let service = EventsService.shared
             
-            async let statusInStock: () = service.unsubscribe(event: "catalog_event", product: id, locale: langCode)
-            async let statusOutOfStock: () = service.unsubscribe(event: "status_out_of_stock", product: id, locale: langCode)
-            async let price: () = service.unsubscribe(event: "product_price", product: id, locale: langCode)
+            async let statusInStock: () = service.unsubscribeFromProduct(id: Int32(id), marker: "catalog_event", langCode: langCode)
+            async let statusOutOfStock: () = service.unsubscribeFromProduct(id: Int32(id), marker: "status_out_of_stock", langCode: langCode)
+            async let price: () = service.unsubscribeFromProduct(id: Int32(id), marker: "product_price", langCode: langCode)
             
             let _ = try await (statusInStock, statusOutOfStock, price)
         } catch {
