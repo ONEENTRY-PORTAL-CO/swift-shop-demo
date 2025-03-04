@@ -9,6 +9,9 @@ import Foundation
 import SwiftyBeaver
 import HMToasts
 
+import OneEntryShared
+import OneEntryAttributesSets
+
 @MainActor
 protocol LocalizationObject: AnyObject {
     var localizations: [String : String] { get set }
@@ -21,13 +24,13 @@ extension LocalizationObject {
     func fetchLocalizations(from set: String) async {
         do {
             let langCode = Locale.selected.identifier
-            let attributes = try await AttributesService.shared.attributes(
-                from: set,
+            let attributes = try await AttributesSetsService.shared.attributes(
+                marker: set,
                 langCode: langCode
             )
             
             let localizations: [(String, String)] = attributes.compactMap {
-                guard let title = $0.localizeInfos?.title else { return nil }
+                guard let title = $0.localizeInfos.title else { return nil }
                 
                 return ($0.marker, title)
             }

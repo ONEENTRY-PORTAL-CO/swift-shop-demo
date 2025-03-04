@@ -9,13 +9,15 @@ import Foundation
 import FetchingResult
 import SwiftyBeaver
 
+@preconcurrency import OneEntryShared
+
 @MainActor
 final class LocalesReceiver {
     @Published private(set) var result: FetchingResult<[AppLocale]> = .loading
     
     func fetch() async {
         do {
-            let locales = try await ProjectService.shared.activeLocales
+            let locales = try await LocalesService.shared.active()
             
             result = .success(locales.map { .init(from: $0) })
         } catch {

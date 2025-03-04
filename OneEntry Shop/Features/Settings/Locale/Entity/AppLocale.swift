@@ -8,6 +8,8 @@
 import Foundation
 import SwiftUI
 
+import OneEntryShared
+
 extension EnvironmentValues {
     @Entry var locales: [AppLocale] = []
 }
@@ -20,8 +22,8 @@ struct AppLocale: Identifiable, Hashable {
 }
 
 extension AppLocale {
-    init(from locale: OneEntryLocale) {
-        self.id = locale.id
+    init(from locale: OneEntryShared.Locale) {
+        self.id = Int(locale.id)
         self.name = locale.name
         self.code = locale.code
         self.image = locale.image

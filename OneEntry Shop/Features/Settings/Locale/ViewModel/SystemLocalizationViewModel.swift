@@ -9,6 +9,8 @@ import Foundation
 import SwiftyBeaver
 import HMToasts
 
+@preconcurrency import OneEntryShared
+
 @MainActor
 final class SystemLocalizationViewModel: ObservableObject, LocalizationObject {
     @Published var localizations: [String : String] = [:]
@@ -18,10 +20,10 @@ final class SystemLocalizationViewModel: ObservableObject, LocalizationObject {
         
         do {
             let langCode = Locale.selected.identifier
-            let block = try await BlocksService.shared.block("system_content", langCode: langCode)
-            let attributes = block.attributeValues?[langCode]
+            let block = try await BlockService.shared.byMarker(marker: "system_content", langCode: langCode)
+            let attributes = block.attributeValues[langCode]
             let mapped: [(String, String)]? = attributes?.compactMap {
-                guard let string = $0.value.stringValue else { return nil }
+                guard let string = try? $0.value.valueAsString() else { return nil }
                 
                 return ($0.key, string)
             }
