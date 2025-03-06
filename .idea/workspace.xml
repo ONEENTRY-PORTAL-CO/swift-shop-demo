@@ -5,7 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0bc425b1-f80b-4305-a8b1-5f8b4a77c376" name="Changes" comment="README .xcconfig">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OneEntry Shop.xcodeproj/xcuserdata/artur.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" beforeDir="false" afterPath="$PROJECT_DIR$/OneEntry Shop.xcodeproj/xcuserdata/artur.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OneEntry Shop/Features/Navigation/TabBar/Receiver/MenuReceiver.swift" beforeDir="false" afterPath="$PROJECT_DIR$/OneEntry Shop/Features/Navigation/TabBar/Receiver/MenuReceiver.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OneEntry Shop/Features/Order/Cart/ViewModel/OrderViewModel.swift" beforeDir="false" afterPath="$PROJECT_DIR$/OneEntry Shop/Features/Order/Cart/ViewModel/OrderViewModel.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OneEntry Shop/Features/Support/View/SupportView.swift" beforeDir="false" afterPath="$PROJECT_DIR$/OneEntry Shop/Features/Support/View/SupportView.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OneEntry Shop/Features/Support/ViewModel/SupportViewModel.swift" beforeDir="false" afterPath="$PROJECT_DIR$/OneEntry Shop/Features/Support/ViewModel/SupportViewModel.swift" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -10,6 +10,8 @@ import FetchingResult
 import SwiftyBeaver
 import Combine
 
+@preconcurrency import OneEntryShared
+
 @MainActor
 final class MenuReceiver {
     @Published private(set) var labels: FetchingResult<[String : MenuLabel]> = .loading
@@ -17,7 +19,8 @@ final class MenuReceiver {
     func fetch() async {
         do {
             let langCode = Locale.selected.identifier
-            let menu = try await ProjectService.shared.menu(with: "main", langCode: langCode)
+                                    
+            let menu = try await MenusService.shared.menu(marker: "main", hierarchical: true, langCode: langCode)
             let mapped: [(String, MenuLabel)] = menu.pages.compactMap { page in
                 let label = MenuLabel(from: page, langCode: langCode)
                 
@@ -37,20 +40,20 @@ final class MenuReceiver {
 extension MenuReceiver {
     struct MenuLabel {
         var title: String
-        var image: URL
+        var image: URL?
         
-        init?(from page: OneEntryMenuPage, langCode: String) {
-            let title = page.localizeInfos?[langCode]?.title
-            let image = page.attributeValues?[langCode]
-                .page_icon?
-                .imageValues?
+        init?(from page: Menu.Page, langCode: String) {
+            let title = page.localizeInfos[langCode]?.title
+            let image = page.attributeValues[langCode]?
+                .compactMap { try? $0.valueAsImages() }
+                .first?
                 .first?
                 .downloadLink
             
             guard let title, let image else { return nil }
             
             self.title = title
-            self.image = image
+            self.image = URL(string: image)
         }
     }
 }

@@ -7,8 +7,8 @@
 
 import SwiftUI
 import SDWebImageSwiftUI
-import SwiftyBeaver
 import Shimmer
+import os.log
 
 @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
 extension PlatformImage.Orientation {
@@ -64,7 +64,9 @@ struct AsyncImageView: View {
         .onAppear {
             manager.load(url: url)
             manager.setOnFailure { error in
-                SwiftyBeaver.error("Fail to load image: \(error)")
+                let logger = Logger(subsystem: "AsyncImageView", category: "main")
+                
+                logger.error("Fail to load image: \(error.localizedDescription)")
             }
         }
         .onChange(of: url) { _, newState in

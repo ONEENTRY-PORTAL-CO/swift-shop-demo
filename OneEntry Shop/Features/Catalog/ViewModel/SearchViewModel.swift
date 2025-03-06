@@ -82,7 +82,7 @@ final class SearchViewModel: ObservableObject {
                     
                     guard let product else { return nil }
                     
-                    return nil
+                    return AnyProduct(from: product)
                 }
             }
             

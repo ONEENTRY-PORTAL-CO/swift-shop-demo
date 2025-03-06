@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import SwiftyBeaver
 import Combine
 import FetchingResult
 import SwiftUI

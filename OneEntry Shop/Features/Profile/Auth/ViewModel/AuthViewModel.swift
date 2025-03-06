@@ -7,9 +7,9 @@
 
 import Foundation
 import Combine
-import SwiftyBeaver
 import FetchingResult
 import SwiftUI
+import os.log
 
 @preconcurrency import OneEntryShared
 import OneEntryAuth
@@ -19,6 +19,7 @@ final class AuthViewModel: ObservableObject {
     @Published private(set) var user: AuthState = .loading
     
     private var cancellable: Set<AnyCancellable> = []
+    private let logger = Logger(subsystem: "OneEntry Shop", category: "auth")
     
     init() {
         // Слушаем события авторизации, чтобы обновить данные и дать пользователю доступ в приложение
@@ -53,7 +54,7 @@ final class AuthViewModel: ObservableObject {
                                     
             self.user = try .authenticated(.init(from: user))
         } catch {
-            SwiftyBeaver.debug(error)
+            logger.debug("\(error.localizedDescription)")
             
             self.user = .unauthenticated
         }

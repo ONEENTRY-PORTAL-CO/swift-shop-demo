@@ -17,7 +17,7 @@ import OneEntryCatalog
 
 @MainActor
 final class OrderViewModel: ObservableObject {
-    @Published var date: Date = .now
+    @Published var date: Foundation.Date = .now
     @Published var address = ""
     @Published var time: Delivery.Time? = nil
     

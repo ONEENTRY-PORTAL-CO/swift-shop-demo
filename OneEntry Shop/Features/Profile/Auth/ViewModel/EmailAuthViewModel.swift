@@ -7,8 +7,9 @@
 
 import Foundation
 import HMToasts
-import SwiftyBeaver
 import Combine
+
+import os.log
 
 @preconcurrency import OneEntryShared
 import OneEntryAuth
@@ -23,6 +24,8 @@ final class EmailAuthViewModel: ObservableObject {
     
     @Published private(set) var emailMessage: String?
     @Published private(set) var passwordMessage: String?
+    
+    let logger = Logger(subsystem: "OneEntry Shop", category: "email.auth")
     
     init() {
         $email
@@ -68,7 +71,7 @@ final class EmailAuthViewModel: ObservableObject {
             )
                                     
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: error.localizedDescription.lowercased(),

@@ -10,28 +10,22 @@ import SwiftUI
 import SwiftyBeaver
 import HMToasts
 
-extension OneEntryList: @retroactive Hashable {
-    public static func == (lhs: OneEntry.OneEntryList, rhs: OneEntry.OneEntryList) -> Bool {
-        lhs.title == rhs.title && lhs.value == rhs.value
-    }
-    
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(title)
-        hasher.combine(value)
-    }
-}
+@preconcurrency import OneEntryShared
+import OneEntryAttribute
+import OneEntryForm
+import OneEntryCore
 
 @MainActor
 class SupportViewModel: ObservableObject {
     @Published var email: String
     @Published var name: String
     @Published var surname: String
-    @Published var topic: OneEntryList?
+    @Published var topic: ListRow?
     @Published var body: String
     
     @Published var recaptcha: ReCaptcha?
     
-    @Published var topics: [OneEntryList]? = nil
+    @Published var topics: [ListRow]? = nil
     
     @Published var isValid = false
     @Published var loading = false
@@ -117,26 +111,37 @@ class SupportViewModel: ObservableObject {
     
     func submit(
         token: String,
-        @ResultBuilder<FormData> additional: @MainActor () -> [FormData] = { [] }
+        @DSLBuilder<FormData> additional: @MainActor () -> [FormData] = { [] }
     ) async {
         let feedback = UINotificationFeedbackGenerator()
-        
-        do {                        
+                        
+        do {
             try await FormsService.shared.sendData(
-                with: formMarker,
-                locale: langCode
+                formIdentifier: formMarker
             ) {
-                if let topic {
-                    FormData(type: \.list, marker: "topic", value: [topic])
-                }
-                
-                FormData(type: \.text, marker: "text", value: [.init(html: body, plain: body)])
-                FormData(type: \.string, marker: "email", value: email)
-                FormData(type: \.string, marker: "first_nme", value: name)
-                FormData(type: \.string, marker: "surname", value: surname)
-                
-                for data in additional() {
-                    data
+                Locale(langCode) {
+                    if let topic {
+                        FormData(marker: "topic", attribute: AttributeValue(row: topic))
+                    }
+                    
+                    FormData(
+                        marker: "text",
+                        attribute: AttributeValue(
+                            texts: [Text(
+                                htmlValue: body,
+                                plainValue: body,
+                                isEditorDisabled: false
+                            )]
+                        )
+                    )
+                    
+                    FormData(marker: "email", attribute: AttributeValue(string: email))
+                    FormData(marker: "first_nme", attribute: AttributeValue(string: name))
+                    FormData(marker: "surname", attribute: AttributeValue(string: surname))
+                    
+                    for data in additional() {
+                        data
+                    }
                 }
             }
             
@@ -175,14 +180,16 @@ class SupportViewModel: ObservableObject {
     
     func fetchTopics() async {
         do {
-            let attributes = try await AttributesService.shared.attribute(
-                with: "topic",
-                from: "contact_us",
+            let attributes = try await AttributesSetsService.shared.attribute(
+                setMarker: "contact_us",
+                attributeMarker: "topic",
                 langCode: langCode
             )
             
-            self.topics = attributes.listTitles
-            self.topic = attributes.listTitles.first
+            guard case .list(let list) = attributes else { throw NSError(domain: "The attribute is not a list", code: 500) }
+            
+            self.topics = list.listTitles
+            self.topic = list.listTitles.first
         } catch {
             SwiftyBeaver.error(error)
             
@@ -198,7 +205,7 @@ class SupportViewModel: ObservableObject {
         loading = true
         
         do {
-            let form = try await FormsService.shared.form(with: "contact_us", langCode: langCode)
+            let form = try await FormsService.shared.form(marker: "contact_us", langCode: langCode)
             let attribute = form.attributes.first { $0.marker == "spam" }
             let key = attribute?.settings.captchaKey
             let domain = attribute?.settings.captchaKeyDomain

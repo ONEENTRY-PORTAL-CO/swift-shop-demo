@@ -9,7 +9,7 @@ import Foundation
 
 struct AppConfig {
     struct OneEntry {
-        static let domain = "https://" + (Bundle.main.infoDictionary!["ONEENTRY_DOMAIN"] as! String)
+        static let domain = Bundle.main.infoDictionary!["ONEENTRY_DOMAIN"] as! String
         static let key = Bundle.main.infoDictionary!["ONEENTRY_API_KEY"] as! String
     }
     

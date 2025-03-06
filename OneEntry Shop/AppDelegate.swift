@@ -7,10 +7,15 @@
 
 import UIKit
 import SwiftyBeaver
+
 import SDWebImage
 import SDWebImageSVGCoder
+
 import FirebaseCore
 import FirebaseMessaging
+
+import OneEntryShared
+import OneEntryCore
 
 extension UNNotification: @unchecked @retroactive Sendable { }
 extension UNUserNotificationCenter: @unchecked @retroactive Sendable { }
@@ -36,9 +41,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         // MARK: - OneEntry initialization
         let domain = AppConfig.OneEntry.domain
         let appToken = AppConfig.OneEntry.key
-        let credential = OneEntryTokenCredential(token: appToken)
         
-        OneEntryCore.initializeApp(domain, credentials: credential)
+        OneEntryCore.shared.initialize(host: domain, token: appToken)
         
         // MARK: - Firebase messaging
         
@@ -104,7 +108,7 @@ extension AppDelegate: @preconcurrency MessagingDelegate {
         SwiftyBeaver.info("FCM token: \(fcmToken ?? "(nil)")")
         
         if let fcmToken {
-            EventsService.shared
+            EventsService.shared                
                 .registerForPushNotifications(fcm: fcmToken)
         }
     }

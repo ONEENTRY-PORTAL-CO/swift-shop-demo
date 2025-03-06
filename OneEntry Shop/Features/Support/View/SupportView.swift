@@ -8,6 +8,8 @@
 import SwiftUI
 import HMToasts
 
+import OneEntryShared
+
 struct SupportView: View {
     @StateObject var supportModel: SupportViewModel
     
@@ -68,7 +70,7 @@ struct SupportView: View {
     }
     
     @ViewBuilder
-    func FormView(_ topics: [OneEntryList]) -> some View {
+    func FormView(_ topics: [ListRow]) -> some View {
         Form {
             FormSection(
                 title: "E-Mail",
@@ -108,7 +110,7 @@ struct SupportView: View {
                 Picker("Choose a topic", selection: $supportModel.topic) {
                     ForEach(topics, id: \.title) { topic in
                         Text(topic.title)
-                            .tag(topic as OneEntryList?)
+                            .tag(topic as ListRow?)
                     }
                 }
             }

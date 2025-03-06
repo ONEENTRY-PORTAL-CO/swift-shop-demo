@@ -7,7 +7,7 @@
 
 import Foundation
 import FetchingResult
-import SwiftyBeaver
+import os.log
 
 @preconcurrency import OneEntryShared
 import OneEntryCatalog
@@ -18,6 +18,8 @@ final class FilterReceiver {
     @Published private(set) var colors: FetchingResult<[ProductColor]> = .loading
     @Published private(set) var stickers: FetchingResult<[Sticker]> = .loading    
     @Published private(set) var config: FetchingResult<CatalogConfig> = .loading
+    
+    let logger = Logger(subsystem: "OneEntry Shop", category: "filters")
     
     func fetch() async {
         async let colors: () = fetchColors()
@@ -40,7 +42,7 @@ final class FilterReceiver {
             
             self.colors = .success(colors)
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             colors = .failure(error)
         }
@@ -59,7 +61,7 @@ final class FilterReceiver {
             
             self.stickers = .success(stickers)
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             stickers = .failure(error)
         }
@@ -91,7 +93,7 @@ final class FilterReceiver {
             config = .success(.init(minPrice: min, maxPrice: max))
             
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             config = .failure(error)
         }

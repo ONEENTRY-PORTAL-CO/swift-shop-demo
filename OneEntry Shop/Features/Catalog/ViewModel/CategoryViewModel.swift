@@ -9,7 +9,6 @@ import Foundation
 import FetchingResult
 import Combine
 import SwiftUI
-import SwiftyBeaver
 
 @preconcurrency import OneEntryShared
 import OneEntryCore
