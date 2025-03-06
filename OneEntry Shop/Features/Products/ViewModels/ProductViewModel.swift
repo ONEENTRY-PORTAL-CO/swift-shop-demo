@@ -7,7 +7,7 @@
 
 import Foundation
 import FetchingResult
-import SwiftyBeaver
+import os.log
 import SwiftUI
 import Combine
 
@@ -21,6 +21,7 @@ final class ProductViewModel: ObservableObject {
     @Published private(set) var similar: FetchingResult<Set<AnyProduct>> = .loading
     
     private var cancellable: Set<AnyCancellable> = []
+    private let logger = Logger(subsystem: "OneEntry Shop", category: "product")
     
     init(product: any ProductType) {
         self.product = product
@@ -62,7 +63,7 @@ final class ProductViewModel: ObservableObject {
                 self.similar = .success(Set(similar))
             }
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             withAnimation {
                 self.similar = .failure(error)

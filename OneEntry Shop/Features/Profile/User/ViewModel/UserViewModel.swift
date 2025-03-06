@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import HMToasts
 import FirebaseMessaging
 
@@ -63,7 +63,7 @@ final class UserViewModel: UserUpdatingViewModel {
         do {
             try await AuthProviderService.shared.logout()
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: error.localizedDescription,
@@ -95,7 +95,7 @@ final class UserViewModel: UserUpdatingViewModel {
                 }
             }
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: error.localizedDescription,
@@ -116,7 +116,7 @@ final class UserViewModel: UserUpdatingViewModel {
             
             let _ = try await (statusInStock, statusOutOfStock, price)                        
         } catch {
-            SwiftyBeaver.error("Failed to subscribe to the newsletter: \(error)")
+            logger.error("Failed to subscribe to the newsletter: \(error)")
         }
     }
     
@@ -131,7 +131,7 @@ final class UserViewModel: UserUpdatingViewModel {
             
             let _ = try await (statusInStock, statusOutOfStock, price)
         } catch {
-            SwiftyBeaver.error("Failed to unsubscribe to the newsletter: \(error)")
+            logger.error("Failed to unsubscribe to the newsletter: \(error)")
         }
     }
 }

@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import Combine
 import HMToasts
 import SwiftUI
@@ -31,6 +31,7 @@ final class VerificationViewModel: ObservableObject, LocalizationObject {
     
     @Published private var timer = 120
     
+    private let logger = Logger(subsystem: "OneEntry Shop", category: "verification")
     private let timerPublisher = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     private var cancellable: Set<AnyCancellable> = []
     
@@ -93,7 +94,7 @@ final class VerificationViewModel: ObservableObject, LocalizationObject {
             )
             
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: error.localizedDescription,
@@ -128,7 +129,7 @@ final class VerificationViewModel: ObservableObject, LocalizationObject {
                 tint: .green
             )
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: error.localizedDescription,

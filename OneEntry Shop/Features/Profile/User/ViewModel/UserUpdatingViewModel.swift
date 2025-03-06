@@ -8,7 +8,7 @@
 import Foundation
 import Combine
 import SwiftUI
-import SwiftyBeaver
+import os.log
 import HMToasts
 
 @preconcurrency import OneEntryShared
@@ -37,6 +37,7 @@ class UserUpdatingViewModel: PhoneViewModel {
     @Published private(set) var phoneFailureMessage: String? = nil
     
     var cancellable: Set<AnyCancellable> = []
+    let logger = Logger(subsystem: "OneEntry Shop", category: "user")
     
     init(_ user: User) {
         self.user = user
@@ -133,7 +134,7 @@ class UserUpdatingViewModel: PhoneViewModel {
             
             reset()
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: error.localizedDescription,

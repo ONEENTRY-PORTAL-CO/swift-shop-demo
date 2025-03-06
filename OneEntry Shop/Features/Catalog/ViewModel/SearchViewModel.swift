@@ -5,11 +5,10 @@
 //  Created by Archibbald on 14.03.2024.
 //
 
-import Foundation
 import FetchingResult
-import SwiftyBeaver
 import Combine
 import SwiftUI
+import os.log
 
 @preconcurrency import OneEntryShared
 import OneEntryCatalog
@@ -22,6 +21,7 @@ final class SearchViewModel: ObservableObject {
     
     private var task: Task<Void, Never>? = nil
     private var cancellable: Set<AnyCancellable> = []
+    private let logger = Logger(subsystem: "OneEntry Shop", category: "search")
     
     init() {
         $text
@@ -61,7 +61,7 @@ final class SearchViewModel: ObservableObject {
             }
                         
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error)")
             
             withAnimation {
                 result = .failure(error)

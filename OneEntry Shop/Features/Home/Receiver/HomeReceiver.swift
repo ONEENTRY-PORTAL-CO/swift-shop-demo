@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import FetchingResult
 
 @preconcurrency import OneEntryShared
@@ -15,6 +15,8 @@ import FetchingResult
 final class HomeReceiver {
     @Published private(set) var content: FetchingResult<ContentResult> = .loading
     @Published private(set) var images: FetchingResult<ImagesResult> = .loading
+    
+    let logger = Logger(subsystem: "OneEntry Shop", category: "home")
     
     func fetch() async {
         async let logo: () = fetchImages()
@@ -70,7 +72,7 @@ final class HomeReceiver {
             images = .success(result)
             
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             self.images = .failure(error)
         }
@@ -102,7 +104,7 @@ final class HomeReceiver {
             self.content = .success(result)
             
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             self.content = .failure(error)
         }

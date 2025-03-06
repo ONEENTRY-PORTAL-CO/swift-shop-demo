@@ -7,7 +7,7 @@
 
 import Foundation
 import FetchingResult
-import SwiftyBeaver
+import os.log
 import Combine
 
 @preconcurrency import OneEntryShared
@@ -15,6 +15,8 @@ import Combine
 @MainActor
 final class MenuReceiver {
     @Published private(set) var labels: FetchingResult<[String : MenuLabel]> = .loading
+    
+    let logger = Logger(subsystem: "OneEntry Shop", category: "menu")
     
     func fetch() async {
         do {
@@ -31,7 +33,7 @@ final class MenuReceiver {
             
             labels = .success(.init(uniqueKeysWithValues: mapped))
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             labels = .failure(error)
         }
     }

@@ -7,7 +7,7 @@
 
 import Foundation
 import FetchingResult
-import SwiftyBeaver
+import os.log
 
 @preconcurrency import OneEntryShared
 
@@ -15,13 +15,15 @@ import SwiftyBeaver
 final class LocalesReceiver {
     @Published private(set) var result: FetchingResult<[AppLocale]> = .loading
     
+    let logger = Logger(subsystem: "OneEntry Shop", category: "locales")
+    
     func fetch() async {
         do {
             let locales = try await LocalesService.shared.active()
             
             result = .success(locales.map { .init(from: $0) })
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             result = .failure(error)
         }

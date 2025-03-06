@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import HMToasts
 import UIKit
 import Combine
@@ -30,6 +30,7 @@ final class OrderViewModel: ObservableObject {
     @Published private(set) var isChanged = false
     
     private var cancellable: Set<AnyCancellable> = []
+    private let logger = Logger(subsystem: "OneEntry Shop", category: "order")
     
     init() {
         $date
@@ -146,7 +147,7 @@ final class OrderViewModel: ObservableObject {
                 self.cart[product] = quantity
             }
         } catch {
-            SwiftyBeaver.error(error.localizedDescription)
+            logger.error("\(error.localizedDescription)")
         }
     }
     
@@ -169,7 +170,7 @@ final class OrderViewModel: ObservableObject {
                                     
             isChanged = false
         } catch {
-            SwiftyBeaver.error(error.localizedDescription)
+            logger.error("\(error.localizedDescription)")
         }
     }
 }
@@ -250,7 +251,7 @@ extension OrderViewModel {
             
             self.delivery = delivery            
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             Toast.shared.present(
                 title: "Delivery information could not be uploaded",
                 symbol: "truck.box",

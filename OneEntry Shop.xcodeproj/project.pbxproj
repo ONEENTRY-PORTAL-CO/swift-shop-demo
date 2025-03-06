@@ -31,7 +31,6 @@
 		75B3BF3D2CEE41E70088A9B5 /* Configuration.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 75B3BF3C2CEE41E70088A9B5 /* Configuration.xcconfig */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75C644822D76E4E900152005 /* OneEntryEvents in Frameworks */ = {isa = PBXBuildFile; productRef = 75C644812D76E4E900152005 /* OneEntryEvents */; };
-		75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */ = {isa = PBXBuildFile; productRef = 75CA03C62B9069C8005B1C0C /* SwiftyBeaver */; };
 		75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = 75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */; };
 /* End PBXBuildFile section */
 
@@ -70,7 +69,6 @@
 				75C644822D76E4E900152005 /* OneEntryEvents in Frameworks */,
 				753616682C6CE19000B7DEBF /* Stripe in Frameworks */,
 				7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */,
-				75CA03C72B9069C8005B1C0C /* SwiftyBeaver in Frameworks */,
 				754AA9DA2D6DBEDE008C1760 /* OneEntryCatalog in Frameworks */,
 				756455E72BBAF54400A960BA /* Shimmer in Frameworks */,
 				75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */,
@@ -130,7 +128,6 @@
 			);
 			name = "OneEntry Shop";
 			packageProductDependencies = (
-				75CA03C62B9069C8005B1C0C /* SwiftyBeaver */,
 				7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */,
 				751E98A32B984D230061A088 /* SDWebImageSVGCoder */,
 				7588CE172BA0740400DC7CAC /* FetchingResult */,
@@ -185,7 +182,6 @@
 			);
 			mainGroup = 75CA03A12B8F8F3E005B1C0C;
 			packageReferences = (
-				75CA03C52B9069C8005B1C0C /* XCRemoteSwiftPackageReference "SwiftyBeaver" */,
 				7567A2E72B976B3E00D416A4 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */,
 				751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */,
 				7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */,
@@ -525,14 +521,6 @@
 				minimumVersion = 1.0.2;
 			};
 		};
-		75CA03C52B9069C8005B1C0C /* XCRemoteSwiftPackageReference "SwiftyBeaver" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/SwiftyBeaver/SwiftyBeaver";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.0.0;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -635,11 +623,6 @@
 		75C644812D76E4E900152005 /* OneEntryEvents */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = OneEntryEvents;
-		};
-		75CA03C62B9069C8005B1C0C /* SwiftyBeaver */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 75CA03C52B9069C8005B1C0C /* XCRemoteSwiftPackageReference "SwiftyBeaver" */;
-			productName = SwiftyBeaver;
 		};
 		75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */ = {
 			isa = XCSwiftPackageProductDependency;

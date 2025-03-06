@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import SwiftUI
 import HMToasts
 
@@ -24,6 +24,8 @@ final class StripeViewModel: ObservableObject {
     
     @Published private(set) var loading = false
     @Published private(set) var paymentSheet: PaymentSheet = .none
+    
+    let logger = Logger(subsystem: "OneEntry Shop", category: "payment")
     
     func processPaymentResult(_ result: PaymentSheetResult) {
         var title: String
@@ -50,7 +52,7 @@ final class StripeViewModel: ObservableObject {
                 feedbackType = .warning
                 
             case .failed(let error):
-                SwiftyBeaver.error(error)
+                logger.error("\(error.localizedDescription)")
                 
                 title = error.localizedDescription
                 symbol = "creditcard.trianglebadge.exclamationmark"
@@ -102,7 +104,7 @@ final class StripeViewModel: ObservableObject {
             await pay(order: Int(details.id))
             
         } catch {
-            SwiftyBeaver.error("Failed to generate Stripe intent: \(error)")
+            logger.error("Failed to generate Stripe intent: \(error)")
             
             Toast.shared.present(
                 title: "Failed to generate Stripe intent",
@@ -131,7 +133,7 @@ final class StripeViewModel: ObservableObject {
             showPaymentSheet = true
             
         } catch {
-            SwiftyBeaver.error("Failed to generate Stripe intent: \(error)")
+            logger.error("Failed to generate Stripe intent: \(error)")
             
             Toast.shared.present(
                 title: "Failed to generate Stripe intent",

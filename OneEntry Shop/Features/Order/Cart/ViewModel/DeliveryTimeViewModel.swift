@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import HMToasts
 
 import OneEntryShared
@@ -15,6 +15,8 @@ import OneEntryAttributesSets
 @MainActor
 final class DeliveryTimeViewModel: ObservableObject {
     @Published private(set) var times: [Delivery.Time]?
+    
+    let logger = Logger(subsystem: "OneEntry Shop", category: "delivery")
     
     func fetch() async {
         do {
@@ -26,7 +28,7 @@ final class DeliveryTimeViewModel: ObservableObject {
             
             times = list.listTitles.compactMap { .init(from: $0) }
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: "Failed to load available delivery times",

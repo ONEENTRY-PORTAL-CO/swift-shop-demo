@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import HMToasts
 import SwiftUI
 import Combine

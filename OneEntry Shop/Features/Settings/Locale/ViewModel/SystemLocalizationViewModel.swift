@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import HMToasts
 
 @preconcurrency import OneEntryShared
@@ -14,6 +14,8 @@ import HMToasts
 @MainActor
 final class SystemLocalizationViewModel: ObservableObject, LocalizationObject {
     @Published var localizations: [String : String] = [:]
+    
+    let logger = Logger(subsystem: "OneEntry Shop", category: "locales")
     
     func fetchLocalizations() async {
         await fetchLocalizations(from: "system_content")
@@ -34,7 +36,7 @@ final class SystemLocalizationViewModel: ObservableObject, LocalizationObject {
             }
             
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: "Error",

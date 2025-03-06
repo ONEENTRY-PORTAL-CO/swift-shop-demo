@@ -5,9 +5,8 @@
 //  Created by Archibbald on 10/21/24.
 //
 
-import Foundation
-import SwiftyBeaver
 import SwiftUI
+import os.log
 
 @MainActor
 class PaginationObject<T> {
@@ -17,6 +16,8 @@ class PaginationObject<T> {
     @Published var limit = 30
     @Published var offset = 0
     @Published var hasMore = true
+    
+    let logger = Logger(subsystem: "OneEntry Shop", category: "pagination")
     
     func fetch(replace: Bool = false, animated: Bool = true) async {
         let animation: Animation? = animated ? .default : .none
@@ -49,9 +50,9 @@ class PaginationObject<T> {
             
         } catch {
             if let error = error as? PaginationError, error == .paginationEnd {
-                SwiftyBeaver.info(error)
+                logger.info("\(error.localizedDescription)")
             } else {
-                SwiftyBeaver.error(error)
+                logger.error("\(error.localizedDescription)")
             }
             
             withAnimation(animation) {

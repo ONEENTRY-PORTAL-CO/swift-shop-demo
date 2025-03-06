@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import HMToasts
 
 import OneEntryShared
@@ -38,7 +38,9 @@ extension LocalizationObject {
             self.localizations = .init(uniqueKeysWithValues: localizations)
             
         } catch {
-            SwiftyBeaver.error(error)
+            let logger = Logger(subsystem: "OneEntry Shop", category: "locales")
+            
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: error.localizedDescription,

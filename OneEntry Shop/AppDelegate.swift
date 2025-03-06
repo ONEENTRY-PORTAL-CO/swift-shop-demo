@@ -6,7 +6,7 @@
 //
 
 import UIKit
-import SwiftyBeaver
+import os.log
 
 import SDWebImage
 import SDWebImageSVGCoder
@@ -23,21 +23,12 @@ extension UNNotificationResponse: @unchecked @retroactive Sendable { }
 
 @MainActor
 final class AppDelegate: UIResponder, UIApplicationDelegate {
+    let logger = Logger(subsystem: "OneEntry Shop", category: "AppDelegate")
+    
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil
-    ) -> Bool {
-        // MARK: - Logging init
-        let log = SwiftyBeaver.self
-        let console = ConsoleDestination()
-        let file = FileDestination()
-        
-        console.format = "$DHH:mm:ss$d $L $M"
-        console.logPrintWay = .logger(subsystem: "main", category: "default")
-        
-        log.addDestination(console)
-        log.addDestination(file)
-        
+    ) -> Bool {        
         // MARK: - OneEntry initialization
         let domain = AppConfig.OneEntry.domain
         let appToken = AppConfig.OneEntry.key
@@ -57,7 +48,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                 
                 application.registerForRemoteNotifications()
             } catch {
-                SwiftyBeaver.error(error)
+                logger.error("\(error.localizedDescription)")
             }
         }
         
@@ -70,11 +61,13 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
 extension AppDelegate: UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: any Error) {
-        SwiftyBeaver.error("Fail to register for remote notifications: \(error)")
+        logger.error("Fail to register for remote notifications: \(error)")
     }
     
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        SwiftyBeaver.info("APNs token: " + (String(data: deviceToken, encoding: .utf8) ?? "(nil)"))
+        let decodedToken = String(data: deviceToken, encoding: .utf8) ?? "(nil)"
+        
+        logger.info("APNs token: \(decodedToken)")
         
         Messaging.messaging().setAPNSToken(deviceToken, type: .unknown)
     }
@@ -83,7 +76,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         _ application: UIApplication,
         didReceiveRemoteNotification userInfo: [AnyHashable : Any]
     ) async -> UIBackgroundFetchResult {
-        SwiftyBeaver.info("Notification: \(userInfo)")
+        logger.info("Notification: \(userInfo)")
         
         return .newData
     }
@@ -105,7 +98,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
 
 extension AppDelegate: @preconcurrency MessagingDelegate {
     func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
-        SwiftyBeaver.info("FCM token: \(fcmToken ?? "(nil)")")
+        logger.info("FCM token: \(fcmToken ?? "(nil)")")
         
         if let fcmToken {
             EventsService.shared                

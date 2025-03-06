@@ -7,8 +7,8 @@
 
 import Foundation
 import Combine
-import SwiftyBeaver
 import HMToasts
+import os.log
 
 @preconcurrency import OneEntryShared
 import OneEntryEvents
@@ -29,6 +29,7 @@ final class FavoriteViewModel: ObservableObject {
     @Published private var isChanged = false
     
     private var cancellable: Set<AnyCancellable> = []
+    private let logger = Logger(subsystem: "OneEntry Shop", category: "favorites")
     
     init() {
         NotificationCenter.favorite
@@ -107,7 +108,7 @@ final class FavoriteViewModel: ObservableObject {
             }
             
         } catch {
-            SwiftyBeaver.error(error.localizedDescription)
+            logger.error("\(error.localizedDescription)")
         }
     }
     
@@ -129,7 +130,7 @@ final class FavoriteViewModel: ObservableObject {
             
             isChanged = false
         } catch {
-            SwiftyBeaver.error(error.localizedDescription)
+            logger.error("\(error.localizedDescription)")
         }
     }
     

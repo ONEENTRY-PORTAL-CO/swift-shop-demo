@@ -7,7 +7,7 @@
 
 import Foundation
 import StripePaymentSheet
-import SwiftyBeaver
+import os.log
 
 import OneEntryShared
 
@@ -22,7 +22,9 @@ extension PaymentSheet {
     convenience init(session: PaymentSession, configuration: Configuration) throws(StripeError) {
         guard let clientSecret = session.clientSecret else { throw .missingClientSecret }
         
-        SwiftyBeaver.info("Stripe session client secret: \(clientSecret)")
+        let logger = Logger(subsystem: "OneEntry Shop", category: "payment")
+        
+        logger.info("Stripe session client secret: \(clientSecret)")
         
         self.init(paymentIntentClientSecret: clientSecret, configuration: configuration)
     }

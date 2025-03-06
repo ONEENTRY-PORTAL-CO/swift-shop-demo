@@ -7,7 +7,7 @@
 
 import SwiftUI
 import TipKit
-import SwiftyBeaver
+import os.log
 import SDWebImageSVGCoder
 import HMToasts
 
@@ -19,7 +19,9 @@ extension View {
                 do {
                     try Tips.configure()
                 } catch {
-                    SwiftyBeaver.error(error)
+                    let logger = Logger(subsystem: "OneEntry Shop", category: "tips")
+                    
+                    logger.error("\(error.localizedDescription)")
                 }
             }
     }

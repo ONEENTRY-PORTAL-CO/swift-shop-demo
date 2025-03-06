@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 
 @preconcurrency import OneEntryShared
 import OneEntryCatalog

@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import SwiftUI
 
 @preconcurrency import OneEntryShared
@@ -15,6 +15,8 @@ import OneEntryCatalog
 @MainActor
 final class MultiplyViewModel: ObservableObject {
     @Published var set: Swift.Result<ProductSet, Error>? = nil
+    
+    let logger = Logger(subsystem: "OneEntry Shop", category: "multiply")
     
     func fetch(for product: some ProductType) async {
         do {
@@ -34,13 +36,13 @@ final class MultiplyViewModel: ObservableObject {
             }
             
         } catch let error as MultipleError {
-            SwiftyBeaver.debug("Set with parent id: \(product.id): " + error.localizedDescription)
+            logger.debug("Set with parent id: \(product.id): \(error.localizedDescription)")
             
             withAnimation(.default) {
                 self.set = .failure(error)
             }
         } catch {
-            SwiftyBeaver.error(error.localizedDescription)
+            logger.error("\(error.localizedDescription)")
             
             withAnimation(.default) {
                 self.set = .failure(error)

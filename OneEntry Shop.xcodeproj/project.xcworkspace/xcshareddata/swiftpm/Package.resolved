@@ -1,5 +1,5 @@
 {
-  "originHash" : "9314fa299d16b93d4de5fe0683a105a67d26bfb25a208df10a42ada5bfd98029",
+  "originHash" : "0c47ef203ad3b91d73c6994d220c17187b11094c63d60fdc49026e5645879524",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -215,15 +215,6 @@
       "state" : {
         "revision" : "5659a623567cefe258d1e3e67cb65585fbb6ecb6",
         "version" : "1.4.2"
-      }
-    },
-    {
-      "identity" : "swiftybeaver",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/SwiftyBeaver/SwiftyBeaver",
-      "state" : {
-        "revision" : "8cba041db09596183331d123f337d0eb2e6e8e91",
-        "version" : "2.1.1"
       }
     }
   ],

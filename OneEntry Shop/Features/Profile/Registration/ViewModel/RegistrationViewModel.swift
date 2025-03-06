@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftyBeaver
+import os.log
 import HMToasts
 import Combine
 import FirebaseMessaging
@@ -39,6 +39,7 @@ final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
     @Published private(set) var isValid = false
     
     private var cancellable: Set<AnyCancellable> = []
+    private let logger = Logger(subsystem: "OneEntry Shop", category: "registration")
     
     init() {
         super.init()
@@ -136,7 +137,7 @@ final class RegistrationViewModel: PhoneViewModel, LocalizationObject {
             navigate = true
             
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: error.localizedDescription,

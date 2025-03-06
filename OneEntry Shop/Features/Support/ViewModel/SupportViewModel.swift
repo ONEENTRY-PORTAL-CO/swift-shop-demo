@@ -7,7 +7,7 @@
 
 import Foundation
 import SwiftUI
-import SwiftyBeaver
+import os.log
 import HMToasts
 
 @preconcurrency import OneEntryShared
@@ -39,6 +39,7 @@ class SupportViewModel: ObservableObject {
     
     var formMarker: String { "contact_us" }
     var langCode: String { Locale.selected.identifier }
+    let logger = Logger(subsystem: "OneEntry Shop", category: "support")
     
     private var validators: [Published<String?>.Publisher] {
         [
@@ -152,7 +153,7 @@ class SupportViewModel: ObservableObject {
             }
             
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: "Failure to submit support",
@@ -191,7 +192,7 @@ class SupportViewModel: ObservableObject {
             self.topics = list.listTitles
             self.topic = list.listTitles.first
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: "Failed to fetch topics",
@@ -215,7 +216,7 @@ class SupportViewModel: ObservableObject {
             recaptcha = .init(key: key, domain: url)
             
         } catch {
-            SwiftyBeaver.error(error)
+            logger.error("\(error.localizedDescription)")
             
             Toast.shared.present(
                 title: "Error",
