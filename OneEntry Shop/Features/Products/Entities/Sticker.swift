@@ -35,7 +35,7 @@ extension Sticker {
         self.title = list.title
         self.value = list.value
         
-        let link = try? list.extended?.valueAsImages().first?.downloadLink
+        let link = try? list.extended?.valueAsSingleImage().downloadLink
         
         if let link {
             self.icon = URL(string: link)
