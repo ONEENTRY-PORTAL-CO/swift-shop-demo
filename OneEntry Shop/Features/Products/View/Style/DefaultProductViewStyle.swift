@@ -107,11 +107,13 @@ fileprivate struct DefaultProductView: View {
             .foregroundStyle(.accent)
         }
         .overlay(alignment: .topLeading) {
-            AsyncImageView(url: product.sticker?.icon)
-                .placeholder(.shimmeringCircle)
-                .scaledToFit()
-                .frame(maxWidth: 30, maxHeight: 30)
-                .padding()
+            if let icon = product.sticker?.icon {
+                AsyncImageView(url: product.sticker?.icon)
+                    .placeholder(.shimmeringCircle)
+                    .scaledToFit()
+                    .frame(maxWidth: 30, maxHeight: 30)
+                    .padding()
+            }
         }
     }
 }

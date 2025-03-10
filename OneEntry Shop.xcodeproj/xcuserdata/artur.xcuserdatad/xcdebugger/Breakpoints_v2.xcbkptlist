@@ -463,7 +463,8 @@
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
             uuid = "4D0835A1-EF26-44C3-A30F-391D30C3BCEE"
-            shouldBeEnabled = "No"
+            shouldBeEnabled = "Yes"
+            condition = "link == nil"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "OneEntry Shop/Features/Products/Entities/Sticker.swift"
@@ -473,6 +474,36 @@
             endingLineNumber = "40"
             landmarkName = "init?(from:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "4D0835A1-EF26-44C3-A30F-391D30C3BCEE - df68f67526bd93bb"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "OneEntry_Shop.Sticker.init(from: __C.OESListRow) -&gt; Swift.Optional&lt;OneEntry_Shop.Sticker&gt;"
+                  moduleName = "OneEntry Shop.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20Shop/OneEntry%20Shop/Features/Products/Entities/Sticker.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "40"
+                  endingLineNumber = "40">
+               </Location>
+               <Location
+                  uuid = "4D0835A1-EF26-44C3-A30F-391D30C3BCEE - 91f281dbadbd8300"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 (Swift.String) -&gt; Swift.Optional&lt;Foundation.URL&gt; in OneEntry_Shop.Sticker.init(from: __C.OESListRow) -&gt; Swift.Optional&lt;OneEntry_Shop.Sticker&gt;"
+                  moduleName = "OneEntry Shop.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20Shop/OneEntry%20Shop/Features/Products/Entities/Sticker.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "40"
+                  endingLineNumber = "40">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

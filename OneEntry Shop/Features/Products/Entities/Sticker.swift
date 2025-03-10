@@ -37,9 +37,7 @@ extension Sticker {
         
         let link = try? list.extended?.valueAsSingleImage().downloadLink
         
-        if let link {
-            self.icon = URL(string: link)
-        }
+        self.icon = link.flatMap { URL(string: $0) }
     }
 }
 
