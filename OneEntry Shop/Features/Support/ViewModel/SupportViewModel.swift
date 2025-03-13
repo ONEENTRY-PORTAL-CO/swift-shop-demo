@@ -208,7 +208,11 @@ class SupportViewModel: ObservableObject {
         do {
             let form = try await FormsService.shared.form(marker: "contact_us", langCode: langCode)
             let attribute = form.attributes.first { $0.marker == "spam" }
-            let key = attribute?.settings.captchaKey
+            
+            // Uncomment this line for server side key
+//            let key = attribute?.settings.captchaKey
+            
+            let key: String? = AppConfig.ReCaptcha.key
             let domain = attribute?.settings.captchaKeyDomain
             
             guard let key, let domain, let url = URL(string: "https://" + domain) else { throw CaptchaError.captchaKeyOrDomainNotFound }

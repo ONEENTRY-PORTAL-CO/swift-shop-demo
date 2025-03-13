@@ -108,7 +108,7 @@ fileprivate struct DefaultProductView: View {
         }
         .overlay(alignment: .topLeading) {
             if let icon = product.sticker?.icon {
-                AsyncImageView(url: product.sticker?.icon)
+                AsyncImageView(url: icon)
                     .placeholder(.shimmeringCircle)
                     .scaledToFit()
                     .frame(maxWidth: 30, maxHeight: 30)

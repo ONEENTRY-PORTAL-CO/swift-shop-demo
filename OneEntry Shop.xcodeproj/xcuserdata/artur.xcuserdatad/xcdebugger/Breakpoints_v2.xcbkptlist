@@ -375,8 +375,8 @@
             filePath = "OneEntry Shop/Features/Support/ViewModel/SupportViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "216"
-            endingLineNumber = "216"
+            startingLineNumber = "220"
+            endingLineNumber = "220"
             landmarkName = "captchaExecute()"
             landmarkType = "7">
          </BreakpointContent>
@@ -417,7 +417,7 @@
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
             uuid = "3F42DC9B-438E-491E-AD99-00C27AAC1052"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "OneEntry Shop/Features/Settings/Locale/LocalizationObject.swift"
@@ -427,43 +427,13 @@
             endingLineNumber = "32"
             landmarkName = "fetchLocalizations(from:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "3F42DC9B-438E-491E-AD99-00C27AAC1052 - 3b558c69cd98ded2"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) suspend resume partial function for OneEntry_Shop.LocalizationObject.fetchLocalizations(from: Swift.String) async -&gt; ()"
-                  moduleName = "OneEntry Shop.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20Shop/OneEntry%20Shop/Features/Settings/Locale/LocalizationObject.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "32"
-                  endingLineNumber = "32">
-               </Location>
-               <Location
-                  uuid = "3F42DC9B-438E-491E-AD99-00C27AAC1052 - 84f70752c10526ab"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (OneEntryAttributesSets.Attribute) -&gt; Swift.Optional&lt;(Swift.String, Swift.String)&gt; in OneEntry_Shop.LocalizationObject.fetchLocalizations(from: Swift.String) async -&gt; ()"
-                  moduleName = "OneEntry Shop.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20Shop/OneEntry%20Shop/Features/Settings/Locale/LocalizationObject.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "33"
-                  endingLineNumber = "33">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
             uuid = "4D0835A1-EF26-44C3-A30F-391D30C3BCEE"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             condition = "link == nil"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
@@ -474,36 +444,6 @@
             endingLineNumber = "40"
             landmarkName = "init?(from:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "4D0835A1-EF26-44C3-A30F-391D30C3BCEE - df68f67526bd93bb"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "OneEntry_Shop.Sticker.init(from: __C.OESListRow) -&gt; Swift.Optional&lt;OneEntry_Shop.Sticker&gt;"
-                  moduleName = "OneEntry Shop.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20Shop/OneEntry%20Shop/Features/Products/Entities/Sticker.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "40"
-                  endingLineNumber = "40">
-               </Location>
-               <Location
-                  uuid = "4D0835A1-EF26-44C3-A30F-391D30C3BCEE - 91f281dbadbd8300"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.String) -&gt; Swift.Optional&lt;Foundation.URL&gt; in OneEntry_Shop.Sticker.init(from: __C.OESListRow) -&gt; Swift.Optional&lt;OneEntry_Shop.Sticker&gt;"
-                  moduleName = "OneEntry Shop.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/artur/Developer/SwiftUI/OneEntry%20Shop/OneEntry%20Shop/Features/Products/Entities/Sticker.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "40"
-                  endingLineNumber = "40">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>
