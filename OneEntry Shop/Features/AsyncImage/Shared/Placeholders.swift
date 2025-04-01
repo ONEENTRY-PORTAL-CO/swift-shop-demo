@@ -8,7 +8,7 @@
 import SwiftUI
 import Shimmer
 
-extension View where Self == AnyView {
+public extension View where Self == AnyView {
     @ViewBuilder
     static var shimmeringCircle: Self {
         AnyView(
@@ -21,10 +21,8 @@ extension View where Self == AnyView {
     @ViewBuilder
     static var shimmeringRectangle: Self {
         AnyView(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: 5)
                 .fill(Color(uiColor: .systemGray5))
-                .frame(maxWidth: .infinity)
-                .frame(height: 180)
                 .shimmering()
         )
     }

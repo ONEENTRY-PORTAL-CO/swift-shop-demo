@@ -10,6 +10,7 @@ import Combine
 import SwiftUI
 import os.log
 import HMToasts
+import FirebaseMessaging
 
 @preconcurrency import OneEntryShared
 import OneEntryAuth
@@ -109,6 +110,8 @@ class UserUpdatingViewModel: PhoneViewModel {
         
         do {
             let langCode = Locale.selected.identifier
+            let fcmToken = try? await Messaging.messaging().token()
+            
             try await UserService.shared.update(formIdentifier: "reg", langCode: langCode) {
                 AuthDataContainer {
                     if emailChanged {
@@ -130,6 +133,12 @@ class UserUpdatingViewModel: PhoneViewModel {
                         }
                     }
                 }
+                
+                NotificationData(
+                    email: email,
+                    phonePush: fcmToken.map { [$0] } ?? [],
+                    phoneSMS: unformattedPhone
+                )
             }
             
             reset()

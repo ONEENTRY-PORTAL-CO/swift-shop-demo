@@ -11,6 +11,7 @@ struct UserView: View {
     @StateObject var userModel: UserViewModel
     
     @State var presented = false
+    @FocusState var focused: Bool
     
     @Environment(\.localizations) var localizations
     
@@ -42,6 +43,29 @@ struct UserView: View {
                 Image("logo.small")
                 
                 FormView()
+                    .focused($focused)
+                
+                VStack {
+                    AuthButton(title: "REMOVE ACCOUNT") {
+                        presented.toggle()
+                    }
+                    .weight(.light)
+                    .fill(.red)
+                    .foregroundStyle(.red)
+                    
+                    AuthButton(title: userModel.shouldSave ? "SAVE" : "LOG OUT") {
+                        let shouldSave = userModel.shouldSave
+                        let save = userModel.save
+                        let logout = userModel.logout
+                        
+                        Task(operation: shouldSave ? save : logout)
+                    }
+                    .weight(.bold)
+                    .loadable(userModel.loading)
+                    .foregroundColor(.white)
+                    .animation(.snappy, value: userModel.loading)
+                    .animation(.snappy, value: userModel.shouldSave)
+                }
             }
             .padding()
         }
@@ -55,29 +79,13 @@ struct UserView: View {
                 secondaryButton: .cancel()
             )
         }
-        .safeAreaInset(edge: .bottom) {
-            VStack {
-                AuthButton(title: "REMOVE ACCOUNT") {
-                    presented.toggle()
+        .toolbar {
+            ToolbarItem(placement: .keyboard) {
+                Button("Done") {
+                    focused = false
                 }
-                .weight(.light)
-                .fill(.red)
-                .foregroundStyle(.red)
-                
-                AuthButton(title: userModel.shouldSave ? "SAVE" : "LOG OUT") {
-                    let shouldSave = userModel.shouldSave
-                    let save = userModel.save
-                    let logout = userModel.logout
-                    
-                    Task(operation: shouldSave ? save : logout)
-                }
-                .weight(.bold)
-                .loadable(userModel.loading)
-                .foregroundColor(.white)
-                .animation(.snappy, value: userModel.loading)
-                .animation(.snappy, value: userModel.shouldSave)
+                .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            .padding()
         }
         .tabBarInsets()
     }

@@ -56,8 +56,6 @@ struct DeliveryView: View {
     private func DeliveryDetails(_ delivery: Delivery) -> some View {
         AsyncImageView(url: delivery.image)
             .placeholder(.shimmeringCircle)
-            .renderMode(.template)
-            .foregroundStyle(.accent)
             .padding()
             .frame(maxWidth: 70)
             .background(.regularMaterial)
