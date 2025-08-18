@@ -22,11 +22,14 @@ final class DeliveryTimeViewModel: ObservableObject {
         do {
             let langCode = Locale.selected.identifier
             let attribute = try await AttributesSetsService.shared
-                .attribute(setMarker: "order", attributeMarker: "time2", langCode: langCode)
+                .attribute(setMarker: "order", attributeMarker: "shipping_interval", langCode: langCode)
             
-            guard case .list(let list) = attribute else { throw NSError(domain: "Unknown attribute type", code: 500) }
+            guard case .timeInterval(let intervalAttribute) = attribute else { throw NSError(domain: "Unknown attribute type", code: 500) }
             
-            times = list.listTitles.compactMap { .init(from: $0) }
+            let intervals = intervalAttribute.value.flatMap { $0.values }
+            let timeIntervals = intervals.flatMap { $0.times }
+            
+            times = timeIntervals.compactMap { .init(from: $0) }
         } catch {
             logger.error("\(error.localizedDescription)")
             

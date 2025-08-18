@@ -33,7 +33,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         let domain = AppConfig.OneEntry.domain
         let appToken = AppConfig.OneEntry.key
         
-        OneEntryCore.shared.initialize(host: domain, token: appToken)
+        OneEntryApp.shared.initialize(host: domain, token: appToken)
         
         // MARK: - Firebase messaging
         

@@ -136,7 +136,7 @@ struct CartView: View {
                 } label: {
                     let time = orderModel.time
                     
-                    Text(time?.name ?? "Choose")
+                    Text(time?.start ?? "Choose")
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .foregroundStyle(time == nil ? .gray : .primary)
                 }

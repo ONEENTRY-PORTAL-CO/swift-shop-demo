@@ -122,7 +122,7 @@ class SupportViewModel: ObservableObject {
             ) {
                 Locale(langCode) {
                     if let topic {
-                        FormData(marker: "topic", attribute: AttributeValue(row: topic))
+                        FormData(marker: "topic", attribute: AttributeValue(row: topic.value))
                     }
                     
                     FormData(
@@ -213,7 +213,7 @@ class SupportViewModel: ObservableObject {
 //            let key = attribute?.settings.captchaKey
             
             let key: String? = AppConfig.ReCaptcha.key
-            let domain = attribute?.settings.captchaKeyDomain
+            let domain = attribute?.settings.captcha?.domainNames.first
             
             guard let key, let domain, let url = URL(string: "https://" + domain) else { throw CaptchaError.captchaKeyOrDomainNotFound }
             

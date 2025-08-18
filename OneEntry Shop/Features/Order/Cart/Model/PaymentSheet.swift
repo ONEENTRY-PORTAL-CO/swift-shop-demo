@@ -20,8 +20,9 @@ extension PaymentSheet {
     }
             
     convenience init(session: PaymentSession, configuration: Configuration) throws(StripeError) {
-        guard let clientSecret = session.clientSecret else { throw .missingClientSecret }
+        guard let session = session as? PaymentSession.Intent else { throw .missingClientSecret }
         
+        let clientSecret = session.clientSecret
         let logger = Logger(subsystem: "OneEntry Shop", category: "payment")
         
         logger.info("Stripe session client secret: \(clientSecret)")

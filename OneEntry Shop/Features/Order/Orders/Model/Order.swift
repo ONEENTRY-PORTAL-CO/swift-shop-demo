@@ -34,7 +34,7 @@ extension Order {
             
         let total = Double(order.totalSum)
         
-        guard let status, let delivery, let address, let total else { return nil }
+        guard let status, let delivery, let address else { return nil }
         
         self.id = Int(order.id)
         self.status = status

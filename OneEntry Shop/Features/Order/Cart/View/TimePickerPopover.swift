@@ -32,7 +32,7 @@ struct TimePickerPopover: View {
             Button {
                 _onSelect(time)
             } label: {
-                Text(time.name)
+                Text(time.start)
                     .font(.footnote)
                     .fontWeight(.medium)
                     .frame(width: 70, height: 35)
@@ -40,10 +40,8 @@ struct TimePickerPopover: View {
                         Capsule()
                             .stroke()
                     }
-                    .foregroundStyle(time.status == .available ? .accent : .gray)
             }
             .buttonStyle(.plain)
-            .disabled(time.status == .unavailable)
         }
     }
     

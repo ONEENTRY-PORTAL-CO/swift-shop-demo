@@ -11,23 +11,33 @@ import Foundation
 
 extension Delivery {
     struct Time: Identifiable, Hashable, Sendable {
-        var id: String
-        var name: String
-        var status: Status
-        var parent: ListRow
+        var id: String { start + end }
+        var startComponent: DateComponents
+        var endComponents: DateComponents
     }
 }
 
 extension Delivery.Time {
-    init?(from item: ListRow) {
-        let extended = try? item.extended?.valueAsString()
+    var start: String {
+        guard let hours = startComponent.hour, let minutes = startComponent.minute else { return "" }
         
-        guard let extended, let status = Status(rawValue: extended) else { return nil }
+        return "\(hours):\(minutes)"
+    }
+    
+    var end: String {
+        guard let hours = startComponent.hour, let minutes = startComponent.minute else { return "" }
         
-        self.id = item.value
-        self.name = item.title
-        self.status = status
-        self.parent = item
+        return "\(hours):\(minutes)"
+    }
+    
+    init?(from time: [DateComponents]) {
+        let start = time.first
+        let end = time.last
+        
+        guard let start, let end else { return nil }
+        
+        self.startComponent = start
+        self.endComponents = end
     }
 }
 

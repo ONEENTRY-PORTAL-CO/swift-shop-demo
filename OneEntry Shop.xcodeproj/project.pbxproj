@@ -22,21 +22,21 @@
 		754AA9E02D6DBEDE008C1760 /* OneEntryOrders in Frameworks */ = {isa = PBXBuildFile; productRef = 754AA9DF2D6DBEDE008C1760 /* OneEntryOrders */; };
 		754AA9E22D6DBEDE008C1760 /* OneEntryPages in Frameworks */ = {isa = PBXBuildFile; productRef = 754AA9E12D6DBEDE008C1760 /* OneEntryPages */; };
 		754AA9E42D6DBEDE008C1760 /* OneEntryStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 754AA9E32D6DBEDE008C1760 /* OneEntryStorage */; };
-		7550D8AF2D8E992000461AD3 /* OneEntryAttributesSets in Frameworks */ = {isa = PBXBuildFile; productRef = 7550D8AE2D8E992000461AD3 /* OneEntryAttributesSets */; };
-		7550D8B12D8E992000461AD3 /* OneEntryAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 7550D8B02D8E992000461AD3 /* OneEntryAuth */; };
-		7550D8B32D8E992000461AD3 /* OneEntryCatalog in Frameworks */ = {isa = PBXBuildFile; productRef = 7550D8B22D8E992000461AD3 /* OneEntryCatalog */; };
-		7550D8B52D8E992000461AD3 /* OneEntryCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7550D8B42D8E992000461AD3 /* OneEntryCore */; };
-		7550D8B72D8E992000461AD3 /* OneEntryEvents in Frameworks */ = {isa = PBXBuildFile; productRef = 7550D8B62D8E992000461AD3 /* OneEntryEvents */; };
-		7550D8B92D8E992000461AD3 /* OneEntryForm in Frameworks */ = {isa = PBXBuildFile; productRef = 7550D8B82D8E992000461AD3 /* OneEntryForm */; };
-		7550D8BB2D8E992000461AD3 /* OneEntryOrders in Frameworks */ = {isa = PBXBuildFile; productRef = 7550D8BA2D8E992000461AD3 /* OneEntryOrders */; };
-		7550D8BD2D8E992000461AD3 /* OneEntryPages in Frameworks */ = {isa = PBXBuildFile; productRef = 7550D8BC2D8E992000461AD3 /* OneEntryPages */; };
-		7550D8BF2D8E992000461AD3 /* OneEntryStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 7550D8BE2D8E992000461AD3 /* OneEntryStorage */; };
 		7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 7559BD5D2C6385750090622D /* FirebaseMessaging */; };
 		756455E72BBAF54400A960BA /* Shimmer in Frameworks */ = {isa = PBXBuildFile; productRef = 756455E62BBAF54400A960BA /* Shimmer */; };
 		7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7567A2E82B976B3E00D416A4 /* SDWebImageSwiftUI */; };
 		756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */ = {isa = PBXBuildFile; productRef = 756E7C562BC5B56500E11C4D /* HMToasts */; };
 		7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */ = {isa = PBXBuildFile; productRef = 7588CE172BA0740400DC7CAC /* FetchingResult */; };
 		75B3BF3D2CEE41E70088A9B5 /* Configuration.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 75B3BF3C2CEE41E70088A9B5 /* Configuration.xcconfig */; };
+		75B488F62E5375C10042B80D /* OneEntryAttributesSets in Frameworks */ = {isa = PBXBuildFile; productRef = 75B488F52E5375C10042B80D /* OneEntryAttributesSets */; };
+		75B488F82E5375C10042B80D /* OneEntryAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 75B488F72E5375C10042B80D /* OneEntryAuth */; };
+		75B488FA2E5375C10042B80D /* OneEntryCatalog in Frameworks */ = {isa = PBXBuildFile; productRef = 75B488F92E5375C10042B80D /* OneEntryCatalog */; };
+		75B488FC2E5375C10042B80D /* OneEntryCore in Frameworks */ = {isa = PBXBuildFile; productRef = 75B488FB2E5375C10042B80D /* OneEntryCore */; };
+		75B488FE2E5375C10042B80D /* OneEntryEvents in Frameworks */ = {isa = PBXBuildFile; productRef = 75B488FD2E5375C10042B80D /* OneEntryEvents */; };
+		75B489002E5375C10042B80D /* OneEntryForm in Frameworks */ = {isa = PBXBuildFile; productRef = 75B488FF2E5375C10042B80D /* OneEntryForm */; };
+		75B489022E5375C10042B80D /* OneEntryOrders in Frameworks */ = {isa = PBXBuildFile; productRef = 75B489012E5375C10042B80D /* OneEntryOrders */; };
+		75B489042E5375C10042B80D /* OneEntryPages in Frameworks */ = {isa = PBXBuildFile; productRef = 75B489032E5375C10042B80D /* OneEntryPages */; };
+		75B489062E5375C10042B80D /* OneEntryStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 75B489052E5375C10042B80D /* OneEntryStorage */; };
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75C644822D76E4E900152005 /* OneEntryEvents in Frameworks */ = {isa = PBXBuildFile; productRef = 75C644812D76E4E900152005 /* OneEntryEvents */; };
 		75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = 75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */; };
@@ -59,34 +59,34 @@
 			buildActionMask = 2147483647;
 			files = (
 				7536166A2C6CE19000B7DEBF /* StripeApplePay in Frameworks */,
-				7550D8B12D8E992000461AD3 /* OneEntryAuth in Frameworks */,
 				7536166E2C6CE19000B7DEBF /* StripePayments in Frameworks */,
-				7550D8B52D8E992000461AD3 /* OneEntryCore in Frameworks */,
 				7567A2E92B976B3E00D416A4 /* SDWebImageSwiftUI in Frameworks */,
-				7550D8BB2D8E992000461AD3 /* OneEntryOrders in Frameworks */,
-				7550D8BD2D8E992000461AD3 /* OneEntryPages in Frameworks */,
 				754AA9D82D6DBEDE008C1760 /* OneEntryAuth in Frameworks */,
 				754AA9DE2D6DBEDE008C1760 /* OneEntryForm in Frameworks */,
 				7536166C2C6CE19000B7DEBF /* StripeCardScan in Frameworks */,
 				754AA9DC2D6DBEDE008C1760 /* OneEntryCore in Frameworks */,
 				7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */,
-				7550D8AF2D8E992000461AD3 /* OneEntryAttributesSets in Frameworks */,
 				7547491A2CD51D1100E19B1E /* Lottie in Frameworks */,
+				75B488FE2E5375C10042B80D /* OneEntryEvents in Frameworks */,
 				754AA9E42D6DBEDE008C1760 /* OneEntryStorage in Frameworks */,
 				754AA9E02D6DBEDE008C1760 /* OneEntryOrders in Frameworks */,
+				75B489002E5375C10042B80D /* OneEntryForm in Frameworks */,
 				754AA9E22D6DBEDE008C1760 /* OneEntryPages in Frameworks */,
 				756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */,
 				754AA9D62D6DBEDE008C1760 /* OneEntryAttributesSets in Frameworks */,
+				75B489062E5375C10042B80D /* OneEntryStorage in Frameworks */,
 				75BC38972BADD672006440B8 /* Sliders in Frameworks */,
 				75C644822D76E4E900152005 /* OneEntryEvents in Frameworks */,
-				7550D8B32D8E992000461AD3 /* OneEntryCatalog in Frameworks */,
+				75B489022E5375C10042B80D /* OneEntryOrders in Frameworks */,
+				75B488F62E5375C10042B80D /* OneEntryAttributesSets in Frameworks */,
 				753616682C6CE19000B7DEBF /* Stripe in Frameworks */,
+				75B488F82E5375C10042B80D /* OneEntryAuth in Frameworks */,
 				7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */,
-				7550D8BF2D8E992000461AD3 /* OneEntryStorage in Frameworks */,
-				7550D8B92D8E992000461AD3 /* OneEntryForm in Frameworks */,
+				75B489042E5375C10042B80D /* OneEntryPages in Frameworks */,
 				754AA9DA2D6DBEDE008C1760 /* OneEntryCatalog in Frameworks */,
-				7550D8B72D8E992000461AD3 /* OneEntryEvents in Frameworks */,
+				75B488FA2E5375C10042B80D /* OneEntryCatalog in Frameworks */,
 				756455E72BBAF54400A960BA /* Shimmer in Frameworks */,
+				75B488FC2E5375C10042B80D /* OneEntryCore in Frameworks */,
 				75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */,
 				751E98A42B984D230061A088 /* SDWebImageSVGCoder in Frameworks */,
 			);
@@ -164,15 +164,15 @@
 				754AA9E12D6DBEDE008C1760 /* OneEntryPages */,
 				754AA9E32D6DBEDE008C1760 /* OneEntryStorage */,
 				75C644812D76E4E900152005 /* OneEntryEvents */,
-				7550D8AE2D8E992000461AD3 /* OneEntryAttributesSets */,
-				7550D8B02D8E992000461AD3 /* OneEntryAuth */,
-				7550D8B22D8E992000461AD3 /* OneEntryCatalog */,
-				7550D8B42D8E992000461AD3 /* OneEntryCore */,
-				7550D8B62D8E992000461AD3 /* OneEntryEvents */,
-				7550D8B82D8E992000461AD3 /* OneEntryForm */,
-				7550D8BA2D8E992000461AD3 /* OneEntryOrders */,
-				7550D8BC2D8E992000461AD3 /* OneEntryPages */,
-				7550D8BE2D8E992000461AD3 /* OneEntryStorage */,
+				75B488F52E5375C10042B80D /* OneEntryAttributesSets */,
+				75B488F72E5375C10042B80D /* OneEntryAuth */,
+				75B488F92E5375C10042B80D /* OneEntryCatalog */,
+				75B488FB2E5375C10042B80D /* OneEntryCore */,
+				75B488FD2E5375C10042B80D /* OneEntryEvents */,
+				75B488FF2E5375C10042B80D /* OneEntryForm */,
+				75B489012E5375C10042B80D /* OneEntryOrders */,
+				75B489032E5375C10042B80D /* OneEntryPages */,
+				75B489052E5375C10042B80D /* OneEntryStorage */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry Shop.app */;
@@ -213,7 +213,7 @@
 				7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
 				754749182CD51D1100E19B1E /* XCRemoteSwiftPackageReference "lottie-spm" */,
-				7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */,
+				75B488F42E5375C10042B80D /* XCLocalSwiftPackageReference "../OneEntryPackage" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -471,6 +471,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		75B488F42E5375C10042B80D /* XCLocalSwiftPackageReference "../OneEntryPackage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../OneEntryPackage;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -494,14 +501,6 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 4.5.0;
-			};
-		};
-		7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/OneEntry/oneentry-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.2.0;
 			};
 		};
 		7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
@@ -617,51 +616,6 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = OneEntryStorage;
 		};
-		7550D8AE2D8E992000461AD3 /* OneEntryAttributesSets */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
-			productName = OneEntryAttributesSets;
-		};
-		7550D8B02D8E992000461AD3 /* OneEntryAuth */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
-			productName = OneEntryAuth;
-		};
-		7550D8B22D8E992000461AD3 /* OneEntryCatalog */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
-			productName = OneEntryCatalog;
-		};
-		7550D8B42D8E992000461AD3 /* OneEntryCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
-			productName = OneEntryCore;
-		};
-		7550D8B62D8E992000461AD3 /* OneEntryEvents */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
-			productName = OneEntryEvents;
-		};
-		7550D8B82D8E992000461AD3 /* OneEntryForm */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
-			productName = OneEntryForm;
-		};
-		7550D8BA2D8E992000461AD3 /* OneEntryOrders */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
-			productName = OneEntryOrders;
-		};
-		7550D8BC2D8E992000461AD3 /* OneEntryPages */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
-			productName = OneEntryPages;
-		};
-		7550D8BE2D8E992000461AD3 /* OneEntryStorage */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7550D8AD2D8E992000461AD3 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
-			productName = OneEntryStorage;
-		};
 		7559BD5D2C6385750090622D /* FirebaseMessaging */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
@@ -686,6 +640,42 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7588CE162BA0740400DC7CAC /* XCRemoteSwiftPackageReference "hm_fetching_result" */;
 			productName = FetchingResult;
+		};
+		75B488F52E5375C10042B80D /* OneEntryAttributesSets */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntryAttributesSets;
+		};
+		75B488F72E5375C10042B80D /* OneEntryAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntryAuth;
+		};
+		75B488F92E5375C10042B80D /* OneEntryCatalog */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntryCatalog;
+		};
+		75B488FB2E5375C10042B80D /* OneEntryCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntryCore;
+		};
+		75B488FD2E5375C10042B80D /* OneEntryEvents */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntryEvents;
+		};
+		75B488FF2E5375C10042B80D /* OneEntryForm */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntryForm;
+		};
+		75B489012E5375C10042B80D /* OneEntryOrders */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntryOrders;
+		};
+		75B489032E5375C10042B80D /* OneEntryPages */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntryPages;
+		};
+		75B489052E5375C10042B80D /* OneEntryStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OneEntryStorage;
 		};
 		75BC38962BADD672006440B8 /* Sliders */ = {
 			isa = XCSwiftPackageProductDependency;

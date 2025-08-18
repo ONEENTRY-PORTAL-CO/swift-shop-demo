@@ -77,6 +77,19 @@ final class StripeViewModel: ObservableObject {
         
         do {
             let langCode = Locale.selected.identifier
+            let calendar = Calendar(identifier: .iso8601)
+            let components: Set<Calendar.Component> = [.day, .month, .year]
+            
+            var _startComponents = calendar.dateComponents(components, from: .now)
+            _startComponents.hour = details.time.startComponent.hour
+            _startComponents.minute = details.time.startComponent.minute
+            
+            var _endComponents = calendar.dateComponents(components, from: details.date)
+            _endComponents.hour = details.time.startComponent.hour
+            _endComponents.minute = details.time.startComponent.minute
+            
+            let startComponents = _startComponents
+            let endComponents = _endComponents
             
             let details = try await OrdersService.shared
                 .create(
@@ -88,8 +101,13 @@ final class StripeViewModel: ObservableObject {
                         FormDataContainer {
                             Locale("en_US") {
                                 FormData(marker: "order_address", attribute: .init(string: details.address))
-                                FormData(marker: "date", attribute: .init(date: details.date))
-                                FormData(marker: "time2", attribute: .init(row: details.time.parent))
+                                FormData(
+                                    marker: "shipping_interval",
+                                    attribute: .init(
+                                        start: startComponents,
+                                        end: endComponents
+                                    )
+                                )
                             }
                         }
                         

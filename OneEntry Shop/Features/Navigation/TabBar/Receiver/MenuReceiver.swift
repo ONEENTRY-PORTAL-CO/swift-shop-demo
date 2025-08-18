@@ -46,9 +46,8 @@ extension MenuReceiver {
         
         init?(from page: Menu.Page, langCode: String) {
             let title = page.localizeInfos[langCode]?.title
-            let image = page.attributeValues[langCode]?
-                .compactMap { try? $0.valueAsImages() }
-                .first?
+            let image = try? page.attributeValues[langCode]?["page_icon"]?
+                .valueAsImages()
                 .first?
                 .downloadLink
             
