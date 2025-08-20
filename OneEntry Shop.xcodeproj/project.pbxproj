@@ -40,6 +40,15 @@
 		75BC38972BADD672006440B8 /* Sliders in Frameworks */ = {isa = PBXBuildFile; productRef = 75BC38962BADD672006440B8 /* Sliders */; };
 		75C644822D76E4E900152005 /* OneEntryEvents in Frameworks */ = {isa = PBXBuildFile; productRef = 75C644812D76E4E900152005 /* OneEntryEvents */; };
 		75CD2F5F2C6F36D900B1F68E /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = 75CD2F5E2C6F36D900B1F68E /* StripePaymentSheet */; };
+		75DD7BA42E5610100055D5E1 /* OneEntryAttributesSets in Frameworks */ = {isa = PBXBuildFile; productRef = 75DD7BA32E5610100055D5E1 /* OneEntryAttributesSets */; };
+		75DD7BA62E5610100055D5E1 /* OneEntryAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 75DD7BA52E5610100055D5E1 /* OneEntryAuth */; };
+		75DD7BA82E5610100055D5E1 /* OneEntryCatalog in Frameworks */ = {isa = PBXBuildFile; productRef = 75DD7BA72E5610100055D5E1 /* OneEntryCatalog */; };
+		75DD7BAA2E5610100055D5E1 /* OneEntryCore in Frameworks */ = {isa = PBXBuildFile; productRef = 75DD7BA92E5610100055D5E1 /* OneEntryCore */; };
+		75DD7BAC2E5610100055D5E1 /* OneEntryEvents in Frameworks */ = {isa = PBXBuildFile; productRef = 75DD7BAB2E5610100055D5E1 /* OneEntryEvents */; };
+		75DD7BAE2E5610100055D5E1 /* OneEntryForm in Frameworks */ = {isa = PBXBuildFile; productRef = 75DD7BAD2E5610100055D5E1 /* OneEntryForm */; };
+		75DD7BB02E5610100055D5E1 /* OneEntryOrders in Frameworks */ = {isa = PBXBuildFile; productRef = 75DD7BAF2E5610100055D5E1 /* OneEntryOrders */; };
+		75DD7BB22E5610100055D5E1 /* OneEntryPages in Frameworks */ = {isa = PBXBuildFile; productRef = 75DD7BB12E5610100055D5E1 /* OneEntryPages */; };
+		75DD7BB42E5610100055D5E1 /* OneEntryStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 75DD7BB32E5610100055D5E1 /* OneEntryStorage */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -67,13 +76,20 @@
 				754AA9DC2D6DBEDE008C1760 /* OneEntryCore in Frameworks */,
 				7588CE182BA0740400DC7CAC /* FetchingResult in Frameworks */,
 				7547491A2CD51D1100E19B1E /* Lottie in Frameworks */,
+				75DD7BB02E5610100055D5E1 /* OneEntryOrders in Frameworks */,
 				75B488FE2E5375C10042B80D /* OneEntryEvents in Frameworks */,
+				75DD7BB22E5610100055D5E1 /* OneEntryPages in Frameworks */,
 				754AA9E42D6DBEDE008C1760 /* OneEntryStorage in Frameworks */,
+				75DD7BAE2E5610100055D5E1 /* OneEntryForm in Frameworks */,
 				754AA9E02D6DBEDE008C1760 /* OneEntryOrders in Frameworks */,
 				75B489002E5375C10042B80D /* OneEntryForm in Frameworks */,
 				754AA9E22D6DBEDE008C1760 /* OneEntryPages in Frameworks */,
+				75DD7BA82E5610100055D5E1 /* OneEntryCatalog in Frameworks */,
 				756E7C572BC5B56500E11C4D /* HMToasts in Frameworks */,
+				75DD7BAA2E5610100055D5E1 /* OneEntryCore in Frameworks */,
+				75DD7BA62E5610100055D5E1 /* OneEntryAuth in Frameworks */,
 				754AA9D62D6DBEDE008C1760 /* OneEntryAttributesSets in Frameworks */,
+				75DD7BA42E5610100055D5E1 /* OneEntryAttributesSets in Frameworks */,
 				75B489062E5375C10042B80D /* OneEntryStorage in Frameworks */,
 				75BC38972BADD672006440B8 /* Sliders in Frameworks */,
 				75C644822D76E4E900152005 /* OneEntryEvents in Frameworks */,
@@ -81,7 +97,9 @@
 				75B488F62E5375C10042B80D /* OneEntryAttributesSets in Frameworks */,
 				753616682C6CE19000B7DEBF /* Stripe in Frameworks */,
 				75B488F82E5375C10042B80D /* OneEntryAuth in Frameworks */,
+				75DD7BAC2E5610100055D5E1 /* OneEntryEvents in Frameworks */,
 				7559BD5E2C6385750090622D /* FirebaseMessaging in Frameworks */,
+				75DD7BB42E5610100055D5E1 /* OneEntryStorage in Frameworks */,
 				75B489042E5375C10042B80D /* OneEntryPages in Frameworks */,
 				754AA9DA2D6DBEDE008C1760 /* OneEntryCatalog in Frameworks */,
 				75B488FA2E5375C10042B80D /* OneEntryCatalog in Frameworks */,
@@ -173,6 +191,15 @@
 				75B489012E5375C10042B80D /* OneEntryOrders */,
 				75B489032E5375C10042B80D /* OneEntryPages */,
 				75B489052E5375C10042B80D /* OneEntryStorage */,
+				75DD7BA32E5610100055D5E1 /* OneEntryAttributesSets */,
+				75DD7BA52E5610100055D5E1 /* OneEntryAuth */,
+				75DD7BA72E5610100055D5E1 /* OneEntryCatalog */,
+				75DD7BA92E5610100055D5E1 /* OneEntryCore */,
+				75DD7BAB2E5610100055D5E1 /* OneEntryEvents */,
+				75DD7BAD2E5610100055D5E1 /* OneEntryForm */,
+				75DD7BAF2E5610100055D5E1 /* OneEntryOrders */,
+				75DD7BB12E5610100055D5E1 /* OneEntryPages */,
+				75DD7BB32E5610100055D5E1 /* OneEntryStorage */,
 			);
 			productName = "OneEntry iOS Sdk Sample";
 			productReference = 75CA03AA2B8F8F3E005B1C0C /* OneEntry Shop.app */;
@@ -213,7 +240,7 @@
 				7559BD5C2C6385750090622D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
 				754749182CD51D1100E19B1E /* XCRemoteSwiftPackageReference "lottie-spm" */,
-				75B488F42E5375C10042B80D /* XCLocalSwiftPackageReference "../OneEntryPackage" */,
+				75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */,
 			);
 			productRefGroup = 75CA03AB2B8F8F3E005B1C0C /* Products */;
 			projectDirPath = "";
@@ -471,13 +498,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		75B488F42E5375C10042B80D /* XCLocalSwiftPackageReference "../OneEntryPackage" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../OneEntryPackage;
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
 		751E98A22B984D230061A088 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -549,6 +569,14 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.2;
+			};
+		};
+		75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "git@github.com:ONEENTRY-PORTAL-CO/oneentry-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.2;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -690,6 +718,51 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 753616662C6CE19000B7DEBF /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
 			productName = StripePaymentSheet;
+		};
+		75DD7BA32E5610100055D5E1 /* OneEntryAttributesSets */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntryAttributesSets;
+		};
+		75DD7BA52E5610100055D5E1 /* OneEntryAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntryAuth;
+		};
+		75DD7BA72E5610100055D5E1 /* OneEntryCatalog */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntryCatalog;
+		};
+		75DD7BA92E5610100055D5E1 /* OneEntryCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntryCore;
+		};
+		75DD7BAB2E5610100055D5E1 /* OneEntryEvents */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntryEvents;
+		};
+		75DD7BAD2E5610100055D5E1 /* OneEntryForm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntryForm;
+		};
+		75DD7BAF2E5610100055D5E1 /* OneEntryOrders */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntryOrders;
+		};
+		75DD7BB12E5610100055D5E1 /* OneEntryPages */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntryPages;
+		};
+		75DD7BB32E5610100055D5E1 /* OneEntryStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 75DD7BA22E5610100055D5E1 /* XCRemoteSwiftPackageReference "oneentry-ios-sdk" */;
+			productName = OneEntryStorage;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -1,5 +1,5 @@
 {
-  "originHash" : "de3ad4052b8c9fc760d9f0f3c64f3ab284f4f74510ab08edc2baf27ac84239a4",
+  "originHash" : "7e39f679f3e2949798d8af27fc592542a117b764c2a1db931a96062eed91e9e7",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -125,6 +125,15 @@
       "state" : {
         "revision" : "b7e1104502eca3a213b46303391ca4d3bc8ddec1",
         "version" : "2.30910.0"
+      }
+    },
+    {
+      "identity" : "oneentry-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:ONEENTRY-PORTAL-CO/oneentry-ios-sdk.git",
+      "state" : {
+        "revision" : "846958a8c6f189d2caba96ec5aa63cf804f5c542",
+        "version" : "2.0.2"
       }
     },
     {
